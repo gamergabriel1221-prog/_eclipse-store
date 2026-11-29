@@ -1,8 +1,10 @@
 // Pedidos do cliente logado. Só entrega as contas de pedidos PAGOS que pertencem a ele.
-const { db, requireUser, send, handler } = require('./_lib/shared');
+const { db, requireUser, send, handler, rateLimit } = require('./_lib/shared');
 
 module.exports = handler(async (req, res) => {
+  rateLimit(req, 'order-ip', 120, 60 * 1000);
   const { user } = await requireUser(req);
+  rateLimit(req, 'order-user', 60, 60 * 1000, user.id);
   const id = String((req.query && req.query.id) || '');
 
   if (!id) {  // histórico de compras

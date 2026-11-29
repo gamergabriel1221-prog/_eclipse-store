@@ -1,14 +1,17 @@
 // Avaliações: leitura pública; envio SÓ de cliente logado com compra paga (1 avaliação por pedido).
-const { db, requireUser, send, handler, body } = require('./_lib/shared');
+const { db, requireUser, send, handler, body, rateLimit } = require('./_lib/shared');
 
 module.exports = handler(async (req, res) => {
   if (req.method === 'GET') {
+    rateLimit(req, 'review-get', 120, 60 * 1000);
     const { data, error } = await db().from('reviews').select('author,rating,body,created_at').eq('approved', true).order('created_at', { ascending: false }).limit(30);
     if (error) throw error;
     return send(res, 200, { reviews: data || [] });
   }
 
+  rateLimit(req, 'review-post-ip', 30, 10 * 60 * 1000);
   const { user, profile } = await requireUser(req);
+  rateLimit(req, 'review-post-user', 5, 10 * 60 * 1000, user.id);
   const b = body(req);
   const rating = Math.round(Number(b.rating));
   const text = String(b.text || '').trim();

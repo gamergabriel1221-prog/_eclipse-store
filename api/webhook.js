@@ -3,7 +3,7 @@
 // 2) consulta o pagamento direto na API do Mercado Pago (não confia no corpo recebido)
 // 3) só então chama fulfill_order (idempotente)
 const crypto = require('crypto');
-const { db, env, send, handler } = require('./_lib/shared');
+const { db, env, send, handler, rateLimit } = require('./_lib/shared');
 
 function validSignature(req) {
   const secret = env('MP_WEBHOOK_SECRET');
@@ -22,6 +22,7 @@ function validSignature(req) {
 }
 
 module.exports = handler(async (req, res) => {
+  rateLimit(req, 'webhook', 600, 60 * 1000);
   if (!validSignature(req)) return send(res, 401, { error: 'assinatura inválida' });
 
   const q = req.query || {};

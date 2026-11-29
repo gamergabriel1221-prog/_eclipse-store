@@ -1,0 +1,11 @@
+# Segredos: NUNCA vão para o GitHub
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Dependências e arquivos locais
+node_modules/
+.vercel/
+.DS_Store
+*.log

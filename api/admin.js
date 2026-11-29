@@ -1,9 +1,14 @@
 // Painel administrativo. TODA ação exige token válido + papel 'admin' conferido no banco.
-const { db, requireAdmin, send, handler, body } = require('./_lib/shared');
+const { db, requireAdmin, send, handler, body, rateLimit } = require('./_lib/shared');
+
+const ID = /^[\w-]{1,64}$/;
+const B64 = /^[A-Za-z0-9+/]+={0,2}$/;
+const needId = v => { if (typeof v !== 'string' && typeof v !== 'number') throw Object.assign(new Error('bad'), { status: 400, public: 'Identificador inválido.' }); const x = String(v); if (!ID.test(x)) throw Object.assign(new Error('bad'), { status: 400, public: 'Identificador inválido.' }); return x; };
 
 const CATS = ['blox', 'gp', 'ff', 'xit', 'roblox', 'outros'];
 const str = (v, n) => (v == null ? null : String(v).slice(0, n));
-const dataImg = (v, max) => (typeof v === 'string' && /^data:image\/(png|jpe?g|webp|svg\+xml);/.test(v) && v.length <= max ? v : null);
+// Só PNG, JPEG ou WebP em base64 válido (SVG é bloqueado: pode carregar código).
+const dataImg = (v, max) => { if (typeof v !== 'string' || v.length > max) return null; const m = v.match(/^data:image\/(png|jpeg|webp);base64,([\s\S]+)$/); return m && B64.test(m[2]) ? v : null; };
 
 function clean(p) {
   const price = Number(p.price);
@@ -30,13 +35,14 @@ const actions = {
   async save({ product }) {
     const row = clean(product || {});
     if (product.id) {
-      const { data, error } = await db().from('products').update(row).eq('id', product.id).select().single();
+      const { data, error } = await db().from('products').update(row).eq('id', needId(product.id)).select().single();
       if (error) throw error; return { product: data };
     }
     const { data, error } = await db().from('products').insert(row).select().single();
     if (error) throw error; return { product: data };
   },
   async remove({ id }) {
+    id = needId(id);
     const { count: c1 } = await db().from('order_items').select('*', { count: 'exact', head: true }).eq('product_id', id);
     const { count: c2 } = await db().from('product_stock').select('*', { count: 'exact', head: true }).eq('product_id', id);
     if ((c1 || 0) + (c2 || 0) > 0) {  // tem histórico/estoque: arquiva em vez de apagar
@@ -57,6 +63,7 @@ const actions = {
     return { imported: rows.length, skipped: products.length - rows.length };
   },
   async stock_add({ product_id, lines }) {
+    product_id = needId(product_id);
     const items = String(lines || '').split('\n').map(l => l.trim()).filter(Boolean).slice(0, 500).map(l => {
       const [secret, note] = l.split('|').map(x => x.trim()); return { product_id, secret: secret.slice(0, 500), note: note ? note.slice(0, 300) : null };
     }).filter(x => x.secret);
@@ -65,10 +72,12 @@ const actions = {
     if (error) throw error; return { added: items.length };
   },
   async stock_list({ product_id }) {
+    product_id = needId(product_id);
     const { data, error } = await db().from('product_stock').select('id,secret,note,status,created_at').eq('product_id', product_id).in('status', ['available', 'reserved']).order('created_at').limit(300);
     if (error) throw error; return { items: data };
   },
   async stock_remove({ id }) {
+    id = needId(id);
     const { error } = await db().from('product_stock').delete().eq('id', id).eq('status', 'available');
     if (error) throw error; return { ok: true };
   },
@@ -77,6 +86,7 @@ const actions = {
     if (error) throw error; return { reviews: data };
   },
   async review_delete({ id }) {
+    id = needId(id);
     const { error } = await db().from('reviews').delete().eq('id', id);
     if (error) throw error; return { ok: true };
   },
@@ -87,7 +97,11 @@ const actions = {
 };
 
 module.exports = handler(async (req, res) => {
-  await requireAdmin(req);
+  rateLimit(req, 'admin-ip', 120, 60 * 1000);
+  let ctx;
+  try { ctx = await requireAdmin(req); }
+  catch (e) { if (e.status === 401 || e.status === 403) rateLimit(req, 'admin-fail', 10, 10 * 60 * 1000); throw e; }  // tentativas negadas contam mais rápido
+  rateLimit(req, 'admin-user', 120, 60 * 1000, ctx.user.id);
   const b = body(req);
   const fn = actions[b.action];
   if (!fn) return send(res, 400, { error: 'Ação inválida.' });

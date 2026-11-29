@@ -1,5 +1,9 @@
 // Cria o pedido (preço e estoque vêm do BANCO, nunca do navegador) e a preferência de pagamento no Mercado Pago.
-const { db, env, requireUser, send, handler, body, siteUrl } = require('./_lib/shared');
+const { db, env, requireUser, send, handler, body, siteUrl, rateLimit } = require('./_lib/shared');
+
+// O link de pagamento só pode apontar para o Mercado Pago (evita redirecionamento para site falso).
+const MP_HOST = /(^|\.)mercadopago\.(com|com\.br|com\.ar|com\.mx|cl|com\.co|com\.pe|com\.uy)$/i;
+const safeMpUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' && MP_HOST.test(x.hostname); } catch (e) { return false; } };
 
 const ERR = {
   AUTH_REQUIRED: [401, 'Faça login para comprar.'],
@@ -9,8 +13,13 @@ const ERR = {
 };
 
 module.exports = handler(async (req, res) => {
+  rateLimit(req, 'checkout-ip', 30, 60 * 1000);
   const { user, profile } = await requireUser(req);
-  const ids = (body(req).ids || []).map(String).filter(x => /^[\w-]{1,64}$/.test(x));
+  rateLimit(req, 'checkout-user', 6, 60 * 1000, user.id);
+  const raw = body(req).ids;
+  if (!Array.isArray(raw) || raw.length === 0 || raw.length > 20) return send(res, 400, { error: 'Carrinho inválido.' });
+  const ids = raw.map(String).filter(x => /^[\w-]{1,64}$/.test(x));
+  if (ids.length !== raw.length) return send(res, 400, { error: 'Carrinho inválido.' });
   const email = profile.email || user.email;
 
   const { data, error } = await db().rpc('create_order', { p_user: user.id, p_email: email, p_product_ids: ids, p_minutes: 30 });
@@ -46,7 +55,7 @@ module.exports = handler(async (req, res) => {
       body: JSON.stringify(pref),
     });
     mp = await r.json();
-    if (!r.ok || !mp.init_point) throw new Error('MP ' + r.status + ' ' + JSON.stringify(mp).slice(0, 300));
+    if (!r.ok || !mp.init_point || !safeMpUrl(mp.init_point)) throw new Error('MP ' + r.status + ' resposta inválida');
   } catch (e) {
     await db().rpc('cancel_order', { p_order_id: orderId });  // devolve o estoque
     console.error('[checkout] falha no Mercado Pago:', e.message);
