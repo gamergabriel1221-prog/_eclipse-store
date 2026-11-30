@@ -90,6 +90,49 @@ const actions = {
     const { error } = await db().from('reviews').delete().eq('id', id);
     if (error) throw error; return { ok: true };
   },
+  // Resumo para o painel: vendas, receita, pedidos e estoque.
+  async stats() {
+    const { data: ords, error } = await db().from('orders').select('id,email,status,total,created_at,order_items(product_name)').order('created_at', { ascending: false }).limit(500);
+    if (error) throw error;
+    const { data: prods } = await db().from('products').select('id,active');
+    const { data: cnt } = await db().rpc('stock_counts');
+    const counts = {}; (cnt || []).forEach(r => { counts[r.product_id] = Number(r.n); });
+    const list = ords || [], n = st => list.filter(o => o.status === st).length;
+    const ativos = (prods || []).filter(p => p.active);
+    return {
+      orders: { total: list.length, paid: n('paid'), pending: n('pending'), review: n('paid_review'), expired: n('expired') },
+      revenue: Math.round(list.filter(o => o.status === 'paid').reduce((a, o) => a + Number(o.total || 0), 0) * 100) / 100,
+      productsActive: ativos.length,
+      stockTotal: Object.values(counts).reduce((a, b) => a + b, 0),
+      outOfStock: ativos.filter(p => !(counts[String(p.id)] > 0)).length,
+      recent: list.slice(0, 8),
+    };
+  },
+  // Confere se o Mercado Pago está configurado e se a credencial é aceita. NUNCA devolve o token.
+  async mp_status() {
+    const env = { token: !!process.env.MP_ACCESS_TOKEN, secret: !!process.env.MP_WEBHOOK_SECRET, site: !!process.env.SITE_URL };
+    let valid = null, account = null;
+    if (env.token) {
+      try {
+        const r = await fetch('https://api.mercadopago.com/users/me', { headers: { Authorization: 'Bearer ' + process.env.MP_ACCESS_TOKEN } });
+        valid = r.ok;
+        if (r.ok) { const j = await r.json(); account = { nickname: j.nickname ? String(j.nickname).slice(0, 60) : null, country: j.site_id || null }; }
+      } catch (e) { valid = false; }
+    }
+    return { env, valid, account, webhookUrl: (process.env.SITE_URL || '').replace(/\/+$/, '') + '/api/webhook' };
+  },
+  async set_active({ id, active }) {
+    id = needId(id);
+    const { error } = await db().from('products').update({ active: active === true }).eq('id', id);
+    if (error) throw error; return { ok: true };
+  },
+  async set_price({ id, price }) {
+    id = needId(id);
+    const v = Number(price);
+    if (!isFinite(v) || v < 0 || v > 100000) throw Object.assign(new Error('bad'), { status: 400, public: 'Preço inválido.' });
+    const { error } = await db().from('products').update({ price: Math.round(v * 100) / 100 }).eq('id', id);
+    if (error) throw error; return { ok: true };
+  },
   async orders() {
     const { data, error } = await db().from('orders').select('id,email,status,total,created_at,paid_at,note,order_items(product_name)').order('created_at', { ascending: false }).limit(100);
     if (error) throw error; return { orders: data };
