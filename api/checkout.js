@@ -35,7 +35,8 @@ module.exports = handler(async (req, res) => {
     if (profileUrl) {
       let u;
       try { u = new URL(profileUrl); } catch { return send(res, 400, { error: 'O link do perfil Roblox é inválido.' }); }
-      if (u.protocol !== 'https:' || u.hostname !== 'www.roblox.com' || !/^\\/users\\/\\d+\\/profile\\/?$/.test(u.pathname)) {
+      const parts = u.pathname.split('/').filter(Boolean);
+      if (u.protocol !== 'https:' || u.hostname !== 'www.roblox.com' || parts.length !== 3 || parts[0] !== 'users' || !/^\\d+$/.test(parts[1]) || parts[2] !== 'profile') {
         return send(res, 400, { error: 'Use o link público do perfil Roblox.' });
       }
     }
