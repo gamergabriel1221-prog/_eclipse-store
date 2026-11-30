@@ -22,6 +22,25 @@ module.exports = handler(async (req, res) => {
   if (ids.length !== raw.length) return send(res, 400, { error: 'Carrinho inválido.' });
   const email = profile.email || user.email;
 
+  // Identificação do destinatário Roblox: somente Gamepasses (categoria gp).
+  const recipients = body(req).roblox && typeof body(req).roblox === 'object' ? body(req).roblox : {};
+  const { data: productRows, error: productError } = await db().from('products').select('id,category,active').in('id', ids);
+  if (productError) throw productError;
+  const gpIds = (productRows || []).filter(p => p.category === 'gp').map(p => String(p.id));
+  for (const id of gpIds) {
+    const recipient = recipients[id];
+    const username = String(recipient && recipient.username || '').trim();
+    const profileUrl = String(recipient && recipient.profile_url || '').trim();
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) return send(res, 400, { error: 'Informe um usuário Roblox válido para cada Gamepass.' });
+    if (profileUrl) {
+      let u;
+      try { u = new URL(profileUrl); } catch { return send(res, 400, { error: 'O link do perfil Roblox é inválido.' }); }
+      if (u.protocol !== 'https:' || u.hostname !== 'www.roblox.com' || !/^\\/users\\/\\d+\\/profile\\/?$/.test(u.pathname)) {
+        return send(res, 400, { error: 'Use o link público do perfil Roblox.' });
+      }
+    }
+  }
+
   const { data, error } = await db().rpc('create_order', { p_user: user.id, p_email: email, p_product_ids: ids, p_minutes: 30 });
   if (error) {
     const m = String(error.message || '');
@@ -32,6 +51,18 @@ module.exports = handler(async (req, res) => {
     throw error;
   }
   const orderId = data.order_id;
+
+  // Grava o destinatário no item do pedido; nunca solicita senha ou código Roblox.
+  for (const id of gpIds) {
+    const recipient = recipients[id];
+    const { error: recipientError } = await db().from('order_items')
+      .update({ roblox_username: String(recipient.username).trim(), roblox_profile_url: String(recipient.profile_url || '').trim() || null })
+      .eq('order_id', orderId).eq('product_id', id);
+    if (recipientError) {
+      await db().rpc('cancel_order', { p_order_id: orderId });
+      throw recipientError;
+    }
+  }
 
   const { data: items } = await db().from('order_items').select('product_name,unit_price,quantity').eq('order_id', orderId);
   const site = siteUrl();
