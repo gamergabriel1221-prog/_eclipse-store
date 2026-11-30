@@ -106,6 +106,7 @@ end $$;
 create unique index if not exists orders_mp_payment_uidx on public.orders(mp_payment_id) where mp_payment_id is not null;
 create index if not exists orders_user_idx on public.orders(user_id, created_at desc);
 create index if not exists order_items_order_idx on public.order_items(order_id);
+create index if not exists order_items_roblox_delivery_idx on public.order_items(delivery_status) where roblox_username is not null;
 create index if not exists product_stock_avail_idx on public.product_stock(product_id, status);
 create index if not exists product_stock_order_idx on public.product_stock(order_id);
 
