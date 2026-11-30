@@ -137,6 +137,28 @@ const actions = {
     const { data, error } = await db().from('orders').select('id,email,status,total,created_at,paid_at,note,order_items(product_name)').order('created_at', { ascending: false }).limit(100);
     if (error) throw error; return { orders: data };
   },
+  async roblox_deliveries() {
+    const { data, error } = await db().from('order_items')
+      .select('id,product_name,roblox_username,roblox_profile_url,delivery_status,delivered_at,orders!inner(id,email,status,created_at,paid_at)')
+      .not('roblox_username', 'is', null)
+      .order('created_at', { ascending: false, referencedTable: 'orders' }).limit(300);
+    if (error) throw error;
+    return { deliveries: data || [] };
+  },
+  async roblox_mark_delivered({ id }) {
+    id = needId(id);
+    const { data, error } = await db().from('order_items')
+      .select('id,delivery_status,orders!inner(status)')
+      .eq('id', id).not('roblox_username', 'is', null).single();
+    if (error) throw error;
+    const order = Array.isArray(data.orders) ? data.orders[0] : data.orders;
+    if (!order || order.status !== 'paid') throw Object.assign(new Error('bad'), { status: 409, public: 'Só é possível marcar a entrega depois da confirmação do pagamento.' });
+    if (data.delivery_status === 'delivered') return { ok: true, already: true };
+    const { error: updateError } = await db().from('order_items')
+      .update({ delivery_status: 'delivered', delivered_at: new Date().toISOString() }).eq('id', id);
+    if (updateError) throw updateError;
+    return { ok: true };
+  },
 };
 
 module.exports = handler(async (req, res) => {
