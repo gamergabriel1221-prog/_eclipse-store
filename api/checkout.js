@@ -17,6 +17,8 @@ module.exports = handler(async (req, res) => {
   const { user, profile } = await requireUser(req);
   rateLimit(req, 'checkout-user', 6, 60 * 1000, user.id);
   const raw = body(req).ids;
+  const couponCode = String(body(req).coupon_code || '').trim().slice(0, 40);
+  if (couponCode && !/^[A-Za-z0-9_-]{3,40}$/.test(couponCode)) return send(res, 400, { error: 'Código de cupom inválido.' });
   if (!Array.isArray(raw) || raw.length === 0 || raw.length > 20) return send(res, 400, { error: 'Carrinho inválido.' });
   const ids = raw.map(String).filter(x => /^[\w-]{1,64}$/.test(x));
   if (ids.length !== raw.length) return send(res, 400, { error: 'Carrinho inválido.' });
@@ -50,6 +52,29 @@ module.exports = handler(async (req, res) => {
   }
   const orderId = data.order_id;
 
+  // O cupom é validado e reservado no banco, sob bloqueio transacional.
+  if (couponCode) {
+    const { error: couponError } = await db().rpc('apply_coupon_to_order', {
+      p_order_id: orderId, p_user: user.id, p_code: couponCode
+    });
+    if (couponError) {
+      await db().rpc('cancel_order', { p_order_id: orderId });
+      const m = String(couponError.message || '');
+      const messages = {
+        COUPON_INVALID: 'Cupom não encontrado ou desativado.',
+        COUPON_NOT_STARTED: 'Este cupom ainda não começou.',
+        COUPON_EXPIRED: 'Este cupom expirou.',
+        COUPON_LIMIT: 'Este cupom atingiu o limite de utilizações.',
+        COUPON_MIN_ORDER: 'O carrinho não atingiu o valor mínimo deste cupom.',
+        COUPON_ALREADY_APPLIED: 'Este pedido já possui um cupom.',
+        ORDER_NOT_PENDING: 'O pedido não está mais disponível.'
+      };
+      const key = Object.keys(messages).find(k => m.includes(k));
+      if (key) return send(res, 400, { error: messages[key] });
+      throw couponError;
+    }
+  }
+
   // Grava o destinatário no item do pedido; nunca solicita senha ou código Roblox.
   for (const id of gpIds) {
     const recipient = recipients[id];
@@ -63,9 +88,18 @@ module.exports = handler(async (req, res) => {
   }
 
   const { data: items } = await db().from('order_items').select('product_name,unit_price,quantity').eq('order_id', orderId);
+  const { data: orderTotal, error: totalError } = await db().from('orders')
+    .select('total,discount_amount,coupon_code').eq('id', orderId).single();
+  if (totalError || !orderTotal) {
+    await db().rpc('cancel_order', { p_order_id: orderId });
+    throw totalError || new Error('Order total unavailable');
+  }
+  const mpItems = couponCode
+    ? [{ title: 'Pedido Eclipse Store' + (items && items.length > 1 ? ' (' + items.length + ' itens)' : ''), quantity: 1, unit_price: Number(orderTotal.total), currency_id: 'BRL' }]
+    : (items || []).map(i => ({ title: String(i.product_name).slice(0, 250), quantity: i.quantity, unit_price: Number(i.unit_price), currency_id: 'BRL' }));
   const site = siteUrl();
   const pref = {
-    items: (items || []).map(i => ({ title: String(i.product_name).slice(0, 250), quantity: i.quantity, unit_price: Number(i.unit_price), currency_id: 'BRL' })),
+    items: mpItems,
     payer: { email },
     external_reference: orderId,
     notification_url: site + '/api/webhook',
