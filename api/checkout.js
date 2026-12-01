@@ -30,16 +30,13 @@ module.exports = handler(async (req, res) => {
   for (const id of gpIds) {
     const recipient = recipients[id];
     const username = String(recipient && recipient.username || '').trim();
-    const profileUrl = String(recipient && recipient.profile_url || '').trim();
-    if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) return send(res, 400, { error: 'Informe um usuário Roblox válido para cada Gamepass.' });
-    if (profileUrl) {
-      let u;
-      try { u = new URL(profileUrl); } catch { return send(res, 400, { error: 'O link do perfil Roblox é inválido.' }); }
-      const parts = u.pathname.split('/').filter(Boolean);
-      if (u.protocol !== 'https:' || u.hostname !== 'www.roblox.com' || parts.length !== 3 || parts[0] !== 'users' || !/^\\d+$/.test(parts[1]) || parts[2] !== 'profile') {
-        return send(res, 400, { error: 'Use o link público do perfil Roblox.' });
-      }
-    }
+    const userId = String(recipient && recipient.user_id || '');
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(username) || !/^\\d{1,20}$/.test(userId)) return send(res, 400, { error: 'Pesquise e confirme uma conta Roblox válida para cada Gamepass.' });
+    const lookup = await fetch('https://users.roblox.com/v1/usernames/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usernames: [username], excludeBannedUsers: false }) });
+    if (!lookup.ok) throw Object.assign(new Error('Roblox lookup'), { status: 502, public: 'Não foi possível confirmar a conta Roblox agora. Tente novamente.' });
+    const lookupData = await lookup.json();
+    const matched = (lookupData.data || []).find(u => String(u.name).toLowerCase() === username.toLowerCase() && String(u.id) === userId);
+    if (!matched) return send(res, 400, { error: 'A conta Roblox mudou ou não corresponde à pesquisa. Pesquise novamente.' });
   }
 
   const { data, error } = await db().rpc('create_order', { p_user: user.id, p_email: email, p_product_ids: ids, p_minutes: 30 });
@@ -57,7 +54,7 @@ module.exports = handler(async (req, res) => {
   for (const id of gpIds) {
     const recipient = recipients[id];
     const { error: recipientError } = await db().from('order_items')
-      .update({ roblox_username: String(recipient.username).trim(), roblox_profile_url: String(recipient.profile_url || '').trim() || null })
+      .update({ roblox_username: String(recipient.username).trim(), roblox_user_id: String(recipient.user_id) })
       .eq('order_id', orderId).eq('product_id', id);
     if (recipientError) {
       await db().rpc('cancel_order', { p_order_id: orderId });
