@@ -454,7 +454,65 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .es-cart-item{gap:15px;padding:15px 2px}.es-cart-item:last-child{border-bottom:0}.es-cart-art img{width:100%;height:100%;object-fit:contain}.es-cart-info>b{font-size:.94rem;line-height:1.35}.es-qty{gap:9px}.es-qty button{width:29px;height:29px}.es-cart-line-total{font-size:.95rem;color:#e9d5ff}
 .es-cart-subsection{margin:18px 0;padding:17px;background:linear-gradient(145deg,#151020,#0c0912);border:1px solid #38264d;border-radius:15px}.es-subsection-title{font-weight:850;color:#eadcff;margin-bottom:6px}.es-cart-subsection>p{font-size:.8rem;color:#a99bb9;margin-bottom:10px}.es-profile-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:22px 24px 16px;border-bottom:1px solid #ffffff12}.es-profile-head h2{margin:4px 0}.es-profile-head p{color:#a99bb9;font-size:.86rem}.es-profile-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;padding:20px}.es-profile-panel{background:linear-gradient(145deg,#171022,#0d0a14);border:1px solid #39274e;border-radius:16px;padding:18px;min-width:0}.es-profile-title{display:flex;align-items:center;gap:11px;margin-bottom:18px}.es-profile-title>span{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#28163c;border:1px solid #69449a;font-size:1.2rem}.es-profile-title h3{font-size:1rem}.es-profile-title small{color:#a99bb9}.es-profile-fields{display:grid;gap:12px;margin-bottom:16px}.es-profile-fields label{display:grid;gap:6px;color:#d8cde5;font-size:.8rem;font-weight:700}.es-profile-fields input{width:100%;background:#0b0811;border:1px solid #423052;border-radius:10px;padding:11px 12px;outline:none}.es-profile-fields input:focus{border-color:#a855f7}.es-profile-fields input[readonly]{color:#a99bb9;cursor:not-allowed}.es-profile-fields small{color:#81758f;font-size:.7rem;font-weight:400}.es-invested{display:grid;gap:3px;padding:15px;border-radius:13px;background:#0c0913;border:1px solid #3b294f}.es-invested small{color:#a99bb9;font-size:.74rem}.es-invested strong{font-size:1.8rem;color:#e9d5ff}.es-invested span{font-size:.82rem;color:#cfc2dc}.es-level-progress{margin:17px 0 8px}.es-progress-track{height:9px;border-radius:99px;background:#30233d;overflow:hidden}.es-progress-track i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#c084fc);border-radius:99px}.es-progress-label{display:flex;justify-content:space-between;color:#93869f;font-size:.7rem;margin-top:6px}.es-level-next{color:#c4b5d2;font-size:.78rem;margin:9px 0 17px}.es-levels h4{font-size:.86rem;margin-bottom:9px}.es-level-card{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:11px 12px;border:1px solid #30233d;border-radius:11px;margin-top:7px;background:#0d0a14}.es-level-card b{color:#e9d5ff;font-size:.84rem}.es-level-card small{color:#a99bb9;font-size:.72rem}.es-level-card span{grid-column:1/-1;color:#a99bb9;font-size:.72rem}.es-level-card.current{border-color:#a855f7;background:#241536;box-shadow:inset 3px 0 #a855f7}.es-profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.es-profile-actions .btn{flex:1}
 @media(max-width:760px){.es-profile-layout{grid-template-columns:1fr;padding:13px}.es-profile-head{padding:17px}.es-profile-panel{padding:15px}.es-cart-subsection{padding:13px}.es-cart-item{align-items:flex-start}.es-cart-line-total{padding-top:17px}}
-.mb:has(.es-checkout-head),.mb:has(.es-profile-head){width:min(980px,100%);max-height:92vh}.mb:has(.es-profile-head){overflow-y:auto}@media(max-width:760px){.mb:has(.es-profile-head),.mb:has(.es-checkout-head){width:100%;max-height:94vh}}\n</style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
+.mb:has(.es-checkout-head),.mb:has(.es-profile-head){width:min(980px,100%);max-height:92vh}.mb:has(.es-profile-head){overflow-y:auto}@media(max-width:760px){.mb:has(.es-profile-head),.mb:has(.es-checkout-head){width:100%;max-height:94vh}}\n
+/* Refinamento do carrinho Eclipse: hierarquia visual e fluxo de checkout */
+.es-checkout-head{padding:26px 30px 19px}
+.es-checkout-head h2{letter-spacing:-.035em;font-size:1.85rem}
+.es-steps{padding:16px 30px;background:linear-gradient(90deg,#120d1c,#0b0911)}
+.es-steps span{position:relative}
+.es-steps span:not(:last-child)::after{content:"";height:1px;flex:1;background:#352744;margin:0 12px}
+.es-checkout-grid{grid-template-columns:minmax(0,1.6fr) minmax(285px,.78fr);gap:26px;padding:25px 30px 30px}
+.es-cart-main{min-width:0}
+.es-section-head{align-items:flex-end;padding-bottom:14px;border-bottom:1px solid #ffffff18}
+.es-section-head h3{font-size:1.12rem;margin:3px 0}
+.es-cart-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;justify-content:flex-end}
+.es-continue-link{font-size:.76rem;color:#d8b4fe;font-weight:700;white-space:nowrap}
+.es-continue-link:hover{color:#fff}
+.es-text-btn{font-size:.75rem}
+.es-cart-products{background:#0d0a14;border:1px solid #2e2340;border-radius:15px;padding:3px 15px;margin:15px 0 20px}
+.es-cart-item{gap:15px;padding:16px 0}
+.es-cart-art{width:82px;height:82px;flex-basis:82px;border-radius:14px;background:linear-gradient(145deg,#211433,#100b19);border-color:#4b3268}
+.es-cart-info>b{font-size:.94rem;line-height:1.35}
+.es-cart-info>small{font-size:.78rem}
+.es-cart-line-total{font-size:.96rem;color:#e9d5ff}
+.es-qty{gap:7px}
+.es-qty button{width:29px;height:29px;border-radius:8px;transition:background .15s,border-color .15s}
+.es-qty button:hover{background:#382052;border-color:#a855f7}
+.es-qty .es-remove{width:auto;height:auto;margin-left:5px}
+.es-cart-subsection{background:#100c18;border:1px solid #302440;border-radius:15px;padding:17px;margin:18px 0}
+.es-subsection-title{font-size:.92rem;font-weight:850;color:#f1e8ff;margin-bottom:6px}
+.es-cart-subsection>p{font-size:.78rem;color:#a99bb9;margin:0 0 12px}
+.es-extras{margin:13px 0 0}
+.es-extra-card{background:#0d0a14;border-color:#39294e}
+.es-extra-title{font-size:.83rem}
+.es-order-summary{top:16px;padding:21px;border-radius:17px;background:linear-gradient(160deg,#211333 0%,#100c18 55%,#0c0912 100%);border-color:#7650a0;box-shadow:0 16px 40px #0007,0 0 24px #7c3aed16}
+.es-order-summary .es-eyebrow{display:block;margin-bottom:4px}
+.es-order-summary h3{font-size:1.12rem;margin:0 0 18px}
+.es-total-row{font-size:.86rem;padding:11px 0}
+.es-total-final{margin-top:4px;padding:17px 0}
+.es-total-final strong{font-size:1.65rem}
+.es-pay-method{background:#0d0a14;border-color:#4b3563;padding:13px}
+.es-pay-btn{min-height:49px;border-radius:11px;font-size:.92rem;box-shadow:0 8px 22px #7c3aed35}
+.es-trust-list{padding-top:13px;border-top:1px solid #ffffff15}
+.es-terms{display:block;padding:13px 14px;background:#0d0a14;border:1px solid #302440;border-radius:12px}
+.es-empty{padding:58px 20px}
+@media(max-width:760px){
+ .es-checkout-head{padding:19px 17px 14px}
+ .es-checkout-head h2{font-size:1.5rem}
+ .es-steps{padding:13px 17px}
+ .es-steps span:not(:last-child)::after{margin:0 5px}
+ .es-checkout-grid{grid-template-columns:1fr;gap:17px;padding:16px}
+ .es-order-summary{position:static;order:-1}
+ .es-section-head{align-items:flex-start;gap:12px;flex-direction:column}
+ .es-cart-actions{width:100%;justify-content:space-between}
+ .es-cart-products{padding:2px 10px}
+ .es-cart-art{width:62px;height:62px;flex-basis:62px}
+ .es-cart-item{gap:10px}
+ .es-cart-line-total{font-size:.82rem}
+ .es-qty{flex-wrap:wrap}
+ .es-cart-subsection{padding:13px}
+}
+</style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav"><a class="logo" href="#inicio" aria-label="Eclipse Store, início"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a>
 <nav aria-label="Principal"><a class="on" href="#inicio">Início</a><a href="#blox">Blox Fruits</a><a href="#gp">Gamepass</a><a href="#como">Como comprar</a><a href="#faq">Perguntas</a><a href="#" onclick="openSupport();return false">Suporte</a></nav>
 <div class="hr2"><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"><button class="btn s" id="bAdm" style="display:none" onclick="openAdmin()">Admin</button>
@@ -600,7 +658,7 @@ function openCart(){
   openM(`<div class="es-checkout-head"><div><span class="es-eyebrow">ECLIPSE STORE · FINALIZAÇÃO</span><h2>Seu carrinho</h2><p>Revise os produtos, aplique seus benefícios e continue para o pagamento.</p></div><button class="es-close" onclick="closeM()" aria-label="Fechar">×</button></div>
   <div class="es-steps"><span class="active"><i>1</i> Carrinho</span><span><i>2</i> Pagamento</span><span><i>3</i> Recebimento</span></div>
   ${it.length?`<div class="es-checkout-grid"><section class="es-cart-main">
-    <div class="es-section-head"><div><h3>Seus produtos</h3><small>${groups.length} produto(s) · ${it.length} unidade(s)</small></div><button class="es-text-btn" onclick="clearCart()">Esvaziar carrinho</button></div>
+    <div class="es-section-head"><div><span class="es-eyebrow">ETAPA 1 · REVISÃO</span><h3>Seus produtos</h3><small>${groups.length} produto(s) · ${it.length} unidade(s) no carrinho</small></div><div class="es-cart-actions"><a class="es-continue-link" href="#catalogo" onclick="closeM()">← Continuar comprando</a><button class="es-text-btn" onclick="clearCart()">Esvaziar carrinho</button></div></div>
     <div class="es-cart-products">${productRows}</div>
     ${gp.length?`<div class="es-cart-subsection"><div class="es-subsection-title">🎮 Dados para entrega da Gamepass</div><p>Selecione a conta Roblox que receberá cada Gamepass. A Eclipse Store nunca pede sua senha.</p>${gp.map(p=>`<div class="rb-search-panel es-rb-panel"><div class="rb-title">${esc(p.name)}</div><label class="fl" for="rb_${esc(p.id)}">Usuário Roblox *</label><input id="rb_${esc(p.id)}" maxlength="20" autocomplete="off" placeholder="Digite seu nome de usuário..." oninput="robloxInputChanged('${esc(p.id)}')"><div id="rb_result_${esc(p.id)}" style="margin-top:10px;color:#c4b5fd"><span>As sugestões aparecem automaticamente.</span></div><small class="es-safe-note">🔒 Nunca informe sua senha ou código de verificação.</small></div>`).join('')}</div>`:''}
     <div class="es-cart-subsection"><div class="es-subsection-title">🎁 Descontos e benefícios</div><div class="es-extras">
