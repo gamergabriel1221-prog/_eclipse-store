@@ -372,15 +372,75 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function toast(t){const e=$('#ts');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
 function info(t,x){openM(`<h2>${t}</h2><p class="sub">${x}</p>`)}
 function descFor(p){
-const name=String(p.name||'produto').replace(/\s*\[[^\]]*\]/g,'').trim();
-const section=String(p.sec||'').toLowerCase();
-const permanent=section.includes('fruta')||/\b(permanent|perm)\b/i.test(p.name||'');
-const base=permanent?name+' é uma fruta permanente de Blox Fruits.':name+' é um produto digital para Roblox.';
-const existing=String(p.desc||'').trim();
-if(existing&&existing.length>55&&!/^fruta permanente do blox fruits entregue na sua conta\.?$/i.test(existing))return existing;
-return base+' Confira os detalhes e a disponibilidade antes de comprar. A entrega é feita digitalmente após a confirmação do pagamento, conforme as informações do pedido.';
+const name=String(p.name||'produto').replace(/\\s*\\[[^\\]]*\\]/g,'').trim();
+const sec=String(p.sec||'').toLowerCase();
+const cat=String(p.cat||'').toLowerCase();
+const old=String(p.desc||'').trim();
+const generic=/^(?:fruta permanente do blox fruits entregue na sua conta|gamepass do blox fruits entregue na sua conta|produto do blox fruits com entrega digital)\\.?$/i;
+if(old&&old.length>55&&!generic.test(old)&&!/descri[cç][aã]o (?:do produto|aqui)|informe aqui/i.test(old))return old;
+if(sec.includes('fruta permanente')||/\\b(?:perm|permanent)\\b/i.test(name)){
+ const fruit=name.replace(/\\b(?:PERM|PERMANENT)\\b/ig,'').replace(/\\s+/g,' ').trim();
+ return fruit+' é oferecida como fruta permanente de Blox Fruits. Após a aquisição e entrega conforme o pedido, ela fica vinculada à sua conta e pode ser reutilizada no jogo. Confira o nome e a disponibilidade antes de comprar.';
 }
-function detailsFor(p){const existing=String(p.info||'').trim();if(existing&&!/edite aqui|tutorial de entrega/i.test(existing))return existing;return descFor(p)+' Informe corretamente seu usuário Roblox no checkout quando solicitado. Nunca informe sua senha ou códigos de verificação.'}
+if(sec.includes('gamepass')||cat==='gp'){
+ const n=name.toLowerCase();
+ const known=[
+ [/3x mythical scrolls/,'Adiciona 3x Mythical Scrolls ao Blox Fruits, oferecendo mais recursos para aprimorar seus itens.'],
+ [/5x legendary scrolls/,'Adiciona 5x Legendary Scrolls ao Blox Fruits para ajudar no aprimoramento de equipamentos.'],
+ [/fruit notifier/,'Ajuda a localizar frutas que aparecem pelo mapa do Blox Fruits, exibindo notificações quando uma fruta surge.'],
+ [/dark blade/,'Desbloqueia a Dark Blade, uma espada especial do Blox Fruits.'],
+ [/2x money/,'Dobra o dinheiro recebido em atividades do Blox Fruits, acelerando a evolução da sua economia no jogo.'],
+ [/2x mastery/,'Dobra a experiência de maestria obtida com armas e frutas no Blox Fruits.'],
+ [/\\+1 storage/,'Adiciona mais um espaço de armazenamento para frutas no Blox Fruits.'],
+ [/2x boss drops/,'Aumenta as chances de obter recompensas de chefes no Blox Fruits.'],
+ [/fast boats/,'Libera barcos mais rápidos para facilitar os deslocamentos pelo mapa do Blox Fruits.'],
+ [/brookhaven premium/,'Libera os benefícios Premium do Brookhaven RP.'],
+ [/brookhaven vip pack/,'Pacote VIP do Brookhaven RP com os benefícios indicados pelo próprio jogo.'],
+ [/estates unlocked/,'Desbloqueia as mansões (Estates) do Brookhaven RP.'],
+ [/steal a brainrot 2x money/,'Dobra o dinheiro recebido no Steal a Brainrot, ajudando a progredir mais rapidamente.'],
+ [/steal a brainrot vip/,'Libera o acesso VIP e os benefícios correspondentes no Steal a Brainrot.'],
+ [/awakening outfits/,'Libera trajes de despertar (Awakening Outfits) no Jujutsu Shenanigans.'],
+ [/custom kill sound/,'Permite configurar um som personalizado de eliminação no Jujutsu Shenanigans.'],
+ [/more build saves/,'Aumenta os espaços disponíveis para salvar construções no Jujutsu Shenanigans.'],
+ [/more emote slots/,'Adiciona espaços extras para equipar emotes no Jujutsu Shenanigans.'],
+ [/second emotes page/,'Libera uma segunda página para organizar seus emotes no Jujutsu Shenanigans.'],
+ [/early access/,'Concede acesso antecipado ao conteúdo indicado pelo Jujutsu Shenanigans, conforme as regras atuais do jogo.'],
+ [/pacote com os 6 gamepasses/,'Reúne os seis gamepasses do Jujutsu Shenanigans em um único pacote.']
+ ];
+ const found=known.find(([re])=>re.test(n));
+ if(found)return found[1]+' Confira os detalhes, o valor de referência em Robux e a disponibilidade antes de finalizar a compra.';
+ return name+' é um gamepass digital. Consulte os benefícios exibidos no jogo e confirme se este é o item desejado antes de comprar.';
+}
+if(cat==='blox'||sec.toLowerCase().includes('blox fruits')){
+ const n=name.toLowerCase();
+ if(n.includes('caixa da magnet'))return 'Caixa temática da Magnet para Blox Fruits. Consulte a descrição do anúncio e confirme os itens incluídos e a disponibilidade antes da compra.';
+ if(n.includes('caixa da dragon'))return 'Caixa temática da Dragon para Blox Fruits. Consulte a descrição do anúncio e confirme os itens incluídos e a disponibilidade antes da compra.';
+ if(n.includes('caixa de frutas fisicas'))return 'Caixa com foco em frutas físicas para Blox Fruits. As frutas e quantidades disponíveis devem ser confirmadas na descrição do anúncio antes da compra.';
+ if(n.includes('caixa de gamepass'))return 'Caixa temática com gamepasses e frutas permanentes de Blox Fruits. Os itens exatos dependem da opção anunciada; confira os detalhes antes de comprar.';
+ if(n.includes('fruta mitica aleatoria'))return 'Produto relacionado a uma fruta mítica aleatória no Blox Fruits. A fruta específica não é escolhida pelo comprador, salvo indicação diferente no anúncio.';
+ if(n.includes('fruta no inventario'))return 'Produto com fruta armazenada no inventário do Blox Fruits. Confira no anúncio qual fruta, quantidade e modalidade estão disponíveis.';
+ if(n.includes('combo fruta'))return 'Combo de frutas para Blox Fruits. Consulte os detalhes do anúncio para conferir quais frutas fazem parte do pacote.';
+ if(n.includes('godhuman'))return 'Conta de Blox Fruits anunciada com Godhuman. Confira nível, raça, demais itens e todas as características informadas no anúncio antes da compra.';
+ if(n.includes('shark anchor'))return 'Conta ou pacote de Blox Fruits anunciado com Shark Anchor. Confira os demais itens e características descritos no anúncio.';
+ if(n.includes('draco v4'))return 'Conta anunciada com raça Draco V4 FULL no Blox Fruits. Confira todos os detalhes e itens incluídos no anúncio.';
+ if(n.includes('raça v4')||n.includes('raca v4'))return 'Conta anunciada com Raça V4 FULL no Blox Fruits. Os itens adicionais variam conforme o pacote; confira o título e os detalhes antes de comprar.';
+ return name+' é um produto digital relacionado ao Blox Fruits. Confira os itens, características e disponibilidade descritos neste anúncio antes de finalizar a compra.';
+}
+return name+' é um produto digital para Roblox. Confira a descrição, os benefícios e a disponibilidade deste anúncio antes de comprar.';
+}
+function detailsFor(p){
+const name=String(p.name||'produto').replace(/\\s*\\[[^\\]]*\\]/g,'').trim();
+const sec=String(p.sec||'').toLowerCase();
+const cat=String(p.cat||'').toLowerCase();
+const old=String(p.info||'').trim();
+if(old&&old.length>45&&!/edite aqui|tutorial de entrega|informe aqui|nível, itens e como a entrega/i.test(old))return old;
+const robux=(String(p.name||'').match(/\\[\\s*([\\d.,]+)\\s*ROBUX\\s*\\]/i)||[])[1];
+const common='Antes de comprar, confira se selecionou o produto correto e leia todas as informações do anúncio. A disponibilidade pode mudar. A entrega é digital e segue as instruções apresentadas no pedido após a confirmação do pagamento. Nunca informe sua senha ou códigos de verificação.';
+if(sec.includes('fruta permanente')||/\\b(?:perm|permanent)\\b/i.test(name))return descFor(p)+' Valor de referência informado no anúncio: '+(robux?robux+' Robux':'consulte o anúncio')+'. '+common;
+if(sec.includes('gamepass')||cat==='gp')return descFor(p)+' Valor de referência informado no anúncio: '+(robux?robux+' Robux':'consulte o anúncio')+'. '+common;
+if(cat==='blox')return descFor(p)+' Os conteúdos exatos de caixas, inventários e contas devem ser conferidos no anúncio e confirmados antes da compra. '+common;
+return descFor(p)+' '+common;
+}
 function cardH(p,i){const o=pct(p);return `<article class="card" style="animation-delay:${Math.min(i,12)*50}ms"><div class="img">${imT(p)}${o?`<span class="bdg">-${o}%</span>`:''}${p.from?'<span class="bdg bd2">A PARTIR DE</span>':''}${sold(p)?'<div class="esg">ESTOQUE ESGOTADO</div>':''}</div><div class="cb"><span class="tag">${esc(CATS[p.cat]||'')}</span><h3>${esc(p.name)}</h3><p>${esc(descFor(p))}</p><div class="pbox">${priceH(p)}</div>${stTag(p)}<div class="row"><button class="btn" data-id="${esc(p.id)}" onclick="location.hash='#produto-'+this.dataset.id\">Ver detalhes</button><button class="btn f" data-id="${esc(p.id)}" onclick="buy(this.dataset.id)\"${sold(p)?' disabled':''}>Comprar agora</button></div></div></article>`}
 function drawPrices(){for(const c in CATS){const l=P.filter(p=>p.cat===c).map(p=>p.price);const e=$('#pr-'+c);if(e)e.innerHTML=l.length?'A partir de <b>'+R(Math.min(...l))+'</b>':'Em breve'}}
 function hsearch(v){$('#q').value=v;if(v&&location.hash!=='#catalogo')location.hash='#catalogo';render()}
