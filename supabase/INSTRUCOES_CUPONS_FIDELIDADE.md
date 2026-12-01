@@ -19,7 +19,7 @@ O script cria a tabela de cupons e o extrato de pontos, adiciona os campos neces
 3. Entre com uma conta administradora e abra a aba **Cupons**.
 4. Crie um cupom de teste, por exemplo `TESTE10`, com 10% de desconto e sem limite de usos.
 5. Em uma conta de cliente de teste, coloque um produto no carrinho e confira se o cupom calcula o desconto.
-6. Confira o saldo e o extrato em **Pontos**. Para validar o crédito automático, faça um pagamento de teste autorizado pelo Mercado Pago e confira se o webhook confirmou o pedido.
+6. Confira o saldo e o extrato em **Pontos**. Para validar o crédito automático, use primeiro as credenciais de teste do Mercado Pago. Qualquer teste com dinheiro real ou autorização na conta de pagamento deve ser feito pelo titular adulto responsável.
 
 ## 3. Regras
 
