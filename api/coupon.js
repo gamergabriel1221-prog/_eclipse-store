@@ -12,7 +12,7 @@ module.exports = handler(async (req, res) => {
     return send(res, 400, { error: 'Informe um cupom válido e um carrinho com produtos.' });
   }
   const ids = raw.map(String);
-  if (ids.some(x => !/^[\\w-]{1,64}$/.test(x))) return send(res, 400, { error: 'Carrinho inválido.' });
+  if (ids.some(x => !/^[A-Za-z0-9_-]{1,64}$/.test(x))) return send(res, 400, { error: 'Carrinho inválido.' });
   const { data: products, error } = await db().from('products').select('id,price,active').in('id', ids);
   if (error) throw error;
   const byId = new Map((products || []).map(p => [String(p.id), p]));
