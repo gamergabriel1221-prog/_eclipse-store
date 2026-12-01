@@ -380,6 +380,42 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
   #prod .hero>div:last-child>h1{font-size:1.65rem!important}
 }
 
+
+/* Eclipse Store — acabamento premium para produto, carrinho e Gamepass */
+#md .mb{width:min(680px,100%);padding:clamp(18px,4vw,28px);background:linear-gradient(155deg,#171027 0%,#0d0a15 72%);border:1px solid #7541b5;box-shadow:0 24px 80px #000b,0 0 35px #7c3aed33}
+#md .mb>h2,#md .mb .row>h2{font-size:1.65rem;letter-spacing:-.5px}
+#md .mb .ci{padding:13px 2px;border-color:#302344}
+#md .mb .ci:first-of-type{margin-top:10px}
+#md .mb .ci b{color:#f3e8ff}
+#md .mb .card2{background:linear-gradient(145deg,#211633,#120e1c)!important;border:1px solid #3d2b59!important;border-radius:16px!important;padding:16px!important;box-shadow:inset 0 1px #ffffff08}
+#md .mb .card2>b{display:block;font-size:1rem;color:#f3e8ff;margin-bottom:5px}
+#md .mb .card2 .sub{display:block;margin:8px 0 0;font-size:.82rem;line-height:1.55}
+#md .mb input:not([type=checkbox]){background:#0b0812!important;border:1px solid #493364!important;border-radius:11px!important;padding:12px 13px!important;min-height:44px}
+#md .mb input:focus{outline:0;border-color:#bd7bff!important;box-shadow:0 0 0 3px #a855f722!important}
+#md .mb .btn.f{min-height:48px;border-radius:12px;background:linear-gradient(110deg,#a855f7,#6d28d9);box-shadow:0 8px 22px #7c3aed33}
+#md .mb .btn:not(.f){border-radius:11px;border-color:#624187}
+#md .mb .ckl{display:block;background:#100c19;border:1px solid #302344;border-radius:12px;padding:13px;margin:16px 0;font-size:.83rem;line-height:1.6;color:#c8bdd8}
+#md .mb .rb-search-panel{background:linear-gradient(145deg,#211633,#100c18)!important;border:1px solid #6d3da1!important;border-radius:16px;padding:16px!important}
+#md .mb .rb-title{font-weight:800;color:#ead5ff;font-size:1rem;margin-bottom:12px}
+#md .mb .rb-search-btn{border:1px solid #9b5de5;background:#321b4e;color:#f3e8ff;padding:10px 15px;border-radius:10px;font-weight:700;cursor:pointer}
+#md .mb .rb-result-card{display:flex;align-items:center;gap:14px;padding:13px;border-radius:13px;background:#0d0915;border:1px solid #67428a}
+#md .mb .rb-avatar{width:76px;height:76px;object-fit:cover;border-radius:14px;border:1px solid #a855f7;background:#211633}
+#md .mb .rb-account-name{font-weight:800;color:#fff;font-size:1.05rem}
+#md .mb .rb-account-handle,#md .mb .rb-account-id{font-size:.8rem;color:#b8a7ce}
+#md .mb .rb-confirmed{font-size:.78rem;color:#86efac;margin-top:4px}
+#md .mb .rb-profile-btn{display:inline-flex;color:#d8b4fe;font-size:.82rem;text-decoration:underline}
+#prod .hero{gap:clamp(20px,4vw,48px);align-items:start}
+#prod .hero>.card{border-radius:22px;border-color:#493364;background:linear-gradient(145deg,#211633,#0c0913);box-shadow:0 18px 50px #0006}
+#prod .hero>.card .img{border-radius:20px 20px 0 0;background:radial-gradient(circle at 50% 40%,#7134a8,#20102f 58%,#0c0913)}
+#prod .hero .tag{display:inline-flex;padding:5px 10px;border:1px solid #70439b;border-radius:999px;background:#251438;color:#d8b4fe;font-weight:800}
+#prod .hero h1{letter-spacing:-1px;line-height:1.08}
+#prod .hero .pr{margin:14px 0 5px;color:#e9d5ff}
+#prod .hero .box{margin-top:18px;padding:20px;border-radius:16px;background:linear-gradient(145deg,#1c1529,#100c18);border-color:#39284f}
+#prod .hero .box h3{color:#ead5ff;font-size:1.05rem;margin-bottom:9px}
+#prod .hero .box p{color:#c4b8d4;line-height:1.8;white-space:pre-line}
+#prod .hero .row .btn{min-height:48px;border-radius:12px;font-weight:750}
+#prod .hero .row .btn.f{box-shadow:0 8px 22px #7c3aed44}
+.product-trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.product-trust span{font-size:.74rem;color:#d8b4fe;background:#241633;border:1px solid #493364;border-radius:999px;padding:6px 9px}@media(max-width:620px){#prod .hero{padding-top:22px!important}#prod .hero>.card .img{height:230px!important;font-size:5rem!important}#md .mb{padding:17px}#md .mb .rb-result-card{align-items:flex-start}}
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav"><a class="logo" href="#inicio" aria-label="Eclipse Store, início"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a>
 <nav aria-label="Principal"><a class="on" href="#inicio">Início</a><a href="#blox">Blox Fruits</a><a href="#gp">Gamepass</a><a href="#como">Como comprar</a><a href="#faq">Perguntas</a><a href="#" onclick="openSupport();return false">Suporte</a></nav>
@@ -481,7 +517,7 @@ h+=l.length?secNav(l)+grp(l):`<p class="sub">Nenhum produto encontrado.</p>`;h+=
 $('#sec').innerHTML=h;drawPrices()}
 function route(){const m=location.hash.match(/^#produto-([\w-]+)$/);
 if(m){const p=P.find(x=>x.id==m[1]);if(p){$('#home').style.display='none';$('#prod').style.display='block';
-$('#prod').innerHTML=`<a class="btn s" href="#catalogo">← Voltar</a><div class="hero" style="padding:30px 0"><div class="card"><div class="img" style="height:300px;font-size:7rem">${imT(p)}</div></div><div><span class="tag">${CATS[p.cat]}</span><h1 style="font-size:2rem;margin:6px 0">${esc(p.name)}</h1><div class="pr" style="font-size:2rem">${R(p.price)}${p.from?'+':''}</div>${p.old?`<s style="color:var(--m)">${R(p.old)}</s> <span class="off">↘ ${pct(p)}% OFF</span>`:''}${stTag(p)}<p style="margin:10px 0">${esc(p.desc)}</p><div class="box"><h3>Informações detalhadas</h3><p>${esc(p.info)}</p></div><div class="row" style="margin-top:14px"><button class="btn" data-id="${esc(p.id)}" onclick="add(this.dataset.id)\"${sold(p)?' disabled':''}>Adicionar ao carrinho</button><button class="btn f" data-id="${esc(p.id)}" onclick="buy(this.dataset.id)\"${sold(p)?' disabled':''}>Comprar agora</button></div></div></div>`;window.scrollTo(0,0);return}}
+$('#prod').innerHTML=`<a class="btn s" href="#catalogo">← Voltar</a><div class="hero" style="padding:30px 0"><div class="card"><div class="img" style="height:300px;font-size:7rem">${imT(p)}</div></div><div><span class="tag">${CATS[p.cat]}</span><h1 style="font-size:2rem;margin:6px 0">${esc(p.name)}</h1><div class="pr" style="font-size:2rem">${R(p.price)}${p.from?'+':''}</div>${p.old?`<s style="color:var(--m)">${R(p.old)}</s> <span class="off">↘ ${pct(p)}% OFF</span>`:''}${stTag(p)}<p style="margin:10px 0">${esc(p.desc)}</p><div class="box"><h3>✦ Sobre este produto</h3><p>${esc(p.info||p.desc||"Produto digital com entrega após a confirmação do pagamento.")}</p><div class="product-trust"><span>✓ Compra protegida</span><span>⚡ Entrega digital</span><span>✦ Suporte Eclipse</span></div></div><div class="row" style="margin-top:14px"><button class="btn" data-id="${esc(p.id)}" onclick="add(this.dataset.id)\"${sold(p)?' disabled':''}>Adicionar ao carrinho</button><button class="btn f" data-id="${esc(p.id)}" onclick="buy(this.dataset.id)\"${sold(p)?' disabled':''}>Comprar agora</button></div></div></div>`;window.scrollTo(0,0);return}}
 $('#prod').style.display='none';$('#home').style.display='block'}
 function add(id){const q=P.find(x=>x.id===id);if(q&&sold(q)){toast('Produto esgotado');return}cart.push(id);LS.set('es_cart',cart);upd();toast('Adicionado ao carrinho')}
 function buy(id){const p=P.find(x=>x.id===id);if(p&&sold(p)){toast('Produto esgotado');return}add(id);openCart()}
