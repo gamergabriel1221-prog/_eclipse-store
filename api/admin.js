@@ -144,19 +144,20 @@ const actions = {
     if (error) throw error;
     return { deliveries: data || [] };
   },
-  async roblox_mark_delivered({ id }) {
+  async roblox_delivery_update({ id, status }) {
     id = needId(id);
+    const allowed = ['pending', 'processing', 'problem', 'delivered'];
+    if (!allowed.includes(status)) throw Object.assign(new Error('bad'), { status: 400, public: 'Status de entrega inválido.' });
     const { data, error } = await db().from('order_items')
       .select('id,delivery_status,orders!inner(status)')
       .eq('id', id).not('roblox_username', 'is', null).single();
     if (error) throw error;
     const order = Array.isArray(data.orders) ? data.orders[0] : data.orders;
-    if (!order || order.status !== 'paid') throw Object.assign(new Error('bad'), { status: 409, public: 'Só é possível marcar a entrega depois da confirmação do pagamento.' });
-    if (data.delivery_status === 'delivered') return { ok: true, already: true };
-    const { error: updateError } = await db().from('order_items')
-      .update({ delivery_status: 'delivered', delivered_at: new Date().toISOString() }).eq('id', id);
+    if (!order || order.status !== 'paid') throw Object.assign(new Error('bad'), { status: 409, public: 'Só é possível atualizar a entrega depois da confirmação do pagamento.' });
+    const patch = { delivery_status: status, delivered_at: status === 'delivered' ? new Date().toISOString() : null };
+    const { error: updateError } = await db().from('order_items').update(patch).eq('id', id);
     if (updateError) throw updateError;
-    return { ok: true };
+    return { ok: true, status };
   },
 };
 
