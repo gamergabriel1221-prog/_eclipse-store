@@ -512,6 +512,135 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
  .es-qty{flex-wrap:wrap}
  .es-cart-subsection{padding:13px}
 }
+
+
+/* ===== REDESIGN ECLIPSE — vitrine premium inspirada em lojas digitais ===== */
+:root{--bg:#08060d;--bg2:#100b19;--card:#120d1c;--p:#b36cff;--p2:#7135c8;--b:#30213f;--m:#b6a9c7}
+body{background:radial-gradient(ellipse 75% 420px at 50% -120px,#55238a55,transparent 72%),linear-gradient(180deg,#08060d 0%,#090711 48%,#08060d 100%);color:#fbf8ff}
+header{background:rgba(8,6,13,.88);border-bottom:1px solid #a855f72b;backdrop-filter:blur(18px);box-shadow:0 8px 34px #0005}
+.nav{max-width:1320px;min-height:72px;padding:12px 24px;gap:24px}
+.logo{display:flex;align-items:center;gap:8px;letter-spacing:1.5px}
+.nav nav{gap:22px}
+.nav nav a{font-size:.86rem;transition:color .2s}
+.nav nav a:hover,.nav nav a.on{color:#d8b4fe}
+.hq{border:1px solid #49335e;background-color:#110b1b}
+.herobg{min-height:570px;border:0;background:radial-gradient(ellipse 50% 80% at 72% 45%,#7c3aed55,transparent 72%),radial-gradient(ellipse 42% 55% at 8% 90%,#3b1b6b55,transparent 72%),linear-gradient(115deg,#0b0712,#10091b 55%,#090711)}
+.herobg::before{background:radial-gradient(ellipse 42% 55% at 65% 45%,#b36cff2a,transparent 72%)}
+.herobg::after{background:linear-gradient(90deg,#08060d22,transparent 65%),linear-gradient(0deg,#08060d 0%,transparent 24%)}
+.hero{max-width:1320px;min-height:570px;padding:72px 24px;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:36px}
+.hero>div{max-width:680px}
+.biglogo{filter:drop-shadow(0 0 25px #a855f755)}
+.slogan{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid #a855f755;border-radius:999px;background:#160d25;color:#d8b4fe;font-weight:800;letter-spacing:1.7px}
+.slogan::before{content:"";width:7px;height:7px;border-radius:50%;background:#c084fc;box-shadow:0 0 12px #c084fc}
+.hero h1{max-width:650px;font-size:clamp(2.6rem,5.2vw,4.7rem);letter-spacing:-2px;line-height:.99;text-wrap:balance}
+.hero h1 em{color:#c084fc;text-shadow:0 0 28px #9333ea88}
+.hero p{max-width:560px;color:#c1b4d0;font-size:1.04rem;line-height:1.8}
+.hero .row{gap:12px}
+.hero .row .btn{min-height:48px;padding:13px 22px}
+.btn{border-radius:11px;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.btn.f{background:linear-gradient(115deg,#a855f7,#7135c8);box-shadow:0 8px 25px #7c3aed4a}
+.btn.f:hover{box-shadow:0 10px 32px #9333ea77;transform:translateY(-2px)}
+.btn:not(.f):hover{background:#a855f714}
+.hchips{gap:9px}
+.hchips span{background:#120c1dcc;border-color:#ffffff20;color:#ded3eb;padding:8px 13px}
+.cats{max-width:1280px;margin:0 auto;padding:30px 16px 18px;gap:18px}
+.cat{min-height:205px;border:1px solid #70439b;background:linear-gradient(115deg,#291544,#120b1d 75%);box-shadow:0 16px 38px #0005;isolation:isolate}
+.cat::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,transparent 20%,#100a1aee 70%)}
+.cat .im{position:relative;z-index:0;flex-basis:43%;opacity:.9}
+.cat .tx{position:relative;z-index:1;padding:22px 24px 22px 8px}
+.cat h3{font-size:1.65rem;letter-spacing:.3px}
+.cat p{color:#cfc2dc;line-height:1.55}
+.cat small{color:#d8b4fe}
+.cat .btn{margin-top:4px}
+.c2{border-color:#8054b2;background:linear-gradient(115deg,#3a1c57,#160c24 75%);box-shadow:0 16px 38px #0005}
+.c2::after{background:linear-gradient(90deg,transparent 20%,#160c24ee 70%)}
+.c2 .im{display:grid;place-items:center;font-size:5rem;text-shadow:0 0 30px #e879f9;mask-image:none;-webkit-mask-image:none}
+#difs{max-width:1280px}
+.pills{gap:12px;padding:12px 0 28px}
+.pill{border:1px solid #ffffff16;background:linear-gradient(145deg,#171021,#0e0a15);border-radius:13px;padding:15px 16px;color:#ded5e9;font-size:.83rem}
+.pill span{background:#a855f71a;border:1px solid #a855f733}
+#catalogo{max-width:1280px}
+#catalogo section{padding:58px 0 42px}
+#catalogo h2{font-size:clamp(1.8rem,3vw,2.35rem);letter-spacing:-.8px}
+#catalogo .sub{color:#a99bb9}
+.tools{position:static;display:grid;grid-template-columns:minmax(220px,1fr) 210px 190px;gap:10px;padding:12px;background:#100b18;border:1px solid #38264c;border-radius:14px;box-shadow:0 12px 28px #0003}
+.tools input,.tools select{min-height:44px;background:#090711;border-color:#38264c;border-radius:10px;color:#eee}
+#sec>div{padding-top:10px}
+#sec .ch{display:flex;align-items:center;gap:12px;border:0;padding:0 0 13px;margin:28px 0 18px;font-size:1.55rem;letter-spacing:-.4px}
+#sec .ch::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#70439b66,transparent)}
+#sec .ch small{font-size:.75rem;color:#a99bb9}
+#sec .grid{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+.card{border:1px solid #ffffff16;border-radius:16px;background:linear-gradient(180deg,#171020,#0d0a14);box-shadow:0 12px 30px #0004}
+.card:hover{border-color:#9b5ed1;box-shadow:0 18px 40px #0008,0 0 0 1px #a855f733;transform:translateY(-5px)}
+.card .img{height:184px;position:relative;background:radial-gradient(circle at 50% 35%,#42205f,#1b1029 58%,#0e0915);border-bottom:1px solid #ffffff12}
+.card .img img{transition:transform .35s}
+.card:hover .img img{transform:scale(1.06)}
+.cb{padding:16px}
+.tag{display:inline-flex;padding:4px 8px;border:1px solid #a855f744;border-radius:999px;background:#a855f714;color:#d8b4fe;font-size:.64rem;font-weight:800;letter-spacing:1px}
+.cb h3{font-size:.98rem;line-height:1.4;margin:9px 0 6px;min-height:2.7em;color:#fbf8ff}
+.cb p{font-size:.82rem;line-height:1.55;color:#a99bb9;min-height:2.9em}
+.pr{font-size:1.38rem;color:#e9d5ff;letter-spacing:-.4px}
+.card .row{gap:8px;margin-top:13px}
+.card .row .btn{min-height:39px;border-radius:9px;font-size:.78rem}
+.card .row .btn:first-child{background:#ffffff08;border-color:#ffffff20}
+.card .row .btn.f{background:linear-gradient(115deg,#9333ea,#7135c8)}
+#aval,#como,#faq{max-width:1280px}
+#aval section,#como section,#faq section{padding:48px 0}
+#aval{border-top:1px solid #ffffff0d}
+#como .steps{gap:14px}
+#como .steps li{background:linear-gradient(145deg,#171020,#0d0a14);border:1px solid #ffffff16;box-shadow:0 12px 30px #0003}
+#como .steps li h3{color:#f3eaff}
+#como .steps li p{color:#b6a9c7;line-height:1.65}
+#faq .faq{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#faq details{background:linear-gradient(145deg,#171020,#0d0a14);border:1px solid #ffffff16;border-radius:12px;padding:15px 17px}
+#faq details[open]{border-color:#70439b}
+#faq summary{font-weight:750;color:#eee4fa;cursor:pointer}
+#faq details p{color:#b6a9c7;margin-top:10px;line-height:1.65}
+footer{margin-top:20px;background:#06040a;border-top:1px solid #a855f72b}
+.fg2{max-width:1280px;margin:auto}
+.fbot{border-top:1px solid #ffffff12}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;min-height:unset;padding:55px 22px}
+ .hero>div{grid-column:1;max-width:720px}
+ .herobg{min-height:unset}
+ .tools{grid-template-columns:1fr 1fr}
+ .tools input{grid-column:1/-1}
+}
+@media(max-width:640px){
+ .nav{padding:10px 13px;gap:10px}
+ .nav nav{gap:17px}
+ .hr2{gap:6px}
+ .hq{width:145px}
+ .hero{padding:42px 17px 36px;gap:10px}
+ .hero h1{font-size:clamp(2.45rem,12vw,3.5rem);letter-spacing:-1.4px}
+ .hero p{font-size:.94rem}
+ .biglogo{transform:scale(.9);transform-origin:left center}
+ .cats{padding:18px 14px 8px;gap:12px}
+ .cat{min-height:160px}
+ .cat .im{flex-basis:34%}
+ .cat .tx{padding:14px 12px 14px 2px}
+ .cat h3{font-size:1.25rem}
+ .cat p{font-size:.78rem}
+ .cat .btn{font-size:.75rem}
+ .pills{gap:8px;padding:10px 0 20px}
+ .pill{padding:11px 9px;font-size:.73rem;gap:8px}
+ .pill span{width:36px;height:36px}
+ #catalogo section{padding:36px 0 25px}
+ .tools{grid-template-columns:1fr 1fr;padding:9px}
+ .tools select{min-width:0;font-size:.8rem}
+ #sec .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card .img{height:128px}
+ .cb{padding:11px}
+ .cb h3{font-size:.82rem;min-height:2.6em}
+ .cb p{font-size:.72rem;min-height:2.8em}
+ .pr{font-size:1.08rem}
+ .card .row{flex-direction:column;gap:6px}
+ .card .row .btn{width:100%;min-height:35px}
+ #faq .faq{grid-template-columns:1fr}
+ #como .steps{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.card,.cat,.btn{transition:none!important}}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav"><a class="logo" href="#inicio" aria-label="Eclipse Store, início"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a>
 <nav aria-label="Principal"><a class="on" href="#inicio">Início</a><a href="#blox">Blox Fruits</a><a href="#gp">Gamepass</a><a href="#como">Como comprar</a><a href="#faq">Perguntas</a><a href="#" onclick="openSupport();return false">Suporte</a></nav>
