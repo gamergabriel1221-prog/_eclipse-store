@@ -730,15 +730,27 @@ for(const id of gp){const username=($('#rb_'+CSS.escape(id))?.value||'').trim(),
 try{const code=($('#coupon_code')?.value||'').trim(),points=Number($('#points_to_use')?.value||0);const d=await api('/api/checkout',{ids:cart,roblox,coupon_code:code,points_to_use:points});if(!/^https:\/\/([a-z0-9-]+\.)*mercadopago\.(com|com\.br|com\.ar|com\.mx|cl|com\.co|com\.pe|com\.uy)\//i.test(d.url||'')){toast('Não foi possível abrir o pagamento. Tente novamente.');return}cart=[];couponCodeApplied='';couponDiscountPreview=0;LS.set('es_cart',cart);upd();location.href=d.url}catch(e){toast(e.message)}finally{busy=false}}
 function authUI(){$('#auth').innerHTML=me?`<span style="color:var(--m);font-size:.85rem">${esc(me.name)}</span> <button class="btn s" onclick="myProfile()">Meu perfil</button> <button class="btn s" onclick="myOrders()">Compras</button> <button class="btn s" onclick="myLoyalty()">Pontos</button> <button class="btn s" onclick="logout()">Sair</button>`:`<button class="btn s" onclick="authM('login')">Entrar</button> <button class="btn f s" onclick="authM('reg')">Criar conta</button>`;$('#bAdm').style.display=me&&me.admin?'inline-block':'none'}
 function authM(m){const r=m==='reg';openM(`<h2>${r?'Criar conta':'Entrar'}</h2><div class="f2">${r?'<input id="an" placeholder="Nome" autocomplete="name">':''}<input id="ae" type="email" placeholder="E-mail" autocomplete="email"><input id="ap" type="password" placeholder="${r?'Senha (mín. 8)':'Senha'}" autocomplete="${r?'new-password':'current-password'}">${r?`<label class="ckl"><input type="checkbox" id="ac"> Tenho 18 anos ou mais (ou estou acompanhado do meu responsável) e li e aceito os <a href="#" onclick="legal('termos');return false">Termos de uso</a> e a <a href="#" onclick="legal('privacidade');return false">Política de privacidade</a>.</label>`:''}<button class="btn f" onclick="${r?'doReg()':'doLogin()'}">${r?'Cadastrar':'Entrar'}</button>${r?'':`<a href="#" style="color:#c4b5fd;font-size:.9rem;text-decoration:underline" onclick="forgot();return false">Esqueci minha senha</a>`}<a href="#" style="color:#c4b5fd;font-size:.9rem;text-decoration:underline" onclick="authM('${r?'login':'reg'}');return false">${r?'Já tenho conta':'Criar uma conta'}</a></div>`)}
-async function doReg(){if(!sb){toast('Cadastro indisponível no momento');return}
-const n=$('#an').value.trim(),e=$('#ae').value.trim().toLowerCase(),p=$('#ap').value;if(!n||!e||p.length<8){toast('Preencha tudo (senha mín. 8)');return}
+async function doReg(){
+if(!sb||!AUTH_READY){toast(AUTH_ERROR||'Login indisponível no momento.');return}
+const n=$('#an')?.value.trim()||'',e=$('#ae')?.value.trim().toLowerCase()||'',p=$('#ap')?.value||'';
+if(!n||!e||p.length<8){toast('Preencha tudo (senha mín. 8)');return}
 if(!$('#ac')||!$('#ac').checked){toast('Aceite os Termos e a Política de privacidade para criar a conta');return}
+try{
 const {data,error}=await sb.auth.signUp({email:e,password:p,options:{data:{name:n,consent_terms_at:new Date().toISOString(),consent_version:LEGAL_VER}}});
 if(error){toast(/registered|exists/i.test(error.message)?'E-mail já cadastrado':'Não foi possível cadastrar: '+error.message);return}
-if(data.session){closeM();toast('Conta criada')}else info('Confirme seu e-mail','Enviamos um link de confirmação para '+esc(e)+'. Depois de confirmar, é só entrar.')}
-async function doLogin(){if(!sb){toast('Login indisponível no momento');return}
-const {error}=await sb.auth.signInWithPassword({email:$('#ae').value.trim().toLowerCase(),password:$('#ap').value});
-if(error){toast(/confirm/i.test(error.message)?'Confirme seu e-mail antes de entrar':'E-mail ou senha incorretos');return}closeM()}
+if(data.session){await setMe(data.session);closeM();toast('Conta criada')}else info('Confirme seu e-mail','Enviamos um link de confirmação para '+esc(e)+'. Depois de confirmar, é só entrar.')
+}catch(e){toast('Falha de conexão ao criar a conta. Tente novamente.')}
+}
+async function doLogin(){
+if(!sb||!AUTH_READY){toast(AUTH_ERROR||'Login indisponível no momento.');return}
+const email=$('#ae')?.value.trim().toLowerCase()||'',password=$('#ap')?.value||'';
+if(!/^\S+@\S+\.\S+$/.test(email)||!password){toast('Informe um e-mail válido e sua senha.');return}
+try{
+const {data,error}=await sb.auth.signInWithPassword({email,password});
+if(error){toast(/confirm/i.test(error.message)?'Confirme seu e-mail antes de entrar':'E-mail ou senha incorretos');return}
+await setMe(data.session);closeM();toast('Login realizado com sucesso.')
+}catch(e){toast('Não foi possível conectar ao login. Verifique sua internet e tente novamente.')}
+}
 async function forgot(){const e=(($('#ae')&&$('#ae').value)||'').trim().toLowerCase();
 if(!sb||!/^\S+@\S+\.\S+$/.test(e)){toast('Digite seu e-mail no campo acima');return}
 try{await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+'/'})}catch(x){}
@@ -935,9 +947,29 @@ const meta=s.user.user_metadata||{},parts=String(name||'').trim().split(/\s+/);m
 async function loadProducts(){
 try{if(sb){const {data,error}=await sb.from('products').select('*').eq('active',true).order('created_at').order('id');if(!error&&data&&data.length){P=data.map(fromDb);LIVE=true;render();route();return}}}catch(e){}
 try{const r=await fetch('produtos.json',{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length){P=d.map(x=>({...x,id:String(x.id)}));render();route()}}}catch(e){}}
-async function boot(){initConsent();a11yInit();
-try{const c=await (await fetch('/api/config')).json();if(c.supabaseUrl&&window.supabase){sb=window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey);sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(recoverM,0);setTimeout(()=>setMe(s),0)});const {data}=await sb.auth.getSession();await setMe(data.session)}}catch(e){}
+async function boot(){
+initConsent();a11yInit();
+try{
+const response=await fetch('/api/config',{cache:'no-store'});
+if(!response.ok)throw new Error('Configuração de login indisponível (HTTP '+response.status+').');
+const c=await response.json();
+if(!c.supabaseUrl||!c.supabaseAnonKey)throw new Error('A conexão do login não está configurada na Vercel.');
+if(!window.supabase)throw new Error('A biblioteca de autenticação não carregou.');
+sb=window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+sb.auth.onAuthStateChange((ev,s)=>{
+if(ev==='PASSWORD_RECOVERY')setTimeout(recoverM,0);
+setTimeout(()=>setMe(s),0)
+});
+const {data,error}=await sb.auth.getSession();
+if(error)throw error;
+AUTH_READY=true;AUTH_ERROR='';await setMe(data.session);
+}catch(e){
+AUTH_READY=false;
+AUTH_ERROR='Login temporariamente indisponível. A conexão de autenticação precisa ser verificada.';
+console.error('[auth] inicialização:',e);authUI()
+}
 await loadProducts();initServer();loadRevs();
-const m=location.search.match(/pedido=([\w-]+)/);if(m)showDelivery(m[1])}
+const m=location.search.match(/pedido=([\w-]+)/);if(m)showDelivery(m[1])
+}
 addEventListener('hashchange',route);upd();authUI();drawCatGrid();render();drawRevs();route();boot();
 </script></body></html>
