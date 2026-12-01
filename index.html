@@ -473,6 +473,45 @@ header{background:rgba(9,7,15,.94);border-bottom:1px solid #392450;backdrop-filt
 .ec-cart-empty .btn{padding:11px 20px;border-radius:10px}
 @media(max-width:520px){#md:has(.ec-cart){padding:6px}#md:has(.ec-cart) .mb{border-radius:16px;max-height:94vh}.ec-cart{padding:16px}.ec-cart-item{grid-template-columns:78px minmax(0,1fr);gap:11px;padding:10px}.ec-cart-thumb{width:78px;border-radius:10px}.ec-cart-info h3{font-size:.88rem}.ec-cart-info p{font-size:.7rem}.ec-cart-bottom>b{font-size:.9rem}.ec-cart-trust{gap:8px;font-size:.62rem}.ec-cart-footer{align-items:flex-start;flex-direction:column}}
 
+
+/* ===== Carrinho unificado — painel único Eclipse ===== */
+#md:has(.ec-cart) .mb{font-family:Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:0}
+.ec-cart{font-family:Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:0.01em}
+.ec-cart-head h2{font-family:Inter,"Segoe UI",sans-serif;font-size:clamp(1.65rem,4vw,2.15rem);font-weight:850;letter-spacing:-.055em;line-height:1.15}
+.ec-cart-head p{font-size:.9rem;letter-spacing:.005em}
+.ec-cart-eyebrow{font-size:.65rem;letter-spacing:.19em;font-weight:800;color:#c9a3f7}
+.ec-cart-progress{font-size:.61rem;letter-spacing:.16em}
+.ec-cart-list{gap:0;border:1px solid #3d2a55;border-radius:15px;background:linear-gradient(145deg,#171020,#100b18);overflow:hidden}
+.ec-cart-item{grid-template-columns:94px minmax(0,1fr);gap:16px;padding:16px;border:0;border-bottom:1px solid #342442;border-radius:0;background:transparent;box-shadow:none}
+.ec-cart-item:last-of-type{border-bottom:0}
+.ec-cart-thumb{width:94px;border-radius:13px;background:#211532;border-color:#493064}
+.ec-cart-meta{font-size:.62rem;letter-spacing:.12em}
+.ec-cart-info h3{font-size:.98rem;font-weight:760;letter-spacing:-.025em;line-height:1.35;margin:7px 0 5px}
+.ec-cart-info p{font-size:.78rem;line-height:1.55;color:#b5a8c5}
+.ec-cart-bottom>b{font-size:1.08rem;font-weight:850;letter-spacing:-.025em;color:#e6ceff}
+.ec-cart-remove{font-size:.72rem;font-weight:650;letter-spacing:.01em}
+.ec-cart-summary{margin-top:14px;padding:13px 16px;border:1px solid #3d2a55;border-radius:13px;background:#0d0915}
+.ec-cart-summary>div{font-size:.8rem;padding:7px 0}
+.ec-cart-summary>div span{color:#b7a9c7}
+.ec-cart-summary .ec-cart-total{margin-top:6px;padding-top:13px;font-size:.94rem}
+.ec-cart-summary .ec-cart-total b{font-size:1.45rem;letter-spacing:-.04em}
+.ec-cart-terms{font-size:.75rem;line-height:1.65;color:#bcb0ca}
+.ec-cart-terms a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ec-cart-checkout{font-family:Inter,"Segoe UI",sans-serif;font-size:.92rem;font-weight:800;letter-spacing:.005em;min-height:54px}
+.ec-cart-trust{font-size:.66rem;letter-spacing:.015em;color:#a99ab9}
+.ec-cart-footer{font-size:.68rem;letter-spacing:.02em}
+.ec-cart-clear{font-weight:700;letter-spacing:.01em}
+.ec-cart-empty h3{font-size:1.28rem;font-weight:800;letter-spacing:-.035em}
+.ec-cart-empty p{font-size:.88rem;line-height:1.6}
+@media(max-width:520px){
+ .ec-cart-item{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px}
+ .ec-cart-thumb{width:76px}
+ .ec-cart-info h3{font-size:.9rem}
+ .ec-cart-info p{font-size:.72rem}
+ .ec-cart-summary{padding:12px}
+ .ec-cart-summary .ec-cart-total b{font-size:1.3rem}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav"><a class="logo" href="#inicio" aria-label="Eclipse Store, início"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a>
 <nav aria-label="Principal"><a class="on" href="#inicio">Início</a><a href="#blox">Blox Fruits</a><a href="#gp">Gamepass</a><a href="#como">Como comprar</a><a href="#faq">Perguntas</a><a href="#" onclick="openSupport();return false">Suporte</a></nav>
