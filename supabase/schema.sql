@@ -81,6 +81,7 @@ begin
     add column if not exists unit_price numeric(10,2),
     add column if not exists quantity int not null default 1,
     add column if not exists roblox_username text,
+    add column if not exists roblox_user_id text,
     add column if not exists roblox_profile_url text,
     add column if not exists delivery_status text not null default 'pending',
     add column if not exists delivered_at timestamptz;
