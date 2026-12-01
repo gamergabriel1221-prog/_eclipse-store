@@ -15,10 +15,9 @@ module.exports = handler(async (req, res) => {
   if (ids.some(x => !/^[\\w-]{1,64}$/.test(x))) return send(res, 400, { error: 'Carrinho inválido.' });
   const { data: products, error } = await db().from('products').select('id,price,active').in('id', ids);
   if (error) throw error;
-  if (!products || products.length !== ids.length || products.some(p => !p.active)) {
-    return send(res, 400, { error: 'Um produto do carrinho não está mais disponível.' });
-  }
-  const subtotal = products.reduce((sum, p) => sum + Number(p.price || 0), 0);
+  const byId = new Map((products || []).map(p => [String(p.id), p]));
+  if (ids.some(id => !byId.has(id) || !byId.get(id).active)) return send(res, 400, { error: 'Um produto do carrinho não está mais disponível.' });
+  const subtotal = ids.reduce((sum, id) => sum + Number(byId.get(id).price || 0), 0);
   const { data, error: couponError } = await db().rpc('preview_coupon', { p_code: code, p_subtotal: subtotal });
   if (couponError) {
     const m = String(couponError.message || '');
