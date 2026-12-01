@@ -190,3 +190,99 @@ grant execute on function public.preview_coupon(text,numeric),
   to service_role;
 -- As funções release_expired, cancel_order e fulfill_order já devem permanecer
 -- restritas a service_role conforme as permissões do schema.sql original.
+
+
+-- Resgate de pontos: 100 pontos = R$ 5,00. Também registra devolução em
+-- cancelamento/expiração para que pontos reservados não sejam perdidos.
+alter table public.loyalty_transactions drop constraint if exists loyalty_transactions_entry_type_check;
+alter table public.loyalty_transactions add constraint loyalty_transactions_entry_type_check
+  check (entry_type in ('earn','refund','redeem','redeem_release'));
+
+create or replace function public.apply_points_to_order(p_order_id text, p_user uuid, p_points integer)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare o public.orders%rowtype; v_balance integer; v_discount numeric(10,2);
+begin
+  if p_points is null or p_points <= 0 or p_points % 100 <> 0 then raise exception 'POINTS_INVALID'; end if;
+  select * into o from public.orders where id::text=p_order_id and user_id=p_user for update;
+  if not found or o.status <> 'pending' then raise exception 'ORDER_NOT_PENDING'; end if;
+  if exists(select 1 from public.loyalty_transactions where order_id=o.id and entry_type='redeem') then
+    raise exception 'POINTS_ALREADY_APPLIED';
+  end if;
+  select coalesce(sum(points),0)::integer into v_balance from public.loyalty_transactions where user_id=p_user;
+  if p_points > v_balance then raise exception 'POINTS_INSUFFICIENT'; end if;
+  v_discount := (p_points / 100) * 5.00;
+  if v_discount > o.total then raise exception 'POINTS_EXCEED_TOTAL'; end if;
+  update public.orders set total=greatest(0,total-v_discount),discount_amount=discount_amount+v_discount where id=o.id;
+  insert into public.loyalty_transactions(user_id,order_id,entry_type,points,description)
+    values(p_user,o.id,'redeem',-p_points,'Resgate de pontos no pedido '||left(o.id::text,8));
+  return jsonb_build_object('points_used',p_points,'discount',v_discount,'total',greatest(0,o.total-v_discount));
+end $$;
+
+-- Atualiza a liberação de reservas para devolver pontos usados em pedidos expirados.
+create or replace function public.release_expired() returns void
+language plpgsql security definer set search_path = public as $$
+declare r record;
+begin
+  for r in
+    update public.orders set status='expired'
+    where status='pending' and expires_at is not null and expires_at < now()
+    returning id,coupon_id
+  loop
+    if r.coupon_id is not null then
+      update public.coupons set uses_count=greatest(0,uses_count-1) where id=r.coupon_id;
+    end if;
+    insert into public.loyalty_transactions(user_id,order_id,entry_type,points,description)
+      select t.user_id,t.order_id,'redeem_release',-t.points,'Devolução de pontos: pedido expirado'
+      from public.loyalty_transactions t
+      where t.order_id=r.id and t.entry_type='redeem'
+        and not exists(select 1 from public.loyalty_transactions x where x.order_id=r.id and x.entry_type='redeem_release')
+      on conflict (order_id,entry_type) where order_id is not null do nothing;
+  end loop;
+  update public.product_stock set status='available',order_id=null,reserved_until=null
+    where status='reserved' and reserved_until < now();
+end $$;
+
+-- Atualiza cancelamento para devolver cupom e pontos de forma idempotente.
+create or replace function public.cancel_order(p_order_id text) returns void
+language plpgsql security definer set search_path = public as $$
+declare r record;
+begin
+  update public.orders set status='cancelled'
+    where id::text=p_order_id and status='pending'
+    returning id,coupon_id into r;
+  if found then
+    if r.coupon_id is not null then update public.coupons set uses_count=greatest(0,uses_count-1) where id=r.coupon_id; end if;
+    insert into public.loyalty_transactions(user_id,order_id,entry_type,points,description)
+      select t.user_id,t.order_id,'redeem_release',-t.points,'Devolução de pontos: pedido cancelado'
+      from public.loyalty_transactions t
+      where t.order_id=r.id and t.entry_type='redeem'
+        and not exists(select 1 from public.loyalty_transactions x where x.order_id=r.id and x.entry_type='redeem_release')
+      on conflict (order_id,entry_type) where order_id is not null do nothing;
+  end if;
+  update public.product_stock set status='available',order_id=null,reserved_until=null
+    where order_id=p_order_id and status='reserved';
+end $$;
+
+-- Estorno dos pontos ganhos e devolução dos pontos resgatados após reembolso.
+create or replace function public.reverse_loyalty_for_order(p_order_id text)
+returns void language plpgsql security definer set search_path = public as $$
+declare e public.loyalty_transactions%rowtype; d public.loyalty_transactions%rowtype; v_coupon bigint;
+begin
+  select * into e from public.loyalty_transactions where order_id::text=p_order_id and entry_type='earn';
+  if found then
+    insert into public.loyalty_transactions(user_id,order_id,entry_type,points,description)
+      values(e.user_id,e.order_id,'refund',-e.points,'Estorno dos pontos da compra reembolsada')
+      on conflict (order_id,entry_type) where order_id is not null do nothing;
+  end if;
+  select * into d from public.loyalty_transactions where order_id::text=p_order_id and entry_type='redeem';
+  if found then
+    insert into public.loyalty_transactions(user_id,order_id,entry_type,points,description)
+      values(d.user_id,d.order_id,'redeem_release',-d.points,'Devolução dos pontos usados em compra reembolsada')
+      on conflict (order_id,entry_type) where order_id is not null do nothing;
+  end if;
+  select coupon_id into v_coupon from public.orders where id::text=p_order_id;
+  if v_coupon is not null then update public.coupons set uses_count=greatest(0,uses_count-1) where id=v_coupon; end if;
+end $$;
+
+revoke all on function public.apply_points_to_order(text,uuid,integer) from public,anon,authenticated;
+grant execute on function public.apply_points_to_order(text,uuid,integer) to service_role;
