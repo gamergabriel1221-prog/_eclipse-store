@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Eclipse Store | Gamepasses, frutas e contas de Roblox e Blox Fruits</title>
-<meta name="description" content="Loja de produtos digitais para jogos: gamepasses e frutas permanentes do Blox Fruits, Brookhaven RP, Steal a Brainrot e mais. Entrega digital após a confirmação do pagamento.">
+<title>Eclipse Store | Blox Fruits e Gamepasses</title>
+<meta name="description" content="Gamepasses, frutas permanentes e itens de Blox Fruits. Confira os detalhes dos produtos e finalize sua compra com segurança.">
 <meta name="theme-color" content="#07060b">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Eclipse Store">
 <meta property="og:title" content="Eclipse Store | Gamepasses e itens para Roblox">
-<meta property="og:description" content="Gamepasses, frutas permanentes e mais para seus jogos favoritos. Entrega digital após a confirmação do pagamento.">
+<meta property="og:description" content="Gamepasses, frutas permanentes e itens para Blox Fruits. Confira o catálogo da Eclipse Store.">
 <meta property="og:url" content="https://eclipse-store-xi.vercel.app/"><meta property="og:image" content="https://eclipse-store-xi.vercel.app/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2307060b'/%3E%3Cpath d='M26 6a14 14 0 1 0 9 21A11.500 11.500 0 0 1 26 6z' fill='%23a855f7'/%3E%3C/svg%3E">
 <style>
@@ -269,7 +269,7 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .copy{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#0c0916;border:1px solid var(--b);border-radius:12px;padding:10px 14px;margin-top:8px}.copy code{word-break:break-all;color:#e9d5ff}
 @media (max-width:860px){.adm{flex-direction:column}.adm-side{width:auto;flex-direction:row;align-items:center;padding:10px;overflow-x:auto;border-right:0;border-bottom:1px solid #ffffff14}.adm-brand{padding:0 8px 0 4px}.adm-brand small{display:none}#admnav{flex-direction:row;flex:none}#admnav .tab{white-space:nowrap;padding:9px 12px}.adm-foot{margin-left:auto}.adm-main{padding:18px 14px 60px}.two{grid-template-columns:1fr}}
 /* Eclipse Store — painel de identificação Roblox */
-.rb-search-panel{background:radial-gradient(120% 150% at 0% 0%,#38205f 0%,#171027 48%,#0b0912 100%);border:1px solid #7041a8;border-radius:16px;padding:16px;color:#f5edff;box-shadow:0 12px 34px #0007,0 0 22px #7c3aed22}
+.rb-search-panel{background:radial-gradient(130% 150% at 0% 0%,#39205f 0%,#1b102b 48%,#0b0912 100%);border:1px solid #8050b5;border-radius:18px;padding:18px;color:#f5edff;box-shadow:0 14px 38px #0008,0 0 26px #7c3aed30}
 .rb-search-panel .rb-title{display:flex;align-items:center;gap:8px;font-weight:800;color:#e9d5ff;margin-bottom:10px}
 .rb-search-panel input{border:1px solid #7041a8!important;background:#100b1c!important;color:#fff!important;border-radius:10px!important}
 .rb-search-panel input:focus{outline:2px solid #a855f7;outline-offset:2px}
@@ -280,6 +280,367 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .rb-account-name{font-size:1.05rem;font-weight:800;color:#fff}.rb-account-handle{font-size:.88rem;color:#c4b5fd;margin-top:2px}.rb-account-id{font-size:.76rem;color:#a99bbd;margin-top:5px;overflow-wrap:anywhere}
 .rb-confirmed{color:#86efac;font-size:.8rem;margin-top:6px}
 @media(max-width:480px){.rb-result-card{align-items:flex-start}.rb-avatar{width:64px;height:64px;flex-basis:64px}.rb-profile-btn{padding:8px 10px!important;font-size:.82rem}}
+
+/* ===== Refinamento visual: carrinho, cupons e detalhes ===== */
+.mb{
+  background:radial-gradient(120% 90% at 100% 0%,#32165a66,transparent 58%),linear-gradient(155deg,#171126,#0b0912 72%);
+  border:1px solid #a855f766;
+  border-radius:22px;
+  box-shadow:0 24px 80px #000c,0 0 36px #7c3aed26;
+  padding:clamp(18px,3vw,26px);
+}
+.mb>h2,.mb>.row h2{font-size:1.55rem;letter-spacing:-.5px}
+.mb .ci{
+  padding:13px 12px;
+  margin:7px 0;
+  border:1px solid #ffffff12;
+  border-radius:13px;
+  background:linear-gradient(110deg,#ffffff08,#ffffff03);
+}
+.mb .ci:last-of-type{border-color:#a855f755;background:#211333}
+.mb .ci b{color:#f4eaff}
+.mb .ci .btn{border-radius:9px}
+.mb .card2{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #a855f744;
+  border-radius:17px;
+  padding:17px;
+  background:linear-gradient(135deg,#211433,#120d20 68%,#0d0a15);
+  box-shadow:inset 0 1px #ffffff0b,0 10px 26px #0004;
+}
+.mb .card2:has(#coupon_code)::before,
+.mb .card2:has(#points_to_use)::before{
+  content:"";
+  position:absolute;
+  width:120px;height:120px;
+  right:-42px;top:-58px;
+  border-radius:50%;
+  background:#a855f722;
+  filter:blur(3px);
+  pointer-events:none;
+}
+.mb .card2:has(#coupon_code){border-color:#c084fc77}
+.mb .card2:has(#points_to_use){border-color:#8b5cf677}
+.mb .card2>b{display:block;font-size:1rem;color:#f3e8ff;margin-bottom:5px}
+.mb #coupon_code,.mb #points_to_use{
+  min-height:44px;
+  border:1px solid #ffffff26!important;
+  border-radius:11px!important;
+  background:#090711!important;
+  padding:10px 13px!important;
+}
+.mb #coupon_code:focus,.mb #points_to_use:focus{border-color:#c084fc!important;box-shadow:0 0 0 3px #a855f733!important;outline:none}
+.mb #coupon_feedback,.mb #points_available{
+  display:block;
+  margin:10px 2px 0;
+  color:#cfc3e4;
+  line-height:1.5;
+}
+.mb .fl{color:#c4b5fd;font-size:.78rem;letter-spacing:.35px}
+.mb .ckl{
+  padding:13px;
+  margin:16px 0 12px;
+  border:1px solid #ffffff18;
+  border-radius:12px;
+  background:#ffffff06;
+  line-height:1.55;
+}
+.mb> .btn.f,.mb>button.btn.f{min-height:48px;border-radius:13px;font-size:.98rem;box-shadow:0 8px 24px #7c3aed55}
+#prod .hero{gap:clamp(20px,4vw,42px);align-items:start}
+#prod .hero>.card{border:1px solid #a855f755;border-radius:22px;overflow:hidden;box-shadow:0 18px 48px #0008,0 0 28px #7c3aed22}
+#prod .hero>.card .img{border-radius:0}
+#prod .hero>div:last-child{padding:clamp(8px,2vw,20px) 0}
+#prod .hero>div:last-child>h1{line-height:1.12;letter-spacing:-.7px}
+#prod .hero>div:last-child>p{
+  color:#d2c9e2;
+  font-size:1rem;
+  line-height:1.75;
+  margin:18px 0!important;
+  padding:16px 18px;
+  border-left:3px solid var(--p);
+  border-radius:0 12px 12px 0;
+  background:linear-gradient(90deg,#a855f718,transparent);
+}
+#prod .hero .box{
+  padding:20px;
+  border:1px solid #a855f755;
+  border-radius:17px;
+  background:linear-gradient(145deg,#1b1430,#0e0a18);
+  box-shadow:inset 0 1px #ffffff0a;
+}
+#prod .hero .box h3{color:#e9d5ff;font-size:1rem;margin-bottom:9px}
+#prod .hero .box p{color:#c9bfd9;line-height:1.75;font-size:.94rem;white-space:pre-line}
+#prod .hero .row .btn{min-height:46px;border-radius:12px}
+@media(max-width:640px){
+  .mb{border-radius:18px;padding:17px}
+  .mb .ci{gap:8px;font-size:.88rem}
+  #prod .hero{padding:20px 0!important}
+  #prod .hero>.card .img{height:230px!important}
+  #prod .hero>div:last-child>h1{font-size:1.65rem!important}
+}
+
+
+/* Eclipse Store — acabamento premium para produto, carrinho e Gamepass */
+#md .mb{width:min(680px,100%);padding:clamp(18px,4vw,28px);background:linear-gradient(155deg,#171027 0%,#0d0a15 72%);border:1px solid #7541b5;box-shadow:0 24px 80px #000b,0 0 35px #7c3aed33}
+#md .mb>h2,#md .mb .row>h2{font-size:1.65rem;letter-spacing:-.5px}
+#md .mb .ci{padding:13px 2px;border-color:#302344}
+#md .mb .ci:first-of-type{margin-top:10px}
+#md .mb .ci b{color:#f3e8ff}
+#md .mb .card2{background:linear-gradient(145deg,#211633,#120e1c)!important;border:1px solid #3d2b59!important;border-radius:16px!important;padding:16px!important;box-shadow:inset 0 1px #ffffff08}
+#md .mb .card2>b{display:block;font-size:1rem;color:#f3e8ff;margin-bottom:5px}
+#md .mb .card2 .sub{display:block;margin:8px 0 0;font-size:.82rem;line-height:1.55}
+#md .mb input:not([type=checkbox]){background:#0b0812!important;border:1px solid #493364!important;border-radius:11px!important;padding:12px 13px!important;min-height:44px}
+#md .mb input:focus{outline:0;border-color:#bd7bff!important;box-shadow:0 0 0 3px #a855f722!important}
+#md .mb .btn.f{min-height:48px;border-radius:12px;background:linear-gradient(110deg,#a855f7,#6d28d9);box-shadow:0 8px 22px #7c3aed33}
+#md .mb .btn:not(.f){border-radius:11px;border-color:#624187}
+#md .mb .ckl{display:block;background:#100c19;border:1px solid #302344;border-radius:12px;padding:13px;margin:16px 0;font-size:.83rem;line-height:1.6;color:#c8bdd8}
+#md .mb .rb-search-panel{background:linear-gradient(145deg,#211633,#100c18)!important;border:1px solid #6d3da1!important;border-radius:16px;padding:16px!important}
+#md .mb .rb-title{font-weight:800;color:#ead5ff;font-size:1rem;margin-bottom:12px}
+#md .mb .rb-search-btn{border:1px solid #9b5de5;background:#321b4e;color:#f3e8ff;padding:10px 15px;border-radius:10px;font-weight:700;cursor:pointer}
+#md .mb .rb-result-card{display:flex;align-items:center;gap:14px;padding:13px;border-radius:13px;background:#0d0915;border:1px solid #67428a}
+#md .mb .rb-avatar{width:76px;height:76px;object-fit:cover;border-radius:14px;border:1px solid #a855f7;background:#211633}
+#md .mb .rb-account-name{font-weight:800;color:#fff;font-size:1.05rem}
+#md .mb .rb-account-handle,#md .mb .rb-account-id{font-size:.8rem;color:#b8a7ce}
+#md .mb .rb-confirmed{font-size:.78rem;color:#86efac;margin-top:4px}
+#md .mb .rb-profile-btn{display:inline-flex;color:#d8b4fe;font-size:.82rem;text-decoration:underline}
+#prod .hero{gap:clamp(20px,4vw,48px);align-items:start}
+#prod .hero>.card{border-radius:22px;border-color:#493364;background:linear-gradient(145deg,#211633,#0c0913);box-shadow:0 18px 50px #0006}
+#prod .hero>.card .img{border-radius:20px 20px 0 0;background:radial-gradient(circle at 50% 40%,#7134a8,#20102f 58%,#0c0913)}
+#prod .hero .tag{display:inline-flex;padding:5px 10px;border:1px solid #70439b;border-radius:999px;background:#251438;color:#d8b4fe;font-weight:800}
+#prod .hero h1{letter-spacing:-1px;line-height:1.08}
+#prod .hero .pr{margin:14px 0 5px;color:#e9d5ff}
+#prod .hero .box{margin-top:18px;padding:20px;border-radius:16px;background:linear-gradient(145deg,#1c1529,#100c18);border-color:#39284f}
+#prod .hero .box h3{color:#ead5ff;font-size:1.05rem;margin-bottom:9px}
+#prod .hero .box p{color:#c4b8d4;line-height:1.8;white-space:pre-line}
+#prod .hero .row .btn{min-height:48px;border-radius:12px;font-weight:750}
+#prod .hero .row .btn.f{box-shadow:0 8px 22px #7c3aed44}
+.product-trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.product-trust span{font-size:.74rem;color:#d8b4fe;background:#241633;border:1px solid #493364;border-radius:999px;padding:6px 9px}@media(max-width:620px){#prod .hero{padding-top:22px!important}#prod .hero>.card .img{height:230px!important;font-size:5rem!important}#md .mb{padding:17px}#md .mb .rb-result-card{align-items:flex-start}}
+.rb-suggestion-list{display:grid;gap:8px;margin-top:12px}.rb-suggestion{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:1px solid #563878;border-radius:13px;background:linear-gradient(110deg,#171020,#100b1c);color:#fff;text-align:left;cursor:pointer;transition:.18s}.rb-suggestion:hover,.rb-suggestion:focus-visible{border-color:#c084fc;background:linear-gradient(110deg,#2a1740,#171020);outline:2px solid #9333ea55;outline-offset:1px}.rb-suggestion img{width:48px;height:48px;object-fit:cover;border-radius:13px;background:#27183a;border:1px solid #8050b5;box-shadow:0 0 13px #9333ea30}.rb-suggestion span:nth-child(2){display:grid;min-width:0;flex:1}.rb-suggestion b{font-size:.9rem;overflow:hidden;text-overflow:ellipsis}.rb-suggestion small{color:#b9abc9;font-size:.78rem}.rb-pick{color:#ead5ff;font-size:.75rem;font-weight:800;white-space:nowrap;border:1px solid #7041a8;background:#29183b;border-radius:999px;padding:6px 9px}
+/* Checkout premium Eclipse — carrinho, revisão e pagamento */
+.mb:has(.es-checkout-head){width:min(1040px,100%);padding:0;overflow-x:hidden;background:#090711;border:1px solid #633b91;box-shadow:0 24px 90px #000c,0 0 42px #7c3aed30}
+.es-checkout-head{display:flex;justify-content:space-between;align-items:flex-start;padding:24px 26px 16px;background:radial-gradient(ellipse at 8% 0%,#6d28d944,transparent 58%),linear-gradient(120deg,#151022,#0b0912);border-bottom:1px solid #ffffff12}
+.es-eyebrow{font-size:.68rem;letter-spacing:2px;font-weight:850;color:#c4a2ff}
+.es-checkout-head h2{font-size:1.7rem;margin:5px 0}.es-checkout-head p{margin:0;color:#b7abc9;font-size:.9rem}
+.es-close{border:1px solid #ffffff22;background:#ffffff0a;color:#eee;border-radius:10px;width:36px;height:36px;font-size:1.5rem;cursor:pointer}
+.es-steps{display:flex;gap:0;padding:14px 26px;border-bottom:1px solid #ffffff12;background:#0d0a15}
+.es-steps span{display:flex;align-items:center;gap:8px;flex:1;color:#81758f;font-size:.82rem;font-weight:700}
+.es-steps span i{font-style:normal;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;border:1px solid #514260;font-size:.75rem}
+.es-steps span.active{color:#eadcff}.es-steps span.active i{background:linear-gradient(135deg,#9333ea,#6d28d9);border-color:#c084fc;color:white;box-shadow:0 0 16px #9333ea66}
+.es-checkout-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.85fr);gap:22px;padding:22px 26px 26px}
+.es-section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.es-section-head h3,.es-order-summary h3{margin:0 0 3px;font-size:1.05rem}.es-section-head small{color:#9b8eaa;font-size:.78rem}
+.es-text-btn{background:none;border:0;color:#c4a2ff;text-decoration:underline;cursor:pointer}
+.es-cart-item{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid #ffffff12}
+.es-cart-art{width:72px;height:72px;flex:0 0 72px;border-radius:13px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 35% 25%,#7339a855,#1b122a);border:1px solid #69449a;font-size:2rem}
+.es-cart-info{min-width:0;display:flex;flex-direction:column;gap:3px;flex:1}.es-cart-info>b{font-size:.9rem;color:#f8f4ff}.es-cart-info>small{font-size:.76rem;color:#a99bb9}
+.es-cart-tag{font-size:.61rem;letter-spacing:1px;color:#c4a2ff;font-weight:850}.es-cart-line-total{white-space:nowrap;font-size:.88rem;color:#fff}
+.es-qty{display:flex;align-items:center;gap:8px;margin-top:5px}.es-qty button{width:25px;height:25px;border-radius:7px;border:1px solid #68458c;background:#1a1128;color:#fff;cursor:pointer}.es-qty strong{font-size:.78rem;min-width:12px;text-align:center}.es-qty .es-remove{width:auto;padding:0 8px;border:0;background:transparent;color:#ad9cbd;font-size:.72rem;text-decoration:underline}
+.es-rb-panel{margin:16px 0!important;padding:16px!important}.es-rb-desc{font-size:.8rem;color:#c5b7d6;margin:0 0 8px}.es-safe-note{display:block;color:#bca9d1;margin-top:9px;font-size:.73rem}
+.es-extras{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.es-extra-card{background:linear-gradient(145deg,#171022,#0e0b16);border:1px solid #3c2a52;border-radius:14px;padding:14px}.es-extra-title{font-weight:800;color:#e9d5ff;margin-bottom:8px}.es-coupon-row{display:flex;gap:7px}.es-coupon-row input{min-width:0;flex:1;width:100%}.es-extra-card>small,.es-extra-card p{display:block;color:#a99bb9;font-size:.73rem;margin:8px 0 0}.es-extra-card input[type=number]{width:100%}
+.es-terms{font-size:.76rem;line-height:1.55;margin-top:16px}
+.es-order-summary{align-self:start;position:sticky;top:0;background:linear-gradient(155deg,#1b1229,#0d0a14 68%);border:1px solid #63418b;border-radius:16px;padding:18px;box-shadow:0 12px 30px #0005}
+.es-order-summary h3{margin:6px 0 18px}.es-total-row,.es-total-final{display:flex;justify-content:space-between;gap:10px;padding:9px 0;color:#b9acc8;font-size:.84rem;border-bottom:1px solid #ffffff12}.es-total-row b{color:#eee}.es-total-final{align-items:center;border:0;padding:16px 0;color:#eee}.es-total-final strong{font-size:1.45rem;color:#d8b4fe}
+.es-pay-method{display:flex;align-items:center;gap:11px;padding:12px;background:#100d19;border:1px solid #3c2a52;border-radius:12px;margin:5px 0 14px}.es-pix-icon{display:grid;place-items:center;width:40px;height:40px;background:#25163a;border:1px solid #7c3aed;border-radius:10px;color:#d8b4fe;font-size:.7rem;font-weight:900}.es-pay-method b,.es-pay-method small{display:block}.es-pay-method b{font-size:.8rem}.es-pay-method small{font-size:.69rem;color:#a99bb9;margin-top:3px}
+.es-pay-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:13px 15px}.es-trust-list{display:grid;gap:7px;margin-top:15px;color:#c4b5d2;font-size:.74rem}.es-disclaimer{display:block;color:#81758f;font-size:.66rem;line-height:1.45;margin-top:13px}
+.es-empty{text-align:center;padding:45px 20px}.es-empty>div{font-size:3rem}.es-empty h3{margin:8px 0}.es-empty p{color:#a99bb9;margin-bottom:18px}
+@media(max-width:760px){.mb:has(.es-checkout-head){max-height:94vh}.es-checkout-grid{grid-template-columns:1fr;padding:16px}.es-order-summary{position:static;order:-1}.es-extras{grid-template-columns:1fr}.es-checkout-head{padding:18px 16px 13px}.es-steps{padding:12px 16px}.es-steps span{font-size:.7rem;gap:5px}.es-cart-art{width:58px;height:58px;flex-basis:58px}.es-cart-item{gap:9px}.es-cart-line-total{font-size:.78rem}}
+
+/* Página de produto premium inspirada no fluxo de lojas digitais, com identidade Eclipse */
+.es-product-card{cursor:pointer}.es-product-card:focus-visible{outline:2px solid #c084fc;outline-offset:3px}
+.es-product-page{max-width:1120px;margin:0 auto;padding:28px 16px 60px}.es-back{display:inline-flex;color:#d8b4fe;border:1px solid #493364;border-radius:10px;padding:9px 13px;margin-bottom:22px;background:#171020}.es-product-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:clamp(22px,4vw,48px);align-items:start}.es-product-image{min-height:360px;display:grid;place-items:center;overflow:hidden;border:1px solid #51336f;border-radius:22px;background:radial-gradient(circle at 50% 35%,#7134a8,#21102f 58%,#0b0812);box-shadow:0 18px 55px #0008}.es-product-image img{width:100%;height:100%;max-height:460px;object-fit:contain}.es-product-mini-trust{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.es-product-mini-trust span,.es-detail-stats span{font-size:.82rem;color:#d8c7e8;background:#191222;border:1px solid #39264f;border-radius:999px;padding:7px 10px}.es-product-buy{padding:6px 0}.es-product-buy h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.08;margin:12px 0 14px;letter-spacing:-1px}.es-detail-stats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}.es-detail-stats span:first-child{color:#f5d78b}.es-product-price{padding:17px 0;border-top:1px solid #30213f;border-bottom:1px solid #30213f;margin:16px 0}.es-product-price strong{display:block;font-size:2.4rem;line-height:1.15;color:#f0d9ff}.es-product-price small{display:block;color:#b8a7c9;margin-top:4px}.es-product-price s{color:#a39bb8}.es-product-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.es-product-actions .btn{min-height:50px;font-weight:800}.es-promise{display:grid;gap:8px;color:#c4b5d8;font-size:.86rem}.es-product-description,.es-product-extra,.es-similar{margin-top:38px}.es-product-description{padding:25px;border:1px solid #39264f;border-radius:18px;background:linear-gradient(145deg,#171020,#0d0a14)}.es-product-description h2,.es-similar h2{margin-bottom:16px}.es-description-copy{white-space:pre-line;color:#d4c7e2;line-height:1.9;font-size:.97rem}.es-product-extra{display:grid;grid-template-columns:1fr 1fr;gap:16px}.es-product-extra .box p{margin-top:7px}.es-similar .grid{margin-top:16px}@media(max-width:760px){.es-product-main{grid-template-columns:1fr}.es-product-image{min-height:250px}.es-product-extra{grid-template-columns:1fr}.es-product-actions{grid-template-columns:1fr}.es-product-page{padding-top:18px}}
+
+/* Carrinho reorganizado e área do cliente Eclipse */
+.es-cart-products{background:#0e0a16;border:1px solid #332342;border-radius:15px;padding:4px 15px;margin:10px 0 18px}
+.es-cart-item{gap:15px;padding:15px 2px}.es-cart-item:last-child{border-bottom:0}.es-cart-art img{width:100%;height:100%;object-fit:contain}.es-cart-info>b{font-size:.94rem;line-height:1.35}.es-qty{gap:9px}.es-qty button{width:29px;height:29px}.es-cart-line-total{font-size:.95rem;color:#e9d5ff}
+.es-cart-subsection{margin:18px 0;padding:17px;background:linear-gradient(145deg,#151020,#0c0912);border:1px solid #38264d;border-radius:15px}.es-subsection-title{font-weight:850;color:#eadcff;margin-bottom:6px}.es-cart-subsection>p{font-size:.8rem;color:#a99bb9;margin-bottom:10px}.es-profile-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:22px 24px 16px;border-bottom:1px solid #ffffff12}.es-profile-head h2{margin:4px 0}.es-profile-head p{color:#a99bb9;font-size:.86rem}.es-profile-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;padding:20px}.es-profile-panel{background:linear-gradient(145deg,#171022,#0d0a14);border:1px solid #39274e;border-radius:16px;padding:18px;min-width:0}.es-profile-title{display:flex;align-items:center;gap:11px;margin-bottom:18px}.es-profile-title>span{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#28163c;border:1px solid #69449a;font-size:1.2rem}.es-profile-title h3{font-size:1rem}.es-profile-title small{color:#a99bb9}.es-profile-fields{display:grid;gap:12px;margin-bottom:16px}.es-profile-fields label{display:grid;gap:6px;color:#d8cde5;font-size:.8rem;font-weight:700}.es-profile-fields input{width:100%;background:#0b0811;border:1px solid #423052;border-radius:10px;padding:11px 12px;outline:none}.es-profile-fields input:focus{border-color:#a855f7}.es-profile-fields input[readonly]{color:#a99bb9;cursor:not-allowed}.es-profile-fields small{color:#81758f;font-size:.7rem;font-weight:400}.es-invested{display:grid;gap:3px;padding:15px;border-radius:13px;background:#0c0913;border:1px solid #3b294f}.es-invested small{color:#a99bb9;font-size:.74rem}.es-invested strong{font-size:1.8rem;color:#e9d5ff}.es-invested span{font-size:.82rem;color:#cfc2dc}.es-level-progress{margin:17px 0 8px}.es-progress-track{height:9px;border-radius:99px;background:#30233d;overflow:hidden}.es-progress-track i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#c084fc);border-radius:99px}.es-progress-label{display:flex;justify-content:space-between;color:#93869f;font-size:.7rem;margin-top:6px}.es-level-next{color:#c4b5d2;font-size:.78rem;margin:9px 0 17px}.es-levels h4{font-size:.86rem;margin-bottom:9px}.es-level-card{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:11px 12px;border:1px solid #30233d;border-radius:11px;margin-top:7px;background:#0d0a14}.es-level-card b{color:#e9d5ff;font-size:.84rem}.es-level-card small{color:#a99bb9;font-size:.72rem}.es-level-card span{grid-column:1/-1;color:#a99bb9;font-size:.72rem}.es-level-card.current{border-color:#a855f7;background:#241536;box-shadow:inset 3px 0 #a855f7}.es-profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.es-profile-actions .btn{flex:1}
+@media(max-width:760px){.es-profile-layout{grid-template-columns:1fr;padding:13px}.es-profile-head{padding:17px}.es-profile-panel{padding:15px}.es-cart-subsection{padding:13px}.es-cart-item{align-items:flex-start}.es-cart-line-total{padding-top:17px}}
+.mb:has(.es-checkout-head),.mb:has(.es-profile-head){width:min(980px,100%);max-height:92vh}.mb:has(.es-profile-head){overflow-y:auto}@media(max-width:760px){.mb:has(.es-profile-head),.mb:has(.es-checkout-head){width:100%;max-height:94vh}}\n
+/* Refinamento do carrinho Eclipse: hierarquia visual e fluxo de checkout */
+.es-checkout-head{padding:26px 30px 19px}
+.es-checkout-head h2{letter-spacing:-.035em;font-size:1.85rem}
+.es-steps{padding:16px 30px;background:linear-gradient(90deg,#120d1c,#0b0911)}
+.es-steps span{position:relative}
+.es-steps span:not(:last-child)::after{content:"";height:1px;flex:1;background:#352744;margin:0 12px}
+.es-checkout-grid{grid-template-columns:minmax(0,1.6fr) minmax(285px,.78fr);gap:26px;padding:25px 30px 30px}
+.es-cart-main{min-width:0}
+.es-section-head{align-items:flex-end;padding-bottom:14px;border-bottom:1px solid #ffffff18}
+.es-section-head h3{font-size:1.12rem;margin:3px 0}
+.es-cart-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;justify-content:flex-end}
+.es-continue-link{font-size:.76rem;color:#d8b4fe;font-weight:700;white-space:nowrap}
+.es-continue-link:hover{color:#fff}
+.es-text-btn{font-size:.75rem}
+.es-cart-products{background:#0d0a14;border:1px solid #2e2340;border-radius:15px;padding:3px 15px;margin:15px 0 20px}
+.es-cart-item{gap:15px;padding:16px 0}
+.es-cart-art{width:82px;height:82px;flex-basis:82px;border-radius:14px;background:linear-gradient(145deg,#211433,#100b19);border-color:#4b3268}
+.es-cart-info>b{font-size:.94rem;line-height:1.35}
+.es-cart-info>small{font-size:.78rem}
+.es-cart-line-total{font-size:.96rem;color:#e9d5ff}
+.es-qty{gap:7px}
+.es-qty button{width:29px;height:29px;border-radius:8px;transition:background .15s,border-color .15s}
+.es-qty button:hover{background:#382052;border-color:#a855f7}
+.es-qty .es-remove{width:auto;height:auto;margin-left:5px}
+.es-cart-subsection{background:#100c18;border:1px solid #302440;border-radius:15px;padding:17px;margin:18px 0}
+.es-subsection-title{font-size:.92rem;font-weight:850;color:#f1e8ff;margin-bottom:6px}
+.es-cart-subsection>p{font-size:.78rem;color:#a99bb9;margin:0 0 12px}
+.es-extras{margin:13px 0 0}
+.es-extra-card{background:#0d0a14;border-color:#39294e}
+.es-extra-title{font-size:.83rem}
+.es-order-summary{top:16px;padding:21px;border-radius:17px;background:linear-gradient(160deg,#211333 0%,#100c18 55%,#0c0912 100%);border-color:#7650a0;box-shadow:0 16px 40px #0007,0 0 24px #7c3aed16}
+.es-order-summary .es-eyebrow{display:block;margin-bottom:4px}
+.es-order-summary h3{font-size:1.12rem;margin:0 0 18px}
+.es-total-row{font-size:.86rem;padding:11px 0}
+.es-total-final{margin-top:4px;padding:17px 0}
+.es-total-final strong{font-size:1.65rem}
+.es-pay-method{background:#0d0a14;border-color:#4b3563;padding:13px}
+.es-pay-btn{min-height:49px;border-radius:11px;font-size:.92rem;box-shadow:0 8px 22px #7c3aed35}
+.es-trust-list{padding-top:13px;border-top:1px solid #ffffff15}
+.es-terms{display:block;padding:13px 14px;background:#0d0a14;border:1px solid #302440;border-radius:12px}
+.es-empty{padding:58px 20px}
+@media(max-width:760px){
+ .es-checkout-head{padding:19px 17px 14px}
+ .es-checkout-head h2{font-size:1.5rem}
+ .es-steps{padding:13px 17px}
+ .es-steps span:not(:last-child)::after{margin:0 5px}
+ .es-checkout-grid{grid-template-columns:1fr;gap:17px;padding:16px}
+ .es-order-summary{position:static;order:-1}
+ .es-section-head{align-items:flex-start;gap:12px;flex-direction:column}
+ .es-cart-actions{width:100%;justify-content:space-between}
+ .es-cart-products{padding:2px 10px}
+ .es-cart-art{width:62px;height:62px;flex-basis:62px}
+ .es-cart-item{gap:10px}
+ .es-cart-line-total{font-size:.82rem}
+ .es-qty{flex-wrap:wrap}
+ .es-cart-subsection{padding:13px}
+}
+
+
+/* ===== REDESIGN ECLIPSE — vitrine premium inspirada em lojas digitais ===== */
+:root{--bg:#08060d;--bg2:#100b19;--card:#120d1c;--p:#b36cff;--p2:#7135c8;--b:#30213f;--m:#b6a9c7}
+body{background:radial-gradient(ellipse 75% 420px at 50% -120px,#55238a55,transparent 72%),linear-gradient(180deg,#08060d 0%,#090711 48%,#08060d 100%);color:#fbf8ff}
+header{background:rgba(8,6,13,.88);border-bottom:1px solid #a855f72b;backdrop-filter:blur(18px);box-shadow:0 8px 34px #0005}
+.nav{max-width:1320px;min-height:72px;padding:12px 24px;gap:24px}
+.logo{display:flex;align-items:center;gap:8px;letter-spacing:1.5px}
+.nav nav{gap:22px}
+.nav nav a{font-size:.86rem;transition:color .2s}
+.nav nav a:hover,.nav nav a.on{color:#d8b4fe}
+.hq{border:1px solid #49335e;background-color:#110b1b}
+.herobg{min-height:570px;border:0;background:radial-gradient(ellipse 50% 80% at 72% 45%,#7c3aed55,transparent 72%),radial-gradient(ellipse 42% 55% at 8% 90%,#3b1b6b55,transparent 72%),linear-gradient(115deg,#0b0712,#10091b 55%,#090711)}
+.herobg::before{background:radial-gradient(ellipse 42% 55% at 65% 45%,#b36cff2a,transparent 72%)}
+.herobg::after{background:linear-gradient(90deg,#08060d22,transparent 65%),linear-gradient(0deg,#08060d 0%,transparent 24%)}
+.hero{max-width:1320px;min-height:570px;padding:72px 24px;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:36px}
+.hero>div{max-width:680px}
+.biglogo{filter:drop-shadow(0 0 25px #a855f755)}
+.slogan{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid #a855f755;border-radius:999px;background:#160d25;color:#d8b4fe;font-weight:800;letter-spacing:1.7px}
+.slogan::before{content:"";width:7px;height:7px;border-radius:50%;background:#c084fc;box-shadow:0 0 12px #c084fc}
+.hero h1{max-width:650px;font-size:clamp(2.6rem,5.2vw,4.7rem);letter-spacing:-2px;line-height:.99;text-wrap:balance}
+.hero h1 em{color:#c084fc;text-shadow:0 0 28px #9333ea88}
+.hero p{max-width:560px;color:#c1b4d0;font-size:1.04rem;line-height:1.8}
+.hero .row{gap:12px}
+.hero .row .btn{min-height:48px;padding:13px 22px}
+.btn{border-radius:11px;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.btn.f{background:linear-gradient(115deg,#a855f7,#7135c8);box-shadow:0 8px 25px #7c3aed4a}
+.btn.f:hover{box-shadow:0 10px 32px #9333ea77;transform:translateY(-2px)}
+.btn:not(.f):hover{background:#a855f714}
+.hchips{gap:9px}
+.hchips span{background:#120c1dcc;border-color:#ffffff20;color:#ded3eb;padding:8px 13px}
+.cats{max-width:1280px;margin:0 auto;padding:30px 16px 18px;gap:18px}
+.cat{min-height:205px;border:1px solid #70439b;background:linear-gradient(115deg,#291544,#120b1d 75%);box-shadow:0 16px 38px #0005;isolation:isolate}
+.cat::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,transparent 20%,#100a1aee 70%)}
+.cat .im{position:relative;z-index:0;flex-basis:43%;opacity:.9}
+.cat .tx{position:relative;z-index:1;padding:22px 24px 22px 8px}
+.cat h3{font-size:1.65rem;letter-spacing:.3px}
+.cat p{color:#cfc2dc;line-height:1.55}
+.cat small{color:#d8b4fe}
+.cat .btn{margin-top:4px}
+.c2{border-color:#8054b2;background:linear-gradient(115deg,#3a1c57,#160c24 75%);box-shadow:0 16px 38px #0005}
+.c2::after{background:linear-gradient(90deg,transparent 20%,#160c24ee 70%)}
+.c2 .im{display:grid;place-items:center;font-size:5rem;text-shadow:0 0 30px #e879f9;mask-image:none;-webkit-mask-image:none}
+#difs{max-width:1280px}
+.pills{gap:12px;padding:12px 0 28px}
+.pill{border:1px solid #ffffff16;background:linear-gradient(145deg,#171021,#0e0a15);border-radius:13px;padding:15px 16px;color:#ded5e9;font-size:.83rem}
+.pill span{background:#a855f71a;border:1px solid #a855f733}
+#catalogo{max-width:1280px}
+#catalogo section{padding:58px 0 42px}
+#catalogo h2{font-size:clamp(1.8rem,3vw,2.35rem);letter-spacing:-.8px}
+#catalogo .sub{color:#a99bb9}
+.tools{position:static;display:grid;grid-template-columns:minmax(220px,1fr) 210px 190px;gap:10px;padding:12px;background:#100b18;border:1px solid #38264c;border-radius:14px;box-shadow:0 12px 28px #0003}
+.tools input,.tools select{min-height:44px;background:#090711;border-color:#38264c;border-radius:10px;color:#eee}
+#sec>div{padding-top:10px}
+#sec .ch{display:flex;align-items:center;gap:12px;border:0;padding:0 0 13px;margin:28px 0 18px;font-size:1.55rem;letter-spacing:-.4px}
+#sec .ch::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#70439b66,transparent)}
+#sec .ch small{font-size:.75rem;color:#a99bb9}
+#sec .grid{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+.card{border:1px solid #ffffff16;border-radius:16px;background:linear-gradient(180deg,#171020,#0d0a14);box-shadow:0 12px 30px #0004}
+.card:hover{border-color:#9b5ed1;box-shadow:0 18px 40px #0008,0 0 0 1px #a855f733;transform:translateY(-5px)}
+.card .img{height:184px;position:relative;background:radial-gradient(circle at 50% 35%,#42205f,#1b1029 58%,#0e0915);border-bottom:1px solid #ffffff12}
+.card .img img{transition:transform .35s}
+.card:hover .img img{transform:scale(1.06)}
+.cb{padding:16px}
+.tag{display:inline-flex;padding:4px 8px;border:1px solid #a855f744;border-radius:999px;background:#a855f714;color:#d8b4fe;font-size:.64rem;font-weight:800;letter-spacing:1px}
+.cb h3{font-size:.98rem;line-height:1.4;margin:9px 0 6px;min-height:2.7em;color:#fbf8ff}
+.cb p{font-size:.82rem;line-height:1.55;color:#a99bb9;min-height:2.9em}
+.pr{font-size:1.38rem;color:#e9d5ff;letter-spacing:-.4px}
+.card .row{gap:8px;margin-top:13px}
+.card .row .btn{min-height:39px;border-radius:9px;font-size:.78rem}
+.card .row .btn:first-child{background:#ffffff08;border-color:#ffffff20}
+.card .row .btn.f{background:linear-gradient(115deg,#9333ea,#7135c8)}
+#aval,#como,#faq{max-width:1280px}
+#aval section,#como section,#faq section{padding:48px 0}
+#aval{border-top:1px solid #ffffff0d}
+#como .steps{gap:14px}
+#como .steps li{background:linear-gradient(145deg,#171020,#0d0a14);border:1px solid #ffffff16;box-shadow:0 12px 30px #0003}
+#como .steps li h3{color:#f3eaff}
+#como .steps li p{color:#b6a9c7;line-height:1.65}
+#faq .faq{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#faq details{background:linear-gradient(145deg,#171020,#0d0a14);border:1px solid #ffffff16;border-radius:12px;padding:15px 17px}
+#faq details[open]{border-color:#70439b}
+#faq summary{font-weight:750;color:#eee4fa;cursor:pointer}
+#faq details p{color:#b6a9c7;margin-top:10px;line-height:1.65}
+footer{margin-top:20px;background:#06040a;border-top:1px solid #a855f72b}
+.fg2{max-width:1280px;margin:auto}
+.fbot{border-top:1px solid #ffffff12}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;min-height:unset;padding:55px 22px}
+ .hero>div{grid-column:1;max-width:720px}
+ .herobg{min-height:unset}
+ .tools{grid-template-columns:1fr 1fr}
+ .tools input{grid-column:1/-1}
+}
+@media(max-width:640px){
+ .nav{padding:10px 13px;gap:10px}
+ .nav nav{gap:17px}
+ .hr2{gap:6px}
+ .hq{width:145px}
+ .hero{padding:42px 17px 36px;gap:10px}
+ .hero h1{font-size:clamp(2.45rem,12vw,3.5rem);letter-spacing:-1.4px}
+ .hero p{font-size:.94rem}
+ .biglogo{transform:scale(.9);transform-origin:left center}
+ .cats{padding:18px 14px 8px;gap:12px}
+ .cat{min-height:160px}
+ .cat .im{flex-basis:34%}
+ .cat .tx{padding:14px 12px 14px 2px}
+ .cat h3{font-size:1.25rem}
+ .cat p{font-size:.78rem}
+ .cat .btn{font-size:.75rem}
+ .pills{gap:8px;padding:10px 0 20px}
+ .pill{padding:11px 9px;font-size:.73rem;gap:8px}
+ .pill span{width:36px;height:36px}
+ #catalogo section{padding:36px 0 25px}
+ .tools{grid-template-columns:1fr 1fr;padding:9px}
+ .tools select{min-width:0;font-size:.8rem}
+ #sec .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card .img{height:128px}
+ .cb{padding:11px}
+ .cb h3{font-size:.82rem;min-height:2.6em}
+ .cb p{font-size:.72rem;min-height:2.8em}
+ .pr{font-size:1.08rem}
+ .card .row{flex-direction:column;gap:6px}
+ .card .row .btn{width:100%;min-height:35px}
+ #faq .faq{grid-template-columns:1fr}
+ #como .steps{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.card,.cat,.btn{transition:none!important}}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav"><a class="logo" href="#inicio" aria-label="Eclipse Store, início"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a>
 <nav aria-label="Principal"><a class="on" href="#inicio">Início</a><a href="#blox">Blox Fruits</a><a href="#gp">Gamepass</a><a href="#como">Como comprar</a><a href="#faq">Perguntas</a><a href="#" onclick="openSupport();return false">Suporte</a></nav>
@@ -293,12 +654,12 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 <div class="biglogo"><span class="ec">ECLIPSE</span><span class="st">STORE</span></div>
 <div class="slogan">SEU PRÓXIMO INVENTÁRIO COMEÇA AQUI</div>
 <h1>O UNIVERSO GAMER <em>COMEÇA AQUI.</em></h1>
-<p>Encontre os melhores produtos digitais para seus jogos favoritos.</p>
+<p>Encontre gamepasses, frutas permanentes e itens especiais para Blox Fruits.</p>
 <div class="row" style="max-width:440px;margin:auto"><a class="btn f" href="#catalogo">Explorar produtos</a><a class="btn" href="#como">Como comprar</a></div>
 <div class="hchips"><span>Entrega digital</span><span>Suporte no Discord</span><span>Compra transparente</span></div></div></div></div>
 <div class="wrap"><div class="cats">
-<div class="cat c1"><div class="im i1"></div><div class="tx"><h3>BLOX FRUITS</h3><p>Contas com frutas raras, itens especiais e muito mais!</p><small id="pr-blox"></small><a class="btn s" href="#blox">Ver produtos →</a></div></div>
-<div class="cat c2"><div class="im i2" aria-hidden="true">🎟️</div><div class="tx"><h3>GAMEPASS</h3><p>Gamepass do Blox Fruits, Brookhaven RP, Steal a Brainrot e mais!</p><small id="pr-gp"></small><a class="btn s" href="#gp">Ver produtos →</a></div></div>
+<div class="cat c1"><div class="im i1"></div><div class="tx"><h3>BLOX FRUITS</h3><p>Frutas permanentes, contas e itens especiais de Blox Fruits.</p><small id="pr-blox"></small><a class="btn s" href="#blox">Ver produtos →</a></div></div>
+<div class="cat c2"><div class="im i2" aria-hidden="true">🎟️</div><div class="tx"><h3>GAMEPASS</h3><p>Gamepasses e vantagens para sua experiência em Blox Fruits.</p><small id="pr-gp"></small><a class="btn s" href="#gp">Ver produtos →</a></div></div>
 </div></div>
 <div class="wrap" id="difs"><div class="pills"><div class="pill"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Entrega<br>digital</div><div class="pill"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="1.500"/><rect x="18" y="14" width="4" height="6" rx="1.500"/></svg></span>Suporte<br>no Discord</div><div class="pill"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Informações<br>claras</div><div class="pill"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Pagamento via<br>Mercado Pago</div></div></div>
 
@@ -332,7 +693,7 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 <main id="prod" class="wrap" style="display:none;padding-top:30px"></main>
 
 <footer id="suporte"><div class="wrap"><div class="fg2">
-<div class="fbrand"><a class="logo" href="#inicio"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a><p>Loja de produtos digitais para jogos, com entrega após a confirmação do pagamento.</p></div>
+<div class="fbrand"><a class="logo" href="#inicio"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a><p>Loja especializada em Blox Fruits: gamepasses, frutas permanentes e itens digitais.</p></div>
 <div><h4>Loja</h4><a href="#blox">Blox Fruits</a><a href="#gp">Gamepass</a><a href="#como">Como comprar</a><a href="#faq">Perguntas frequentes</a></div>
 <div><h4>Ajuda</h4><a href="#" onclick="openSupport();return false">Contato e suporte</a><a href="#" onclick="discord();return false">Discord</a><a href="#" onclick="legal('reembolso');return false">Política de reembolso</a></div>
 <div><h4>Legal</h4><a href="#" onclick="legal('termos');return false">Termos de uso</a><a href="#" onclick="legal('privacidade');return false">Política de privacidade</a><a href="#" onclick="legal('cookies');return false">Política de cookies</a><a href="#" onclick="cookiePrefs();return false">Preferências de cookies</a></div>
@@ -365,13 +726,12 @@ function drawCatGrid(){const g=$('#cgrid');if(!g)return;g.innerHTML=Object.keys(
 const SEED=[{"id": 101, "cat": "gp", "sec": "Frutas Permanentes", "name": "SOULFIRE BUNDLE [ 3500 ROBUX ]", "price": 160.99, "icon": "🔥", "ic": "🔥", "bn": ["SOULFIRE", "BUNDLE", "HELLFIRE + GAS PERMANENTE"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 3500 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega.", "old": 174.99}, {"id": 102, "cat": "gp", "sec": "Frutas Permanentes", "name": "DRAGON PERM [ 5000 ROBUX ]", "price": 170, "icon": "🐉", "ic": "🐉", "bn": ["DRAGON", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 5000 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 103, "cat": "gp", "sec": "Frutas Permanentes", "name": "MAGNET PERM [ 3500 ROBUX ]", "price": 160.99, "icon": "🧲", "ic": "🧲", "bn": ["MAGNET", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 3500 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega.", "old": 174.99}, {"id": 104, "cat": "gp", "sec": "Frutas Permanentes", "name": "CONTROL PERM [ 4000 ROBUX ]", "price": 163, "icon": "☁️", "ic": "☁️", "bn": ["CONTROL", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 4000 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 105, "cat": "gp", "sec": "Frutas Permanentes", "name": "KITSUNE PERM [ 4000 ROBUX ]", "price": 150, "icon": "🦊", "ic": "🦊", "bn": ["KITSUNE", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 4000 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 106, "cat": "gp", "sec": "Frutas Permanentes", "name": "YETI PERM [ 3000 ROBUX ]", "price": 135, "icon": "⛄", "ic": "⛄", "bn": ["YETI", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 3000 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 107, "cat": "gp", "sec": "Frutas Permanentes", "name": "TIGER PERM [ 3000 ROBUX ]", "price": 129, "icon": "🐯", "ic": "🐯", "bn": ["TIGER", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 3000 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 108, "cat": "gp", "sec": "Frutas Permanentes", "name": "SPIRIT PERM [ 2550 ROBUX ]", "price": 110, "icon": "👻", "ic": "👻", "bn": ["SPIRIT", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 2550 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 109, "cat": "gp", "sec": "Frutas Permanentes", "name": "GAS PERM [ 2500 ROBUX ]", "price": 105, "icon": "💨", "ic": "💨", "bn": ["GÁS", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 2500 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 110, "cat": "gp", "sec": "Frutas Permanentes", "name": "DOUGH PERM [ 2400 ROBUX ]", "price": 100, "icon": "🍩", "ic": "🍩", "bn": ["DOUGH", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 2400 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 111, "cat": "gp", "sec": "Frutas Permanentes", "name": "T-REX PERM [ 2350 ROBUX ]", "price": 93, "icon": "🦖", "ic": "🦖", "bn": ["T-REX", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 2350 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 112, "cat": "gp", "sec": "Frutas Permanentes", "name": "GRAVITY PERM [ 2300 ROBUX ]", "price": 85, "icon": "🪐", "ic": "🪐", "bn": ["GRAVITY", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 2300 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 113, "cat": "gp", "sec": "Frutas Permanentes", "name": "LIGHTNING PERM [ 2100 ROBUX ]", "price": 70, "icon": "⚡", "ic": "⚡", "bn": ["LIGHTNING", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 2100 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 114, "cat": "gp", "sec": "Frutas Permanentes", "name": "PORTAL PERM [ 2000 ROBUX ]", "price": 65, "icon": "🌀", "ic": "🌀", "bn": ["PORTAL", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 2000 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 115, "cat": "gp", "sec": "Frutas Permanentes", "name": "CREATION PERM [ 1750 ROBUX ]", "price": 55, "icon": "🏙️", "ic": "🏙️", "bn": ["CREATION", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 1750 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 116, "cat": "gp", "sec": "Frutas Permanentes", "name": "BUDDHA PERM [ 1650 ROBUX ]", "price": 60, "icon": "🧘", "ic": "🧘", "bn": ["BUDDHA", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 1650 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 117, "cat": "gp", "sec": "Frutas Permanentes", "name": "MAGMA PERM [ 1300 ROBUX ]", "price": 50, "icon": "🌋", "ic": "🌋", "bn": ["MAGMA", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 1300 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 118, "cat": "gp", "sec": "Frutas Permanentes", "name": "LIGHT PERM [ 1100 ROBUX ]", "price": 35, "icon": "✨", "ic": "✨", "bn": ["LIGHT", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 1100 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 119, "cat": "gp", "sec": "Frutas Permanentes", "name": "EAGLE PERM [ 975 ROBUX ]", "price": 25, "icon": "🦅", "ic": "🦅", "bn": ["EAGLE", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 975 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 120, "cat": "gp", "sec": "Frutas Permanentes", "name": "ICE PERM [ 750 ROBUX ]", "price": 20, "icon": "🧊", "ic": "🧊", "bn": ["ICE", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 750 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 121, "cat": "gp", "sec": "Frutas Permanentes", "name": "FLAME PERM [ 550 ROBUX ]", "price": 15, "icon": "🔥", "ic": "🔥", "bn": ["FLAME", "PERMANENTE", "ENTREGA NA SUA CONTA!"], "desc": "Fruta permanente do Blox Fruits entregue na sua conta.", "info": "Equivale a 550 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 122, "cat": "gp", "sec": "Gamepass", "name": "3X MYTHICAL SCROLLS [ 1500 ROBUX ]", "price": 68.99, "icon": "📜", "ic": "📜", "bn": ["MYTHICAL", "SCROLLS", "ENTREGA NA SUA CONTA!"], "desc": "Gamepass do Blox Fruits entregue na sua conta.", "info": "Equivale a 1500 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega.", "old": 74.99}, {"id": 123, "cat": "gp", "sec": "Gamepass", "name": "5X LEGENDARY SCROLLS [ 800 ROBUX ]", "price": 36.99, "icon": "📜", "ic": "📜", "bn": ["LEGENDARY", "SCROLLS", "ENTREGA NA SUA CONTA!"], "desc": "Gamepass do Blox Fruits entregue na sua conta.", "info": "Equivale a 800 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega.", "old": 39.99}, {"id": 124, "cat": "gp", "sec": "Gamepass", "name": "FRUIT NOTIFIER [ 2700 ROBUX ]", "price": 95, "icon": "🔔", "ic": "🔔", "bn": ["FRUIT", "NOTIFIER", "ENTREGA NA SUA CONTA!"], "desc": "Gamepass do Blox Fruits entregue na sua conta.", "info": "Equivale a 2700 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 125, "cat": "gp", "sec": "Gamepass", "name": "DARK BLADE [ 1200 ROBUX ]", "price": 40, "icon": "🗡️", "ic": "🗡️", "bn": ["DARK BLADE", "", "ENTREGA NA SUA CONTA!"], "desc": "Gamepass do Blox Fruits entregue na sua conta.", "info": "Equivale a 1200 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 126, "cat": "gp", "sec": "Gamepass", "name": "2X MONEY [ 450 ROBUX ]", "price": 15, "icon": "💰", "ic": "💰", "bn": ["2X MONEY", "", "ENTREGA NA SUA CONTA!"], "desc": "Gamepass do Blox Fruits entregue na sua conta.", "info": "Equivale a 450 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 127, "cat": "gp", "sec": "Gamepass", "name": "2X MASTERY [ 450 ROBUX ]", "price": 15, "icon": "⭐", "ic": "⭐", "bn": ["2X MASTERY", "", "ENTREGA NA SUA CONTA!"], "desc": "Gamepass do Blox Fruits entregue na sua conta.", "info": "Equivale a 450 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 128, "cat": "gp", "sec": "Gamepass", "name": "+1 STORAGE [ 400 ROBUX ]", "price": 17.99, "icon": "📦", "ic": "📦", "bn": ["+1 STORAGE", "", "ENTREGA NA SUA CONTA!"], "desc": "Gamepass do Blox Fruits entregue na sua conta.", "info": "Equivale a 400 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega.", "old": 19.99}, {"id": 129, "cat": "gp", "sec": "Gamepass", "name": "2X BOSS DROPS [ 350 ROBUX ]", "price": 14, "icon": "🎁", "ic": "🎁", "bn": ["2X DROPS", "", "ENTREGA NA SUA CONTA!"], "desc": "Gamepass do Blox Fruits entregue na sua conta.", "info": "Equivale a 350 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 130, "cat": "gp", "sec": "Gamepass", "name": "FAST BOATS [ 350 ROBUX ]", "price": 14, "icon": "⛵", "ic": "⛵", "bn": ["FAST BOATS", "", "ENTREGA NA SUA CONTA!"], "desc": "Gamepass do Blox Fruits entregue na sua conta.", "info": "Equivale a 350 Robux. Entrega digital na sua conta após a confirmação do pagamento. Edite aqui o tutorial de entrega."}, {"id": 135, "cat": "blox", "sec": "Caixas do Blox Fruits", "name": "Caixa da Magnet", "price": 29.99, "icon": "🧲", "ic": "🧲", "bn": ["CAIXA", "MAGNET", ""], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": 136, "cat": "blox", "sec": "Caixas do Blox Fruits", "name": "Caixa da Dragon", "price": 24.99, "icon": "🐉", "ic": "🐉", "bn": ["CAIXA", "DRAGON", ""], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": 137, "cat": "blox", "sec": "Caixas do Blox Fruits", "name": "Caixa de Frutas Fisicas", "price": 19.99, "icon": "🎁", "ic": "🎁", "bn": ["CAIXA", "FRUTAS", ""], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": 138, "cat": "blox", "sec": "Caixas do Blox Fruits", "name": "Caixa de Gamepass e Frutas Permanentes", "price": 29.99, "icon": "🎁", "ic": "🎁", "bn": ["CAIXA GAMEPASS E", "FRUTAS PERMANENTES", ""], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": 139, "cat": "blox", "sec": "Fruta no Inventário", "name": "Conta com Fruta Mitica Aleatoria", "price": 9.99, "icon": "🍎", "ic": "🍎", "bn": ["CONTA COM FRUTAS", "MÍTICAS ALEATÓRIAS", "FRUTA NO INVENTÁRIO"], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": 140, "cat": "blox", "sec": "Fruta no Inventário", "name": "Conta com Fruta no Inventário", "price": 9.99, "icon": "🍎", "ic": "🍎", "bn": ["CONTA COM FRUTA", "NO INVENTÁRIO", ""], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": 141, "cat": "blox", "sec": "Fruta no Inventário", "name": "COMBO FRUTA", "price": 16.99, "icon": "🍇", "ic": "🍇", "bn": ["COMBO DE", "FRUTAS", ""], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": 142, "cat": "blox", "sec": "Contas do Blox Fruits", "name": "Contas com Godhuman", "price": 8.99, "icon": "👊", "ic": "👊", "bn": ["CONTAS COM", "GODHUMAN", ""], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": 143, "cat": "blox", "sec": "Contas do Blox Fruits", "name": "Contas com Shark Anchor", "price": 16.99, "icon": "⚓", "ic": "⚓", "bn": ["CONTAS COM", "SHARK ANCHOR", ""], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": 144, "cat": "blox", "sec": "Raça V4 FULL", "name": "Conta com Raça Draco V4 FULL", "price": 84.99, "icon": "🐲", "ic": "🐲", "bn": ["CONTAS LVL 2800 COM", "DRACO V4 FULL", ""], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": 145, "cat": "blox", "sec": "Raça V4 FULL", "name": "Conta com Raça V4 FULL + CDK", "price": 36.99, "icon": "🧬", "ic": "🧬", "bn": ["CONTA COM", "RAÇA V4 FULL", "GHM + CDK + SG · LVL 2800"], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": 146, "cat": "blox", "sec": "Raça V4 FULL", "name": "Conta com Raça V4 FULL + Shark Anchor", "price": 43.99, "icon": "🧬", "ic": "🧬", "bn": ["CONTA COM RAÇA", "V4 FULL", "+ SHARK ANCHOR"], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": 147, "cat": "blox", "sec": "Raça V4 FULL", "name": "Conta com Raça V4 FULL + Dough V2", "price": 44.99, "icon": "🧬", "ic": "🧬", "bn": ["CONTA COM RAÇA", "V4 FULL", "+ DOUGH V2"], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": 148, "cat": "blox", "sec": "Raça V4 FULL", "name": "Contas com Raça V4 FULL + TTK", "price": 41.99, "icon": "🧬", "ic": "🧬", "bn": ["CONTA COM RAÇA", "V4 FULL", "+ TTK"], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": 149, "cat": "blox", "sec": "Raça V4 FULL", "name": "Conta com Raça V4 FULL + Sanguine Art", "price": 46.99, "icon": "🧬", "ic": "🧬", "bn": ["CONTA COM RAÇA", "V4 FULL", "+ SANGUINE ART"], "desc": "Produto do Blox Fruits com entrega digital.", "info": "Informe aqui o que vem na conta, nível, itens e como a entrega é feita. O preço é a partir de.", "from": true}, {"id": "500", "cat": "gp", "sec": "Brookhaven RP", "name": "BROOKHAVEN PREMIUM [ 275 ROBUX ]", "price": 12.99, "icon": "🏡", "ic": "🏡", "bn": ["BROOKHAVEN", "PREMIUM", "ENTREGA NA SUA CONTA!"], "desc": "Gamepass Premium do Brookhaven RP.", "info": "Gamepass permanente do Brookhaven RP com benefícios extras no jogo. Valor de referência: 275 Robux. Entrega digital: depois que o Mercado Pago confirmar o pagamento, os dados do produto aparecem na sua conta, em “Pedidos”."}, {"id": "501", "cat": "gp", "sec": "Brookhaven RP", "name": "BROOKHAVEN VIP PACK [ 999 ROBUX ]", "price": 45.99, "icon": "👑", "ic": "👑", "bn": ["BROOKHAVEN", "VIP PACK", "ENTREGA NA SUA CONTA!"], "desc": "Pacote VIP, o gamepass mais completo do Brookhaven RP.", "info": "Pacote VIP do Brookhaven RP. Valor de referência: 999 Robux. Entrega digital: depois que o Mercado Pago confirmar o pagamento, os dados do produto aparecem na sua conta, em “Pedidos”."}, {"id": "502", "cat": "gp", "sec": "Brookhaven RP", "name": "BROOKHAVEN ESTATES UNLOCKED [ 799 ROBUX ]", "price": 36.99, "icon": "🏰", "ic": "🏰", "bn": ["BROOKHAVEN", "ESTATES", "ENTREGA NA SUA CONTA!"], "desc": "Libera as grandes mansões (estates) do Brookhaven RP.", "info": "Libera as mansões (estates) do Brookhaven RP. Valor de referência: 799 Robux. Entrega digital: depois que o Mercado Pago confirmar o pagamento, os dados do produto aparecem na sua conta, em “Pedidos”."}, {"id": "503", "cat": "gp", "sec": "Steal a Brainrot", "name": "STEAL A BRAINROT 2X MONEY [ 299 ROBUX ]", "price": 13.99, "icon": "💰", "ic": "💰", "bn": ["BRAINROT", "2X MONEY", "ENTREGA NA SUA CONTA!"], "desc": "Gamepass que dobra o dinheiro ganho no Steal a Brainrot.", "info": "Dobra o dinheiro que você ganha no Steal a Brainrot. Valor de referência: 299 Robux. Entrega digital: depois que o Mercado Pago confirmar o pagamento, os dados do produto aparecem na sua conta, em “Pedidos”."}, {"id": "504", "cat": "gp", "sec": "Steal a Brainrot", "name": "STEAL A BRAINROT VIP [ 375 ROBUX ]", "price": 17.99, "icon": "⭐", "ic": "⭐", "bn": ["BRAINROT", "VIP", "ENTREGA NA SUA CONTA!"], "desc": "Gamepass VIP do Steal a Brainrot.", "info": "Gamepass VIP do Steal a Brainrot. Valor de referência: 375 Robux. Entrega digital: depois que o Mercado Pago confirmar o pagamento, os dados do produto aparecem na sua conta, em “Pedidos”."}, {"id": "600", "cat": "gp", "sec": "Jujutsu Shenanigans", "name": "JUJUTSU SHENANIGANS AWAKENING OUTFITS [ 100 ROBUX ]", "price": 4, "icon": "👘", "ic": "👘", "bn": ["JUJUTSU", "AWAKENING", "ENTREGA NA SUA CONTA!"], "desc": "Libera os trajes de despertar (Awakening Outfits) do Jujutsu Shenanigans.", "info": "Libera os trajes de despertar (Awakening Outfits) do Jujutsu Shenanigans. Valor de referência: 100 Robux. Entrega digital: depois que o Mercado Pago confirmar o pagamento, os dados do produto aparecem na sua conta, em “Pedidos”."}, {"id": "601", "cat": "gp", "sec": "Jujutsu Shenanigans", "name": "JUJUTSU SHENANIGANS CUSTOM KILL SOUND [ 100 ROBUX ]", "price": 4, "icon": "🔊", "ic": "🔊", "bn": ["JUJUTSU", "KILL SOUND", "ENTREGA NA SUA CONTA!"], "desc": "Permite usar um som personalizado ao eliminar um oponente.", "info": "Permite usar um som personalizado ao eliminar um oponente. Valor de referência: 100 Robux. Entrega digital: depois que o Mercado Pago confirmar o pagamento, os dados do produto aparecem na sua conta, em “Pedidos”."}, {"id": "602", "cat": "gp", "sec": "Jujutsu Shenanigans", "name": "JUJUTSU SHENANIGANS MORE BUILD SAVES [ 125 ROBUX ]", "price": 5, "icon": "💾", "ic": "💾", "bn": ["JUJUTSU", "BUILD SAVES", "ENTREGA NA SUA CONTA!"], "desc": "Aumenta o número de espaços para salvar suas builds.", "info": "Aumenta o número de espaços para salvar suas builds. Valor de referência: 125 Robux. Entrega digital: depois que o Mercado Pago confirmar o pagamento, os dados do produto aparecem na sua conta, em “Pedidos”."}, {"id": "603", "cat": "gp", "sec": "Jujutsu Shenanigans", "name": "JUJUTSU SHENANIGANS MORE EMOTE SLOTS [ 150 ROBUX ]", "price": 5, "icon": "💃", "ic": "💃", "bn": ["JUJUTSU", "EMOTE SLOTS", "ENTREGA NA SUA CONTA!"], "desc": "Libera mais espaços de emotes no Jujutsu Shenanigans.", "info": "Libera mais espaços de emotes no Jujutsu Shenanigans. Valor de referência: 150 Robux. Entrega digital: depois que o Mercado Pago confirmar o pagamento, os dados do produto aparecem na sua conta, em “Pedidos”."}, {"id": "604", "cat": "gp", "sec": "Jujutsu Shenanigans", "name": "JUJUTSU SHENANIGANS SECOND EMOTES PAGE [ 175 ROBUX ]", "price": 6, "icon": "📑", "ic": "📑", "bn": ["JUJUTSU", "EMOTES PAGE", "ENTREGA NA SUA CONTA!"], "desc": "Libera uma segunda página de emotes.", "info": "Libera uma segunda página de emotes. Valor de referência: 175 Robux. Entrega digital: depois que o Mercado Pago confirmar o pagamento, os dados do produto aparecem na sua conta, em “Pedidos”."}, {"id": "605", "cat": "gp", "sec": "Jujutsu Shenanigans", "name": "JUJUTSU SHENANIGANS EARLY ACCESS [ 300 ROBUX ]", "price": 10, "icon": "🗡️", "ic": "🗡️", "bn": ["JUJUTSU", "EARLY ACCESS", "ENTREGA NA SUA CONTA!"], "desc": "Dá acesso antecipado a personagens, como o Hired Killer.", "info": "Dá acesso antecipado a personagens, como o Hired Killer. Valor de referência: 300 Robux. Entrega digital: depois que o Mercado Pago confirmar o pagamento, os dados do produto aparecem na sua conta, em “Pedidos”."}, {"id": "606", "cat": "gp", "sec": "Jujutsu Shenanigans", "name": "JUJUTSU SHENANIGANS PACOTE COM OS 6 GAMEPASSES [ 950 ROBUX ]", "price": 32, "icon": "🎁", "ic": "🎁", "bn": ["JUJUTSU", "PACOTE 6 PASSES", "ENTREGA NA SUA CONTA!"], "desc": "Pacote com os 6 gamepasses do Jujutsu Shenanigans.", "info": "Pacote com os 6 gamepasses do Jujutsu Shenanigans. Valor de referência: 950 Robux. Entrega digital: depois que o Mercado Pago confirmar o pagamento, os dados do produto aparecem na sua conta, em “Pedidos”."}];
 SEED.forEach(p=>{p.id=String(p.id)});
 let P=SEED;
-let cart=LS.get('es_cart',[]).map(String),me=null,revs=[],robloxFound={};
+let cart=LS.get('es_cart',[]).map(String),me=null,revs=[],robloxFound={},couponCodeApplied='',couponDiscountPreview=0,cartPointsBalance=0;
 const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(t){const e=$('#ts');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
 function info(t,x){openM(`<h2>${t}</h2><p class="sub">${x}</p>`)}
-function cardH(p,i){const o=pct(p);return `<article class="card" style="animation-delay:${Math.min(i,12)*50}ms"><div class="img">${imT(p)}${o?`<span class="bdg">-${o}%</span>`:''}${p.from?'<span class="bdg bd2">A PARTIR DE</span>':''}${sold(p)?'<div class="esg">ESTOQUE ESGOTADO</div>':''}</div><div class="cb"><span class="tag">${esc(CATS[p.cat]||'')}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="pbox">${priceH(p)}</div>${stTag(p)}<div class="row"><button class="btn" data-id="${esc(p.id)}" onclick="location.hash='#produto-'+this.dataset.id\">Ver detalhes</button><button class="btn f" data-id="${esc(p.id)}" onclick="buy(this.dataset.id)\"${sold(p)?' disabled':''}>Comprar agora</button></div></div></article>`}
-function drawPrices(){for(const c in CATS){const l=P.filter(p=>p.cat===c).map(p=>p.price);const e=$('#pr-'+c);if(e)e.innerHTML=l.length?'A partir de <b>'+R(Math.min(...l))+'</b>':'Em breve'}}
+function cardH(p,i){const o=pct(p);return `<article class="card es-product-card" tabindex="0" role="link" aria-label="Ver produto ${esc(p.name)}" onclick="location.hash='#produto-'+this.dataset.id" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.hash='#produto-'+this.dataset.id}" data-id="${esc(p.id)}" style="animation-delay:${Math.min(i,12)*50}ms"><div class="img">${imT(p)}${o?`<span class="bdg">-${o}%</span>`:''}${p.from?'<span class="bdg bd2">A PARTIR DE</span>':''}${sold(p)?'<div class="esg">ESTOQUE ESGOTADO</div>':''}</div><div class="cb"><span class="tag">${esc(CATS[p.cat]||'')}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="pbox">${priceH(p)}</div>${stTag(p)}<div class="row"><button class="btn" type="button" onclick="event.stopPropagation();location.hash='#produto-'+this.closest('.card').dataset.id">Ver produto</button><button class="btn f" type="button" onclick="event.stopPropagation();location.hash='#produto-'+this.closest('.card').dataset.id"${sold(p)?' disabled':''}>Comprar agora</button></div></div></article>`}function drawPrices(){for(const c in CATS){const l=P.filter(p=>p.cat===c).map(p=>p.price);const e=$('#pr-'+c);if(e)e.innerHTML=l.length?'A partir de <b>'+R(Math.min(...l))+'</b>':'Em breve'}}
 function hsearch(v){$('#q').value=v;if(v&&location.hash!=='#catalogo')location.hash='#catalogo';render()}
 function render(){const q=$('#q').value.toLowerCase(),fc=$('#fc').value,fp=$('#fp').value;let h='';
 for(const c of Object.keys(CATS)){if(fc&&fc!==c)continue;
@@ -379,19 +739,93 @@ let l=P.filter(p=>p.cat===c&&(p.name+p.desc).toLowerCase().includes(q)&&(!fp||(f
 h+=`<div id="${c}" style="margin-bottom:40px"><h2 class="ch">${META[c][0]} ${CATS[c]} <small>${l.length} produto${l.length===1?'':'s'}</small></h2>`;
 h+=l.length?secNav(l)+grp(l):`<p class="sub">Nenhum produto encontrado.</p>`;h+='</div>'}
 $('#sec').innerHTML=h;drawPrices()}
-function route(){const m=location.hash.match(/^#produto-([\w-]+)$/);
-if(m){const p=P.find(x=>x.id==m[1]);if(p){$('#home').style.display='none';$('#prod').style.display='block';
-$('#prod').innerHTML=`<a class="btn s" href="#catalogo">← Voltar</a><div class="hero" style="padding:30px 0"><div class="card"><div class="img" style="height:300px;font-size:7rem">${imT(p)}</div></div><div><span class="tag">${CATS[p.cat]}</span><h1 style="font-size:2rem;margin:6px 0">${esc(p.name)}</h1><div class="pr" style="font-size:2rem">${R(p.price)}${p.from?'+':''}</div>${p.old?`<s style="color:var(--m)">${R(p.old)}</s> <span class="off">↘ ${pct(p)}% OFF</span>`:''}${stTag(p)}<p style="margin:10px 0">${esc(p.desc)}</p><div class="box"><h3>Informações detalhadas</h3><p>${esc(p.info)}</p></div><div class="row" style="margin-top:14px"><button class="btn" data-id="${esc(p.id)}" onclick="add(this.dataset.id)\"${sold(p)?' disabled':''}>Adicionar ao carrinho</button><button class="btn f" data-id="${esc(p.id)}" onclick="buy(this.dataset.id)\"${sold(p)?' disabled':''}>Comprar agora</button></div></div></div>`;window.scrollTo(0,0);return}}
+function detailStats(p){const rating=Number(p.rating||0),reviews=Number(p.review_count||0),sales=Number(p.sales_count||p.sales||0),stock=SERVER?Number(STOCK[p.id]||0):null;return `<div class="es-detail-stats">${rating>0?`<span>★ <b>${rating.toFixed(1)}</b> (${reviews} avaliações)</span>`:''}${sales>0?`<span><b>${sales}</b> vendas</span>`:''}${stock!==null?`<span><b>${stock}</b> em estoque</span>`:''}<span>⚡ Entrega automática</span></div>`}
+function detailDescription(p){const n=(p.name||'').toLowerCase();if(n.includes('contas aleatórias raras'))return `❄ Conta Aleatória Rara
+Uma conta misteriosa de Blox Fruits para entrar no clima de Natal e descobrir uma nova aventura!
+
+✨ O que você recebe
+1 conta de Blox Fruits selecionada aleatoriamente do estoque desta categoria.
+
+🔎 O que pode vir na conta
+Estilos de luta, espadas e itens variados.
+Possibilidade de raça Full V4.
+Possibilidade de Cursed Dual Katana (CDK).
+📌 Atenção: Full V4 e CDK são possibilidades, não itens garantidos. A composição varia conforme a conta recebida e não é possível escolher seus atributos.
+
+⚡ Entrega automática: após a aprovação do pagamento, os dados da conta ficam disponíveis no site e são enviados ao seu e-mail.
+
+Natal é o tema desta edição; itens exclusivos do evento não estão garantidos.`;return p.info||p.desc||'Produto digital. Confira as informações e os detalhes antes de finalizar sua compra.'}
+function route(){const m=location.hash.match(/^#produto-([a-zA-Z0-9_-]+)$/);
+if(m){const p=P.find(x=>x.id==m[1]);if(p){$('#home').style.display='none';$('#prod').style.display='block';const desc=detailDescription(p);const isGamepass=p.cat==='gp';$('#prod').innerHTML=`<div class="es-product-page"><a class="es-back" href="#catalogo">← Voltar aos produtos</a><div class="es-product-main"><div class="es-product-gallery"><div class="es-product-image">${imT(p)}</div><div class="es-product-mini-trust"><span>⚡ Entrega digital</span><span>🔒 Compra segura</span><span>🌙 Suporte Eclipse</span></div></div><div class="es-product-buy"><span class="tag">${esc(CATS[p.cat]||'PRODUTO DIGITAL')}</span><h1>${esc(p.name)}</h1>${detailStats(p)}<div class="es-product-price">${p.old?`<div><s>${R(p.old)}</s> <span class="off">-${pct(p)}% OFF</span></div>`:''}<strong>${R(p.price)}${p.from?'+':''}</strong><small>À vista no Pix</small></div>${stTag(p)}<div class="es-product-actions"><button class="btn f" data-id="${esc(p.id)}" onclick="add(this.dataset.id);openCart()"${sold(p)?' disabled':''}>Comprar agora</button><button class="btn" data-id="${esc(p.id)}" onclick="add(this.dataset.id)"${sold(p)?' disabled':''}>Adicionar ao carrinho</button></div><div class="es-promise"><span>✓ Entrega após confirmação do pagamento</span><span>✓ Compra protegida</span><span>✓ Atendimento pelo suporte</span></div>${isGamepass?`<div class="box"><h3>🎮 Conta Roblox que receberá</h3><p>Na finalização, pesquise seu nome de usuário e selecione o perfil correto. Nunca informe sua senha ou código de verificação.</p></div>`:''}</div></div><section class="es-product-description"><h2>Descrição do produto</h2><div class="es-description-copy">${esc(desc)}</div></section><section class="es-product-extra"><div class="box"><h3>Informações</h3><p>Entrega digital após a confirmação do pagamento.</p><p>Pagamento processado com segurança.</p><p>Suporte disponível em caso de dúvidas.</p></div><div class="box"><h3>Formas de pagamento</h3><p>Pix — à vista.</p><p>As opções disponíveis serão mostradas na finalização do pedido.</p></div></section><section class="es-similar"><h2>Produtos similares</h2><div class="grid">${P.filter(x=>x.id!==p.id&&x.cat===p.cat).slice(0,4).map(cardH).join('')||'<p class="sub">Em breve, mais produtos desta categoria.</p>'}</div></section></div>`;window.scrollTo(0,0);return}}
 $('#prod').style.display='none';$('#home').style.display='block'}
 function add(id){const q=P.find(x=>x.id===id);if(q&&sold(q)){toast('Produto esgotado');return}cart.push(id);LS.set('es_cart',cart);upd();toast('Adicionado ao carrinho')}
 function buy(id){const p=P.find(x=>x.id===id);if(p&&sold(p)){toast('Produto esgotado');return}add(id);openCart()}
 function upd(){$('#cc').textContent=cart.length}
-function openCart(){const it=cart.map((id,i)=>[P.find(p=>p.id===id),i]).filter(x=>x[0]);const t=it.reduce((s,x)=>s+x[0].price,0);
-const gp=[...new Map(it.filter(x=>x[0].cat==='gp').map(x=>[x[0].id,x[0]])).values()];
-openM(`<div class="row" style="align-items:center;justify-content:space-between"><h2>Carrinho</h2>${it.length?'<button class="btn s" onclick="clearCart()">Esvaziar carrinho</button>':''}</div>${it.length?it.map(([p,i])=>`<div class="ci"><span>${esc(p.icon)} ${esc(p.name)}</span><span>${R(p.price)} <button class="btn s" onclick="rm(${i})" aria-label="Remover do carrinho">✕</button></span></div>`).join('')+`<div class="ci"><b>Total</b><b>${R(t)}</b></div>${gp.map(p=>`<div class="rb-search-panel" style="margin:12px 0;text-align:left"><div class="rb-title">✦ Dados para entrega Roblox — ${esc(p.name)}</div><label class="fl" for="rb_${esc(p.id)}">Nome de usuário Roblox *</label><input id="rb_${esc(p.id)}" maxlength="20" autocomplete="off" placeholder="Digite seu usuário Roblox" oninput="robloxInputChanged('${esc(p.id)}')"><button class="rb-search-btn" type="button" style="margin-top:10px" onclick="lookupRoblox('${esc(p.id)}')">⌕ Pesquisar conta</button><div id="rb_result_${esc(p.id)}" style="margin-top:10px;color:#c4b5fd">Pesquise para visualizar o avatar e confirmar a conta correta.</div><small style="display:block;color:#b9abc9;margin-top:10px">Nunca informe sua senha ou código de verificação.</small></div>`).join('')}<label class="ckl"><input type="checkbox" id="cb"> Li e concordo com os <a href="#" onclick="legal('termos');return false">Termos de uso</a>, a <a href="#" onclick="legal('privacidade');return false">Política de privacidade</a> e a <a href="#" onclick="legal('reembolso');return false">Política de reembolso</a>. Sei que o produto é digital e entregue após a confirmação do pagamento.</label><button class="btn f" style="width:100%;margin-top:6px" onclick="checkout()">Finalizar compra</button><p class="sub" style="font-size:.8rem;text-align:center;margin-top:10px">Pagamento seguro pelo Mercado Pago</p>`:'<p class="sub">Seu carrinho está vazio.</p>'}`)}
-function robloxInputChanged(id){delete robloxFound[id];const box=$('#rb_result_'+CSS.escape(id));if(box)box.textContent='Nome alterado. Pesquise novamente para confirmar a conta.'}
-async function lookupRoblox(id){const input=$('#rb_'+CSS.escape(id)),box=$('#rb_result_'+CSS.escape(id)),username=(input?.value||'').trim();if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){toast('Digite um usuário Roblox válido (3 a 20 caracteres).');return}if(box)box.innerHTML='<span style="color:#d8b4fe">⌕ Procurando conta e avatar no Roblox…</span>';try{const d=await api('/api/roblox-user',{username}),u=d.user;robloxFound[id]={username:u.username,user_id:String(u.id),display_name:u.displayName||u.username};const profile='https://www.roblox.com/users/'+encodeURIComponent(u.id)+'/profile';const avatar=u.avatarUrl?'<img class="rb-avatar" src="'+esc(u.avatarUrl)+'" alt="Avatar Roblox de '+esc(u.username)+'" loading="lazy">':'<div class="rb-avatar" style="display:grid;place-items:center;color:#c4b5fd">R</div>';if(box)box.innerHTML='<div class="rb-result-card">'+avatar+'<div style="min-width:0;flex:1"><div class="rb-account-name">'+esc(u.displayName||u.username)+'</div><div class="rb-account-handle">@'+esc(u.username)+'</div><div class="rb-account-id">ID Roblox: '+esc(u.id)+'</div><div class="rb-confirmed">✓ Conta encontrada. Confira se é a pessoa correta.</div><a class="rb-profile-btn" href="'+profile+'" target="_blank" rel="noopener noreferrer" style="margin-top:9px">↗ Abrir perfil</a></div></div>'}catch(e){delete robloxFound[id];if(box)box.innerHTML='<span style="color:#fca5a5">'+esc(e.message)+'</span>'}}function rm(i){cart.splice(i,1);LS.set('es_cart',cart);upd();openCart()}
-function clearCart(){cart=[];LS.set('es_cart',cart);upd();openCart();toast('Carrinho esvaziado')}
+function changeQty(id,delta){
+  const p=P.find(x=>String(x.id)===String(id));if(!p)return;
+  if(delta>0){if(sold(p)){toast('Produto esgotado');return}cart.push(p.id)}
+  else {const i=cart.findIndex(x=>String(x)===String(id));if(i>=0)cart.splice(i,1)}
+  LS.set('es_cart',cart);upd();openCart();
+}
+function openCart(){
+  const it=cart.map((id,i)=>[P.find(p=>String(p.id)===String(id)),i]).filter(x=>x[0]);
+  const groups=[...new Map(it.map(([p])=>[String(p.id),p])).values()];
+  const subtotal=it.reduce((sum,[p])=>sum+Number(p.price||0),0);
+  const gp=groups.filter(p=>p.cat==='gp');
+  const discount=Math.max(0,Number(couponDiscountPreview||0));
+  const estimate=Math.max(0,subtotal-discount);
+  const productRows=groups.map(p=>{
+    const qty=it.filter(([x])=>String(x.id)===String(p.id)).length;
+    const first=it.find(([x])=>String(x.id)===String(p.id))[1];
+    return `<article class="es-cart-item">
+      <div class="es-cart-art">${imT(p)}</div>
+      <div class="es-cart-info"><span class="es-cart-tag">${esc(CATS[p.cat]||'PRODUTO DIGITAL')}</span><b>${esc(p.name)}</b><small>${R(p.price)} por unidade</small>
+        <div class="es-qty"><button type="button" data-id="${esc(p.id)}" onclick="changeQty(this.dataset.id,-1)" aria-label="Diminuir quantidade">−</button><strong>${qty}</strong><button type="button" data-id="${esc(p.id)}" onclick="changeQty(this.dataset.id,1)" aria-label="Aumentar quantidade">+</button><button type="button" class="es-remove" data-id="${esc(p.id)}" onclick="rmProduct(this.dataset.id)">Remover</button></div>
+      </div><strong class="es-cart-line-total">${R(Number(p.price||0)*qty)}</strong>
+    </article>`;
+  }).join('');
+  openM(`<div class="es-checkout-head"><div><span class="es-eyebrow">ECLIPSE STORE · FINALIZAÇÃO</span><h2>Seu carrinho</h2><p>Revise os produtos, aplique seus benefícios e continue para o pagamento.</p></div><button class="es-close" onclick="closeM()" aria-label="Fechar">×</button></div>
+  <div class="es-steps"><span class="active"><i>1</i> Carrinho</span><span><i>2</i> Pagamento</span><span><i>3</i> Recebimento</span></div>
+  ${it.length?`<div class="es-checkout-grid"><section class="es-cart-main">
+    <div class="es-section-head"><div><span class="es-eyebrow">ETAPA 1 · REVISÃO</span><h3>Seus produtos</h3><small>${groups.length} produto(s) · ${it.length} unidade(s) no carrinho</small></div><div class="es-cart-actions"><a class="es-continue-link" href="#catalogo" onclick="closeM()">← Continuar comprando</a><button class="es-text-btn" onclick="clearCart()">Esvaziar carrinho</button></div></div>
+    <div class="es-cart-products">${productRows}</div>
+    ${gp.length?`<div class="es-cart-subsection"><div class="es-subsection-title">🎮 Dados para entrega da Gamepass</div><p>Selecione a conta Roblox que receberá cada Gamepass. A Eclipse Store nunca pede sua senha.</p>${gp.map(p=>`<div class="rb-search-panel es-rb-panel"><div class="rb-title">${esc(p.name)}</div><label class="fl" for="rb_${esc(p.id)}">Usuário Roblox *</label><input id="rb_${esc(p.id)}" maxlength="20" autocomplete="off" placeholder="Digite seu nome de usuário..." oninput="robloxInputChanged('${esc(p.id)}')"><div id="rb_result_${esc(p.id)}" style="margin-top:10px;color:#c4b5fd"><span>As sugestões aparecem automaticamente.</span></div><small class="es-safe-note">🔒 Nunca informe sua senha ou código de verificação.</small></div>`).join('')}</div>`:''}
+    <div class="es-cart-subsection"><div class="es-subsection-title">🎁 Descontos e benefícios</div><div class="es-extras">
+      <div class="es-extra-card"><div class="es-extra-title">🎟️ Cupom de desconto</div><div class="es-coupon-row"><input id="coupon_code" maxlength="40" placeholder="Digite seu cupom" value="${esc(couponCodeApplied)}"><button class="btn" type="button" onclick="previewCoupon()">Aplicar</button></div><small id="coupon_feedback">${discount>0?'Cupom aplicado · desconto de '+R(discount):'Digite um código para verificar se há desconto.'}</small></div>
+      <div class="es-extra-card"><div class="es-extra-title">🌙 Pontos Eclipse</div><p id="points_available">Consultando seu saldo…</p><label class="fl" for="points_to_use">Pontos que deseja resgatar</label><input id="points_to_use" type="number" min="0" step="100" placeholder="Ex.: 100"><small>A cada 100 pontos, você recebe R$ 5,00 de desconto. O resgate é validado no servidor.</small></div>
+    </div></div>
+    <label class="ckl es-terms"><input type="checkbox" id="cb"> Li e concordo com os <a href="#" onclick="legal('termos');return false">Termos de uso</a>, a <a href="#" onclick="legal('privacidade');return false">Política de privacidade</a> e a <a href="#" onclick="legal('reembolso');return false">Política de reembolso</a>. Sei que o produto é digital e será entregue após a confirmação do pagamento.</label>
+  </section>
+  <aside class="es-order-summary"><span class="es-eyebrow">RESUMO DO PEDIDO</span><h3>Resumo da compra</h3><div class="es-total-row"><span>Produtos (${it.length})</span><b>${R(subtotal)}</b></div><div class="es-total-row"><span>Descontos</span><b>− ${R(discount)}</b></div><div class="es-total-final"><span>Total estimado</span><strong>${R(estimate)}</strong></div><div class="es-pay-method"><span class="es-pix-icon">PIX</span><div><b>Pagamento protegido</b><small>Você continuará para o Mercado Pago para concluir o pagamento.</small></div></div><button class="btn f es-pay-btn" onclick="checkout()">${me?'Continuar para pagamento':'Entrar e continuar'} <span>→</span></button><div class="es-trust-list"><span>✓ Compra protegida</span><span>⚡ Entrega digital após confirmação</span><span>✦ Suporte Eclipse</span></div><small class="es-disclaimer">O valor final e os descontos serão validados pelo servidor antes do pagamento.</small></aside>
+  </div>`:'<div class="es-empty"><div>🛒</div><h3>Seu carrinho está vazio</h3><p>Adicione um produto ao carrinho para continuar.</p><a class="btn f" href="#catalogo" onclick="closeM()">Explorar produtos</a></div>'}`);
+  if(me&&cart.length)loadCartLoyalty();
+}
+async function previewCoupon(){
+  if(!me){authM('login');return}
+  const code=($('#coupon_code')?.value||'').trim();
+  const box=$('#coupon_feedback');
+  if(!code){if(box)box.textContent='Digite um código de cupom.';return}
+  if(box)box.textContent='Verificando cupom…';
+  try{const d=await api('/api/coupon',{code,ids:cart});couponCodeApplied=d.code;couponDiscountPreview=Number(d.discount||0);if(box)box.textContent='Cupom '+d.code+' válido! Desconto de '+R(d.discount)+'. Total com cupom: '+R(d.total)+'. O desconto será confirmado novamente ao pagar.';}
+  catch(e){couponCodeApplied='';couponDiscountPreview=0;if(box)box.textContent=e.message}
+}
+async function loadCartLoyalty(){
+  const box=$('#points_available');if(!box)return;if(!me){box.textContent='Entre na sua conta para consultar e usar seus Pontos Eclipse.';return}
+  try{const d=await api('/api/loyalty');cartPointsBalance=Number(d.points||0);box.textContent='Seu saldo: '+cartPointsBalance+' pontos ('+R(Math.floor(cartPointsBalance/100)*5)+' em descontos possíveis).';const input=$('#points_to_use');if(input)input.max=String(cartPointsBalance-Math.max(0,cartPointsBalance%100));}
+  catch(e){box.textContent='Não foi possível carregar seus pontos agora.'}
+}
+async function myLoyalty(){
+  if(!me){authM('login');return}
+  openM('<h2>🌙 Pontos Eclipse</h2><p class="sub">Carregando seu saldo…</p>');
+  try{const d=await api('/api/loyalty');const rows=(d.transactions||[]).map(x=>'<div class="ci"><span>'+esc(x.description)+'<br><small class="sub">'+esc(fdt(x.created_at))+'</small></span><b>'+(Number(x.points)>0?'+':'')+Number(x.points)+' pts</b></div>').join('');openM('<h2>🌙 Pontos Eclipse</h2><div class="card2"><small class="sub">Saldo disponível</small><h2>'+Number(d.points||0)+' pontos</h2><p class="sub">A cada R$ 1,00 efetivamente pago, você ganha 1 ponto. 100 pontos podem ser trocados por R$ 5,00 de desconto.</p></div><h3 style="margin-top:16px">Extrato</h3>'+(rows||'<p class="sub">Ainda não há movimentações.</p>'));}
+  catch(e){openM('<h2>Pontos Eclipse</h2><p class="sub">'+esc(e.message)+'</p>')}
+}
+let rbSearchTimers={},rbSuggestions={};
+function robloxInputChanged(id){delete robloxFound[id];clearTimeout(rbSearchTimers[id]);const box=$('#rb_result_'+CSS.escape(id)),input=$('#rb_'+CSS.escape(id));if(box)box.innerHTML='<span style="color:#b9abc9">Digite pelo menos 3 letras para ver sugestões.</span>';const value=(input?.value||'').trim();if(value.length<3)return;rbSearchTimers[id]=setTimeout(()=>searchRobloxSuggestions(id,value),350)}
+async function searchRobloxSuggestions(id,keyword){const box=$('#rb_result_'+CSS.escape(id));if(!box)return;box.innerHTML='<span style="color:#d8b4fe">⌕ Procurando jogadores no Roblox…</span>';try{const d=await api('/api/roblox-search',{keyword});if(($('#rb_'+CSS.escape(id))?.value||'').trim()!==keyword)return;rbSuggestions[id]=d.users||[];if(!rbSuggestions[id].length){box.innerHTML='<span style="color:#c4b5fd">Nenhuma conta encontrada. Tente outro nome.</span>';return}box.innerHTML='<div class="rb-suggestion-list" role="listbox" aria-label="Sugestões de contas Roblox">'+rbSuggestions[id].map(u=>'<button type="button" class="rb-suggestion" onclick="selectRobloxUser('+JSON.stringify(id)+','+JSON.stringify(String(u.id))+')"><img src="'+esc(u.avatarUrl||'')+'" alt="" loading="lazy"><span><b>'+esc(u.displayName||u.username)+'</b><small>@'+esc(u.username)+'</small></span><span class="rb-pick">Selecionar</span></button>').join('')+'</div>'}catch(e){if(box)box.innerHTML='<span style="color:#fca5a5">'+esc(e.message)+'</span>'}}
+function selectRobloxUser(id,userId){const u=(rbSuggestions[id]||[]).find(x=>String(x.id)===String(userId));if(!u)return;robloxFound[id]={username:u.username,user_id:String(u.id),display_name:u.displayName||u.username};const input=$('#rb_'+CSS.escape(id)),box=$('#rb_result_'+CSS.escape(id));if(input)input.value=u.username;const profile='https://www.roblox.com/users/'+encodeURIComponent(u.id)+'/profile';const avatar=u.avatarUrl?'<img class="rb-avatar" src="'+esc(u.avatarUrl)+'" alt="Avatar Roblox de '+esc(u.username)+'" loading="lazy">':'<div class="rb-avatar">R</div>';if(box)box.innerHTML='<div class="rb-result-card">'+avatar+'<div style="min-width:0;flex:1"><div class="rb-account-name">'+esc(u.displayName||u.username)+'</div><div class="rb-account-handle">@'+esc(u.username)+'</div><div class="rb-account-id">ID Roblox: '+esc(u.id)+'</div><div class="rb-confirmed">✓ Conta selecionada para receber a Gamepass.</div><a class="rb-profile-btn" href="'+profile+'" target="_blank" rel="noopener noreferrer" style="margin-top:9px">↗ Conferir perfil</a></div></div>'}function rmProduct(id){cart=cart.filter(x=>String(x)!==String(id));couponCodeApplied='';couponDiscountPreview=0;LS.set('es_cart',cart);upd();openCart();toast('Produto removido do carrinho')}
+function rm(i){const id=cart[i];if(id!==undefined)rmProduct(id)}
+function clearCart(){cart=[];couponCodeApplied='';couponDiscountPreview=0;LS.set('es_cart',cart);upd();openCart();toast('Carrinho esvaziado')}
 /* Mercado Pago: troque por uma chamada ao SEU servidor, que cria a preferência de pagamento com o Access Token (nunca coloque o token no front-end). */
 /* ===== Textos legais, cookies e acessibilidade ===== */
 const LEGAL_VER='2026-11-25';
@@ -480,18 +914,30 @@ if(!LIVE){toast('A loja ainda está sendo configurada. Tente novamente em breve.
 if(!cart.length||busy)return;if(!$('#cb')||!$('#cb').checked){toast('Marque a caixa de concordância para continuar');return}
 const gp=[...new Set(cart.filter(id=>{const p=P.find(x=>x.id===id);return p&&p.cat==='gp'}))],roblox={};
 for(const id of gp){const username=($('#rb_'+CSS.escape(id))?.value||'').trim(),found=robloxFound[id];if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){toast('Informe um nome de usuário Roblox válido (3 a 20 caracteres).');return}if(!found||found.username.toLowerCase()!==username.toLowerCase()){toast('Pesquise e confirme sua conta Roblox antes de finalizar.');return}roblox[id]={username,user_id:found.user_id,display_name:found.display_name}}busy=true;
-try{const d=await api('/api/checkout',{ids:cart,roblox});if(!/^https:\/\/([a-z0-9-]+\.)*mercadopago\.(com|com\.br|com\.ar|com\.mx|cl|com\.co|com\.pe|com\.uy)\//i.test(d.url||'')){toast('Não foi possível abrir o pagamento. Tente novamente.');return}cart=[];LS.set('es_cart',cart);upd();location.href=d.url}catch(e){toast(e.message)}finally{busy=false}}
-function authUI(){$('#auth').innerHTML=me?`<span style="color:var(--m);font-size:.85rem">${esc(me.name)}</span> <button class="btn s" onclick="myOrders()">Pedidos</button> <button class="btn s" onclick="logout()">Sair</button>`:`<button class="btn s" onclick="authM('login')">Entrar</button> <button class="btn f s" onclick="authM('reg')">Criar conta</button>`;$('#bAdm').style.display=me&&me.admin?'inline-block':'none'}
+try{const code=($('#coupon_code')?.value||'').trim(),points=Number($('#points_to_use')?.value||0);const d=await api('/api/checkout',{ids:cart,roblox,coupon_code:code,points_to_use:points});if(!/^https:\/\/([a-z0-9-]+\.)*mercadopago\.(com|com\.br|com\.ar|com\.mx|cl|com\.co|com\.pe|com\.uy)\//i.test(d.url||'')){toast('Não foi possível abrir o pagamento. Tente novamente.');return}cart=[];couponCodeApplied='';couponDiscountPreview=0;LS.set('es_cart',cart);upd();location.href=d.url}catch(e){toast(e.message)}finally{busy=false}}
+function authUI(){$('#auth').innerHTML=me?`<span style="color:var(--m);font-size:.85rem">${esc(me.name)}</span> <button class="btn s" onclick="myProfile()">Meu perfil</button> <button class="btn s" onclick="myOrders()">Compras</button> <button class="btn s" onclick="myLoyalty()">Pontos</button> <button class="btn s" onclick="logout()">Sair</button>`:`<button class="btn s" onclick="authM('login')">Entrar</button> <button class="btn f s" onclick="authM('reg')">Criar conta</button>`;$('#bAdm').style.display=me&&me.admin?'inline-block':'none'}
 function authM(m){const r=m==='reg';openM(`<h2>${r?'Criar conta':'Entrar'}</h2><div class="f2">${r?'<input id="an" placeholder="Nome" autocomplete="name">':''}<input id="ae" type="email" placeholder="E-mail" autocomplete="email"><input id="ap" type="password" placeholder="${r?'Senha (mín. 8)':'Senha'}" autocomplete="${r?'new-password':'current-password'}">${r?`<label class="ckl"><input type="checkbox" id="ac"> Tenho 18 anos ou mais (ou estou acompanhado do meu responsável) e li e aceito os <a href="#" onclick="legal('termos');return false">Termos de uso</a> e a <a href="#" onclick="legal('privacidade');return false">Política de privacidade</a>.</label>`:''}<button class="btn f" onclick="${r?'doReg()':'doLogin()'}">${r?'Cadastrar':'Entrar'}</button>${r?'':`<a href="#" style="color:#c4b5fd;font-size:.9rem;text-decoration:underline" onclick="forgot();return false">Esqueci minha senha</a>`}<a href="#" style="color:#c4b5fd;font-size:.9rem;text-decoration:underline" onclick="authM('${r?'login':'reg'}');return false">${r?'Já tenho conta':'Criar uma conta'}</a></div>`)}
-async function doReg(){if(!sb){toast('Cadastro indisponível no momento');return}
-const n=$('#an').value.trim(),e=$('#ae').value.trim().toLowerCase(),p=$('#ap').value;if(!n||!e||p.length<8){toast('Preencha tudo (senha mín. 8)');return}
+async function doReg(){
+if(!sb||!AUTH_READY){toast(AUTH_ERROR||'Login indisponível no momento.');return}
+const n=$('#an')?.value.trim()||'',e=$('#ae')?.value.trim().toLowerCase()||'',p=$('#ap')?.value||'';
+if(!n||!e||p.length<8){toast('Preencha tudo (senha mín. 8)');return}
 if(!$('#ac')||!$('#ac').checked){toast('Aceite os Termos e a Política de privacidade para criar a conta');return}
+try{
 const {data,error}=await sb.auth.signUp({email:e,password:p,options:{data:{name:n,consent_terms_at:new Date().toISOString(),consent_version:LEGAL_VER}}});
 if(error){toast(/registered|exists/i.test(error.message)?'E-mail já cadastrado':'Não foi possível cadastrar: '+error.message);return}
-if(data.session){closeM();toast('Conta criada')}else info('Confirme seu e-mail','Enviamos um link de confirmação para '+esc(e)+'. Depois de confirmar, é só entrar.')}
-async function doLogin(){if(!sb){toast('Login indisponível no momento');return}
-const {error}=await sb.auth.signInWithPassword({email:$('#ae').value.trim().toLowerCase(),password:$('#ap').value});
-if(error){toast(/confirm/i.test(error.message)?'Confirme seu e-mail antes de entrar':'E-mail ou senha incorretos');return}closeM()}
+if(data.session){await setMe(data.session);closeM();toast('Conta criada')}else info('Confirme seu e-mail','Enviamos um link de confirmação para '+esc(e)+'. Depois de confirmar, é só entrar.')
+}catch(e){toast('Falha de conexão ao criar a conta. Tente novamente.')}
+}
+async function doLogin(){
+if(!sb||!AUTH_READY){toast(AUTH_ERROR||'Login indisponível no momento.');return}
+const email=$('#ae')?.value.trim().toLowerCase()||'',password=$('#ap')?.value||'';
+if(!/^\S+@\S+\.\S+$/.test(email)||!password){toast('Informe um e-mail válido e sua senha.');return}
+try{
+const {data,error}=await sb.auth.signInWithPassword({email,password});
+if(error){toast(/confirm/i.test(error.message)?'Confirme seu e-mail antes de entrar':'E-mail ou senha incorretos');return}
+await setMe(data.session);closeM();toast('Login realizado com sucesso.')
+}catch(e){toast('Não foi possível conectar ao login. Verifique sua internet e tente novamente.')}
+}
 async function forgot(){const e=(($('#ae')&&$('#ae').value)||'').trim().toLowerCase();
 if(!sb||!/^\S+@\S+\.\S+$/.test(e)){toast('Digite seu e-mail no campo acima');return}
 try{await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+'/'})}catch(x){}
@@ -502,13 +948,44 @@ const {error}=await sb.auth.updateUser({password:p});if(error){toast('Não foi p
 async function logout(){if(sb)await sb.auth.signOut();me=null;authUI()}
 function ordersHiddenKey(){return 'es_orders_hidden_'+String(me?.id||me?.email||'user').toLowerCase()}
 function toggleOrdersHidden(){const k=ordersHiddenKey(),hidden=localStorage.getItem(k)==='1';localStorage.setItem(k,hidden?'0':'1');myOrders()}
+async function myProfile(){
+  if(!me){authM('login');return}
+  openM('<h2>Meu perfil</h2><p class="sub">Carregando suas informações e recompensas…</p>');
+  let invested=0,orders=[];
+  try{const d=await api('/api/order');orders=d.orders||[];invested=orders.filter(o=>['paid','paid_review'].includes(o.status)).reduce((n,o)=>n+Number(o.total||0),0)}catch(e){}
+  const level=invested>=1000?{name:'Ouro',next:1000,benefits:['10% de desconto','Suporte VIP'],progress:100}:invested>=500?{name:'Prata',next:1000,benefits:['5% de desconto','Suporte prioritário'],progress:Math.min(100,((invested-500)/500)*100)}:{name:'Bronze',next:500,benefits:['Acesso básico','Suporte padrão'],progress:Math.min(100,invested/500*100)};
+  const remain=invested>=1000?0:Math.max(0,level.next-invested);
+  const money=n=>R(n);
+  openM(`<div class="es-profile-head"><div><span class="es-eyebrow">ÁREA DO CLIENTE</span><h2>Meu perfil</h2><p>Gerencie seus dados, acompanhe suas compras e veja suas recompensas.</p></div><button class="es-close" onclick="closeM()" aria-label="Fechar">×</button></div>
+  <div class="es-profile-layout"><section class="es-profile-panel"><div class="es-profile-title"><span>👤</span><div><h3>Informações pessoais</h3><small>Seus dados de cadastro</small></div></div>
+  <div class="es-profile-fields"><label>Nome<input id="profile_first" maxlength="50" value="${esc(me.firstName||'')}" autocomplete="given-name"></label><label>Sobrenome<input id="profile_last" maxlength="70" value="${esc(me.lastName||'')}" autocomplete="family-name"></label><label class="es-profile-email">E-mail<input value="${esc(me.email||'')}" readonly aria-readonly="true"><small>O e-mail da conta não pode ser alterado por esta tela.</small></label></div><button class="btn f" onclick="saveProfile()">Salvar alterações</button></section>
+  <section class="es-profile-panel"><div class="es-profile-title"><span>🏆</span><div><h3>Recompensas</h3><small>Seu progresso e benefícios</small></div></div>
+  <div class="es-invested"><small>Total investido em compras confirmadas</small><strong>${money(invested)}</strong><span>Nível atual: <b>${level.name}</b></span></div>
+  <div class="es-level-progress"><div class="es-progress-track"><i style="width:${level.progress}%"></i></div><div class="es-progress-label"><span>${invested>=1000?'Nível máximo':money(invested)}</span><span>${invested>=1000?'Ouro':money(level.next)}</span></div></div>
+  ${remain?'<p class="es-level-next">Faltam <b>'+money(remain)+'</b> para alcançar o próximo nível.</p>':'<p class="es-level-next">Você alcançou o nível máximo de recompensas!</p>'}
+  <div class="es-levels"><h4>Níveis de recompensas</h4><div class="es-level-card ${level.name==='Bronze'?'current':''}"><b>Bronze</b><small>R$ 0 a R$ 500</small><span>Acesso básico · Suporte padrão</span></div><div class="es-level-card ${level.name==='Prata'?'current':''}"><b>Prata</b><small>R$ 500 a R$ 1.000</small><span>5% de desconto · Suporte prioritário</span></div><div class="es-level-card ${level.name==='Ouro'?'current':''}"><b>Ouro</b><small>R$ 1.000+</small><span>10% de desconto · Suporte VIP</span></div></div>
+  <div class="es-profile-actions"><button class="btn" onclick="myOrders()">Minhas compras</button><button class="btn" onclick="myLoyalty()">Pontos Eclipse</button></div></section></div>`);
+}
+async function saveProfile(){
+  if(!me||!sb)return;
+  const first=$('#profile_first')?.value.trim()||'',last=$('#profile_last')?.value.trim()||'';
+  if(!first){toast('Informe seu nome.');return}
+  const full=[first,last].filter(Boolean).join(' ');
+  try{
+    const {error}=await sb.auth.updateUser({data:{name:full,first_name:first,last_name:last}});
+    if(error)throw error;
+    try{await sb.from('profiles').update({name:full}).eq('id',me.id)}catch(e){}
+    const {data}=await sb.auth.getSession();await setMe(data.session);
+    toast('Dados atualizados com sucesso.');myProfile();
+  }catch(e){toast('Não foi possível salvar seus dados. Tente novamente.')}
+}
 async function myOrders(){if(!me)return;openM('<h2>📦 Meus pedidos</h2><p class="sub">Carregando…</p>');
 try{const d=await api('/api/order'),L={pending:'aguardando pagamento',paid:'pago',paid_review:'em conferência',expired:'expirado',cancelled:'cancelado',refunded:'reembolsado'},hidden=localStorage.getItem(ordersHiddenKey())==='1';
 openM(`<div class="row" style="align-items:center;justify-content:space-between"><h2>📦 Meus pedidos</h2><button class="btn s" onclick="toggleOrdersHidden()">${hidden?'Mostrar histórico':'Ocultar histórico'}</button></div>${hidden?'<p class="sub">Seu histórico está oculto neste navegador. Os registros dos pedidos continuam preservados.</p>':d.orders.length?d.orders.map(o=>`<div class="ci"><span>${esc((o.order_items||[]).map(i=>i.product_name).join(', ')||'Pedido')}<br><small style="color:var(--m)">${new Date(o.created_at).toLocaleString('pt-BR')} · ${esc(L[o.status]||o.status)}</small></span><span>${R(o.total)} ${(o.status==='paid'||o.status==='paid_review')?`<button class="btn s" data-id="${esc(o.id)}" onclick="showDelivery(this.dataset.id)">Ver entrega</button>`:''}</span></div>`).join(''):'<p class="sub">Você ainda não fez pedidos.</p>'}`)}catch(e){toast(e.message)}}
 /* ===== Painel administrativo (tela cheia) ===== */
-let AD={tab:'resumo',products:[],counts:{},orders:[],reviews:[],roblox:[],stats:null,mp:null,q:'',cat:'',ost:''};
+let AD={tab:'resumo',products:[],counts:{},orders:[],reviews:[],roblox:[],coupons:[],stats:null,mp:null,q:'',cat:'',ost:''};
 const OST={pending:['Aguardando','warn'],paid:['Pago','ok'],paid_review:['Conferir','bad'],expired:['Expirado','mute'],cancelled:['Cancelado','mute'],refunded:['Reembolsado','bad']};
-const ADT=[['resumo','Resumo'],['produtos','Produtos'],['estoque','Estoque'],['pedidos','Pedidos'],['avaliacoes','Avaliações'],['pagamentos','Pagamentos'],['roblox','Entregas Roblox']];
+const ADT=[['resumo','Resumo'],['produtos','Produtos'],['estoque','Estoque'],['pedidos','Pedidos'],['avaliacoes','Avaliações'],['pagamentos','Pagamentos'],['roblox','Entregas Roblox'],['cupons','Cupons']];
 const bdg=(t,k)=>`<span class="badge b-${k}">${esc(t)}</span>`;
 const admApi=(a,x)=>api('/api/admin',{action:a,...(x||{})});
 const fdt=d=>d?new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'-';
@@ -520,11 +997,17 @@ try{await admReload()}catch(e){closeAdmin();toast(e.message);return}
 admMp(false);setTimeout(()=>{const b=document.querySelector('#admnav .tab.on');b&&b.focus()},50)}
 function closeAdmin(){$('#adm').hidden=true;document.body.style.overflow=''}
 async function admReload(){const [p,o,rv,st]=await Promise.all([admApi('products'),admApi('orders'),admApi('reviews'),admApi('stats')]);
-AD.products=p.products.map(fromDb);AD.counts=p.counts;AD.orders=o.orders;AD.reviews=rv.reviews;AD.stats=st;if(!$('#adm').hidden)admRender()}
+AD.products=p.products.map(fromDb);AD.counts=p.counts;AD.orders=o.orders;AD.reviews=rv.reviews;AD.stats=st;try{const cp=await admApi('coupons');AD.coupons=cp.coupons||[]}catch(e){AD.coupons=[]}if(!$('#adm').hidden)admRender()}
 function admNav(){$('#admnav').innerHTML=ADT.map(([k,l])=>`<button class="tab${AD.tab===k?' on':''}" data-t="${k}" onclick="admTab(this.dataset.t)">${l}</button>`).join('')}
-function admTab(t){AD.tab=t;admNav();admRender();if(t==='pagamentos'&&!AD.mp)admMp(true);if(t==='roblox')admRoblox()}
-function admRender(){const V={resumo:vResumo,produtos:vProdutos,estoque:vEstoque,pedidos:vPedidos,avaliacoes:vAvaliacoes,pagamentos:vPag,roblox:vRoblox};$('#admc').innerHTML=(V[AD.tab]||vResumo)()}
+function admTab(t){AD.tab=t;admNav();admRender();if(t==='pagamentos'&&!AD.mp)admMp(true);if(t==='roblox')admRoblox();if(t==='cupons')admLoadCoupons()}
+function admRender(){const V={resumo:vResumo,produtos:vProdutos,estoque:vEstoque,pedidos:vPedidos,avaliacoes:vAvaliacoes,pagamentos:vPag,roblox:vRoblox,cupons:vCupons};$('#admc').innerHTML=(V[AD.tab]||vResumo)()}
 function ordTable(L){return `<div class="tw"><table class="tbl"><thead><tr><th>Cliente</th><th>Itens</th><th>Total</th><th>Status</th><th>Data</th></tr></thead><tbody>${L.map(o=>{const s=OST[o.status]||[o.status,'mute'];return `<tr><td>${esc(o.email||'-')}</td><td>${esc((o.order_items||[]).map(i=>i.product_name).join(', ')||'-')}</td><td>${R(o.total||0)}</td><td>${bdg(s[0],s[1])}${o.note?` <small class="sub">${esc(o.note)}</small>`:''}</td><td>${esc(fdt(o.created_at))}</td></tr>`}).join('')||'<tr><td colspan="5" class="sub">Nenhum pedido ainda.</td></tr>'}</tbody></table></div>`}
+async function admLoadCoupons(){try{const d=await admApi('coupons');AD.coupons=d.coupons||[];if(AD.tab==='cupons')admRender()}catch(e){toast(e.message)}}
+const localDateInput=d=>{if(!d)return '';const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)};
+function vCupons(){const L=AD.coupons||[];return '<div class="adm-h"><div><h1>Cupons de desconto</h1><p class="sub">Crie códigos, defina limites e desative cupons quando quiser.</p></div><button class="btn f" onclick="couponForm()">Novo cupom</button></div>'+ (L.length?'<div class="tw"><table class="tbl"><thead><tr><th>Código</th><th>Desconto</th><th>Usos</th><th>Status</th><th></th></tr></thead><tbody>'+L.map(c=>'<tr><td><b>'+esc(c.code)+'</b><br><small class="sub">Mínimo: '+R(c.min_order||0)+'</small></td><td>'+(c.discount_type==='percent'?Number(c.discount_value)+'%':R(c.discount_value))+'</td><td>'+Number(c.uses_count||0)+(c.max_uses?' / '+Number(c.max_uses):' / ilimitado')+'</td><td>'+bdg(c.active?'Ativo':'Desativado',c.active?'ok':'mute')+'</td><td class="acts"><button class="btn s" data-id="'+esc(c.id)+'" onclick="couponForm(this.dataset.id)">Editar</button> '+(c.active?'<button class="btn s" data-id="'+esc(c.id)+'" onclick="couponDisable(this.dataset.id)">Desativar</button>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="sub">Nenhum cupom criado ainda.</p>')+'<p class="sub" style="margin-top:12px">Os descontos são recalculados no servidor no momento do checkout. Limites de uso incluem pedidos que estão aguardando pagamento.</p>'}
+function couponForm(id){const c=id?AD.coupons.find(x=>String(x.id)===String(id)):null;openM('<h2>'+(c?'Editar cupom':'Criar cupom')+'</h2><div class="f2"><label class="fl" for="ccode">Código</label><input id="ccode" maxlength="40" value="'+esc(c?c.code:'')+'" placeholder="EX: ECLIPSE10"><label class="fl" for="ctype">Tipo de desconto</label><select id="ctype"><option value="percent"'+(!c||c.discount_type==='percent'?' selected':'')+'>Porcentagem (%)</option><option value="fixed"'+(c&&c.discount_type==='fixed'?' selected':'')+'>Valor fixo (R$)</option></select><label class="fl" for="cvalue">Desconto</label><input id="cvalue" type="number" min="0.01" step="0.01" value="'+(c?Number(c.discount_value):'10')+'"><label class="fl" for="cmin">Pedido mínimo (R$)</label><input id="cmin" type="number" min="0" step="0.01" value="'+(c?Number(c.min_order||0):'0')+'"><label class="fl" for="cmax">Limite de usos (opcional)</label><input id="cmax" type="number" min="1" step="1" value="'+(c&&c.max_uses?Number(c.max_uses):'')+'" placeholder="Ilimitado"><label class="fl" for="cstart">Começa em (opcional)</label><input id="cstart" type="datetime-local" value="'+localDateInput(c&&c.starts_at)+'"><label class="fl" for="cexp">Expira em (opcional)</label><input id="cexp" type="datetime-local" value="'+localDateInput(c&&c.expires_at)+'"><label class="ckl"><input id="cactive" type="checkbox"'+(!c||c.active?' checked':'')+'> Cupom ativo</label><button class="btn f" onclick="couponSave('+(c?Number(c.id):'null')+')">Salvar cupom</button></div>')}
+async function couponSave(id){const code=$('#ccode').value.trim().toUpperCase(),type=$('#ctype').value,value=Number($('#cvalue').value),min=Number($('#cmin').value||0),max=$('#cmax').value.trim(),start=$('#cstart').value,exp=$('#cexp').value;if(!code||!Number.isFinite(value)||value<=0){toast('Informe o código e o desconto.');return}const coupon={id,code,discount_type:type,discount_value:value,min_order:min,max_uses:max?Number(max):null,starts_at:start?new Date(start).toISOString():null,expires_at:exp?new Date(exp).toISOString():null,active:$('#cactive').checked};try{await admApi('coupon_save',{coupon});toast('Cupom salvo');closeM();await admLoadCoupons()}catch(e){toast(e.message)}}
+async function couponDisable(id){if(!confirm('Desativar este cupom? Ele não poderá ser usado em novas compras.'))return;try{await admApi('coupon_disable',{id});toast('Cupom desativado');await admLoadCoupons()}catch(e){toast(e.message)}}
 function vResumo(){const s=AD.stats||{orders:{},recent:[]},o=s.orders||{},al=[];
 if(AD.mp&&!AD.mp.valid)al.push('O Mercado Pago ainda não está conectado. Veja a aba Pagamentos.');
 if(s.outOfStock>0)al.push(s.outOfStock+' produto(s) ativo(s) sem estoque: o cliente não consegue comprar.');
@@ -638,7 +1121,7 @@ function rs(){const b=c.parentElement.getBoundingClientRect();w=c.width=Math.max
 rs();addEventListener('resize',rs);
 (function f(){x.clearRect(0,0,w,h);x.globalCompositeOperation='lighter';for(const p of a){p.y-=p.v;p.x+=p.dx+Math.sin(p.t)*.25;p.t+=p.s;if(p.y<-12){Object.assign(p,mk(false))}const tw=.65+.35*Math.sin(p.t*3);const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,'rgba('+p.c+','+(p.o*tw)+')');g.addColorStop(1,'rgba('+p.c+',0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,7);x.fill()}requestAnimationFrame(f)})()})();
 /* ===== Supabase + API (frontend só usa a anon key; a segurança real está no RLS e no servidor) ===== */
-let sb=null,LIVE=false,busy=false;
+let sb=null,LIVE=false,busy=false,AUTH_READY=false,AUTH_ERROR='';
 const fromDb=r=>({id:String(r.id),dbid:r.id,cat:r.category,name:r.name,price:Number(r.price),icon:r.icon||'🎮',ic:r.icon||'🎮',icn:r.icon_image||'',img:r.image||'',bn:r.banner||undefined,sec:r.section||'',old:r.old_price?Number(r.old_price):0,from:!!r.price_from,desc:r.description||'',info:r.details||'',active:r.active!==false});
 const toDb=p=>({id:p.dbid||undefined,category:p.cat,name:p.name,price:p.price,old_price:p.old||null,icon:p.icon,icon_image:p.icn||null,image:p.img||null,banner:p.bn||null,section:p.sec||null,price_from:!!p.from,description:p.desc||'',details:p.info||'',active:p.active!==false});
 async function api(path,body){const s=sb?(await sb.auth.getSession()).data.session:null,h={'Content-Type':'application/json'};if(s)h.Authorization='Bearer '+s.access_token;
@@ -646,14 +1129,35 @@ const r=await fetch(path,{method:body?'POST':'GET',headers:h,body:body?JSON.stri
 if(!r.ok)throw new Error(d.error||'Erro no servidor');return d}
 async function setMe(s){if(!s||!s.user){me=null;authUI();drawRevForm();return}
 let name=(s.user.user_metadata&&s.user.user_metadata.name)||s.user.email,role='customer';
-try{const {data}=await sb.from('profiles').select('name,role').eq('id',s.user.id).maybeSingle();if(data){name=data.name||name;role=data.role}}catch(e){}
-me={id:s.user.id,email:s.user.email,name,admin:role==='admin'};authUI();drawRevForm()}
+try{const {data}=await sb.from('profiles').select('name,role').eq('id',s.user.id).maybeSingle();if(data){if(!s.user.user_metadata?.name)name=data.name||name;role=data.role}}catch(e){}
+const meta=s.user.user_metadata||{},parts=String(name||'').trim().split(/\s+/);me={id:s.user.id,email:s.user.email,name,firstName:meta.first_name||parts.shift()||'',lastName:meta.last_name||parts.join(' '),admin:role==='admin'};authUI();drawRevForm()}
+function syncCartWithProducts(){const valid=new Set(P.map(p=>String(p.id)));const clean=cart.map(String).filter(id=>valid.has(id));if(clean.length!==cart.length){cart=clean;LS.set('es_cart',cart);upd()}}
 async function loadProducts(){
-try{if(sb){const {data,error}=await sb.from('products').select('*').eq('active',true).order('created_at').order('id');if(!error&&data&&data.length){P=data.map(fromDb);LIVE=true;render();route();return}}}catch(e){}
-try{const r=await fetch('produtos.json',{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length){P=d.map(x=>({...x,id:String(x.id)}));render();route()}}}catch(e){}}
-async function boot(){initConsent();a11yInit();
-try{const c=await (await fetch('/api/config')).json();if(c.supabaseUrl&&window.supabase){sb=window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey);sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(recoverM,0);setTimeout(()=>setMe(s),0)});const {data}=await sb.auth.getSession();await setMe(data.session)}}catch(e){}
+try{if(sb){const {data,error}=await sb.from('products').select('*').eq('active',true).order('created_at').order('id');if(!error&&data&&data.length){P=data.map(fromDb);LIVE=true;syncCartWithProducts();render();route();return}}}catch(e){}
+try{const r=await fetch('produtos.json',{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length){P=d.map(x=>({...x,id:String(x.id)}));syncCartWithProducts();render();route()}}}catch(e){}}
+async function boot(){
+initConsent();a11yInit();
+try{
+const response=await fetch('/api/config',{cache:'no-store'});
+if(!response.ok)throw new Error('Configuração de login indisponível (HTTP '+response.status+').');
+const c=await response.json();
+if(!c.supabaseUrl||!c.supabaseAnonKey)throw new Error('A conexão do login não está configurada na Vercel.');
+if(!window.supabase)throw new Error('A biblioteca de autenticação não carregou.');
+sb=window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+sb.auth.onAuthStateChange((ev,s)=>{
+if(ev==='PASSWORD_RECOVERY')setTimeout(recoverM,0);
+setTimeout(()=>setMe(s),0)
+});
+const {data,error}=await sb.auth.getSession();
+if(error)throw error;
+AUTH_READY=true;AUTH_ERROR='';await setMe(data.session);
+}catch(e){
+AUTH_READY=false;
+AUTH_ERROR='Login temporariamente indisponível. A conexão de autenticação precisa ser verificada.';
+console.error('[auth] inicialização:',e);authUI()
+}
 await loadProducts();initServer();loadRevs();
-const m=location.search.match(/pedido=([\w-]+)/);if(m)showDelivery(m[1])}
+const m=location.search.match(/pedido=([\w-]+)/);if(m)showDelivery(m[1])
+}
 addEventListener('hashchange',route);upd();authUI();drawCatGrid();render();drawRevs();route();boot();
 </script></body></html>
