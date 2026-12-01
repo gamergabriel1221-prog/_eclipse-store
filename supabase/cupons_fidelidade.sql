@@ -56,6 +56,7 @@ begin
     then round(p_subtotal * least(c.discount_value,99.99) / 100, 2)
     else c.discount_value end;
   v_discount := least(greatest(v_discount,0), greatest(p_subtotal,0));
+  if p_subtotal <= 0 or v_discount >= p_subtotal then raise exception 'COUPON_ZERO_TOTAL'; end if;
   return jsonb_build_object('code',c.code,'discount',v_discount,'total',greatest(0,p_subtotal-v_discount));
 end $$;
 
@@ -77,6 +78,7 @@ begin
     then round(o.total * least(c.discount_value,100) / 100, 2)
     else c.discount_value end;
   v_discount := least(greatest(v_discount,0), greatest(o.total,0));
+  if o.total <= 0 or v_discount >= o.total then raise exception 'COUPON_ZERO_TOTAL'; end if;
   update public.orders set total=greatest(0,o.total-v_discount),
     coupon_id=c.id,coupon_code=c.code,discount_amount=v_discount where id=o.id;
   update public.coupons set uses_count=uses_count+1 where id=c.id;
@@ -210,7 +212,7 @@ begin
   select coalesce(sum(points),0)::integer into v_balance from public.loyalty_transactions where user_id=p_user;
   if p_points > v_balance then raise exception 'POINTS_INSUFFICIENT'; end if;
   v_discount := (p_points / 100) * 5.00;
-  if v_discount > o.total then raise exception 'POINTS_EXCEED_TOTAL'; end if;
+  if v_discount >= o.total then raise exception 'POINTS_EXCEED_TOTAL'; end if;
   update public.orders set total=greatest(0,total-v_discount),discount_amount=discount_amount+v_discount where id=o.id;
   insert into public.loyalty_transactions(user_id,order_id,entry_type,points,description)
     values(p_user,o.id,'redeem',-p_points,'Resgate de pontos no pedido '||left(o.id::text,8));
