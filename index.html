@@ -609,7 +609,7 @@ function openCart(){
     </div></div>
     <label class="ckl es-terms"><input type="checkbox" id="cb"> Li e concordo com os <a href="#" onclick="legal('termos');return false">Termos de uso</a>, a <a href="#" onclick="legal('privacidade');return false">Política de privacidade</a> e a <a href="#" onclick="legal('reembolso');return false">Política de reembolso</a>. Sei que o produto é digital e será entregue após a confirmação do pagamento.</label>
   </section>
-  <aside class="es-order-summary"><span class="es-eyebrow">RESUMO DO PEDIDO</span><h3>Resumo da compra</h3><div class="es-total-row"><span>Produtos (${it.length})</span><b>${R(subtotal)}</b></div><div class="es-total-row"><span>Descontos</span><b>− ${R(discount)}</b></div><div class="es-total-final"><span>Total estimado</span><strong>${R(estimate)}</strong></div><div class="es-pay-method"><span class="es-pix-icon">PIX</span><div><b>Pagamento protegido</b><small>Você continuará para o Mercado Pago para concluir o pagamento.</small></div></div><button class="btn f es-pay-btn" onclick="checkout()">Continuar para pagamento <span>→</span></button><div class="es-trust-list"><span>✓ Compra protegida</span><span>⚡ Entrega digital após confirmação</span><span>✦ Suporte Eclipse</span></div><small class="es-disclaimer">O valor final e os descontos serão validados pelo servidor antes do pagamento.</small></aside>
+  <aside class="es-order-summary"><span class="es-eyebrow">RESUMO DO PEDIDO</span><h3>Resumo da compra</h3><div class="es-total-row"><span>Produtos (${it.length})</span><b>${R(subtotal)}</b></div><div class="es-total-row"><span>Descontos</span><b>− ${R(discount)}</b></div><div class="es-total-final"><span>Total estimado</span><strong>${R(estimate)}</strong></div><div class="es-pay-method"><span class="es-pix-icon">PIX</span><div><b>Pagamento protegido</b><small>Você continuará para o Mercado Pago para concluir o pagamento.</small></div></div><button class="btn f es-pay-btn" onclick="checkout()">${me?'Continuar para pagamento':'Entrar e continuar'} <span>→</span></button><div class="es-trust-list"><span>✓ Compra protegida</span><span>⚡ Entrega digital após confirmação</span><span>✦ Suporte Eclipse</span></div><small class="es-disclaimer">O valor final e os descontos serão validados pelo servidor antes do pagamento.</small></aside>
   </div>`:'<div class="es-empty"><div>🛒</div><h3>Seu carrinho está vazio</h3><p>Adicione um produto ao carrinho para continuar.</p><a class="btn f" href="#catalogo" onclick="closeM()">Explorar produtos</a></div>'}`);
   if(me&&cart.length)loadCartLoyalty();
 }
@@ -944,9 +944,10 @@ async function setMe(s){if(!s||!s.user){me=null;authUI();drawRevForm();return}
 let name=(s.user.user_metadata&&s.user.user_metadata.name)||s.user.email,role='customer';
 try{const {data}=await sb.from('profiles').select('name,role').eq('id',s.user.id).maybeSingle();if(data){if(!s.user.user_metadata?.name)name=data.name||name;role=data.role}}catch(e){}
 const meta=s.user.user_metadata||{},parts=String(name||'').trim().split(/\s+/);me={id:s.user.id,email:s.user.email,name,firstName:meta.first_name||parts.shift()||'',lastName:meta.last_name||parts.join(' '),admin:role==='admin'};authUI();drawRevForm()}
+function syncCartWithProducts(){const valid=new Set(P.map(p=>String(p.id)));const clean=cart.map(String).filter(id=>valid.has(id));if(clean.length!==cart.length){cart=clean;LS.set('es_cart',cart);upd()}}
 async function loadProducts(){
-try{if(sb){const {data,error}=await sb.from('products').select('*').eq('active',true).order('created_at').order('id');if(!error&&data&&data.length){P=data.map(fromDb);LIVE=true;render();route();return}}}catch(e){}
-try{const r=await fetch('produtos.json',{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length){P=d.map(x=>({...x,id:String(x.id)}));render();route()}}}catch(e){}}
+try{if(sb){const {data,error}=await sb.from('products').select('*').eq('active',true).order('created_at').order('id');if(!error&&data&&data.length){P=data.map(fromDb);LIVE=true;syncCartWithProducts();render();route();return}}}catch(e){}
+try{const r=await fetch('produtos.json',{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length){P=d.map(x=>({...x,id:String(x.id)}));syncCartWithProducts();render();route()}}}catch(e){}}
 async function boot(){
 initConsent();a11yInit();
 try{
