@@ -140,7 +140,8 @@ const actions = {
     if (row.starts_at && row.expires_at && Date.parse(row.expires_at) <= Date.parse(row.starts_at)) throw Object.assign(new Error('bad'), { status: 400, public: 'A data final precisa ser posterior à inicial.' });
     if (c.id) {
       const { data, error } = await db().from('coupons').update(row).eq('id', Number(c.id)).select().single();
-      if (error) throw error; return { coupon: data };
+      if (error) { if (String(error.code) === '23505') throw Object.assign(new Error('duplicate'), { status: 409, public: 'Já existe um cupom com esse código.' }); throw error; }
+      return { coupon: data };
     }
     const { data, error } = await db().from('coupons').insert(row).select().single();
     if (error) {
