@@ -362,6 +362,70 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .rb-account-info{min-width:0;flex:1}.pay-checkout .rb-account-name{font-weight:750;color:#fff}.pay-checkout .rb-account-handle{color:#c4b5fd;font-size:.78rem}.pay-checkout .rb-confirmed{font-size:.72rem;color:#86efac;margin-top:3px}
 .rb-searching{color:#d8b4fe}.rb-error{color:#fca5a5}.rb-select,.rb-change{white-space:nowrap;background:#6d28d9;border-color:#a78bfa;color:#fff}
 .pay-checkout .rb-account-id,.pay-checkout .rb-profile-btn{display:none!important}
+
+/* ===== ECLIPSE SIGNATURE UI — dark graphite + violet ===== */
+:root{--eclipse-violet:#9b5cff;--eclipse-purple:#7027d9;--eclipse-lilac:#d8b4fe;--eclipse-ink:#09070f;--eclipse-panel:#120d1d;--eclipse-panel2:#191126;--eclipse-line:#382653}
+body{background-color:var(--eclipse-ink)}
+header{background:rgba(9,7,15,.94);border-bottom:1px solid #392450;backdrop-filter:blur(18px)}
+.logo .p,.logo i.p{color:#bd8aff}
+.btn{border:1px solid #56377d;transition:transform .18s ease,border-color .18s ease,filter .18s ease,box-shadow .18s ease}
+.btn:hover{border-color:#b784ff;box-shadow:0 8px 24px #7027d933;transform:translateY(-1px)}
+.btn.f,.pd-buy{background:linear-gradient(115deg,#7027d9 0%,#963ff0 55%,#b56aff 100%)!important;border:1px solid #bd8aff!important;color:white!important;box-shadow:0 8px 25px #7027d944}
+.btn.f:hover,.pd-buy:hover{filter:brightness(1.12);box-shadow:0 10px 30px #8b45e866}
+.card,.pc,.product-card{border-color:#302044}
+.card:hover,.pc:hover,.product-card:hover{border-color:#8951c9;box-shadow:0 15px 38px #0008,0 0 0 1px #8b5cf633}
+.pd-main-image{border-color:#56377d;background:radial-gradient(circle at 50% 38%,#2a1746 0%,#120c1e 56%,#09070f 100%);box-shadow:0 18px 48px #0008}
+.pd-price-card,.pd-panel{border-color:#493064;background:linear-gradient(145deg,#1b1230,#100b1a 75%)}
+.pd-price{color:#d8b4fe;text-shadow:0 0 24px #a855f744}
+.pd-category{background:#7c3aed20;border-color:#a855f766;color:#e2c6ff}
+.pd-benefits>div{background:linear-gradient(145deg,#1c1430,#100c19);border-color:#392653}
+.pd-benefits b{color:#c084fc}
+.pd-sidebar .pd-panel{box-shadow:0 12px 32px #0005}
+#md:has(.pay-checkout){background:rgba(3,2,8,.88);backdrop-filter:blur(12px);padding:20px}
+#md:has(.pay-checkout) .mb{width:min(1080px,100%);background:#0b0812;border:1px solid #7041a8;border-radius:22px;overflow:hidden;box-shadow:0 30px 110px #000e,0 0 0 1px #a855f722}
+.pay-checkout{padding:clamp(18px,3vw,32px);background:radial-gradient(ellipse at 5% 0%,#37175c55,transparent 36%),linear-gradient(155deg,#100b19,#09070f 70%);color:#f8f3ff}
+.pay-head{padding:0 0 20px;border-bottom:1px solid #3b2853;margin-bottom:20px}
+.pay-brand{font-size:1.04rem;letter-spacing:2.8px;color:#e6d2ff;text-shadow:0 0 24px #a855f755}
+.pay-safe{background:#12251d;border-color:#285b43;color:#9af0bf;font-weight:700}
+.pay-steps{align-items:center;gap:14px;margin-bottom:24px}
+.pay-steps span,.pay-steps b{padding:8px 13px;border-radius:999px;background:#171020;border:1px solid #35234b}
+.pay-steps b{background:#321957;border-color:#9254d0;color:#f0dcff}
+.pay-layout{grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);gap:18px}
+.pay-panel{background:linear-gradient(155deg,#171020,#100b18);border:1px solid #493064;border-radius:18px;padding:clamp(16px,2vw,23px);box-shadow:0 14px 38px #0006}
+.pay-kicker{color:#c49beF;font-weight:800;letter-spacing:1.6px;font-size:.69rem}
+.pay-method{background:linear-gradient(110deg,#24143a,#171020);border:1px solid #945bd0;box-shadow:inset 0 0 25px #8b5cf711}
+.pay-pix{background:#211532;color:#9fffe0;border:1px solid #4d3a67}
+.pay-fields label{color:#cbb9dc;font-weight:700}
+.pay-fields input,.pay-recipient-row input{background:#0b0812;border:1px solid #51396d;border-radius:11px;padding:13px}
+.pay-fields input:focus,.pay-recipient-row input:focus{border-color:#b784ff;outline:2px solid #8b5cf655;outline-offset:1px}
+.pay-note{color:#a99ab9;line-height:1.55}
+.pay-order-row{grid-template-columns:48px minmax(0,1fr) auto;padding:14px 0;border-color:#342343}
+.pay-thumb{width:48px;height:48px;border:1px solid #56377d;background:linear-gradient(145deg,#321b4b,#171020);border-radius:13px;color:#e5ceff}
+.pay-recs{padding-top:16px;border-top:1px solid #39264f}
+.pay-rec{grid-template-columns:40px minmax(0,1fr) auto;gap:10px;border-color:#342343}
+.pay-rec .pay-thumb{width:40px;height:40px}
+.pay-rec button{border:1px solid #7041a8;background:#25153a;color:#e8d5ff;border-radius:9px}
+.pay-totals{border-top:1px solid #39264f;padding-top:12px}
+.pay-total{border-color:#7041a8;font-size:1.18rem;color:#f5eaff}
+.pay-total span:last-child{color:#dfc0ff}
+.pay-recipient{border:1px solid #7950a7;background:linear-gradient(145deg,#241438,#120d1d);border-radius:15px;padding:17px;box-shadow:0 10px 28px #0004}
+.pay-recipient .pay-kicker{color:#d8b4fe}
+.pay-recipient-label{font-weight:750;color:#f1e6ff}
+.pay-recipient-result{min-height:24px}
+.pay-checkout .rb-result-list{gap:9px;margin-top:10px}
+.pay-checkout .rb-result-card{padding:12px;background:linear-gradient(110deg,#1b1229,#100c18);border:1px solid #50366c;border-radius:13px}
+.pay-checkout .rb-result-card:has(.rb-confirmed){border-color:#3f805f}
+.pay-checkout .rb-avatar{width:52px;height:52px;flex-basis:52px;border:2px solid #9b5cff;border-radius:14px;box-shadow:0 0 18px #8b5cf633}
+.pay-checkout .rb-account-name{font-size:.94rem;color:#fff}
+.pay-checkout .rb-account-handle{color:#c9a8f5}
+.pay-checkout .rb-confirmed{color:#8ee6ae;font-weight:750}
+.rb-select,.rb-change{background:linear-gradient(120deg,#7027d9,#963ff0)!important;border:1px solid #bd8aff!important;border-radius:9px;color:white!important;padding:9px 12px!important}
+.pay-continue{background:linear-gradient(110deg,#7027d9,#963ff0 60%,#b56aff)!important;border:1px solid #c49aff!important;border-radius:13px;padding:16px;font-size:1rem;box-shadow:0 12px 30px #7027d955}
+.pay-back{font-weight:700;color:#d5b8f5}
+.pay-back:hover{color:#fff}
+.pay-checkout .ckl{color:#c6b7d5;line-height:1.6}
+@media(max-width:760px){#md:has(.pay-checkout){padding:6px}#md:has(.pay-checkout) .mb{border-radius:15px}.pay-checkout{padding:15px}.pay-layout{grid-template-columns:1fr}.pay-steps{gap:5px}.pay-steps span,.pay-steps b{padding:7px 9px}.pay-head{flex-wrap:wrap}.pay-brand{order:-1;width:100%;text-align:center}.pay-rec .pay-thumb{width:36px;height:36px}.pay-rec{grid-template-columns:36px minmax(0,1fr) auto}}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav"><a class="logo" href="#inicio" aria-label="Eclipse Store, início"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a>
 <nav aria-label="Principal"><a class="on" href="#inicio">Início</a><a href="#blox">Blox Fruits</a><a href="#gp">Gamepass</a><a href="#como">Como comprar</a><a href="#faq">Perguntas</a><a href="#" onclick="openSupport();return false">Suporte</a></nav>
