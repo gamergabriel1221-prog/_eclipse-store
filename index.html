@@ -720,8 +720,34 @@ let name=(s.user.user_metadata&&s.user.user_metadata.name)||s.user.email,role='c
 try{const {data}=await sb.from('profiles').select('name,role').eq('id',s.user.id).maybeSingle();if(data){name=data.name||name;role=data.role}}catch(e){}
 me={id:s.user.id,email:s.user.email,name,admin:role==='admin'};authUI();drawRevForm()}
 async function loadProducts(){
-try{if(sb){const {data,error}=await sb.from('products').select('*').eq('active',true).order('created_at').order('id');if(!error&&data&&data.length){P=data.map(fromDb);LIVE=true;render();route();return}}}catch(e){}
-try{const r=await fetch('produtos.json',{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length){P=d.map(x=>({...x,id:String(x.id)}));render();route()}}}catch(e){}}
+  // Mantém o catálogo local disponível imediatamente; a loja não pode ficar vazia
+  // se a API/Supabase estiver indisponível ou retornar dados incompatíveis.
+  P=SEED;
+  LIVE=false;
+  try{render();}catch(e){console.error('Falha ao desenhar catálogo local:',e);}
+  try{
+    if(sb && typeof fromDb==='function'){
+      const {data,error}=await sb.from('products').select('*').eq('active',true).order('created_at').order('id');
+      if(!error && Array.isArray(data) && data.length){
+        const mapped=data.map(fromDb).filter(p=>p && p.id!=null && p.name && CATS[p.cat]);
+        if(mapped.length){P=mapped;LIVE=true;render();route();return;}
+      }
+    }
+  }catch(e){console.warn('Supabase indisponível; usando catálogo local.',e);}
+  try{
+    const response=await fetch('produtos.json',{cache:'no-store'});
+    if(response.ok){
+      const data=await response.json();
+      if(Array.isArray(data) && data.length){
+        const mapped=data.map(p=>({...p,id:String(p.id)})).filter(p=>p.name && CATS[p.cat]);
+        if(mapped.length){P=mapped;render();route();return;}
+      }
+    }
+  }catch(e){console.warn('produtos.json indisponível; usando catálogo local.',e);}
+  P=SEED;
+  render();
+  route();
+}
 async function boot(){initConsent();a11yInit();
 try{const c=await (await fetch('/api/config')).json();if(c.supabaseUrl&&window.supabase){sb=window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey);sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(recoverM,0);setTimeout(()=>setMe(s),0)});const {data}=await sb.auth.getSession();await setMe(data.session)}}catch(e){}
 await loadProducts();initServer();loadRevs();
