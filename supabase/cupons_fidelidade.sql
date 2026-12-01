@@ -53,7 +53,7 @@ begin
   if c.max_uses is not null and c.uses_count >= c.max_uses then raise exception 'COUPON_LIMIT'; end if;
   if greatest(0,coalesce(p_subtotal,0)) < c.min_order then raise exception 'COUPON_MIN_ORDER:%', c.min_order; end if;
   v_discount := case when c.discount_type='percent'
-    then round(p_subtotal * least(c.discount_value,100) / 100, 2)
+    then round(p_subtotal * least(c.discount_value,99.99) / 100, 2)
     else c.discount_value end;
   v_discount := least(greatest(v_discount,0), greatest(p_subtotal,0));
   return jsonb_build_object('code',c.code,'discount',v_discount,'total',greatest(0,p_subtotal-v_discount));
@@ -151,13 +151,11 @@ begin
     delivered_at=case when v_missing=0 then now() else null end,
     note=case when v_missing=0 then null else 'Pago, mas faltou estoque para parte dos itens' end
     where id=o.id;
-  if v_missing=0 then
-    v_points:=greatest(0,floor(least(p_paid,o.total))::integer);
-    if v_points>0 then
-      insert into public.loyalty_transactions(user_id,order_id,entry_type,points,description)
-      values(o.user_id,o.id,'earn',v_points,'Pontos da compra '||left(o.id::text,8))
-      on conflict (order_id,entry_type) where order_id is not null do nothing;
-    end if;
+  v_points:=greatest(0,floor(least(p_paid,o.total))::integer);
+  if v_points>0 then
+    insert into public.loyalty_transactions(user_id,order_id,entry_type,points,description)
+    values(o.user_id,o.id,'earn',v_points,'Pontos da compra '||left(o.id::text,8))
+    on conflict (order_id,entry_type) where order_id is not null do nothing;
   end if;
   return jsonb_build_object('result',case when v_missing=0 then 'paid' else 'paid_review' end,
     'points_earned',case when v_missing=0 then greatest(0,floor(least(p_paid,o.total))::integer) else 0 end);
@@ -202,6 +200,7 @@ create or replace function public.apply_points_to_order(p_order_id text, p_user 
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare o public.orders%rowtype; v_balance integer; v_discount numeric(10,2);
 begin
+  perform pg_advisory_xact_lock(hashtext(p_user::text));
   if p_points is null or p_points <= 0 or p_points % 100 <> 0 then raise exception 'POINTS_INVALID'; end if;
   select * into o from public.orders where id::text=p_order_id and user_id=p_user for update;
   if not found or o.status <> 'pending' then raise exception 'ORDER_NOT_PENDING'; end if;
@@ -286,3 +285,12 @@ end $$;
 
 revoke all on function public.apply_points_to_order(text,uuid,integer) from public,anon,authenticated;
 grant execute on function public.apply_points_to_order(text,uuid,integer) to service_role;
+
+-- Saldo completo, sem limite de paginação do extrato.
+create or replace function public.loyalty_balance(p_user uuid)
+returns integer language sql stable security definer set search_path = public as $$
+  select greatest(0,coalesce(sum(points),0))::integer
+  from public.loyalty_transactions where user_id=p_user;
+$$;
+revoke all on function public.loyalty_balance(uuid) from public,anon,authenticated;
+grant execute on function public.loyalty_balance(uuid) to service_role;
