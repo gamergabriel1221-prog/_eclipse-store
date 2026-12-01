@@ -18,6 +18,8 @@ module.exports = handler(async (req, res) => {
   rateLimit(req, 'checkout-user', 6, 60 * 1000, user.id);
   const raw = body(req).ids;
   const couponCode = String(body(req).coupon_code || '').trim().slice(0, 40);
+  const pointsToUse = Number(body(req).points_to_use || 0);
+  if (!Number.isInteger(pointsToUse) || pointsToUse < 0 || pointsToUse > 10000000 || (pointsToUse > 0 && pointsToUse % 100 !== 0)) return send(res, 400, { error: 'Use pontos em múltiplos de 100.' });
   if (couponCode && !/^[A-Za-z0-9_-]{3,40}$/.test(couponCode)) return send(res, 400, { error: 'Código de cupom inválido.' });
   if (!Array.isArray(raw) || raw.length === 0 || raw.length > 20) return send(res, 400, { error: 'Carrinho inválido.' });
   const ids = raw.map(String).filter(x => /^[\w-]{1,64}$/.test(x));
@@ -75,6 +77,19 @@ module.exports = handler(async (req, res) => {
     }
   }
 
+  // Resgata pontos após o cupom, com saldo e limite conferidos no banco.
+  if (pointsToUse > 0) {
+    const { error: pointsError } = await db().rpc('apply_points_to_order', { p_order_id: orderId, p_user: user.id, p_points: pointsToUse });
+    if (pointsError) {
+      await db().rpc('cancel_order', { p_order_id: orderId });
+      const m = String(pointsError.message || '');
+      const messages = { POINTS_INVALID: 'A quantidade de pontos precisa ser múltipla de 100.', POINTS_INSUFFICIENT: 'Você não tem pontos suficientes.', POINTS_EXCEED_TOTAL: 'O desconto em pontos não pode ser maior que o valor do pedido.', POINTS_ALREADY_APPLIED: 'Os pontos já foram aplicados neste pedido.', ORDER_NOT_PENDING: 'O pedido não está mais disponível.' };
+      const key = Object.keys(messages).find(k => m.includes(k));
+      if (key) return send(res, 400, { error: messages[key] });
+      throw pointsError;
+    }
+  }
+
   // Grava o destinatário no item do pedido; nunca solicita senha ou código Roblox.
   for (const id of gpIds) {
     const recipient = recipients[id];
@@ -94,7 +109,7 @@ module.exports = handler(async (req, res) => {
     await db().rpc('cancel_order', { p_order_id: orderId });
     throw totalError || new Error('Order total unavailable');
   }
-  const mpItems = couponCode
+  const mpItems = (couponCode || pointsToUse > 0)
     ? [{ title: 'Pedido Eclipse Store' + (items && items.length > 1 ? ' (' + items.length + ' itens)' : ''), quantity: 1, unit_price: Number(orderTotal.total), currency_id: 'BRL' }]
     : (items || []).map(i => ({ title: String(i.product_name).slice(0, 250), quantity: i.quantity, unit_price: Number(i.unit_price), currency_id: 'BRL' }));
   const site = siteUrl();
