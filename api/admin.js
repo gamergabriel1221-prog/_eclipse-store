@@ -139,7 +139,7 @@ const actions = {
   },
   async roblox_deliveries() {
     const { data, error } = await db().from('order_items')
-      .select('id,product_name,roblox_username,roblox_profile_url,delivery_status,delivered_at,orders!inner(id,email,status,created_at,paid_at)')
+      .select('id,product_name,roblox_username,roblox_user_id,delivery_status,delivered_at,orders!inner(id,email,status,created_at,paid_at)')
       .not('roblox_username', 'is', null).limit(300);
     if (error) throw error;
     return { deliveries: data || [] };
