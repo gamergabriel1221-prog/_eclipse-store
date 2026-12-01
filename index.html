@@ -281,6 +281,19 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .rb-confirmed{color:#86efac;font-size:.8rem;margin-top:6px}
 @media(max-width:480px){.rb-result-card{align-items:flex-start}.rb-avatar{width:64px;height:64px;flex-basis:64px}.rb-profile-btn{padding:8px 10px!important;font-size:.82rem}}
 .prod-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start;max-width:1100px;margin:0 auto}.prod-media{position:sticky;top:24px;padding:12px;background:var(--card)}.prod-media .img{height:clamp(300px,42vw,520px);border-radius:12px;background:var(--bg2);display:grid;place-items:center;font-size:7rem}.prod-media .img img{width:100%;height:100%;object-fit:contain}.prod-caption{padding:12px 6px 4px;color:var(--m);font-size:.9rem;text-align:center}.prod-info{min-width:0}.prod-info .box{margin-top:16px;padding:18px}.prod-description{border-color:#7041a8;background:linear-gradient(135deg,#211431,#100d18)}.prod-info .row{flex-wrap:wrap}@media(max-width:800px){.prod-layout{grid-template-columns:1fr;gap:18px}.prod-media{position:static}.prod-media .img{height:clamp(240px,70vw,420px)}}
+
+/* Área do cliente — layout de conta inspirado em lojas digitais modernas */
+.account-head{display:flex;align-items:center;gap:14px;padding:18px;background:linear-gradient(135deg,#211239,#120d20);border:1px solid var(--b);border-radius:16px;margin:14px 0}
+.account-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a855f7,#6d28d9);font-size:1.35rem;font-weight:900;flex:none}
+.account-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.account-stat{background:#171126;border:1px solid var(--b);border-radius:12px;padding:13px;min-width:0}
+.account-stat small{display:block;color:var(--m);font-size:.76rem}.account-stat b{display:block;font-size:1.2rem;margin-top:4px;overflow-wrap:anywhere}
+.account-section{border:1px solid var(--b);border-radius:14px;padding:15px;margin:14px 0;background:#100c19}
+.account-section h3{margin-bottom:10px}.account-actions{display:flex;gap:8px;flex-wrap:wrap}
+.account-order{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--b)}
+.account-order:last-child{border-bottom:0}.account-muted{color:var(--m);font-size:.82rem}
+.account-status{font-size:.72rem;padding:4px 8px;border-radius:99px;background:#2b2040;color:#e9d5ff;white-space:nowrap}
+@media(max-width:560px){.account-grid{grid-template-columns:1fr}.account-order{align-items:flex-start;flex-direction:column}}
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav"><a class="logo" href="#inicio" aria-label="Eclipse Store, início"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a>
 <nav aria-label="Principal"><a class="on" href="#inicio">Início</a><a href="#blox">Blox Fruits</a><a href="#gp">Gamepass</a><a href="#como">Como comprar</a><a href="#faq">Perguntas</a><a href="#" onclick="openSupport();return false">Suporte</a></nav>
@@ -552,7 +565,34 @@ if(!cart.length||busy)return;if(!$('#cb')||!$('#cb').checked){toast('Marque a ca
 const gp=[...new Set(cart.filter(id=>{const p=P.find(x=>x.id===id);return p&&p.cat==='gp'}))],roblox={};
 for(const id of gp){const username=($('#rb_'+CSS.escape(id))?.value||'').trim(),found=robloxFound[id];if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){toast('Informe um nome de usuário Roblox válido (3 a 20 caracteres).');return}if(!found||found.username.toLowerCase()!==username.toLowerCase()){toast('Pesquise e confirme sua conta Roblox antes de finalizar.');return}roblox[id]={username,user_id:found.user_id,display_name:found.display_name}}busy=true;
 try{const d=await api('/api/checkout',{ids:cart,roblox});if(!/^https:\/\/([a-z0-9-]+\.)*mercadopago\.(com|com\.br|com\.ar|com\.mx|cl|com\.co|com\.pe|com\.uy)\//i.test(d.url||'')){toast('Não foi possível abrir o pagamento. Tente novamente.');return}cart=[];LS.set('es_cart',cart);upd();location.href=d.url}catch(e){toast(e.message)}finally{busy=false}}
-function authUI(){$('#auth').innerHTML=me?`<span style="color:var(--m);font-size:.85rem">${esc(me.name)}</span> <button class="btn s" onclick="myOrders()">Pedidos</button> <button class="btn s" onclick="logout()">Sair</button>`:`<button class="btn s" onclick="authM('login')">Entrar</button> <button class="btn f s" onclick="authM('reg')">Criar conta</button>`;$('#bAdm').style.display=me&&me.admin?'inline-block':'none'}
+
+async function customerArea(){
+ if(!me){authM('login');return}
+ openM('<h2>Área do cliente</h2><p class="sub">Carregando suas informações…</p>');
+ try{
+  const d=await api('/api/order'),orders=Array.isArray(d.orders)?d.orders:[],paid=orders.filter(o=>o.status==='paid'||o.status==='paid_review'),spent=paid.reduce((n,o)=>n+Number(o.total||0),0);
+  const initials=String(me.name||me.email||'C').trim().charAt(0).toUpperCase();
+  const status={pending:'Aguardando pagamento',paid:'Pago',paid_review:'Em conferência',expired:'Expirado',cancelled:'Cancelado',refunded:'Reembolsado'};
+  openM(`<div class="row" style="justify-content:space-between;align-items:center"><h2>Área do cliente</h2><button class="btn s" onclick="closeM()">Fechar</button></div>
+   <div class="account-head"><div class="account-avatar">${esc(initials)}</div><div style="min-width:0"><b style="font-size:1.1rem">${esc(me.name)}</b><div class="account-muted">${esc(me.email)}</div><div class="account-muted">Cliente Eclipse Store</div></div></div>
+   <div class="account-grid"><div class="account-stat"><small>Pedidos realizados</small><b>${orders.length}</b></div><div class="account-stat"><small>Compras confirmadas</small><b>${paid.length}</b></div><div class="account-stat"><small>Total confirmado</small><b>${R(spent)}</b></div></div>
+   <div class="account-section"><h3>Meus dados</h3><label class="account-muted" for="profileName">Nome de exibição</label><div class="row" style="margin-top:6px"><input id="profileName" maxlength="60" value="${esc(me.name)}" style="flex:1;min-width:0;background:var(--bg2);border:1px solid var(--b);border-radius:10px;padding:10px"><button class="btn f" onclick="saveProfileName()">Salvar</button></div><p class="account-muted" style="margin-top:8px">E-mail: ${esc(me.email)} (não pode ser alterado por aqui).</p></div>
+   <div class="account-section"><div class="row" style="justify-content:space-between;align-items:center"><h3>Compras recentes</h3><button class="btn s" onclick="myOrders()">Ver todas</button></div>
+   ${orders.length?orders.slice(0,4).map(o=>`<div class="account-order"><div><b>${esc((o.order_items||[]).map(i=>i.product_name).join(', ')||'Pedido')}</b><div class="account-muted">${new Date(o.created_at).toLocaleString('pt-BR')}</div></div><div style="text-align:right"><b>${R(o.total)}</b><div class="account-status">${esc(status[o.status]||o.status)}</div></div></div>`).join(''):'<p class="account-muted">Você ainda não realizou compras.</p>'}
+   </div><div class="account-actions"><button class="btn" onclick="myOrders()">Histórico completo</button><button class="btn" onclick="openSupport()">Preciso de ajuda</button><button class="btn" onclick="logout();closeM()">Sair da conta</button></div>`);
+ }catch(e){openM('<h2>Área do cliente</h2><p class="sub">'+esc(e.message)+'</p><button class="btn" onclick="customerArea()">Tentar novamente</button>')}
+}
+async function saveProfileName(){
+ const field=$('#profileName'),name=(field?.value||'').trim();
+ if(!name||name.length>60){toast('Digite um nome com até 60 caracteres.');return}
+ if(!sb||!me){toast('Entre na sua conta para alterar o nome.');return}
+ const {error}=await sb.from('profiles').update({name}).eq('id',me.id);
+ if(error){toast('Não foi possível salvar o nome agora.');return}
+ try{await sb.auth.updateUser({data:{name}})}catch(e){}
+ me.name=name;authUI();toast('Nome atualizado com sucesso.');customerArea();
+}
+
+function authUI(){$('#auth').innerHTML=me?`<span style="color:var(--m);font-size:.85rem">${esc(me.name)}</span> <button class="btn s" onclick="customerArea()">Minha conta</button> <button class="btn s" onclick="logout()">Sair</button>`:`<button class="btn s" onclick="authM('login')">Entrar</button> <button class="btn f s" onclick="authM('reg')">Criar conta</button>`;$('#bAdm').style.display=me&&me.admin?'inline-block':'none'}
 function authM(m){const r=m==='reg';openM(`<h2>${r?'Criar conta':'Entrar'}</h2><div class="f2">${r?'<input id="an" placeholder="Nome" autocomplete="name">':''}<input id="ae" type="email" placeholder="E-mail" autocomplete="email"><input id="ap" type="password" placeholder="${r?'Senha (mín. 8)':'Senha'}" autocomplete="${r?'new-password':'current-password'}">${r?`<label class="ckl"><input type="checkbox" id="ac"> Tenho 18 anos ou mais (ou estou acompanhado do meu responsável) e li e aceito os <a href="#" onclick="legal('termos');return false">Termos de uso</a> e a <a href="#" onclick="legal('privacidade');return false">Política de privacidade</a>.</label>`:''}<button class="btn f" onclick="${r?'doReg()':'doLogin()'}">${r?'Cadastrar':'Entrar'}</button>${r?'':`<a href="#" style="color:#c4b5fd;font-size:.9rem;text-decoration:underline" onclick="forgot();return false">Esqueci minha senha</a>`}<a href="#" style="color:#c4b5fd;font-size:.9rem;text-decoration:underline" onclick="authM('${r?'login':'reg'}');return false">${r?'Já tenho conta':'Criar uma conta'}</a></div>`)}
 async function doReg(){if(!sb){toast('Cadastro indisponível no momento');return}
 const n=$('#an').value.trim(),e=$('#ae').value.trim().toLowerCase(),p=$('#ap').value;if(!n||!e||p.length<8){toast('Preencha tudo (senha mín. 8)');return}
