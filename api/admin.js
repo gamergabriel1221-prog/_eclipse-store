@@ -131,40 +131,6 @@ const actions = {
     const type = c.discount_type === 'percent' ? 'percent' : c.discount_type === 'fixed' ? 'fixed' : '';
     const value = Number(c.discount_value), min = Number(c.min_order || 0);
     const max = c.max_uses == null || c.max_uses === '' ? null : Number(c.max_uses);
-    if (!/^[A-Z0-9_-]{3,40}$/.test(code) || !type || !Number.isFinite(value) || value <= 0 || value > (type === 'percent' ? 100 : 100000) || !Number.isFinite(min) || min < 0 || (max !== null && (!Number.isInteger(max) || max < 1))) {
-      throw Object.assign(new Error('bad'), { status: 400, public: 'Confira o código, desconto, valor mínimo e limite de usos.' });
-    }
-    const row = { code, discount_type: type, discount_value: Math.round(value * 100) / 100, min_order: Math.round(min * 100) / 100, max_uses: max, active: c.active !== false, starts_at: c.starts_at || null, expires_at: c.expires_at || null };
-    if (row.starts_at && Number.isNaN(Date.parse(row.starts_at))) throw Object.assign(new Error('bad'), { status: 400, public: 'Data inicial inválida.' });
-    if (row.expires_at && Number.isNaN(Date.parse(row.expires_at))) throw Object.assign(new Error('bad'), { status: 400, public: 'Data final inválida.' });
-    if (row.starts_at && row.expires_at && Date.parse(row.expires_at) <= Date.parse(row.starts_at)) throw Object.assign(new Error('bad'), { status: 400, public: 'A data final precisa ser posterior à inicial.' });
-    if (c.id) {
-      const { data, error } = await db().from('coupons').update(row).eq('id', Number(c.id)).select().single();
-      if (error) { if (String(error.code) === '23505') throw Object.assign(new Error('duplicate'), { status: 409, public: 'Já existe um cupom com esse código.' }); throw error; }
-      return { coupon: data };
-    }
-    const { data, error } = await db().from('coupons').insert(row).select().single();
-    if (error) {
-      if (String(error.code) === '23505') throw Object.assign(new Error('duplicate'), { status: 409, public: 'Já existe um cupom com esse código.' });
-      throw error;
-    }
-    return { coupon: data };
-  },
-  async coupon_disable({ id }) {
-    if (!/^\\d{1,12}$/.test(String(id || ''))) throw Object.assign(new Error('bad'), { status: 400, public: 'Identificador inválido.' });
-    const { error } = await db().from('coupons').update({ active: false }).eq('id', Number(id));
-    if (error) throw error; return { ok: true };
-  },
-  async coupons() {
-    const { data, error } = await db().from('coupons').select('id,code,discount_type,discount_value,min_order,max_uses,uses_count,active,starts_at,expires_at,created_at').order('created_at', { ascending: false });
-    if (error) throw error; return { coupons: data || [] };
-  },
-  async coupon_save({ coupon }) {
-    const c = coupon || {};
-    const code = String(c.code || '').trim().toUpperCase();
-    const type = c.discount_type === 'percent' ? 'percent' : c.discount_type === 'fixed' ? 'fixed' : '';
-    const value = Number(c.discount_value), min = Number(c.min_order || 0);
-    const max = c.max_uses == null || c.max_uses === '' ? null : Number(c.max_uses);
     if (!/^[A-Z0-9_-]{3,40}$/.test(code) || !type || !Number.isFinite(value) || value <= 0 || value > (type === 'percent' ? 99.99 : 100000) || !Number.isFinite(min) || min < 0 || (max !== null && (!Number.isInteger(max) || max < 1))) {
       throw Object.assign(new Error('bad'), { status: 400, public: 'Confira o código, desconto, valor mínimo e limite de usos.' });
     }
