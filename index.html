@@ -294,6 +294,43 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .account-order:last-child{border-bottom:0}.account-muted{color:var(--m);font-size:.82rem}
 .account-status{font-size:.72rem;padding:4px 8px;border-radius:99px;background:#2b2040;color:#e9d5ff;white-space:nowrap}
 @media(max-width:560px){.account-grid{grid-template-columns:1fr}.account-order{align-items:flex-start;flex-direction:column}}
+
+/* ===== Página de produto: layout de referência adaptado à Eclipse ===== */
+.pd-breadcrumb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--m);font-size:.82rem;padding:18px 0 24px}
+.pd-breadcrumb a:hover{color:#fff}.pd-breadcrumb span:last-child{color:#e8e0f5}
+.pd-hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:38px;align-items:start;padding:0 0 30px}
+.pd-gallery{min-width:0}.pd-main-image{position:relative;overflow:hidden;border:1px solid var(--b);border-radius:16px;background:linear-gradient(145deg,#1b1230,#0b0813);aspect-ratio:1/1;display:grid;place-items:center}
+.pd-main-image>.img{width:100%;height:100%;min-height:0;aspect-ratio:1/1;background:transparent}
+.pd-main-image>.img img{width:100%;height:100%;object-fit:contain;display:block}
+.pd-image-caption{display:flex;gap:9px;align-items:center;color:var(--m);font-size:.85rem;padding:12px 4px}
+.pd-image-caption span{color:var(--p);font-size:1.2rem}
+.pd-sold{position:absolute;left:14px;right:14px;bottom:14px;text-align:center;padding:10px;border-radius:9px;background:#450a0add;color:#fecaca;font-weight:800;letter-spacing:1px}
+.pd-summary{min-width:0;padding:4px 0}.pd-category{display:inline-flex;padding:6px 11px;border-radius:999px;border:1px solid #a855f755;background:#a855f718;color:#d8b4fe;font-size:.75rem;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+.pd-summary h1{font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.16;letter-spacing:-.6px;margin:12px 0 16px}
+.pd-facts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.pd-facts span{border:1px solid var(--b);background:#ffffff06;border-radius:999px;padding:6px 10px;color:#d9d2e8;font-size:.76rem}
+.pd-price-card{border:1px solid #a855f744;background:linear-gradient(135deg,#1a1230,#100b1c);border-radius:14px;padding:18px;margin:16px 0}
+.pd-price{font-size:2rem;line-height:1.2;font-weight:900;color:#d8b4fe}.pd-price small{font-size:.85rem;color:var(--m);font-weight:500}
+.pd-old{display:flex;align-items:center;gap:10px;color:var(--m);font-size:.85rem;margin-top:6px}.pd-old span{color:#86efac;font-weight:700}
+.pd-pix{font-size:.82rem;color:var(--m);margin-top:8px}
+.pd-buy,.pd-add{display:block;width:100%;padding:13px 16px;margin-top:10px;font-size:1rem;border-radius:11px}
+.pd-buy{background:linear-gradient(135deg,#9333ea,#6d28d9)!important}.pd-add{background:transparent}
+.pd-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.pd-benefits>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;min-height:88px;padding:12px 8px;border:1px solid var(--b);border-radius:12px;background:#ffffff05}
+.pd-benefits b{font-size:1.25rem;color:#c084fc}.pd-benefits strong{font-size:.8rem}.pd-benefits small{font-size:.68rem;line-height:1.3;color:var(--m)}
+.pd-lower{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start;padding:0 0 44px}
+.pd-content{display:grid;gap:18px;min-width:0}.pd-panel{border:1px solid var(--b);border-radius:15px;background:linear-gradient(145deg,#171126,#100c1a);padding:22px}
+.pd-panel h2{font-size:1.15rem;margin:0 0 20px}.pd-panel h3{font-size:1rem;margin:4px 0 14px}.pd-panel p,.pd-panel li{color:#d1c9df;font-size:.91rem;line-height:1.7}
+.pd-detail-text{white-space:pre-line;color:#d1c9df;font-size:.91rem;line-height:1.7;margin-top:14px}
+.pd-note{border-top:1px solid var(--b);padding-top:14px;margin-top:16px;color:var(--m)!important;font-size:.82rem!important}
+.pd-steps{list-style:none;counter-reset:pdstep;padding:0;display:grid;gap:14px}.pd-steps li{counter-increment:pdstep;display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:start}
+.pd-steps li:before{content:counter(pdstep);grid-row:span 2;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#a855f722;border:1px solid #a855f766;color:#d8b4fe;font-weight:800}
+.pd-steps b{font-size:.9rem;color:#fff}.pd-steps span{font-size:.82rem;color:var(--m);line-height:1.5}
+.pd-sidebar{display:grid;gap:16px}.pd-sidebar .pd-panel h3{font-size:.8rem;letter-spacing:1.3px;margin:0 0 14px}.pd-sidebar ul{list-style:none;padding:0;display:grid;gap:12px}.pd-sidebar li{font-size:.82rem;line-height:1.5}
+.pd-payment{display:flex;gap:10px;align-items:center;border:1px solid var(--b);border-radius:10px;padding:10px;font-size:.8rem;color:#d1c9df}.pd-payment span{color:#22c7b8;font-size:1.2rem}
+.pd-support{display:block;text-align:center;padding:12px}
+@media(max-width:850px){.pd-hero{grid-template-columns:1fr;gap:18px}.pd-main-image{max-height:620px}.pd-lower{grid-template-columns:1fr}.pd-sidebar{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pd-breadcrumb{font-size:.72rem;padding:12px 0 18px}.pd-summary h1{font-size:1.55rem}.pd-price{font-size:1.7rem}.pd-benefits{gap:6px}.pd-benefits>div{padding:10px 5px}.pd-benefits strong{font-size:.72rem}.pd-benefits small{font-size:.62rem}.pd-panel{padding:17px}.pd-sidebar{grid-template-columns:1fr}}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav"><a class="logo" href="#inicio" aria-label="Eclipse Store, início"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a>
 <nav aria-label="Principal"><a class="on" href="#inicio">Início</a><a href="#blox">Blox Fruits</a><a href="#gp">Gamepass</a><a href="#como">Como comprar</a><a href="#faq">Perguntas</a><a href="#" onclick="openSupport();return false">Suporte</a></nav>
@@ -465,7 +502,22 @@ h+=l.length?secNav(l)+grp(l):`<p class="sub">Nenhum produto encontrado.</p>`;h+=
 $('#sec').innerHTML=h;drawPrices()}
 function route(){const m=location.hash.match(/^#produto-([\w-]+)$/);
 if(m){const p=P.find(x=>x.id==m[1]);if(p){$('#home').style.display='none';$('#prod').style.display='block';
-$('#prod').innerHTML=`<a class="btn s" href="#catalogo">← Voltar</a><div class="prod-layout" style="padding:30px 0"><div class="prod-media card"><div class="img">${imT(p)}</div><div class="prod-caption">${esc(p.name)}</div></div><div class="prod-info"><span class="tag">${CATS[p.cat]}</span><h1 style="font-size:2rem;margin:6px 0">${esc(p.name)}</h1><div class="pr" style="font-size:2rem">${R(p.price)}${p.from?'+':''}</div>${p.old?`<s style="color:var(--m)">${R(p.old)}</s> <span class="off">↘ ${pct(p)}% OFF</span>`:''}${stTag(p)}<div class="box prod-description"><h3>Descrição do produto</h3><p>${esc(descFor(p))}</p></div><div class="box"><h3>Informações detalhadas</h3><p>${esc(detailsFor(p))}</p></div><div class="row" style="margin-top:14px"><button class="btn" data-id="${esc(p.id)}" onclick="add(this.dataset.id)\"${sold(p)?' disabled':''}>Adicionar ao carrinho</button><button class="btn f" data-id="${esc(p.id)}" onclick="buy(this.dataset.id)\"${sold(p)?' disabled':''}>Comprar agora</button></div></div></div>`;window.scrollTo(0,0);return}}
+const cat=esc(CATS[p.cat]||'Produto digital');
+$('#prod').innerHTML=`<div class="pd-breadcrumb"><a href="#inicio">Início</a><span>›</span><a href="#catalogo">Catálogo</a><span>›</span><span>${esc(p.name)}</span></div>
+<div class="pd-hero">
+ <div class="pd-gallery"><div class="pd-main-image">${imT(p)}${sold(p)?'<span class="pd-sold">ESTOQUE ESGOTADO</span>':''}</div><div class="pd-image-caption"><span>✦</span> ${cat}</div></div>
+ <div class="pd-summary"><span class="pd-category">${cat}</span><h1>${esc(p.name)}</h1>
+ <div class="pd-facts"><span>◈ Produto digital</span><span>✓ ${sold(p)?'Indisponível':'Disponibilidade conforme estoque'}</span><span>⚡ Entrega após confirmação do pagamento</span></div>
+ <div class="pd-price-card"><div class="pd-price">${R(p.price)}${p.from?'<small> a partir de</small>':''}</div>${p.old?`<div class="pd-old"><s>${R(p.old)}</s><span>${pct(p)}% OFF</span></div>`:''}<div class="pd-pix">Pagamento processado com segurança pelo Mercado Pago.</div></div>
+ <button class="btn f pd-buy" data-id="${esc(p.id)}" onclick="buy(this.dataset.id)"${sold(p)?' disabled':''}>▣ &nbsp; Comprar agora</button>
+ <button class="btn pd-add" data-id="${esc(p.id)}" onclick="add(this.dataset.id)"${sold(p)?' disabled':''}>＋ &nbsp; Adicionar ao carrinho</button>
+ <div class="pd-benefits"><div><b>◇</b><strong>Entrega digital</strong><small>Após a confirmação do pagamento</small></div><div><b>♧</b><strong>Compra protegida</strong><small>Pagamento pelo Mercado Pago</small></div><div><b>▤</b><strong>Suporte</strong><small>Ajuda disponível pelos canais da loja</small></div></div>
+ </div></div>
+ <div class="pd-lower"><div class="pd-content">
+  <section class="pd-panel"><h2>▤ &nbsp; Descrição do produto</h2><h3>${esc(p.name)}</h3><p>${esc(descFor(p))}</p><div class="pd-detail-text">${esc(detailsFor(p))}</div><p class="pd-note">Antes de comprar, confira as informações do anúncio. Nunca informe sua senha ou códigos de verificação.</p></section>
+  <section class="pd-panel"><h2>▷ &nbsp; Como comprar</h2><ol class="pd-steps"><li><b>Escolha o produto</b><span>Confira a descrição, o preço e a disponibilidade.</span></li><li><b>Finalize o pedido</b><span>Adicione ao carrinho, entre na sua conta e siga para o pagamento.</span></li><li><b>Acompanhe a entrega</b><span>Após a confirmação do pagamento, acompanhe as informações do pedido em Minha conta.</span></li></ol></section>
+ </div><aside class="pd-sidebar"><section class="pd-panel"><h3>INFORMAÇÕES</h3><ul><li>⚡ Entrega digital após confirmação do pagamento.</li><li>♧ Pagamento processado pelo Mercado Pago.</li><li>♧ Não compartilhe senha ou códigos da sua conta.</li><li>↻ Consulte os termos e a política de reembolso antes da compra.</li></ul></section><section class="pd-panel"><h3>FORMAS DE PAGAMENTO</h3><div class="pd-payment"><span>◆</span> Opções disponíveis no checkout do Mercado Pago</div></section><a class="btn pd-support" href="#suporte">Precisa de ajuda? Fale com o suporte</a></aside></div>`;
+window.scrollTo(0,0);return}}
 $('#prod').style.display='none';$('#home').style.display='block'}
 function add(id){const q=P.find(x=>x.id===id);if(q&&sold(q)){toast('Produto esgotado');return}cart.push(id);LS.set('es_cart',cart);upd();toast('Adicionado ao carrinho')}
 function buy(id){const p=P.find(x=>x.id===id);if(p&&sold(p)){toast('Produto esgotado');return}add(id);openCart()}
