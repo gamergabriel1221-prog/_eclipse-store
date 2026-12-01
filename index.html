@@ -930,7 +930,7 @@ if(!r.ok)throw new Error(d.error||'Erro no servidor');return d}
 async function setMe(s){if(!s||!s.user){me=null;authUI();drawRevForm();return}
 let name=(s.user.user_metadata&&s.user.user_metadata.name)||s.user.email,role='customer';
 try{const {data}=await sb.from('profiles').select('name,role').eq('id',s.user.id).maybeSingle();if(data){name=data.name||name;role=data.role}}catch(e){}
-const meta=s.user.user_metadata||{},parts=String(name||'').trim().split(/\\s+/);me={id:s.user.id,email:s.user.email,name,firstName:meta.first_name||parts.shift()||'',lastName:meta.last_name||parts.join(' '),admin:role==='admin'};authUI();drawRevForm()}
+const meta=s.user.user_metadata||{},parts=String(name||'').trim().split(/\s+/);me={id:s.user.id,email:s.user.email,name,firstName:meta.first_name||parts.shift()||'',lastName:meta.last_name||parts.join(' '),admin:role==='admin'};authUI();drawRevForm()}
 async function loadProducts(){
 try{if(sb){const {data,error}=await sb.from('products').select('*').eq('active',true).order('created_at').order('id');if(!error&&data&&data.length){P=data.map(fromDb);LIVE=true;render();route();return}}}catch(e){}
 try{const r=await fetch('produtos.json',{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length){P=d.map(x=>({...x,id:String(x.id)}));render();route()}}}catch(e){}}
