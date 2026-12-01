@@ -68,6 +68,7 @@ module.exports = handler(async (req, res) => {
         COUPON_EXPIRED: 'Este cupom expirou.',
         COUPON_LIMIT: 'Este cupom atingiu o limite de utilizações.',
         COUPON_MIN_ORDER: 'O carrinho não atingiu o valor mínimo deste cupom.',
+        COUPON_ZERO_TOTAL: 'O desconto precisa ser menor que o valor do pedido.',
         COUPON_ALREADY_APPLIED: 'Este pedido já possui um cupom.',
         ORDER_NOT_PENDING: 'O pedido não está mais disponível.'
       };
