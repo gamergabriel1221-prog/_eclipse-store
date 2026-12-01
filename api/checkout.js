@@ -31,7 +31,7 @@ module.exports = handler(async (req, res) => {
     const recipient = recipients[id];
     const username = String(recipient && recipient.username || '').trim();
     const userId = String(recipient && recipient.user_id || '');
-    if (!/^[A-Za-z0-9_]{3,20}$/.test(username) || !/^\\d{1,20}$/.test(userId)) return send(res, 400, { error: 'Pesquise e confirme uma conta Roblox válida para cada Gamepass.' });
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(username) || !/^\d{1,20}$/.test(userId)) return send(res, 400, { error: 'Pesquise e confirme uma conta Roblox válida para cada Gamepass.' });
     const lookup = await fetch('https://users.roblox.com/v1/usernames/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usernames: [username], excludeBannedUsers: false }) });
     if (!lookup.ok) throw Object.assign(new Error('Roblox lookup'), { status: 502, public: 'Não foi possível confirmar a conta Roblox agora. Tente novamente.' });
     const lookupData = await lookup.json();
