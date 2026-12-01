@@ -160,7 +160,7 @@ begin
     on conflict (order_id,entry_type) where order_id is not null do nothing;
   end if;
   return jsonb_build_object('result',case when v_missing=0 then 'paid' else 'paid_review' end,
-    'points_earned',case when v_missing=0 then greatest(0,floor(least(p_paid,o.total))::integer) else 0 end);
+    'points_earned',greatest(0,floor(least(p_paid,o.total))::integer));
 end $$;
 
 -- Estorno idempotente dos pontos quando o pagamento é reembolsado/contestado.
