@@ -426,6 +426,53 @@ header{background:rgba(9,7,15,.94);border-bottom:1px solid #392450;backdrop-filt
 .pay-checkout .ckl{color:#c6b7d5;line-height:1.6}
 @media(max-width:760px){#md:has(.pay-checkout){padding:6px}#md:has(.pay-checkout) .mb{border-radius:15px}.pay-checkout{padding:15px}.pay-layout{grid-template-columns:1fr}.pay-steps{gap:5px}.pay-steps span,.pay-steps b{padding:7px 9px}.pay-head{flex-wrap:wrap}.pay-brand{order:-1;width:100%;text-align:center}.pay-rec .pay-thumb{width:36px;height:36px}.pay-rec{grid-template-columns:36px minmax(0,1fr) auto}}
 
+
+/* ===== Carrinho premium Eclipse ===== */
+#md:has(.ec-cart){padding:16px;background:#030208d9;backdrop-filter:blur(12px)}
+#md:has(.ec-cart) .mb{width:min(760px,100%);max-height:min(92vh,900px);padding:0;overflow:auto;background:#0b0812;border:1px solid #7145a0;border-radius:22px;box-shadow:0 30px 100px #000e,0 0 45px #7027d922}
+.ec-cart{padding:clamp(18px,3vw,30px);color:#f8f3ff;background:radial-gradient(ellipse at 0% 0%,#4c1d7550,transparent 40%),linear-gradient(145deg,#100b19,#09070f 75%)}
+.ec-cart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:1px solid #39264f}
+.ec-cart-eyebrow{font-size:.67rem;font-weight:850;letter-spacing:2px;color:#c49bef}
+.ec-cart-head h2{font-size:clamp(1.5rem,4vw,2rem);margin:7px 0 3px;color:#fff}
+.ec-cart-head p{margin:0;color:#a99ab9;font-size:.86rem}
+.ec-cart-close{width:38px;height:38px;flex:none;border:1px solid #50366c;border-radius:11px;background:#1b1229;color:#e9d5ff;font-size:1.5rem;cursor:pointer}
+.ec-cart-progress{display:flex;align-items:center;gap:10px;padding:17px 0;color:#796b88;font-size:.62rem;font-weight:850;letter-spacing:1.2px}
+.ec-cart-progress i{height:1px;flex:1;background:#39264f}
+.ec-cart-progress .active{color:#d8b4fe}
+.ec-cart-list{display:grid;gap:10px}
+.ec-cart-item{display:grid;grid-template-columns:104px minmax(0,1fr);gap:15px;padding:13px;border:1px solid #39264f;border-radius:16px;background:linear-gradient(120deg,#1b1229,#100c18);box-shadow:0 8px 24px #0004}
+.ec-cart-thumb{width:104px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:radial-gradient(circle at 50% 35%,#42245e,#171020);border:1px solid #56377d;color:#e5ceff;font-size:2rem}
+.ec-cart-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ec-cart-info{min-width:0;display:flex;flex-direction:column}
+.ec-cart-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#d4b2ff;font-size:.64rem;font-weight:850;letter-spacing:.9px}
+.ec-cart-meta small{color:#776987;font-size:.6rem}
+.ec-cart-info h3{font-size:1rem;line-height:1.3;margin:7px 0 4px;color:#fff}
+.ec-cart-info p{font-size:.76rem;line-height:1.45;color:#a99ab9;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ec-cart-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:10px}
+.ec-cart-bottom>b{font-size:1rem;color:#e3c7ff}
+.ec-cart-remove{border:0;background:transparent;color:#a99ab9;font-size:.74rem;cursor:pointer;padding:5px 0}
+.ec-cart-remove span{color:#f0a6c0;font-size:1.05rem;margin-left:4px}
+.ec-cart-remove:hover{color:#ffc1d3}
+.ec-cart-summary{margin-top:17px;padding:16px;border:1px solid #493064;border-radius:15px;background:#100b19}
+.ec-cart-summary>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:#b8a9c8;font-size:.82rem}
+.ec-cart-summary>div b{color:#f1eaff;text-align:right}
+.ec-cart-summary .ec-free{color:#8ee6ae}
+.ec-cart-summary .ec-cart-total{margin-top:7px;padding-top:14px;border-top:1px solid #51376e;font-size:1rem;color:#fff}
+.ec-cart-summary .ec-cart-total b{font-size:1.35rem;color:#dfc0ff}
+.ec-cart-terms{margin:15px 0;color:#b9abc9;font-size:.76rem;line-height:1.55}
+.ec-cart-terms a{color:#d8b4fe}
+.ec-cart-checkout{width:100%;display:flex;justify-content:center;align-items:center;gap:12px;padding:15px 18px;border-radius:13px;font-size:.96rem;background:linear-gradient(110deg,#7027d9,#963ff0 60%,#b56aff)!important;border:1px solid #c49aff!important;box-shadow:0 10px 28px #7027d955}
+.ec-cart-checkout b{font-size:1.25rem}
+.ec-cart-trust{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding-top:13px;color:#8e819e;font-size:.68rem}
+.ec-cart-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;color:#82758f;font-size:.68rem}
+.ec-cart-clear{border:1px solid #5b3655;border-radius:9px;background:#21101f;color:#e7b8d0;padding:8px 11px;font-size:.72rem;cursor:pointer}
+.ec-cart-empty{text-align:center;padding:44px 12px 34px}
+.ec-empty-icon{width:66px;height:66px;display:grid;place-items:center;margin:0 auto 16px;border-radius:20px;background:linear-gradient(135deg,#48206b,#1b1029);border:1px solid #8951c9;color:#e9d5ff;font-size:2rem;box-shadow:0 0 35px #7027d944}
+.ec-cart-empty h3{font-size:1.2rem;margin:0 0 8px;color:#fff}
+.ec-cart-empty p{color:#a99ab9;font-size:.86rem;margin:0 0 18px}
+.ec-cart-empty .btn{padding:11px 20px;border-radius:10px}
+@media(max-width:520px){#md:has(.ec-cart){padding:6px}#md:has(.ec-cart) .mb{border-radius:16px;max-height:94vh}.ec-cart{padding:16px}.ec-cart-item{grid-template-columns:78px minmax(0,1fr);gap:11px;padding:10px}.ec-cart-thumb{width:78px;border-radius:10px}.ec-cart-info h3{font-size:.88rem}.ec-cart-info p{font-size:.7rem}.ec-cart-bottom>b{font-size:.9rem}.ec-cart-trust{gap:8px;font-size:.62rem}.ec-cart-footer{align-items:flex-start;flex-direction:column}}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav"><a class="logo" href="#inicio" aria-label="Eclipse Store, início"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a>
 <nav aria-label="Principal"><a class="on" href="#inicio">Início</a><a href="#blox">Blox Fruits</a><a href="#gp">Gamepass</a><a href="#como">Como comprar</a><a href="#faq">Perguntas</a><a href="#" onclick="openSupport();return false">Suporte</a></nav>
@@ -617,9 +664,36 @@ $('#prod').style.display='none';$('#home').style.display='block'}
 function add(id){const q=P.find(x=>x.id===id);if(q&&sold(q)){toast('Produto esgotado');return}cart.push(id);LS.set('es_cart',cart);upd();toast('Adicionado ao carrinho')}
 function buy(id){const p=P.find(x=>x.id===id);if(p&&sold(p)){toast('Produto esgotado');return}add(id);openCart()}
 function upd(){$('#cc').textContent=cart.length}
-function openCart(){const it=cart.map((id,i)=>[P.find(p=>p.id===id),i]).filter(x=>x[0]);const t=it.reduce((s,x)=>s+x[0].price,0);
-const gp=[...new Map(it.filter(x=>x[0].cat==='gp').map(x=>[x[0].id,x[0]])).values()];
-openM(`<div class="row" style="align-items:center;justify-content:space-between"><h2>Carrinho</h2>${it.length?'<button class="btn s" onclick="clearCart()">Esvaziar carrinho</button>':''}</div>${it.length?it.map(([p,i])=>`<div class="ci"><span>${esc(p.icon)} ${esc(p.name)}</span><span>${R(p.price)} <button class="btn s" onclick="rm(${i})" aria-label="Remover do carrinho">✕</button></span></div>`).join('')+`<div class="ci"><b>Total</b><b>${R(t)}</b></div><label class="ckl"><input type="checkbox" id="cb"> Li e concordo com os <a href="#" onclick="legal('termos');return false">Termos de uso</a>, a <a href="#" onclick="legal('privacidade');return false">Política de privacidade</a> e a <a href="#" onclick="legal('reembolso');return false">Política de reembolso</a>. Sei que o produto é digital e entregue após a confirmação do pagamento.</label><button class="btn f" style="width:100%;margin-top:6px" onclick="openPaymentCheckout()">Continuar para pagamento</button><p class="sub" style="font-size:.8rem;text-align:center;margin-top:10px">Pagamento seguro pelo Mercado Pago</p>`:'<p class="sub">Seu carrinho está vazio.</p>'}`)}
+function openCart(){
+ const it=cart.map((id,i)=>[P.find(p=>p.id===id),i]).filter(x=>x[0]);
+ const total=it.reduce((sum,x)=>sum+Number(x[0].price||0),0);
+ const unique=new Set(it.map(x=>x[0].id)).size;
+ const count=it.length;
+ const content=it.length?it.map(([p,i],n)=>`
+  <article class="ec-cart-item">
+   <div class="ec-cart-thumb">${imT(p)}</div>
+   <div class="ec-cart-info">
+    <div class="ec-cart-meta"><span>${esc(CATS[p.cat]||'PRODUTO DIGITAL')}</span><small>ITEM ${String(n+1).padStart(2,'0')}</small></div>
+    <h3>${esc(p.name)}</h3>
+    <p>${esc(descFor(p))}</p>
+    <div class="ec-cart-bottom"><b>${R(p.price)}</b><button class="ec-cart-remove" type="button" onclick="rm(${i})" aria-label="Remover ${esc(p.name)} do carrinho">Remover <span>×</span></button></div>
+   </div>
+  </article>`).join('')+`
+  <div class="ec-cart-summary">
+   <div><span>Produtos no carrinho</span><b>${count}</b></div>
+   <div><span>Itens diferentes</span><b>${unique}</b></div>
+   <div><span>Entrega</span><b class="ec-free">Digital · R$ 0,00</b></div>
+   <div class="ec-cart-total"><span>Total do pedido</span><b>${R(total)}</b></div>
+  </div>
+  <label class="ckl ec-cart-terms"><input type="checkbox" id="cb"> <span>Li e concordo com os <a href="#" onclick="legal('termos');return false">Termos de uso</a>, a <a href="#" onclick="legal('privacidade');return false">Política de privacidade</a> e a <a href="#" onclick="legal('reembolso');return false">Política de reembolso</a>. Sei que o produto é digital e será entregue após a confirmação do pagamento.</span></label>
+  <button class="btn f ec-cart-checkout" onclick="openPaymentCheckout()"><span>Continuar para pagamento</span><b>→</b></button>
+  <div class="ec-cart-trust"><span>♧ Pagamento processado pelo Mercado Pago</span><span>⚡ Produto digital</span></div>`
+ :`<div class="ec-cart-empty"><div class="ec-empty-icon">✦</div><h3>Seu carrinho está vazio</h3><p>Explore a Eclipse Store e encontre seu próximo item.</p><button class="btn f" onclick="closeM();location.hash='#catalogo'">Explorar produtos</button></div>`;
+ openM(`<section class="ec-cart">
+  <header class="ec-cart-head"><div><div class="ec-cart-eyebrow">ECLIPSE STORE · SUA SELEÇÃO</div><h2>Seu carrinho</h2><p>Confira seus itens antes de continuar.</p></div><button class="ec-cart-close" type="button" onclick="closeM()" aria-label="Fechar carrinho">×</button></header>
+  ${count?`<div class="ec-cart-progress"><span>SELEÇÃO</span><i></i><span class="active">PAGAMENTO</span><i></i><span>ENTREGA</span></div><div class="ec-cart-list">${content}</div><div class="ec-cart-footer">${count>1?'<button class="ec-cart-clear" onclick="clearCart()">Esvaziar carrinho</button>':''}<span>Compra protegida · Eclipse Store</span></div>`:content}
+ </section>`);
+}
 function openPaymentCheckout(){
  if(!me){authM('login');return}
  if(!LIVE){toast('A loja ainda está sendo configurada. Tente novamente em breve.');return}
