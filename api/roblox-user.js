@@ -13,5 +13,13 @@ module.exports = handler(async (req, res) => {
   const result = await response.json();
   const user = (result.data || []).find(x => String(x.name).toLowerCase() === username.toLowerCase());
   if (!user) return send(res, 404, { error: 'Não encontramos esse nome de usuário no Roblox. Confira a escrita.' });
-  send(res, 200, { user: { id: String(user.id), username: user.name, displayName: user.displayName || user.name } });
+  let avatarUrl = null;
+  try {
+    const avatarResponse = await fetch('https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=' + encodeURIComponent(user.id) + '&size=150x150&format=Png&isCircular=true');
+    if (avatarResponse.ok) {
+      const avatarData = await avatarResponse.json();
+      avatarUrl = avatarData.data?.[0]?.imageUrl || null;
+    }
+  } catch (_) { /* A busca continua válida se a miniatura estiver indisponível. */ }
+  send(res, 200, { user: { id: String(user.id), username: user.name, displayName: user.displayName || user.name, avatarUrl } });
 }, ['POST']);
