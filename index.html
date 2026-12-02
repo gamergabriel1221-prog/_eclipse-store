@@ -746,7 +746,7 @@ const cat=String(p.cat||'').toLowerCase();
 const old=String(p.desc||'').trim();
 const generic=/^(?:fruta permanente do blox fruits entregue na sua conta|gamepass do blox fruits entregue na sua conta|produto do blox fruits com entrega digital)\.?$/i;
 if(old&&old.length>55&&!generic.test(old)&&!/descri[cç][aã]o (?:do produto|aqui)|informe aqui/i.test(old)){
- const deliveryAt=old.indexOf("\\n\\n🚀");
+ const deliveryAt=old.indexOf("\n\n🚀");
  const intro=deliveryAt>=0?old.slice(0,deliveryAt).trim():old;
  const delivery=deliveryAt>=0?old.slice(deliveryAt).trim():"";
  return "✨ SOBRE O PRODUTO\\n"+intro+(delivery?"\\n\\n"+delivery:"");
