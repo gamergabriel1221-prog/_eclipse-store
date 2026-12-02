@@ -749,7 +749,7 @@ if(old&&old.length>55&&!generic.test(old)&&!/descri[cç][aã]o (?:do produto|aqu
  const deliveryAt=old.indexOf("\n\n🚀");
  const intro=deliveryAt>=0?old.slice(0,deliveryAt).trim():old;
  const delivery=deliveryAt>=0?old.slice(deliveryAt).trim():"";
- return "✨ SOBRE O PRODUTO\\n"+intro+(delivery?"\\n\\n"+delivery:"");
+ return "✨ SOBRE O PRODUTO\n"+intro+(delivery?"\n\n"+delivery:"");
 }
 if(sec.includes('fruta permanente')||/\b(?:perm|permanent)\b/i.test(name)){
  const fruit=name.replace(/\b(?:PERM|PERMANENT)\b/ig,'').replace(/\s+/g,' ').trim();
@@ -806,13 +806,13 @@ const name=String(p.name||'produto').replace(/\s*\[[^\]]*\]/g,'').trim();
 const sec=String(p.sec||'').toLowerCase();
 const cat=String(p.cat||'').toLowerCase();
 const old=String(p.info||'').trim();
-if(old&&old.length>45&&!/edite aqui|tutorial de entrega|informe aqui|nível, itens e como a entrega/i.test(old))return old;
+if(old&&old.length>45&&!/edite aqui|tutorial de entrega|informe aqui|nível, itens e como a entrega/i.test(old))return '📦 O QUE VOCÊ RECEBE\n'+old;
 const robux=(String(p.name||'').match(/\[\s*([\d.,]+)\s*ROBUX\s*\]/i)||[])[1];
 const common='Antes de comprar, confira se selecionou o produto correto e leia todas as informações do anúncio. A disponibilidade pode mudar. A entrega é digital e segue as instruções apresentadas no pedido após a confirmação do pagamento. Nunca informe sua senha ou códigos de verificação.';
 if(sec.includes('fruta permanente')||/\b(?:perm|permanent)\b/i.test(name))return descFor(p)+' Valor de referência informado no anúncio: '+(robux?robux+' Robux':'consulte o anúncio')+'. '+common;
-if(sec.includes('gamepass')||cat==='gp')return descFor(p)+' Valor de referência informado no anúncio: '+(robux?robux+' Robux':'consulte o anúncio')+'. '+common;
-if(cat==='blox')return descFor(p)+' Os conteúdos exatos de caixas, inventários e contas devem ser conferidos no anúncio e confirmados antes da compra. '+common;
-return descFor(p)+' '+common;
+if(sec.includes('gamepass')||cat==='gp')return '📦 O QUE VOCÊ RECEBE\n'+descFor(p)+'\n\n💎 Valor de referência: '+(robux?robux+' Robux':'consulte o anúncio')+'.\n\n'+common;
+if(cat==='blox')return '📦 O QUE VEM NESTA OFERTA\n'+descFor(p)+'\n\n⚠️ Contas, caixas e inventários podem variar conforme a unidade disponível. Confirme os itens exatos com o suporte antes da compra.\n\n'+common;
+return '📦 INFORMAÇÕES DO PRODUTO\n'+descFor(p)+'\n\n'+common;
 }
 function cardH(p,i){const o=pct(p);return `<article class="card" style="animation-delay:${Math.min(i,12)*50}ms"><div class="img">${imT(p)}<button class="es-fav" type="button" data-id="${esc(p.id)}" aria-label="${isFavorite(p.id)?'Remover dos favoritos':'Adicionar aos favoritos'}" aria-pressed="${isFavorite(p.id)}" onclick="toggleFavorite(this.dataset.id)">${isFavorite(p.id)?'♥':'♡'}</button>${o?`<span class="bdg">-${o}%</span>`:''}${p.from?'<span class="bdg bd2">A PARTIR DE</span>':''}${sold(p)?'<div class="esg">ESTOQUE ESGOTADO</div>':''}</div><div class="cb"><span class="tag">${esc(CATS[p.cat]||'')}</span><h3>${esc(p.name)}</h3><p>${esc(descFor(p))}</p><div class="pbox">${priceH(p)}</div>${stTag(p)}<div class="row"><button class="btn" data-id="${esc(p.id)}" onclick="location.hash='#produto-'+this.dataset.id\">Ver detalhes</button><button class="btn f" data-id="${esc(p.id)}" onclick="buy(this.dataset.id)\"${sold(p)?' disabled':''}>Comprar agora</button></div></div></article>`}
 function drawPrices(){for(const c in CATS){const l=P.filter(p=>p.cat===c).map(p=>p.price);const e=$('#pr-'+c);if(e)e.innerHTML=l.length?'A partir de <b>'+R(Math.min(...l))+'</b>':'Em breve'}}
