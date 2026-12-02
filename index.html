@@ -1100,7 +1100,7 @@ const stTag=p=>SERVER?(sold(p)?'<span class="so">Esgotado</span>':'<span class="
 const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k)||'';sessionStorage.setItem(k,v)}catch(e){return ''}};
 async function initServer(){try{const r=await fetch('/api/stock',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(!d||!d.counts)return;STOCK=d.counts;SERVER=true;render();}catch(e){}}
 function delHtml(d){return `<h2>✅ Pedido pago</h2><p class="sub">Salve estes dados agora, não compartilhe com ninguém e altere a senha e os dados de recuperação conforme as regras do jogo.</p>${d.delivered.map(a=>`<div class="box" style="margin-bottom:10px"><h3>${esc(a.produto)}</h3><p style="word-break:break-all"><b>${esc(a.conteudo)}</b></p>${a.extra?`<p>${esc(a.extra)}</p>`:''}<button class="btn s" style="margin-top:8px" data-c="${esc(a.conteudo)}" onclick="navigator.clipboard.writeText(this.dataset.c).then(()=>toast('Copiado'))">Copiar</button></div>`).join('')}${d.review?'<div class="warn">Alguma parte do pedido precisa de conferência. Fale com o suporte.</div>':''}`}
-async async function showDelivery(id){if(!me){authM('login');toast('Entre na sua conta para ver o pedido');return}
+async function showDelivery(id){if(!me){authM('login');toast('Entre na sua conta para ver o pedido');return}
 try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
 let shown=false;for(let i=0;i<40;i++){let d=null;try{d=await api('/api/order?id='+encodeURIComponent(id))}catch(e){toast(e.message);return}
 if(d.delivered){openM(delHtml(d));return}
