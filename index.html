@@ -604,6 +604,11 @@ header{background:rgba(9,7,15,.94);border-bottom:1px solid #392450;backdrop-filt
 .ec-cart-products .ec-cart-info p{font-size:.73rem}
 .ec-cart-footer{grid-row:7}
 @media(max-width:700px){#md:has(.ec-cart) .mb{width:min(560px,100%)}.ec-cart{display:flex;flex-direction:column;gap:0}.ec-cart-head,.ec-cart-progress,.ec-cart-list,.ec-cart-products,.ec-cart-footer{width:100%}.ec-cart-progress{padding:16px 0}.ec-cart-products{order:2;margin:0 0 14px}.ec-cart-summary{order:3;width:100%;padding:10px 0}.ec-cart-terms{order:4;width:100%}.ec-cart-checkout{order:5;width:100%;margin:0 0 12px}.ec-cart-trust{order:6;width:100%;flex-wrap:wrap}.ec-cart-footer{order:7}.ec-cart-empty{width:100%}}
+
+
+/* Remove a faixa escura atrás do título do carrinho */
+#md:has(.ec-cart) .ec-cart-head{background:transparent!important;background-image:none!important;box-shadow:none!important;border-radius:0!important}
+#md:has(.ec-cart) .ec-cart-head::before,#md:has(.ec-cart) .ec-cart-head::after{content:none!important;display:none!important}
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav"><a class="logo" href="#inicio" aria-label="Eclipse Store, início"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a>
 <nav aria-label="Principal"><a class="on" href="#inicio">Início</a><a href="#blox">Blox Fruits</a><a href="#gp">Gamepass</a><a href="#como">Como comprar</a><a href="#faq">Perguntas</a><a href="#" onclick="openSupport();return false">Suporte</a></nav>
