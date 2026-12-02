@@ -321,6 +321,7 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .pd-content{display:grid;gap:18px;min-width:0}.pd-panel{border:1px solid var(--b);border-radius:15px;background:linear-gradient(145deg,#171126,#100c1a);padding:22px}
 .pd-panel h2{font-size:1.15rem;margin:0 0 20px}.pd-panel h3{font-size:1rem;margin:4px 0 14px}.pd-panel p,.pd-panel li{color:#d1c9df;font-size:.91rem;line-height:1.7}
 .pd-detail-text{white-space:pre-line;color:#d1c9df;font-size:.91rem;line-height:1.7;margin-top:14px}
+.pd-description{white-space:pre-line;color:#d1c9df;font-size:.91rem;line-height:1.8;margin:0}.pd-info-title{font-size:.82rem!important;letter-spacing:.8px;color:#d8b4fe!important;margin:18px 0 6px!important}
 .pd-note{border-top:1px solid var(--b);padding-top:14px;margin-top:16px;color:var(--m)!important;font-size:.82rem!important}
 .pd-steps{list-style:none;counter-reset:pdstep;padding:0;display:grid;gap:14px}.pd-steps li{counter-increment:pdstep;display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:start}
 .pd-steps li:before{content:counter(pdstep);grid-row:span 2;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#a855f722;border:1px solid #a855f766;color:#d8b4fe;font-weight:800}
@@ -744,7 +745,12 @@ const sec=String(p.sec||'').toLowerCase();
 const cat=String(p.cat||'').toLowerCase();
 const old=String(p.desc||'').trim();
 const generic=/^(?:fruta permanente do blox fruits entregue na sua conta|gamepass do blox fruits entregue na sua conta|produto do blox fruits com entrega digital)\.?$/i;
-if(old&&old.length>55&&!generic.test(old)&&!/descri[cç][aã]o (?:do produto|aqui)|informe aqui/i.test(old))return old;
+if(old&&old.length>55&&!generic.test(old)&&!/descri[cç][aã]o (?:do produto|aqui)|informe aqui/i.test(old)){
+ const deliveryAt=old.indexOf("\\n\\n🚀");
+ const intro=deliveryAt>=0?old.slice(0,deliveryAt).trim():old;
+ const delivery=deliveryAt>=0?old.slice(deliveryAt).trim():"";
+ return "✨ SOBRE O PRODUTO\\n"+intro+(delivery?"\\n\\n"+delivery:"");
+}
 if(sec.includes('fruta permanente')||/\b(?:perm|permanent)\b/i.test(name)){
  const fruit=name.replace(/\b(?:PERM|PERMANENT)\b/ig,'').replace(/\s+/g,' ').trim();
  return fruit+' é oferecida como fruta permanente de Blox Fruits. Após a aquisição e entrega conforme o pedido, ela fica vinculada à sua conta e pode ser reutilizada no jogo. Confira o nome e a disponibilidade antes de comprar.';
@@ -832,7 +838,7 @@ $('#prod').innerHTML=`<div class="pd-breadcrumb"><a href="#inicio">Início</a><s
  <div class="pd-benefits"><div><b>◇</b><strong>Entrega digital</strong><small>Após a confirmação do pagamento</small></div><div><b>♧</b><strong>Compra protegida</strong><small>Pagamento pelo Mercado Pago</small></div><div><b>▤</b><strong>Suporte</strong><small>Ajuda disponível pelos canais da loja</small></div></div>
  </div></div>
  <div class="pd-lower"><div class="pd-content">
-  <section class="pd-panel"><h2>▤ &nbsp; Descrição do produto</h2><h3>${esc(p.name)}</h3><p>${esc(descFor(p))}</p><div class="pd-detail-text">${esc(detailsFor(p))}</div><p class="pd-note">Antes de comprar, confira as informações do anúncio. Nunca informe sua senha ou códigos de verificação.</p></section>
+  <section class="pd-panel"><h2>▤ &nbsp; Descrição do produto</h2><h3>${esc(p.name)}</h3><div class="pd-description">${esc(descFor(p))}</div><h3 class="pd-info-title">📦 DETALHES E CONTEÚDO</h3><div class="pd-detail-text">${esc(detailsFor(p))}</div><p class="pd-note">Antes de comprar, confira as informações do anúncio. Nunca informe sua senha ou códigos de verificação.</p></section>
   <section class="pd-panel"><h2>▷ &nbsp; Como comprar</h2><ol class="pd-steps"><li><b>Escolha o produto</b><span>Confira a descrição, o preço e a disponibilidade.</span></li><li><b>Finalize o pedido</b><span>Adicione ao carrinho, entre na sua conta e siga para o pagamento.</span></li><li><b>Acompanhe a entrega</b><span>Após a confirmação do pagamento, acompanhe as informações do pedido em Minha conta.</span></li></ol></section>
  </div><aside class="pd-sidebar"><section class="pd-panel"><h3>INFORMAÇÕES</h3><ul><li>⚡ Entrega digital após confirmação do pagamento.</li><li>♧ Pagamento processado pelo Mercado Pago.</li><li>♧ Não compartilhe senha ou códigos da sua conta.</li><li>↻ Consulte os termos e a política de reembolso antes da compra.</li></ul></section><section class="pd-panel"><h3>FORMAS DE PAGAMENTO</h3><div class="pd-payment"><span>◆</span> Opções disponíveis no checkout do Mercado Pago</div></section><a class="btn pd-support" href="#suporte">Precisa de ajuda? Fale com o suporte</a></aside></div>`;
 window.scrollTo(0,0);return}}
