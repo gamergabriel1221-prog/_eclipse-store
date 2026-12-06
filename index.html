@@ -684,6 +684,112 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
  .hl,.hr{width:50%!important;background-size:auto 75%!important}
 }
 
+
+/* Polimento visual premium da entrada Eclipse Store */
+.herobg{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ min-height:690px!important;
+ background:
+  radial-gradient(ellipse 58% 48% at 50% 42%,#35105e88 0%,#160b29aa 48%,transparent 78%),
+  radial-gradient(ellipse 90% 70% at 50% 100%,#24103e 0%,#09060f 68%)!important;
+}
+.herobg::before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px)!important;
+ background-size:54px 54px!important;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 78%,transparent)!important;
+}
+.herobg::after{
+ content:""!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;
+ background:radial-gradient(ellipse 44% 62% at 50% 45%,transparent 25%,#07060b55 100%)!important;
+}
+.herobg .hl,.herobg .hr{z-index:1!important;opacity:.88!important;filter:saturate(1.28) contrast(1.08) drop-shadow(0 0 28px #8b5cf655)!important}
+.herobg .hero.blox-hero{
+ position:relative!important;z-index:3!important;display:grid!important;
+ min-height:690px!important;max-width:1000px!important;
+ align-content:center!important;justify-items:center!important;
+ padding:68px 22px 60px!important;text-align:center!important;
+}
+.herobg .hero.blox-hero .hero-copy{
+ width:min(100%,850px)!important;max-width:850px!important;margin:auto!important;
+ padding:34px clamp(18px,4vw,46px) 30px!important;
+ border:1px solid #c084fc35!important;border-radius:28px!important;
+ background:linear-gradient(145deg,#100b1dcc,#09060fc9)!important;
+ box-shadow:0 24px 90px #0009,0 0 55px #7c3aed20,inset 0 1px #ffffff12!important;
+ backdrop-filter:blur(13px)!important;
+}
+.herobg .hero.blox-hero .hero-eyebrow{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ padding:8px 15px!important;margin:0 auto 15px!important;border:1px solid #a855f755!important;
+ border-radius:999px!important;background:#7c3aed1c!important;color:#e9d5ff!important;
+ font-size:.72rem!important;font-weight:800!important;letter-spacing:2.2px!important;
+ text-shadow:0 0 16px #a855f7!important;
+}
+.herobg .hero.blox-hero .biglogo{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;gap:3px!important;margin:4px 0 15px!important;
+ font-family:Impact,'Arial Black',sans-serif!important;font-style:normal!important;
+ line-height:.82!important;letter-spacing:3px!important;
+}
+.herobg .hero.blox-hero .ec{
+ font-family:Impact,'Arial Black',sans-serif!important;font-size:clamp(4rem,9vw,7rem)!important;
+ font-style:normal!important;font-weight:900!important;letter-spacing:5px!important;
+ background:linear-gradient(180deg,#fff 5%,#eee4ff 42%,#b99be7 78%,#8b5cf6 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+ filter:drop-shadow(0 4px 0 #35105e) drop-shadow(0 0 24px #9333ea99)!important;
+}
+.herobg .hero.blox-hero .st{
+ font-family:Impact,'Arial Black',sans-serif!important;font-size:clamp(3rem,6.5vw,5rem)!important;
+ font-style:normal!important;font-weight:900!important;letter-spacing:clamp(10px,2vw,20px)!important;
+ padding-left:clamp(10px,2vw,20px)!important;transform:none!important;
+ color:#c084fc!important;text-shadow:0 0 10px #a855f7,0 0 30px #7c3aedaa!important;
+}
+.herobg .hero.blox-hero .slogan{
+ margin:0 auto 20px!important;color:#d8b4fe!important;font-size:.78rem!important;
+ font-weight:900!important;letter-spacing:clamp(2px,.45vw,5px)!important;
+ text-shadow:0 0 18px #9333ea77!important;
+}
+.herobg .hero.blox-hero h1{
+ margin:0 auto 12px!important;font-family:Impact,'Arial Black',sans-serif!important;
+ font-size:clamp(2rem,4.2vw,3.35rem)!important;line-height:1.02!important;
+ font-weight:900!important;letter-spacing:.8px!important;text-shadow:0 4px 20px #000!important;
+}
+.herobg .hero.blox-hero h1 em{
+ display:block!important;margin-top:4px!important;font-style:normal!important;
+ color:#c084fc!important;text-shadow:0 0 12px #a855f7,0 0 32px #7c3aed99!important;
+}
+.herobg .hero.blox-hero p{max-width:620px!important;margin:0 auto 23px!important;color:#d2c8e2!important;font-size:1.04rem!important}
+.herobg .hero.blox-hero .hero-actions{display:flex!important;gap:13px!important;justify-content:center!important;flex-wrap:wrap!important}
+.herobg .hero.blox-hero .hero-actions .btn{
+ min-width:175px!important;padding:13px 22px!important;border-radius:13px!important;
+ font-weight:850!important;letter-spacing:.2px!important;transition:transform .22s,box-shadow .22s!important;
+}
+.herobg .hero.blox-hero .hero-actions .btn.f{
+ background:linear-gradient(110deg,#c084fc,#9333ea 52%,#6d28d9)!important;
+ box-shadow:0 8px 28px #7c3aed66,inset 0 1px #ffffff55!important;
+}
+.herobg .hero.blox-hero .hero-actions .btn:hover{transform:translateY(-3px)!important;box-shadow:0 12px 32px #9333ea66!important}
+.herobg .hero.blox-hero .hchips{
+ display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:10px!important;margin-top:22px!important;
+}
+.herobg .hero.blox-hero .hchips span{
+ padding:7px 12px!important;border:1px solid #a855f733!important;border-radius:999px!important;
+ background:#ffffff08!important;color:#ded3ed!important;font-size:.75rem!important;letter-spacing:.3px!important;
+}
+@media(max-width:899px){
+ .herobg{min-height:0!important}
+ .herobg .hero.blox-hero{min-height:600px!important;padding:40px 16px!important}
+ .herobg .hero.blox-hero .hero-copy{padding:28px 18px 24px!important;border-radius:22px!important}
+ .herobg .hl,.herobg .hr{width:50%!important;background-size:auto 65%!important;opacity:.5!important}
+}
+@media(max-width:520px){
+ .herobg .hero.blox-hero{min-height:570px!important;padding:28px 12px!important}
+ .herobg .hero.blox-hero .hero-copy{padding:25px 14px 22px!important}
+ .herobg .hero.blox-hero .ec{font-size:clamp(3.2rem,16vw,4.5rem)!important;letter-spacing:2px!important}
+ .herobg .hero.blox-hero .st{font-size:clamp(2.5rem,12vw,3.4rem)!important;letter-spacing:10px!important;padding-left:10px!important}
+ .herobg .hero.blox-hero .hero-actions .btn{width:100%!important}
+ .herobg .hero.blox-hero .hchips span{font-size:.68rem!important}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
