@@ -10,6 +10,18 @@ const str = (v, n) => (v == null ? null : String(v).slice(0, n));
 // Só PNG, JPEG ou WebP em base64 válido (SVG é bloqueado: pode carregar código).
 const dataImg = (v, max) => { if (typeof v !== 'string' || v.length > max) return null; const m = v.match(/^data:image\/(png|jpeg|webp);base64,([\s\S]+)$/); return m && B64.test(m[2]) ? v : null; };
 
+// Compatibilidade com bancos em que a migração opcional das colunas Roblox ainda não foi executada.
+async function fetchOrders(limit) {
+  const full = 'id,email,status,total,created_at,paid_at,note,roblox_user_id,roblox_username,roblox_display_name,order_items(product_name)';
+  const basic = 'id,email,status,total,created_at,paid_at,note,order_items(product_name)';
+  let q = await db().from('orders').select(full).order('created_at', { ascending: false }).limit(limit);
+  if (q.error && /roblox_(user_id|username|display_name)|column .* does not exist/i.test(q.error.message || '')) {
+    q = await db().from('orders').select(basic).order('created_at', { ascending: false }).limit(limit);
+  }
+  if (q.error) throw q.error;
+  return q.data || [];
+}
+
 function clean(p) {
   const price = Number(p.price);
   if (!p.name || !String(p.name).trim() || !isFinite(price) || price < 0) throw Object.assign(new Error('bad'), { status: 400, public: 'Nome e preço válidos são obrigatórios.' });
@@ -92,8 +104,7 @@ const actions = {
   },
   // Resumo para o painel: vendas, receita, pedidos e estoque.
   async stats() {
-    const { data: ords, error } = await db().from('orders').select('id,email,status,total,created_at,roblox_user_id,roblox_username,roblox_display_name,order_items(product_name)').order('created_at', { ascending: false }).limit(500);
-    if (error) throw error;
+    const ords = await fetchOrders(500);
     const { data: prods } = await db().from('products').select('id,active');
     const { data: cnt } = await db().rpc('stock_counts');
     const counts = {}; (cnt || []).forEach(r => { counts[r.product_id] = Number(r.n); });
@@ -134,8 +145,7 @@ const actions = {
     if (error) throw error; return { ok: true };
   },
   async orders() {
-    const { data, error } = await db().from('orders').select('id,email,status,total,created_at,paid_at,note,roblox_user_id,roblox_username,roblox_display_name,order_items(product_name)').order('created_at', { ascending: false }).limit(100);
-    if (error) throw error; return { orders: data };
+    const data = await fetchOrders(100); return { orders: data };
   },
 };
 
