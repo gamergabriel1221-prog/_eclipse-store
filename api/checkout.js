@@ -1,5 +1,6 @@
 // Cria o pedido (preço e estoque vêm do BANCO, nunca do navegador) e a preferência de pagamento no Mercado Pago.
 const { db, env, requireUser, send, handler, body, siteUrl, rateLimit } = require('./_lib/shared');
+const { verifyProof } = require('./_lib/roblox');
 
 // O link de pagamento só pode apontar para o Mercado Pago (evita redirecionamento para site falso).
 const MP_HOST = /(^|\.)mercadopago\.(com|com\.br|com\.ar|com\.mx|cl|com\.co|com\.pe|com\.uy)$/i;
@@ -22,21 +23,14 @@ module.exports = handler(async (req, res) => {
   if (ids.length !== raw.length) return send(res, 400, { error: 'Carrinho inválido.' });
   const email = profile.email || user.email;
 
-  // Identificação do destinatário Roblox: somente Gamepasses (categoria gp).
-  const recipients = body(req).roblox && typeof body(req).roblox === 'object' ? body(req).roblox : {};
-  const { data: productRows, error: productError } = await db().from('products').select('id,category,active').in('id', ids);
-  if (productError) throw productError;
-  const gpIds = (productRows || []).filter(p => p.category === 'gp').map(p => String(p.id));
-  for (const id of gpIds) {
-    const recipient = recipients[id];
-    const username = String(recipient && recipient.username || '').trim();
-    const userId = String(recipient && recipient.user_id || '');
-    if (!/^[A-Za-z0-9_]{3,20}$/.test(username) || !/^\d{1,20}$/.test(userId)) return send(res, 400, { error: 'Pesquise e confirme uma conta Roblox válida para cada Gamepass.' });
-    const lookup = await fetch('https://users.roblox.com/v1/usernames/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usernames: [username], excludeBannedUsers: false }) });
-    if (!lookup.ok) throw Object.assign(new Error('Roblox lookup'), { status: 502, public: 'Não foi possível confirmar a conta Roblox agora. Tente novamente.' });
-    const lookupData = await lookup.json();
-    const matched = (lookupData.data || []).find(u => String(u.name).toLowerCase() === username.toLowerCase() && String(u.id) === userId);
-    if (!matched) return send(res, 400, { error: 'A conta Roblox mudou ou não corresponde à pesquisa. Pesquise novamente.' });
+  // Gamepass (categoria "gp") é entregue numa conta Roblox: exige a conta confirmada e assinada pelo servidor.
+  const { data: prods } = await db().from('products').select('id,category').in('id', ids);
+  const needsRoblox = (prods || []).some(p => p.category === 'gp');
+  let rbx = null;
+  if (needsRoblox) {
+    const pr = body(req).roblox;
+    rbx = verifyProof(pr && pr.proof, user.id);
+    if (!rbx) return send(res, 400, { error: 'Confirme sua conta Roblox para continuar.', code: 'ROBLOX_REQUIRED' });
   }
 
   const { data, error } = await db().rpc('create_order', { p_user: user.id, p_email: email, p_product_ids: ids, p_minutes: 30 });
@@ -49,17 +43,9 @@ module.exports = handler(async (req, res) => {
     throw error;
   }
   const orderId = data.order_id;
-
-  // Grava o destinatário no item do pedido; nunca solicita senha ou código Roblox.
-  for (const id of gpIds) {
-    const recipient = recipients[id];
-    const { error: recipientError } = await db().from('order_items')
-      .update({ roblox_username: String(recipient.username).trim(), roblox_user_id: String(recipient.user_id) })
-      .eq('order_id', orderId).eq('product_id', id);
-    if (recipientError) {
-      await db().rpc('cancel_order', { p_order_id: orderId });
-      throw recipientError;
-    }
+  if (rbx) {
+    const { error: ue } = await db().from('orders').update({ roblox_user_id: rbx.id, roblox_username: rbx.username, roblox_display_name: rbx.displayName }).eq('id', orderId);
+    if (ue) { await db().rpc('cancel_order', { p_order_id: orderId }); console.error('[checkout] falha ao salvar a conta Roblox:', ue.message); return send(res, 500, { error: 'Erro interno. Tente novamente.' }); }
   }
 
   const { data: items } = await db().from('order_items').select('product_name,unit_price,quantity').eq('order_id', orderId);
@@ -72,6 +58,7 @@ module.exports = handler(async (req, res) => {
     back_urls: { success: site + '/?pedido=' + orderId, pending: site + '/?pedido=' + orderId, failure: site + '/?pedido=' + orderId },
     auto_return: 'approved',
     statement_descriptor: 'ECLIPSE STORE',
+    payment_methods: { excluded_payment_types: [{ id: 'ticket' }] },  // sem boleto: o pedido fica reservado por 30 min e boleto demora dias
     expires: true,
     expiration_date_to: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
   };

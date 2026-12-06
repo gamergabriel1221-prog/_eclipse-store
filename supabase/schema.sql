@@ -79,12 +79,7 @@ begin
   alter table public.order_items
     add column if not exists product_name text,
     add column if not exists unit_price numeric(10,2),
-    add column if not exists quantity int not null default 1,
-    add column if not exists roblox_username text,
-    add column if not exists roblox_user_id text,
-    add column if not exists roblox_profile_url text,
-    add column if not exists delivery_status text not null default 'pending',
-    add column if not exists delivered_at timestamptz;
+    add column if not exists quantity int not null default 1;
 end $$;
 
 -- Garante que orders.id tenha valor padrão (uuid)
@@ -107,7 +102,6 @@ end $$;
 create unique index if not exists orders_mp_payment_uidx on public.orders(mp_payment_id) where mp_payment_id is not null;
 create index if not exists orders_user_idx on public.orders(user_id, created_at desc);
 create index if not exists order_items_order_idx on public.order_items(order_id);
-create index if not exists order_items_roblox_delivery_idx on public.order_items(delivery_status) where roblox_username is not null;
 create index if not exists product_stock_avail_idx on public.product_stock(product_id, status);
 create index if not exists product_stock_order_idx on public.product_stock(order_id);
 

@@ -92,7 +92,7 @@ const actions = {
   },
   // Resumo para o painel: vendas, receita, pedidos e estoque.
   async stats() {
-    const { data: ords, error } = await db().from('orders').select('id,email,status,total,created_at,order_items(product_name)').order('created_at', { ascending: false }).limit(500);
+    const { data: ords, error } = await db().from('orders').select('id,email,status,total,created_at,roblox_user_id,roblox_username,roblox_display_name,order_items(product_name)').order('created_at', { ascending: false }).limit(500);
     if (error) throw error;
     const { data: prods } = await db().from('products').select('id,active');
     const { data: cnt } = await db().rpc('stock_counts');
@@ -134,30 +134,8 @@ const actions = {
     if (error) throw error; return { ok: true };
   },
   async orders() {
-    const { data, error } = await db().from('orders').select('id,email,status,total,created_at,paid_at,note,order_items(product_name)').order('created_at', { ascending: false }).limit(100);
+    const { data, error } = await db().from('orders').select('id,email,status,total,created_at,paid_at,note,roblox_user_id,roblox_username,roblox_display_name,order_items(product_name)').order('created_at', { ascending: false }).limit(100);
     if (error) throw error; return { orders: data };
-  },
-  async roblox_deliveries() {
-    const { data, error } = await db().from('order_items')
-      .select('id,product_name,roblox_username,roblox_user_id,delivery_status,delivered_at,orders!inner(id,email,status,created_at,paid_at)')
-      .not('roblox_username', 'is', null).limit(300);
-    if (error) throw error;
-    return { deliveries: data || [] };
-  },
-  async roblox_delivery_update({ id, status }) {
-    id = needId(id);
-    const allowed = ['pending', 'processing', 'problem', 'delivered'];
-    if (!allowed.includes(status)) throw Object.assign(new Error('bad'), { status: 400, public: 'Status de entrega inválido.' });
-    const { data, error } = await db().from('order_items')
-      .select('id,delivery_status,orders!inner(status)')
-      .eq('id', id).not('roblox_username', 'is', null).single();
-    if (error) throw error;
-    const order = Array.isArray(data.orders) ? data.orders[0] : data.orders;
-    if (!order || order.status !== 'paid') throw Object.assign(new Error('bad'), { status: 409, public: 'Só é possível atualizar a entrega depois da confirmação do pagamento.' });
-    const patch = { delivery_status: status, delivered_at: status === 'delivered' ? new Date().toISOString() : null };
-    const { error: updateError } = await db().from('order_items').update(patch).eq('id', id);
-    if (updateError) throw updateError;
-    return { ok: true, status };
   },
 };
 
