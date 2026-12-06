@@ -421,6 +421,11 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 @media(max-width:899px){
   .herobg .hero.hero-eclipse .hero-left-art{min-height:250px!important}
 }
+
+/* Carregamento direto da arte lateral: usa elemento IMG para evitar falha do background-image. */
+.herobg .hero.hero-eclipse .hero-left-art{position:relative!important;display:block!important;visibility:visible!important;opacity:1!important;overflow:hidden!important;min-height:430px!important;background:#090512!important;border-radius:22px!important;}
+.herobg .hero.hero-eclipse .hero-left-img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:430px!important;object-fit:cover!important;object-position:center!important;opacity:1!important;visibility:visible!important;z-index:1!important;}
+@media(max-width:899px){.herobg .hero.hero-eclipse .hero-left-art{min-height:250px!important}.herobg .hero.hero-eclipse .hero-left-img{min-height:250px!important}}
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
@@ -435,7 +440,7 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 
 <main id="home">
 <div class="herobg" id="inicio"><canvas id="hp" class="hp" aria-hidden="true"></canvas><div class="wrap hero hero-eclipse">
-<div class="hero-left-art" role="img" aria-label="Eclipse roxo brilhando em uma nebulosa espacial"></div>
+<div class="hero-left-art" role="img" aria-label="Eclipse roxo brilhando em uma nebulosa espacial"><img class="hero-left-img" src="/hero-eclipse.webp?v=2" alt="" fetchpriority="high"></div>
 <div class="hero-copy">
 <div class="hero-eyebrow">LOJA DE PRODUTOS DIGITAIS PARA JOGOS</div>
 <div class="brand-lockup"><div class="biglogo"><span class="ec">ECLIPSE</span><span class="st">STORE</span></div><div class="hero-eclipse-art" aria-hidden="true"><div class="eclipse-ring"><span class="eclipse-star">✦</span></div></div></div>
