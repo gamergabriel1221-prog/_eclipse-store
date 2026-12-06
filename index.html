@@ -819,6 +819,21 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
  .tiles{gap:12px}
 }
 
+
+/* Início clássico da Eclipse Store — sem artes de Free Fire ou Xit */
+.herobg .hero{grid-template-columns:1fr!important;text-align:center!important;min-height:560px!important;align-content:center!important;padding:76px 18px 62px!important}
+.herobg .hero>div{max-width:760px!important;margin:auto!important;position:relative!important;z-index:2!important}
+.herobg .biglogo{margin:65px 0 24px!important;gap:7px!important}
+.herobg .ec{font-size:clamp(4rem,10vw,7rem)!important}
+.herobg .st{font-size:clamp(3rem,7.5vw,5rem)!important}
+.herobg .hero h1{font-size:clamp(2.2rem,5vw,3.8rem)!important}
+.herobg .hero p{max-width:700px!important;margin:16px auto 24px!important}
+.herobg .hero .row{max-width:440px!important;margin:0 auto!important}
+.herobg .hchips{display:flex!important;justify-content:center!important;gap:12px!important;flex-wrap:wrap!important}
+.herobg .hl{display:block!important}
+.herobg .hr{display:none!important}
+@media(max-width:700px){.herobg .hero{min-height:500px!important;padding:48px 14px!important}.herobg .ec{font-size:clamp(3.2rem,16vw,4.8rem)!important}.herobg .st{font-size:clamp(2.5rem,12vw,3.7rem)!important}.herobg .hl{opacity:.35!important;background-size:auto 65%!important}}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
@@ -832,20 +847,13 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 </header>
 
 <main id="home">
-<div class="herobg" id="inicio">
-<div class="hl" aria-hidden="true"></div><div class="hr" aria-hidden="true"></div>
-<canvas id="hp" class="hp" aria-hidden="true"></canvas>
-<div class="wrap hero blox-hero">
-<div class="hero-copy">
-<div class="hero-eyebrow">LOJA DE PRODUTOS DIGITAIS PARA JOGOS</div>
+<div class="herobg" id="inicio"><div class="hl" aria-hidden="true"></div><canvas id="hp" class="hp" aria-hidden="true"></canvas><div class="wrap hero"><div>
 <div class="biglogo"><span class="ec">ECLIPSE</span><span class="st">STORE</span></div>
 <div class="slogan">SEU PRÓXIMO INVENTÁRIO COMEÇA AQUI</div>
 <h1>O UNIVERSO GAMER <em>COMEÇA AQUI.</em></h1>
-<p>Gamepasses, frutas permanentes e produtos digitais para seus jogos favoritos.</p>
-<div class="row hero-actions"><a class="btn f" href="#catalogo">Explorar produtos</a><a class="btn" href="#como">Como comprar</a></div>
-<div class="hchips"><span>⚡ Entrega digital</span><span>🎧 Suporte no Discord</span><span>🔒 Compra transparente</span></div><div class="hsoc" id="hsoc"></div>
-</div>
-</div></div>
+<p>Encontre os melhores produtos digitais para seus jogos favoritos.</p>
+<div class="row" style="max-width:440px;margin:auto"><a class="btn f" href="#catalogo">Explorar produtos</a><a class="btn" href="#como">Como comprar</a></div>
+<div class="hchips"><span>Entrega digital</span><span>Suporte no Discord</span><span>Compra transparente</span></div></div></div></div>
 <div class="wrap"><div class="tiles">
 <a class="tile t1" href="#blox"><span class="timg i1" aria-hidden="true"></span><b>BLOX FRUITS</b><small id="pr-blox"></small></a>
 <a class="tile t2" href="#gp"><span class="timg" aria-hidden="true">🎟️</span><b>GAMEPASS</b><small id="pr-gp"></small></a>
