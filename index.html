@@ -628,6 +628,24 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
  .penguin-mascots{width:min(100%,430px)!important;max-height:350px!important}
 }
 
+
+/* Arte principal Eclipse: símbolo cósmico elegante, sem mascotes ou imagens externas. */
+.herobg .hero.hero-eclipse .hero-left-art.eclipse-emblem{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ grid-column:1!important;grid-row:1!important;position:relative!important;
+ min-height:550px!important;height:100%!important;overflow:visible!important;
+ background:radial-gradient(ellipse at 50% 50%,#5b21b633 0,transparent 62%)!important;
+ border:0!important;border-radius:0!important;mask-image:none!important;-webkit-mask-image:none!important;
+}
+.eclipse-visual{display:block!important;width:min(100%,650px)!important;height:auto!important;max-height:600px!important;overflow:visible!important;filter:drop-shadow(0 20px 45px #0009)!important}
+.herobg .hero.hero-eclipse .hero-left-art.eclipse-emblem::before,
+.herobg .hero.hero-eclipse .hero-left-art.eclipse-emblem::after{display:none!important;content:none!important}
+.brand-lockup .hero-eclipse-art{display:none!important}
+@media(max-width:899px){
+ .herobg .hero.hero-eclipse .hero-left-art.eclipse-emblem{grid-column:1!important;grid-row:1!important;min-height:340px!important;height:340px!important}
+ .eclipse-visual{width:min(100%,430px)!important;max-height:350px!important}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
@@ -642,53 +660,26 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 
 <main id="home">
 <div class="herobg" id="inicio"><canvas id="hp" class="hp" aria-hidden="true"></canvas><div class="wrap hero hero-eclipse">
-<div class="hero-left-art penguin-hero" role="img" aria-label="Três pinguins mascotes da Eclipse Store em estilo gamer roxo">
-<svg class="penguin-mascots" viewBox="0 0 620 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<div class="hero-left-art eclipse-emblem" aria-hidden="true">
+<svg class="eclipse-visual" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg">
 <defs>
- <radialGradient id="pGlow"><stop stop-color="#9b4dff" stop-opacity=".5"/><stop offset="1" stop-color="#090510" stop-opacity="0"/></radialGradient>
- <linearGradient id="pBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#343044"/><stop offset=".48" stop-color="#111019"/><stop offset="1" stop-color="#050408"/></linearGradient>
- <linearGradient id="pPurple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9c8ff"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
- <filter id="pShadow"><feGaussianBlur stdDeviation="13"/></filter>
+ <radialGradient id="voidGlow"><stop stop-color="#a855f7" stop-opacity=".32"/><stop offset="1" stop-color="#090510" stop-opacity="0"/></radialGradient>
+ <radialGradient id="voidPlanet" cx="35%" cy="28%"><stop stop-color="#282034"/><stop offset=".35" stop-color="#100d18"/><stop offset=".78" stop-color="#030207"/><stop offset="1" stop-color="#000"/></radialGradient>
+ <linearGradient id="violetRim"><stop stop-color="#f5d0fe"/><stop offset=".25" stop-color="#c084fc"/><stop offset=".65" stop-color="#7c3aed"/><stop offset="1" stop-color="#3b0764"/></linearGradient>
+ <filter id="softBloom" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="tightBloom" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
-<ellipse cx="310" cy="445" rx="240" ry="44" fill="#8b35ef" opacity=".2" filter="url(#pShadow)"/>
-<circle cx="310" cy="255" r="230" fill="url(#pGlow)"/>
-<!-- pinguim esquerdo -->
-<g transform="translate(35 180) rotate(-9 115 150)">
- <ellipse cx="116" cy="165" rx="83" ry="126" fill="url(#pBody)" stroke="#8b45d8" stroke-width="4"/>
- <ellipse cx="116" cy="181" rx="59" ry="91" fill="#eeeaf7"/>
- <ellipse cx="88" cy="76" rx="11" ry="15" fill="#fff"/><ellipse cx="142" cy="76" rx="11" ry="15" fill="#fff"/>
- <circle cx="90" cy="79" r="5" fill="#171020"/><circle cx="144" cy="79" r="5" fill="#171020"/>
- <path d="M105 98 Q116 88 128 98 L116 113Z" fill="#ffb52e"/>
- <path d="M48 144 Q10 165 35 214 Q61 218 75 185" fill="#171420" stroke="#8b45d8" stroke-width="3"/>
- <path d="M82 281 Q113 265 145 281 L157 296 Q116 308 73 296Z" fill="#ffad27"/>
- <path d="M70 26 Q115 -3 160 28" fill="none" stroke="url(#pPurple)" stroke-width="8" stroke-linecap="round"/>
-</g>
-<!-- pinguim direito -->
-<g transform="translate(400 190) rotate(9 90 145) scale(.82)">
- <ellipse cx="110" cy="165" rx="82" ry="124" fill="url(#pBody)" stroke="#8b45d8" stroke-width="4"/>
- <ellipse cx="110" cy="181" rx="58" ry="90" fill="#eeeaf7"/>
- <ellipse cx="83" cy="77" rx="11" ry="15" fill="#fff"/><ellipse cx="137" cy="77" rx="11" ry="15" fill="#fff"/>
- <circle cx="85" cy="80" r="5" fill="#171020"/><circle cx="139" cy="80" r="5" fill="#171020"/>
- <path d="M99 99 Q110 89 122 99 L110 114Z" fill="#ffb52e"/>
- <path d="M42 145 Q5 165 30 214 Q55 218 69 185" fill="#171420" stroke="#8b45d8" stroke-width="3"/>
- <path d="M76 281 Q107 265 139 281 L151 296 Q110 308 67 296Z" fill="#ffad27"/>
- <path d="M66 27 Q110 -2 154 28" fill="none" stroke="url(#pPurple)" stroke-width="8" stroke-linecap="round"/>
-</g>
-<!-- mascote central -->
-<g transform="translate(178 45)">
- <ellipse cx="132" cy="370" rx="118" ry="25" fill="#a855f7" opacity=".25" filter="url(#pShadow)"/>
- <path d="M132 30 C49 30 18 104 22 213 C25 313 66 369 132 369 C198 369 239 313 242 213 C246 104 215 30 132 30Z" fill="url(#pBody)" stroke="#b56cff" stroke-width="6"/>
- <path d="M132 83 C72 83 54 143 57 226 C60 293 86 331 132 331 C178 331 204 293 207 226 C210 143 192 83 132 83Z" fill="#f4f0fa"/>
- <ellipse cx="98" cy="135" rx="15" ry="20" fill="#fff"/><ellipse cx="166" cy="135" rx="15" ry="20" fill="#fff"/>
- <circle cx="101" cy="139" r="7" fill="#161020"/><circle cx="169" cy="139" r="7" fill="#161020"/>
- <path d="M116 165 Q132 150 148 165 L132 186Z" fill="#ffb52e"/>
- <path d="M25 189 Q-13 219 13 280 Q39 289 62 247" fill="#171420" stroke="#9b56e8" stroke-width="5"/>
- <path d="M239 189 Q277 219 251 280 Q225 289 202 247" fill="#171420" stroke="#9b56e8" stroke-width="5"/>
- <path d="M81 362 Q132 344 183 362 L198 383 Q132 399 66 383Z" fill="#ffad27"/>
- <path d="M69 31 Q132 -9 195 31" fill="none" stroke="url(#pPurple)" stroke-width="12" stroke-linecap="round"/>
- <path d="M80 42 L92 15 L108 39 M156 39 L173 15 L185 43" fill="none" stroke="#d8b4fe" stroke-width="5" stroke-linecap="round"/>
-</g>
-<g fill="#d8b4fe"><path d="M310 12l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><circle cx="84" cy="92" r="4"/><circle cx="525" cy="120" r="5"/><circle cx="535" cy="365" r="3"/><circle cx="94" cy="390" r="3"/></g>
+<circle cx="320" cy="280" r="255" fill="url(#voidGlow)"/>
+<circle cx="320" cy="280" r="182" fill="none" stroke="#9333ea" stroke-width="34" opacity=".24" filter="url(#softBloom)"/>
+<ellipse cx="320" cy="280" rx="270" ry="104" transform="rotate(-24 320 280)" fill="none" stroke="#8b5cf6" stroke-width="2" opacity=".3"/>
+<ellipse cx="320" cy="280" rx="250" ry="82" transform="rotate(-24 320 280)" fill="none" stroke="#d8b4fe" stroke-width="1.5" opacity=".55"/>
+<circle cx="320" cy="280" r="160" fill="url(#voidPlanet)" stroke="url(#violetRim)" stroke-width="5"/>
+<circle cx="320" cy="280" r="168" fill="none" stroke="#a855f7" stroke-width="12" opacity=".8" filter="url(#tightBloom)"/>
+<path d="M205 157 A160 160 0 0 1 474 240" fill="none" stroke="#f3e8ff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+<path d="M178 324 A160 160 0 0 0 430 414" fill="none" stroke="#7e22ce" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M75 362 Q320 510 565 180" fill="none" stroke="#a855f7" stroke-width="2" opacity=".5"/>
+<g fill="#e9d5ff"><circle cx="104" cy="142" r="3"/><circle cx="520" cy="110" r="2.5"/><circle cx="540" cy="400" r="3"/><circle cx="120" cy="440" r="2"/><path d="M494 205l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/></g>
+<g fill="#a855f7"><circle cx="170" cy="80" r="2"/><circle cx="575" cy="290" r="2"/><circle cx="66" cy="290" r="2"/><circle cx="400" cy="500" r="2"/></g>
 </svg>
 </div>
 <div class="hero-copy">
