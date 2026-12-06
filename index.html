@@ -394,7 +394,7 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .brand-lockup .eclipse-star{font-size:2.6rem}
 .herobg .hero.hero-eclipse{grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);max-width:1500px;min-height:510px;padding-top:42px;padding-bottom:38px}
 .herobg .hero-copy{grid-column:2;max-width:1120px}
-.herobg .hero .hero-left-art{grid-column:1;grid-row:1;align-self:stretch;min-height:430px;border-radius:22px;background-image:linear-gradient(90deg,transparent 65%,#07060b55),url('hero-eclipse.webp');background-size:cover;background-position:center;background-repeat:no-repeat;filter:saturate(1.08);mask-image:linear-gradient(90deg,#000 78%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent 100%)}
+.herobg .hero .hero-left-art{grid-column:1;grid-row:1;align-self:stretch;min-height:430px;border-radius:22px;background-image:linear-gradient(90deg,transparent 65%,#07060b55),url('/hero-eclipse.webp');background-size:cover;background-position:center;background-repeat:no-repeat;filter:saturate(1.08);mask-image:linear-gradient(90deg,#000 78%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent 100%)}
 @media(min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}.card .img{height:165px}.card .cb{padding:14px}.card h3{font-size:.98rem;min-height:2.5em}.card .pr{font-size:1.28rem}}
 @media(min-width:760px) and (max-width:1099px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}.card .img{height:160px}}
 @media(max-width:899px){.herobg .hero.hero-eclipse{grid-template-columns:1fr;min-height:0}.brand-lockup{justify-content:center;gap:14px}.brand-lockup .hero-eclipse-art{width:clamp(88px,22vw,145px);height:clamp(88px,22vw,145px);min-height:0;margin:0}.brand-lockup .biglogo .ec{font-size:clamp(2.8rem,10vw,5rem)}.brand-lockup .biglogo .st{font-size:clamp(2.4rem,8.5vw,4.3rem)}.brand-lockup .eclipse-ring{width:100%;min-width:0}}
@@ -406,6 +406,21 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .card-actions .btn{padding:9px 8px;font-size:.82rem;min-width:0}
 .tools .fav-filter{white-space:nowrap}
 @media(max-width:640px){.card-actions{grid-template-columns:1fr}.card-actions .btn{padding:8px 6px;font-size:.76rem}}
+
+/* Correção robusta do fundo lateral: caminho absoluto a partir da raiz do site. */
+.herobg .hero.hero-eclipse .hero-left-art{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  background-image:linear-gradient(90deg,transparent 55%,#07060b22 100%),url('/hero-eclipse.webp')!important;
+  background-size:cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  min-height:430px;
+}
+@media(max-width:899px){
+  .herobg .hero.hero-eclipse .hero-left-art{min-height:250px!important}
+}
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
