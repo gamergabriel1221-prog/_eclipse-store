@@ -359,6 +359,28 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .card h3{min-height:2.7em}
 #drw .logo{display:flex;align-items:center;gap:8px}
 .ckl>span{flex:1;line-height:1.45}
+
+/* Eclipse Store — layout ampliado */
+.wrap{max-width:1460px}
+.hero{grid-template-columns:1fr;max-width:1460px;text-align:center;padding:96px 20px 76px}
+.herobg .hero>div{max-width:100%;width:100%;position:relative;z-index:2}
+.herobg .hero p{max-width:760px;font-size:1.18rem}
+.herobg h1{font-size:clamp(2.3rem,5.2vw,4.3rem);margin-top:14px}
+.biglogo{margin:78px 0 28px;gap:8px}
+.biglogo::before{top:-58px;width:clamp(210px,25vw,330px);height:clamp(120px,14vw,185px);border-radius:50%;background:transparent;border:5px solid #c084fc;border-right-color:transparent;box-shadow:0 0 18px #a855f7,0 0 48px #7c3aedaa,inset 0 0 24px #7c3aed55;transform:translateX(-50%) rotate(-18deg);z-index:-1}
+.ec{font-size:clamp(4rem,10vw,8rem);letter-spacing:4px}
+.st{font-size:clamp(3rem,7.5vw,6rem);transform:translateX(12%);letter-spacing:5px}
+.hl{display:none!important;background-image:none!important}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{border-radius:20px}
+.img{height:190px;font-size:4rem}
+.cb{padding:19px}
+.cb h3{font-size:1.12rem}
+.cb p{font-size:.96rem;min-height:54px}
+.pr{font-size:1.5rem}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{max-width:100%}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding:66px 14px 52px}.ec{font-size:clamp(3.2rem,16vw,5rem)}.st{font-size:clamp(2.5rem,12vw,4rem)}.biglogo::before{width:210px;height:115px}.img{height:180px}}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
