@@ -790,6 +790,35 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
  .herobg .hero.blox-hero .hchips span{font-size:.68rem!important}
 }
 
+
+/* Acabamento visual do catálogo — mantendo a estrutura atual da loja */
+#catalogo{scroll-margin-top:82px}
+#catalogo h2{font-size:clamp(1.7rem,3vw,2.15rem);letter-spacing:-.5px}
+#catalogo .sub{color:#c0b5d2}
+#catalogo .tools select,#catalogo .tools input{min-height:46px;border-color:#392653;background:linear-gradient(145deg,#171022,#0d0915);transition:border-color .2s,box-shadow .2s}
+#catalogo .tools select:focus,#catalogo .tools input:focus{border-color:#b46bff;box-shadow:0 0 0 3px #a855f722}
+#catalogo .grid{gap:20px}
+#catalogo .card{position:relative;border-color:#332345;background:linear-gradient(155deg,#1a1327 0%,#100c19 72%);box-shadow:0 12px 30px #0005}
+#catalogo .card::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#a855f7,transparent);opacity:.55;pointer-events:none}
+#catalogo .card:hover{border-color:#a855f7;box-shadow:0 18px 38px #0008,0 0 24px #9333ea33}
+#catalogo .card .img{background:radial-gradient(circle at 50% 35%,#48206f 0%,#211333 48%,#100b18 100%);height:172px}
+#catalogo .cb{padding:17px}
+#catalogo .cb h3{font-size:1.06rem;line-height:1.35}
+#catalogo .cb p{color:#c0b5d2;line-height:1.55}
+#catalogo .pr{font-size:1.42rem;color:#ead7ff;text-shadow:0 0 16px #a855f733}
+#catalogo .row .btn{min-height:40px;border-radius:11px;font-weight:750}
+#catalogo .row .btn.f{box-shadow:0 5px 18px #7c3aed44}
+#catalogo .chip{display:inline-flex;align-items:center;padding:7px 13px;margin:18px 0 12px;border:1px solid #a855f755;border-radius:999px;background:#7c3aed20;color:#e9d5ff;font-size:.8rem;font-weight:800;letter-spacing:.5px}
+.tiles{gap:20px}
+.tile{border-radius:20px;box-shadow:0 12px 30px #0005;transition:transform .25s,border-color .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-5px);box-shadow:0 18px 38px #0008,0 0 25px #9333ea44}
+@media(max-width:600px){
+ #catalogo .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+ #catalogo .card .img{height:155px}
+ #catalogo .cb{padding:14px}
+ .tiles{gap:12px}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
