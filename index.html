@@ -574,6 +574,39 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
  .herobg .hero.hero-eclipse .hero-left-art::after{width:290px!important;height:100px!important}
 }
 
+
+/* Hero conforme à referência enviada: nebulosa e eclipse grande à esquerda; logo sem eclipse pequeno. */
+.brand-lockup .hero-eclipse-art{display:none!important}
+.herobg .hero.hero-eclipse{
+ display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(430px,.95fr)!important;
+ align-items:center!important;gap:24px!important;min-height:650px!important;
+ padding:48px 5.5%!important;text-align:left!important;
+}
+.herobg .hero.hero-eclipse .hero-left-art{
+ grid-column:1!important;grid-row:1!important;display:block!important;
+ position:relative!important;align-self:stretch!important;min-height:570px!important;
+ height:100%!important;overflow:visible!important;border:0!important;border-radius:0!important;
+ background-image:linear-gradient(90deg,transparent 70%,#07060b55 100%),url('/hero-eclipse.webp')!important;
+ background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+ mask-image:none!important;-webkit-mask-image:none!important;filter:none!important;
+}
+.herobg .hero.hero-eclipse .hero-left-img{display:none!important}
+.herobg .hero.hero-eclipse .hero-left-art::before,
+.herobg .hero.hero-eclipse .hero-left-art::after{display:none!important;content:none!important}
+.herobg .hero-copy{grid-column:2!important;grid-row:1!important;max-width:760px!important}
+.brand-lockup{display:block!important;width:100%!important;margin:4px 0 18px!important}
+.brand-lockup .biglogo{display:flex!important;flex-direction:column!important;align-items:flex-start!important}
+@media(max-width:899px){
+ .herobg .hero.hero-eclipse{grid-template-columns:1fr!important;min-height:0!important;padding:34px 18px 38px!important;text-align:center!important}
+ .herobg .hero.hero-eclipse .hero-left-art{grid-column:1!important;grid-row:1!important;min-height:350px!important;height:350px!important;background-position:center!important}
+ .herobg .hero-copy{grid-column:1!important;grid-row:2!important;margin:auto!important}
+ .brand-lockup .biglogo{align-items:center!important}
+ .herobg .hero .row.hero-actions,.herobg .hchips{justify-content:center!important}
+}
+@media(max-width:520px){
+ .herobg .hero.hero-eclipse .hero-left-art{min-height:270px!important;height:270px!important}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
