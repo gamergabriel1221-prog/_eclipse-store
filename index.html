@@ -426,6 +426,41 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .herobg .hero.hero-eclipse .hero-left-art{position:relative!important;display:block!important;visibility:visible!important;opacity:1!important;overflow:hidden!important;min-height:430px!important;background:#090512!important;border-radius:22px!important;}
 .herobg .hero.hero-eclipse .hero-left-img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:430px!important;object-fit:cover!important;object-position:center!important;opacity:1!important;visibility:visible!important;z-index:1!important;}
 @media(max-width:899px){.herobg .hero.hero-eclipse .hero-left-art{min-height:250px!important}.herobg .hero.hero-eclipse .hero-left-img{min-height:250px!important}}
+
+/* Eclipse visual principal à esquerda — CSS independente de arquivos externos. */
+.herobg .hero.hero-eclipse .hero-left-art{
+  grid-column:1!important;grid-row:1!important;position:relative!important;display:block!important;
+  align-self:stretch!important;min-height:500px!important;height:100%!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;background:
+    radial-gradient(circle at 48% 48%,#a855f733 0,transparent 38%),
+    radial-gradient(circle at 18% 22%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 78% 17%,#c084fc 0 1.5px,transparent 3px),
+    radial-gradient(circle at 22% 76%,#93c5fd 0 1px,transparent 3px),
+    radial-gradient(circle at 82% 72%,#a855f7 0 2px,transparent 4px),
+    radial-gradient(ellipse at 50% 50%,#17072d 0,#080510 70%,transparent 100%)!important;
+  mask-image:none!important;-webkit-mask-image:none!important;filter:none!important;
+}
+.herobg .hero.hero-eclipse .hero-left-img{display:none!important}
+.herobg .hero.hero-eclipse .hero-left-art::before{
+  content:"";position:absolute;left:50%;top:50%;width:clamp(300px,38vw,540px);aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:
+    radial-gradient(circle at 35% 28%,#32105a 0 12%,transparent 35%),
+    radial-gradient(circle at 68% 70%,#120722 0 18%,transparent 42%),
+    radial-gradient(circle at 50% 50%,#05030a 0 56%,#17072c 62%,#7020c8 66%,#d8b4fe 68%,#a855f7 70%,#3b0764 73%,transparent 77%);
+  box-shadow:0 0 28px 8px #a855f7aa,0 0 75px 22px #7c3aed99,0 0 150px 45px #581c8799;
+}
+.herobg .hero.hero-eclipse .hero-left-art::after{
+  content:"";position:absolute;left:50%;top:50%;width:clamp(390px,48vw,680px);height:clamp(150px,19vw,260px);
+  transform:translate(-50%,-50%) rotate(-24deg);border:3px solid #a855f7aa;border-left-color:#e9d5ff;
+  border-right-color:#6d28d9;border-radius:50%;box-shadow:0 0 22px #a855f7, inset 0 0 18px #7c3aed66;
+}
+@media(max-width:899px){
+ .herobg .hero.hero-eclipse .hero-left-art{min-height:310px!important;height:310px!important}
+ .herobg .hero.hero-eclipse .hero-left-art::before{width:260px}
+ .herobg .hero.hero-eclipse .hero-left-art::after{width:340px;height:120px}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
