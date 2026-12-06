@@ -461,6 +461,25 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
  .herobg .hero.hero-eclipse .hero-left-art::after{width:340px;height:120px}
 }
 
+
+/* Pedido: sem imagens; apenas uma bola preta à esquerda. */
+.brand-lockup .hero-eclipse-art{display:none!important}
+.herobg .hero.hero-eclipse .hero-left-art{
+  background:transparent!important;min-height:500px!important;position:relative!important;
+  display:block!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important;
+}
+.herobg .hero.hero-eclipse .hero-left-img{display:none!important}
+.herobg .hero.hero-eclipse .hero-left-art::before{
+  content:"";position:absolute;left:50%;top:50%;width:clamp(260px,31vw,430px);
+  aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:#000!important;border:0!important;box-shadow:none!important;
+}
+.herobg .hero.hero-eclipse .hero-left-art::after{display:none!important;content:none!important}
+@media(max-width:899px){
+ .herobg .hero.hero-eclipse .hero-left-art{min-height:300px!important;height:300px!important}
+ .herobg .hero.hero-eclipse .hero-left-art::before{width:230px}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
