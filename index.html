@@ -868,6 +868,39 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .herobg .hl,.herobg .hr{display:none!important}
 @media(max-width:899px){.herobg{min-height:0}.herobg .hero.hero-eclipse{grid-template-columns:1fr!important;min-height:0;padding:24px 20px 42px!important;gap:0;text-align:center}.herobg .hero .hero-left-art{grid-column:1;grid-row:1;min-height:290px!important;margin:0 0 12px!important;mask-image:linear-gradient(180deg,#000 72%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}.herobg .hero-copy{grid-column:1;grid-row:2;margin:auto!important}.herobg .hero-eyebrow{text-align:center;letter-spacing:3px}.herobg .brand-lockup{justify-content:center}.herobg .brand-lockup .biglogo{align-items:flex-start}.herobg .hero .row.hero-actions{justify-content:center}.herobg .hchips{justify-content:center!important}.herobg .hero h1{font-size:clamp(1.35rem,5vw,2rem)}}
 @media(max-width:520px){.herobg .hero .hero-left-art{min-height:220px!important}.herobg .hero.hero-eclipse{padding:12px 14px 32px!important}.herobg .brand-lockup{gap:10px}.herobg .brand-lockup .hero-eclipse-art{flex-basis:82px;width:82px;height:82px}.herobg .brand-lockup .biglogo .ec{font-size:clamp(2.3rem,10vw,3.4rem)}.herobg .brand-lockup .biglogo .st{font-size:clamp(2rem,8.5vw,2.9rem)}.herobg .brand-lockup .eclipse-star{font-size:1.5rem}.herobg .hero .row.hero-actions .btn{padding:10px 14px}}
+
+/* Correção definitiva da arte da Hero: sem arquivo externo inexistente */
+.herobg .hero.hero-eclipse .hero-left-art{
+ background:
+ radial-gradient(ellipse at 50% 50%,#32105255 0%,transparent 57%),
+ radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 82% 20%,#d8b4fe 0 1.5px,transparent 3px),
+ radial-gradient(circle at 18% 76%,#a78bfa 0 1px,transparent 3px),
+ radial-gradient(circle at 90% 78%,#fff 0 1px,transparent 3px),
+ radial-gradient(ellipse at center,#10091c 0%,#07050d 68%,transparent 100%)!important;
+}
+.herobg .hero.hero-eclipse .hero-left-art::before{
+ width:clamp(290px,37vw,520px)!important;
+ background:
+ radial-gradient(circle at 35% 27%,#403052 0%,#171020 18%,#08060d 43%,#020104 66%,#000 72%)!important;
+ border:2px solid #c084fc!important;
+ box-shadow:0 0 10px 3px #f3e8ff,0 0 28px 12px #a855f7,0 0 75px 25px #7c3aed,0 0 145px 42px #581c87!important;
+}
+.herobg .hero.hero-eclipse .hero-left-art::after{
+ width:clamp(370px,47vw,650px)!important;
+ height:clamp(115px,16vw,215px)!important;
+ transform:translate(-50%,-50%) rotate(-22deg)!important;
+ border:3px solid #a855f7!important;
+ border-left:4px solid #f3e8ff!important;
+ border-right:3px solid #6d28d9!important;
+ box-shadow:0 0 12px #c084fc,0 0 30px #7c3aed,inset 0 0 16px #7c3aed66!important;
+}
+.herobg .hero.hero-eclipse .hero-left-img{display:none!important}
+@media(max-width:899px){
+ .herobg .hero.hero-eclipse .hero-left-art{min-height:310px!important;height:310px!important}
+ .herobg .hero.hero-eclipse .hero-left-art::before{width:255px!important}
+ .herobg .hero.hero-eclipse .hero-left-art::after{width:330px!important;height:105px!important}
+}
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
@@ -884,7 +917,7 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 <div class="herobg" id="inicio">
 <canvas id="hp" class="hp" aria-hidden="true"></canvas>
 <div class="wrap hero hero-eclipse">
-<div class="hero-left-art" aria-hidden="true"><img class="hero-left-img" src="/hero-eclipse.webp" alt="" fetchpriority="high"></div>
+<div class="hero-left-art" aria-hidden="true"></div>
 <div class="hero-copy">
 <div class="hero-eyebrow">LOJA DE PRODUTOS DIGITAIS PARA JOGOS</div>
 <div class="brand-lockup"><div class="biglogo"><span class="ec">ECLIPSE</span><span class="st">STORE</span></div><div class="hero-eclipse-art" aria-hidden="true"><div class="eclipse-ring"><span class="eclipse-star">✦</span></div></div></div>
