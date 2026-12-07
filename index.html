@@ -842,6 +842,32 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .profile-order-side{display:flex;align-items:flex-end;gap:8px;flex-direction:column;white-space:nowrap}
 .profile-status{display:inline-block;margin-top:5px;padding:4px 9px;border:1px solid #6d28d9;border-radius:20px;color:#d8b4fe;font-size:.78rem}
 @media(max-width:600px){.profile-order{align-items:flex-start;flex-direction:column}.profile-order-side{align-items:flex-start;flex-direction:row;flex-wrap:wrap}}
+
+/* Hero principal no layout da referência Eclipse */
+.herobg{width:100%;max-width:none;margin:0;border:0!important;border-radius:0;min-height:590px;overflow:hidden;background:#07060b}
+.herobg .hero.hero-eclipse{width:min(1500px,100%);max-width:1500px;min-height:590px;display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(420px,.9fr)!important;gap:24px;align-items:center;text-align:left;padding:46px 5.5% 42px!important;margin:0 auto!important}
+.herobg .hero>div{max-width:none!important;margin:0!important}
+.herobg .hero .hero-left-art{grid-column:1;grid-row:1;position:relative;align-self:stretch;min-height:480px!important;border-radius:0!important;background:transparent!important;overflow:hidden!important;mask-image:linear-gradient(90deg,#000 78%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent 100%)}
+.herobg .hero .hero-left-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.herobg .hero-copy{grid-column:2;grid-row:1;max-width:650px!important;position:relative;z-index:3}
+.herobg .hero-eyebrow{font-weight:900;letter-spacing:5px;font-size:clamp(.72rem,1.3vw,1rem);color:#c084fc;margin-bottom:16px}
+.herobg .brand-lockup{display:flex;align-items:center;gap:clamp(12px,2vw,28px);width:100%;margin:4px 0 18px}
+.herobg .brand-lockup .biglogo{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;margin:0;padding:0;min-width:0;line-height:.85}
+.herobg .brand-lockup .biglogo .ec{font-size:clamp(3.2rem,6.4vw,6.5rem);letter-spacing:-3px;line-height:.9}
+.herobg .brand-lockup .biglogo .st{font-size:clamp(2.8rem,5.8vw,5.7rem);line-height:.92;margin:0;transform:none}
+.herobg .brand-lockup .hero-eclipse-art{display:grid;place-items:center;flex:0 0 clamp(100px,14vw,180px);width:clamp(100px,14vw,180px);height:clamp(100px,14vw,180px);min-height:0}
+.herobg .brand-lockup .eclipse-ring{width:100%;min-width:0;aspect-ratio:1}
+.herobg .brand-lockup .eclipse-star{font-size:2.5rem}
+.herobg .hero h1{font-size:clamp(1.45rem,2.5vw,2.25rem);margin:18px 0 8px;line-height:1.12;letter-spacing:1px}
+.herobg .hero h1 em{color:#d8b4fe}
+.herobg .hero p{font-size:1rem;color:#c4b5d9;margin:12px 0 22px;max-width:620px}
+.herobg .hero .row.hero-actions{display:flex;justify-content:flex-start;max-width:none;margin:0!important;gap:12px}
+.herobg .hero .row.hero-actions .btn{flex:0 0 auto;padding:12px 22px}
+.herobg .hchips{display:flex!important;justify-content:flex-start!important;flex-wrap:wrap;gap:12px 18px;margin-top:22px}
+.herobg .hchips span{background:transparent;border:0;padding:0;color:#e9d5ff;letter-spacing:1.5px;text-transform:uppercase;font-size:.75rem}
+.herobg .hl,.herobg .hr{display:none!important}
+@media(max-width:899px){.herobg{min-height:0}.herobg .hero.hero-eclipse{grid-template-columns:1fr!important;min-height:0;padding:24px 20px 42px!important;gap:0;text-align:center}.herobg .hero .hero-left-art{grid-column:1;grid-row:1;min-height:290px!important;margin:0 0 12px!important;mask-image:linear-gradient(180deg,#000 72%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}.herobg .hero-copy{grid-column:1;grid-row:2;margin:auto!important}.herobg .hero-eyebrow{text-align:center;letter-spacing:3px}.herobg .brand-lockup{justify-content:center}.herobg .brand-lockup .biglogo{align-items:flex-start}.herobg .hero .row.hero-actions{justify-content:center}.herobg .hchips{justify-content:center!important}.herobg .hero h1{font-size:clamp(1.35rem,5vw,2rem)}}
+@media(max-width:520px){.herobg .hero .hero-left-art{min-height:220px!important}.herobg .hero.hero-eclipse{padding:12px 14px 32px!important}.herobg .brand-lockup{gap:10px}.herobg .brand-lockup .hero-eclipse-art{flex-basis:82px;width:82px;height:82px}.herobg .brand-lockup .biglogo .ec{font-size:clamp(2.3rem,10vw,3.4rem)}.herobg .brand-lockup .biglogo .st{font-size:clamp(2rem,8.5vw,2.9rem)}.herobg .brand-lockup .eclipse-star{font-size:1.5rem}.herobg .hero .row.hero-actions .btn{padding:10px 14px}}
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
@@ -855,13 +881,20 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 </header>
 
 <main id="home">
-<div class="herobg" id="inicio"><div class="hl" aria-hidden="true"></div><canvas id="hp" class="hp" aria-hidden="true"></canvas><div class="wrap hero"><div>
-<div class="biglogo"><span class="ec">ECLIPSE</span><span class="st">STORE</span></div>
-<div class="slogan">SEU PRÓXIMO INVENTÁRIO COMEÇA AQUI</div>
+<div class="herobg" id="inicio">
+<canvas id="hp" class="hp" aria-hidden="true"></canvas>
+<div class="wrap hero hero-eclipse">
+<div class="hero-left-art" aria-hidden="true"><img class="hero-left-img" src="/hero-eclipse.webp" alt="" fetchpriority="high"></div>
+<div class="hero-copy">
+<div class="hero-eyebrow">LOJA DE PRODUTOS DIGITAIS PARA JOGOS</div>
+<div class="brand-lockup"><div class="biglogo"><span class="ec">ECLIPSE</span><span class="st">STORE</span></div><div class="hero-eclipse-art" aria-hidden="true"><div class="eclipse-ring"><span class="eclipse-star">✦</span></div></div></div>
 <h1>O UNIVERSO GAMER <em>COMEÇA AQUI.</em></h1>
-<p>Encontre os melhores produtos digitais para seus jogos favoritos.</p>
-<div class="row" style="max-width:440px;margin:auto"><a class="btn f" href="#catalogo">Explorar produtos</a><a class="btn" href="#como">Como comprar</a></div>
-<div class="hchips"><span>Entrega digital</span><span>Suporte no Discord</span><span>Compra transparente</span></div></div></div></div>
+<p>Gamepasses, frutas permanentes e produtos digitais para seus jogos favoritos.</p>
+<div class="row hero-actions"><a class="btn f" href="#catalogo">Explorar produtos</a><a class="btn" href="#como">Como comprar</a></div>
+<div class="hchips"><span>⚡ ENTREGA DIGITAL</span><span>🎧 SUPORTE NO DISCORD</span><span>🔒 COMPRA TRANSPARENTE</span></div>
+<div class="hsoc" id="hsoc"></div>
+</div>
+</div></div>
 <div class="wrap"><div class="tiles">
 <a class="tile t1" href="#blox"><span class="timg i1" aria-hidden="true"></span><b>BLOX FRUITS</b><small id="pr-blox"></small></a>
 <a class="tile t2" href="#gp"><span class="timg" aria-hidden="true">🎟️</span><b>GAMEPASS</b><small id="pr-gp"></small></a>
