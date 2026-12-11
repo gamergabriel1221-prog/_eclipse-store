@@ -920,6 +920,43 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
  .herobg .hero.hero-eclipse{background:linear-gradient(180deg,rgba(5,2,12,.12),rgba(5,2,12,.62))!important}
 }
 
+
+/* Ajuste solicitado: retirar o painel vazio e deixar a arte cósmica livre */
+.herobg .hero.hero-eclipse{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-items:center!important;
+  min-height:590px!important;
+  padding:52px 7% 48px!important;
+}
+.herobg .hero-copy{
+  grid-column:1!important;
+  grid-row:1!important;
+  width:min(100%,680px)!important;
+  max-width:680px!important;
+  margin:0 2% 0 auto!important;
+  text-align:left!important;
+}
+.herobg .brand-lockup .biglogo,
+.herobg .brand-lockup .biglogo .ec,
+.herobg .brand-lockup .biglogo .st,
+.herobg .hero h1{
+  font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif!important;
+  font-style:normal!important;
+  font-weight:800!important;
+  letter-spacing:-1px!important;
+}
+.herobg .brand-lockup .biglogo .ec{letter-spacing:-3px!important}
+.herobg .brand-lockup .biglogo .st{letter-spacing:1px!important}
+.herobg .hero h1{line-height:1.12!important;letter-spacing:-.5px!important}
+@media(max-width:899px){
+  .herobg .hero.hero-eclipse{min-height:540px!important;padding:44px 20px!important}
+  .herobg .hero-copy{margin:0 auto!important;text-align:center!important}
+  .herobg .brand-lockup{justify-content:center!important}
+  .herobg .brand-lockup .biglogo{align-items:center!important}
+  .herobg .hero .row.hero-actions,.herobg .hchips{justify-content:center!important}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
@@ -936,7 +973,7 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 <div class="herobg" id="inicio">
 <canvas id="hp" class="hp" aria-hidden="true"></canvas>
 <div class="wrap hero hero-eclipse">
-<div class="hero-left-art" aria-hidden="true"></div>
+
 <div class="hero-copy">
 <div class="hero-eyebrow">LOJA DE PRODUTOS DIGITAIS PARA JOGOS</div>
 <div class="brand-lockup"><div class="biglogo"><span class="ec">ECLIPSE</span><span class="st">STORE</span></div><div class="hero-eclipse-art" aria-hidden="true"><div class="eclipse-ring"><span class="eclipse-star">✦</span></div></div></div>
