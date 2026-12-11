@@ -957,6 +957,39 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
   .herobg .hero .row.hero-actions,.herobg .hchips{justify-content:center!important}
 }
 
+
+/* Vitrine comercial: foco em catálogo, preço e compra */
+.store-proof{max-width:1168px;margin:22px auto 4px;padding:15px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;background:linear-gradient(110deg,#171023,#0d0a14);border:1px solid #33234b;border-radius:15px;box-shadow:0 12px 35px #0005}
+.store-proof>div{display:flex;flex-direction:column;gap:2px;padding:3px 12px;border-right:1px solid #332744}
+.store-proof>div:last-child{border:0}
+.store-proof b{font-size:.78rem;letter-spacing:.7px;color:#e9d5ff}
+.store-proof span{font-size:.76rem;color:#a99dbb}
+.tiles{gap:14px!important;margin-top:22px!important}
+.tile{min-height:150px!important;border-radius:16px!important;border:1px solid #3b2855!important;box-shadow:0 12px 28px #0005!important;transition:transform .22s,border-color .22s,box-shadow .22s!important}
+.tile:hover{transform:translateY(-4px)!important;border-color:#a855f7!important;box-shadow:0 16px 34px #7c3aed33!important}
+#catalogo section{padding-top:42px!important}
+#catalogo h2{font-size:clamp(1.8rem,3vw,2.35rem)!important;letter-spacing:-.7px}
+#catalogo .sub{margin-top:5px!important;font-size:.94rem}
+#catalogo .tools{padding:13px;background:#100d18;border:1px solid #2b203b;border-radius:14px}
+#catalogo .tools input,#catalogo .tools select{min-height:44px;background:#09070f;border-color:#332744}
+#sec .grid{grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:17px}
+#sec .card{border-radius:15px;background:linear-gradient(180deg,#171222,#100d17);border:1px solid #30243e;box-shadow:0 8px 22px #0004}
+#sec .card .img{height:174px;background-color:#120d1c;position:relative}
+#sec .card .img img{width:100%;height:100%;object-fit:cover}
+#sec .cb{padding:16px}
+#sec .cb h3{font-size:1rem;line-height:1.35;min-height:43px}
+#sec .pr{font-size:1.5rem;letter-spacing:-.4px;color:#fff}
+#sec .pix{font-size:.75rem;color:#a99dbb}
+#sec .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#sec .card-actions .btn{min-height:42px;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700}
+#sec .card-actions .btn.f{box-shadow:0 6px 16px #7c3aed44}
+#sec .card-actions .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+#sec .chip{display:inline-flex;margin:20px 0 13px;padding:7px 12px;border:1px solid #4c3270;border-radius:999px;background:#1a1028;color:#e9d5ff;font-size:.78rem;font-weight:800;letter-spacing:.6px}
+#aval .rv,#aval .box,#como .steps li{border-radius:15px}
+#difs .trust{margin-top:10px}
+@media(max-width:760px){.store-proof{grid-template-columns:repeat(2,1fr);margin:14px 14px 0;padding:12px}.store-proof>div:nth-child(2){border-right:0}.store-proof>div{padding:7px}.store-proof b{font-size:.7rem}.store-proof span{font-size:.7rem}.tiles{grid-template-columns:1fr!important}.tile{min-height:112px!important}#sec .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#sec .card .img{height:125px}#sec .cb{padding:11px}#sec .cb h3{font-size:.88rem;min-height:48px}#sec .pr{font-size:1.22rem}#sec .card-actions{grid-template-columns:1fr}#sec .card-actions .btn{min-height:38px}}
+@media(max-width:380px){#sec .grid{grid-template-columns:1fr}}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
@@ -984,6 +1017,7 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 <div class="hsoc" id="hsoc"></div>
 </div>
 </div></div>
+<div class="store-proof"><div><b>✦ COMPRA SIMPLES</b><span>Escolha e adicione ao carrinho</span></div><div><b>▣ PAGAMENTO VIA PIX</b><span>Processado pelo Mercado Pago</span></div><div><b>⚡ ENTREGA DIGITAL</b><span>Após confirmação do pagamento</span></div><div><b>◉ SUPORTE</b><span>Ajuda pelo Discord</span></div></div>
 <div class="wrap"><div class="tiles">
 <a class="tile t1" href="#blox"><span class="timg i1" aria-hidden="true"></span><b>BLOX FRUITS</b><small id="pr-blox"></small></a>
 <a class="tile t2" href="#gp"><span class="timg" aria-hidden="true">🎟️</span><b>GAMEPASS</b><small id="pr-gp"></small></a>
