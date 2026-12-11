@@ -901,6 +901,25 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
  .herobg .hero.hero-eclipse .hero-left-art::before{width:255px!important}
  .herobg .hero.hero-eclipse .hero-left-art::after{width:330px!important;height:105px!important}
 }
+
+/* TESTE: arte espacial original enviada pelo usuário */
+.herobg{
+ background-color:#07030e!important;
+ background-image:linear-gradient(90deg,rgba(5,2,12,.02) 0%,rgba(5,2,12,.04) 42%,rgba(5,2,12,.42) 100%),url('/hero-eclipse.webp'),radial-gradient(ellipse at 50% 50%,#321052 0%,#07030e 72%)!important;
+ background-size:cover!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+}
+.herobg::before{background:linear-gradient(90deg,transparent 35%,rgba(5,2,12,.18) 100%)!important;animation:none!important}
+.herobg::after{background:linear-gradient(90deg,transparent 34%,rgba(5,2,12,.18) 100%)!important}
+.herobg .hero .hero-left-art{background:transparent!important;mask-image:none!important;-webkit-mask-image:none!important}
+.herobg .hero .hero-left-art::before,.herobg .hero .hero-left-art::after{content:none!important;display:none!important}
+.herobg .hero .hero-left-img{display:none!important}
+@media(max-width:899px){
+ .herobg{background-position:42% center!important}
+ .herobg .hero.hero-eclipse{background:linear-gradient(180deg,rgba(5,2,12,.12),rgba(5,2,12,.62))!important}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
