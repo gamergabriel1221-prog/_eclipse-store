@@ -60,7 +60,7 @@ module.exports = handler(async (req, res) => {
   }
 
   const { data: items } = await db().from('order_items').select('product_name,unit_price,quantity').eq('order_id', orderId);
-  const site = siteUrl();
+
   const pref = {
     items: (items || []).map(i => ({ title: String(i.product_name).slice(0, 250), quantity: i.quantity, unit_price: Number(i.unit_price), currency_id: 'BRL' })),
     payer: { email },
