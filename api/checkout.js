@@ -35,7 +35,8 @@ module.exports = handler(async (req, res) => {
   }
 
   // Gamepass (categoria "gp") é entregue numa conta Roblox: exige a conta confirmada e assinada pelo servidor.
-  const { data: prods, error: productsError } = await db().from('products').select('id,category').in('id', ids);\n  if (productsError) throw productsError;
+  const { data: prods, error: productsError } = await db().from('products').select('id,category').in('id', ids);
+  if (productsError) throw productsError;
   const needsRoblox = (prods || []).some(p => p.category === 'gp');
   let rbx = null;
   if (needsRoblox) {
