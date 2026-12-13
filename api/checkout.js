@@ -22,9 +22,20 @@ module.exports = handler(async (req, res) => {
   const ids = raw.map(String).filter(x => /^[\w-]{1,64}$/.test(x));
   if (ids.length !== raw.length) return send(res, 400, { error: 'Carrinho inválido.' });
   const email = profile.email || user.email;
+  // Valida a configuração antes de reservar estoque: evita pedidos presos se faltar variável na Vercel.
+  const mpToken = env('MP_ACCESS_TOKEN');
+  const site = siteUrl();
+  let siteOrigin;
+  try {
+    const parsed = new URL(site);
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.pathname !== '/' || parsed.search || parsed.hash) throw new Error('SITE_URL inválida');
+    siteOrigin = parsed.origin;
+  } catch {
+    return send(res, 503, { error: 'A loja ainda não está configurada para receber pagamentos. Tente mais tarde.' });
+  }
 
   // Gamepass (categoria "gp") é entregue numa conta Roblox: exige a conta confirmada e assinada pelo servidor.
-  const { data: prods } = await db().from('products').select('id,category').in('id', ids);
+  const { data: prods, error: productsError } = await db().from('products').select('id,category').in('id', ids);\n  if (productsError) throw productsError;
   const needsRoblox = (prods || []).some(p => p.category === 'gp');
   let rbx = null;
   if (needsRoblox) {
@@ -54,8 +65,8 @@ module.exports = handler(async (req, res) => {
     items: (items || []).map(i => ({ title: String(i.product_name).slice(0, 250), quantity: i.quantity, unit_price: Number(i.unit_price), currency_id: 'BRL' })),
     payer: { email },
     external_reference: orderId,
-    notification_url: site + '/api/webhook',
-    back_urls: { success: site + '/?pedido=' + orderId, pending: site + '/?pedido=' + orderId, failure: site + '/?pedido=' + orderId },
+    notification_url: siteOrigin + '/api/webhook',
+    back_urls: { success: siteOrigin + '/?pedido=' + orderId, pending: siteOrigin + '/?pedido=' + orderId, failure: siteOrigin + '/?pedido=' + orderId },
     auto_return: 'approved',
     statement_descriptor: 'ECLIPSE STORE',
     payment_methods: { excluded_payment_types: [{ id: 'ticket' }] },  // sem boleto: o pedido fica reservado por 30 min e boleto demora dias
@@ -67,7 +78,7 @@ module.exports = handler(async (req, res) => {
   try {
     const r = await fetch('https://api.mercadopago.com/checkout/preferences', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env('MP_ACCESS_TOKEN'), 'X-Idempotency-Key': orderId },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + mpToken, 'X-Idempotency-Key': orderId },
       body: JSON.stringify(pref),
     });
     mp = await r.json();
