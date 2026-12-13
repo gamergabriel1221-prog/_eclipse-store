@@ -47,6 +47,7 @@ module.exports = handler(async (req, res) => {
 
   const { data, error } = await db().rpc('create_order', { p_user: user.id, p_email: email, p_product_ids: ids, p_minutes: 30 });
   if (error) {
+    console.error('[checkout] create_order falhou:', error.message);
     const m = String(error.message || '');
     const key = Object.keys(ERR).find(k => m.includes(k));
     if (key) return send(res, ERR[key][0], { error: ERR[key][1] });
@@ -54,13 +55,22 @@ module.exports = handler(async (req, res) => {
     if (m.includes('INVALID_PRODUCT')) return send(res, 400, { error: 'Um dos produtos não está mais disponível.' });
     throw error;
   }
-  const orderId = data.order_id;
+  const orderId = data && data.order_id;
+  if (!orderId) {
+    console.error('[checkout] create_order não retornou order_id');
+    throw Object.assign(new Error('create_order sem order_id'), { public: 'Não foi possível criar o pedido. Tente novamente.' });
+  }
   if (rbx) {
     const { error: ue } = await db().from('orders').update({ roblox_user_id: rbx.id, roblox_username: rbx.username, roblox_display_name: rbx.displayName }).eq('id', orderId);
     if (ue) { await db().rpc('cancel_order', { p_order_id: orderId }); console.error('[checkout] falha ao salvar a conta Roblox:', ue.message); return send(res, 500, { error: 'Erro interno. Tente novamente.' }); }
   }
 
-  const { data: items } = await db().from('order_items').select('product_name,unit_price,quantity').eq('order_id', orderId);
+  const { data: items, error: itemsError } = await db().from('order_items').select('product_name,unit_price,quantity').eq('order_id', orderId);
+  if (itemsError || !Array.isArray(items) || items.length === 0) {
+    console.error('[checkout] não foi possível carregar os itens do pedido:', itemsError && itemsError.message || 'nenhum item retornado');
+    await db().rpc('cancel_order', { p_order_id: orderId });
+    return send(res, 500, { error: 'Não foi possível preparar os itens do pedido. Nenhuma cobrança foi iniciada.' });
+  }
 
   const pref = {
     items: (items || []).map(i => ({ title: String(i.product_name).slice(0, 250), quantity: i.quantity, unit_price: Number(i.unit_price), currency_id: 'BRL' })),
