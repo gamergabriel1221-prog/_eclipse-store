@@ -231,7 +231,9 @@ language plpgsql security definer set search_path = public as $$
 declare r record;
 begin
   for r in
-    update public.orders set status='expired'
+    update public.orders
+    set status='expired',
+        coupon_reversed = case when coupon_id is not null then true else coupon_reversed end
     where status='pending' and expires_at is not null and expires_at < now()
     returning id,coupon_id
   loop
@@ -254,7 +256,9 @@ create or replace function public.cancel_order(p_order_id text) returns void
 language plpgsql security definer set search_path = public as $$
 declare r record;
 begin
-  update public.orders set status='cancelled'
+  update public.orders
+    set status='cancelled',
+        coupon_reversed = case when coupon_id is not null then true else coupon_reversed end
     where id::text=p_order_id and status='pending'
     returning id,coupon_id into r;
   if found then
