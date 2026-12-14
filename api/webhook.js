@@ -3,8 +3,11 @@
 const { WebhookSignatureValidator, InvalidWebhookSignatureError } = require('mercadopago');
 const { db, env, send, handler, rateLimit } = require('./_lib/shared');
 
-function validSignature(req, dataId) {
-  const secret = env('MP_WEBHOOK_SECRET').trim();
+function validSignature(req, dataId, isLive) {
+  // O simulador envia live_mode:false e usa a assinatura secreta do modo de teste.
+  // Notificações reais usam a assinatura secreta de produção.
+  const secretName = isLive ? 'MP_WEBHOOK_SECRET' : 'MP_WEBHOOK_SECRET_TEST';
+  const secret = env(secretName).trim();
   try {
     WebhookSignatureValidator.validate({
       xSignature: req.headers['x-signature'],
@@ -35,7 +38,12 @@ module.exports = handler(async (req, res) => {
   // no parser de query da plataforma.
   const requestUrl = new URL(req.url, 'https://' + (req.headers.host || 'localhost'));
   const queryDataId = (typeof q['data.id'] === 'string' ? q['data.id'] : requestUrl.searchParams.get('data.id')) || '';
-  const paymentId = queryDataId;
+  const isLive = b.live_mode === true;
+  if (typeof b.live_mode !== 'boolean') {
+    return send(res, 400, { error: 'modo da notificação inválido' });
+  }
+  // O Mercado Pago exige data.id em minúsculas quando o identificador é alfanumérico.
+  const paymentId = /^[a-z0-9]+$/i.test(queryDataId) ? queryDataId.toLowerCase() : queryDataId;
 
   // Diagnóstico temporário: registra somente presença/formato, nunca valores de cabeçalhos.
   const signatureHeader = String(req.headers['x-signature'] || '');
@@ -50,10 +58,14 @@ module.exports = handler(async (req, res) => {
     hasSignatureHash: Boolean(signatureParts.v1 && /^[a-f0-9]{64}$/i.test(signatureParts.v1)),
   });
 
-  if (!validSignature(req, paymentId)) return send(res, 401, { error: 'assinatura inválida' });
+  if (!validSignature(req, paymentId, isLive)) return send(res, 401, { error: 'assinatura inválida' });
 
   const type = q.type || q.topic || b.type || b.topic;
   if (type !== 'payment' || !paymentId) return send(res, 200, { ok: true, ignored: true });
+
+  // Notificações de teste servem apenas para validar o webhook; o ID do simulador
+  // pode ser fictício. Nunca consultam pagamentos nem alteram pedidos reais.
+  if (!isLive) return send(res, 200, { ok: true, test: true });
 
   const r = await fetch('https://api.mercadopago.com/v1/payments/' + encodeURIComponent(paymentId), {
     headers: { Authorization: 'Bearer ' + env('MP_ACCESS_TOKEN') },
