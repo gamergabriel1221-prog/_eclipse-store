@@ -1024,7 +1024,7 @@ const SEED=[{"id":101,"cat":"gp","sec":"Frutas Permanentes","name":"SOULFIRE BUN
 SEED.forEach(p=>{p.id=String(p.id)});
 let P=SEED;
 let favorites=LS.get('es_favorites',[]).map(String),showFavorites=false;
-function toggleFavorite(id){id=String(id);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];LS.set('es_favorites',favorites);render();toast(favorites.includes(id)?'Adicionado aos favoritos':'Removido dos favoritos')}
+function toggleFavorite(id){id=String(id);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];LS.set('es_favorites',favorites);if(location.hash==='#perfil')profileRender();else render();toast(favorites.includes(id)?'Adicionado aos favoritos':'Removido dos favoritos')}
 function toggleFavFilter(){showFavorites=!showFavorites;const b=$('#favFilter');if(b)b.classList.toggle('on',showFavorites);render()}
 let cart=LS.get('es_cart',[]).map(String),me=null,revs=[];
 let couponCodeApplied='',couponDiscountPreview=0,cartPointsBalance=0;
@@ -1230,8 +1230,13 @@ async function profileRender(){
  if(!me){root.innerHTML='<div class="profile-card"><h2>Entre na sua conta</h2><p class="profile-muted">Faça login para acessar seu perfil, compras e recompensas.</p><button class="btn f" style="margin-top:14px" onclick="authM(\'login\')">Entrar</button></div>';return}
  const full=me.name||'',parts=full.trim().split(/\s+/),first=parts.shift()||'',last=parts.join(' ');
  const initials=full.trim().split(/\\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'ES';
- const tabs='<div class="profile-tabs"><button class="btn '+(profileTab==='profile'?'f':'')+'" onclick="setProfileTab(\'profile\')">Visão geral</button><button class="btn '+(profileTab==='orders'?'f':'')+'" onclick="setProfileTab(\'orders\')">Minhas compras</button></div>';
+ const tabs='<div class="profile-tabs"><button class="btn '+(profileTab==='profile'?'f':'')+'" onclick="setProfileTab(\'profile\')">Visão geral</button><button class="btn '+(profileTab==='orders'?'f':'')+'" onclick="setProfileTab(\'orders\')">Minhas compras</button><button class="btn '+(profileTab==='favorites'?'f':'')+'" onclick="setProfileTab(\\'favorites\\')">❤️ Favoritos</button></div>';
  const head='<section class="profile-hero"><div class="profile-identity"><div class="profile-photo-control"><div class="profile-avatar">'+(me.avatarUrl?'<img src="'+esc(me.avatarUrl)+'" alt="Foto de perfil">':esc(initials))+'</div><label class="btn s" for="profileAvatarInput">📷 Alterar foto</label><input id="profileAvatarInput" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewProfileAvatar(this)"></div><div><span class="profile-eyebrow">ÁREA EXCLUSIVA ECLIPSE</span><h1>'+(profileTab==='orders'?'Seu histórico':'Olá, '+esc(first||'jogador')+'!')+'</h1><p class="profile-muted">'+esc(me.email)+'</p><span class="profile-member">✦ Membro Eclipse</span></div></div><a class="btn profile-back" href="#inicio">← Voltar à loja</a><div class="profile-hero-glow"></div></section>';
+ if(profileTab==='favorites'){
+  const saved=P.filter(p=>favorites.includes(String(p.id)));
+  root.innerHTML=head+tabs+'<section class="profile-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2>❤️ Meus favoritos</h2><p class="profile-muted">Seus produtos salvos para encontrar rapidinho.</p></div><span class="profile-member">'+saved.length+' salvo'+(saved.length===1?'':'s')+'</span></div>'+(saved.length?'<div class="grid" style="margin-top:18px">'+saved.map((p,i)=>cardH(p,i)).join('')+'</div>':'<div style="text-align:center;padding:36px 12px"><div style="font-size:2.4rem">♡</div><h3>Você ainda não tem favoritos</h3><p class="profile-muted">Explore o catálogo e toque no coração dos produtos que gostar.</p><a class="btn f" href="#catalogo" style="display:inline-flex;margin-top:14px">Explorar produtos</a></div>')+'</section>';
+  return;
+ }
  if(profileTab==='orders'){
   root.innerHTML=head+tabs+'<section class="profile-card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2>📦 Histórico de compras</h2><p class="profile-muted">Acompanhe seus pedidos e acesse suas entregas.</p></div><button class="btn s" onclick="hideOrderHistory()">Limpar histórico</button></div><p class="profile-muted" style="font-size:.82rem;margin-top:8px">Limpar oculta os pedidos concluídos desta lista; os registros de pagamento e suporte são preservados.</p><div id="profileOrders" style="margin-top:16px"><p class="sub">Carregando seus pedidos…</p></div></section><div class="profile-actions"><button class="btn" onclick="openSupport()">🎧 Suporte</button></div>';
   try{
