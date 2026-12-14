@@ -46,6 +46,9 @@ alter table public.orders
   add column if not exists paid_at timestamptz,
   add column if not exists delivered_at timestamptz,
   add column if not exists note text,
+  add column if not exists roblox_user_id text,
+  add column if not exists roblox_username text,
+  add column if not exists roblox_display_name text,
   add column if not exists created_at timestamptz not null default now();
 
 -- Tabela de entregáveis (contas login:senha, links de guias etc.). Só o servidor acessa.
