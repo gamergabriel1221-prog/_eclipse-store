@@ -15,7 +15,13 @@ function validSignature(req, dataId) {
     });
     return true;
   } catch (error) {
-    if (error instanceof InvalidWebhookSignatureError) return false;
+    if (error instanceof InvalidWebhookSignatureError) {
+      // Registra somente a categoria da falha; nunca imprime assinatura, segredo ou IDs.
+      console.warn('[webhook] assinatura recusada', {
+        reason: error.reason || error.code || error.name,
+      });
+      return false;
+    }
     throw error;
   }
 }
