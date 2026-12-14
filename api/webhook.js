@@ -22,6 +22,18 @@ module.exports = handler(async (req, res) => {
   const q = req.query || {};
   const b = (req.body && typeof req.body === 'object') ? req.body : {};
   const paymentId = String(q['data.id'] || (b.data && b.data.id) || q.id || '');
+
+  // Diagnóstico temporário: registra somente presença/formato, nunca valores de cabeçalhos.
+  const signatureHeader = String(req.headers['x-signature'] || '');
+  const signatureParts = Object.fromEntries(signatureHeader.split(',').map(s => s.trim().split('=').map(x => x.trim())).filter(a => a.length === 2));
+  console.info('[webhook] diagnóstico de cabeçalhos', {
+    hasSignature: Boolean(signatureHeader),
+    hasRequestId: Boolean(req.headers['x-request-id']),
+    hasPaymentId: Boolean(paymentId),
+    hasTimestamp: Boolean(signatureParts.ts),
+    hasSignatureHash: Boolean(signatureParts.v1 && /^[a-f0-9]{64}$/i.test(signatureParts.v1)),
+  });
+
   if (!validSignature(req, paymentId)) return send(res, 401, { error: 'assinatura inválida' });
 
   const type = q.type || q.topic || b.type || b.topic;
