@@ -1,20 +1,23 @@
 // Webhook do Mercado Pago. A confirmação só ocorre após validar assinatura,
 // consultar o pagamento na API oficial e conferir conta, pedido, moeda e valor.
-const crypto = require('crypto');
+const { WebhookSignatureValidator, InvalidWebhookSignatureError } = require('mercadopago');
 const { db, env, send, handler, rateLimit } = require('./_lib/shared');
 
 function validSignature(req, dataId) {
   const secret = env('MP_WEBHOOK_SECRET').trim();
-  const sig = String(req.headers['x-signature'] || '');
-  const reqId = String(req.headers['x-request-id'] || '');
-  if (!dataId || !reqId) return false;
-  const parts = Object.fromEntries(sig.split(',').map(s => s.trim().split('=').map(x => x.trim())).filter(a => a.length === 2));
-  if (!parts.ts || !parts.v1 || !/^[a-f0-9]{64}$/i.test(parts.v1)) return false;
-  const normalizedId = /^[a-z0-9]+$/i.test(dataId) ? dataId.toLowerCase() : dataId;
-  const manifest = `id:${normalizedId};request-id:${reqId};ts:${parts.ts};`;
-  const expected = crypto.createHmac('sha256', secret).update(manifest).digest();
-  const received = Buffer.from(parts.v1, 'hex');
-  return expected.length === received.length && crypto.timingSafeEqual(expected, received);
+  try {
+    WebhookSignatureValidator.validate({
+      xSignature: req.headers['x-signature'],
+      xRequestId: req.headers['x-request-id'],
+      dataId,
+      secret,
+      toleranceSeconds: 300,
+    });
+    return true;
+  } catch (error) {
+    if (error instanceof InvalidWebhookSignatureError) return false;
+    throw error;
+  }
 }
 
 module.exports = handler(async (req, res) => {
@@ -25,7 +28,7 @@ module.exports = handler(async (req, res) => {
   // não o data.id do corpo JSON. Ler também da URL bruta evita diferenças
   // no parser de query da plataforma.
   const requestUrl = new URL(req.url, 'https://' + (req.headers.host || 'localhost'));
-  const queryDataId = String(q['data.id'] || requestUrl.searchParams.get('data.id') || '');
+  const queryDataId = (typeof q['data.id'] === 'string' ? q['data.id'] : requestUrl.searchParams.get('data.id')) || '';
   const paymentId = queryDataId;
 
   // Diagnóstico temporário: registra somente presença/formato, nunca valores de cabeçalhos.
