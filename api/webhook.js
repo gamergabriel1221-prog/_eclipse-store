@@ -54,16 +54,21 @@ module.exports = handler(async (req, res) => {
     return send(res, 401, { error: 'assinatura inválida' });
   }
 
-  // Só notificações autenticadas são registradas. O campo provider é obrigatório
-  // no schema; sem ele o insert falhava silenciosamente e a tabela ficava vazia.
+  // Só notificações autenticadas são registradas. `provider` é informado explicitamente
+  // para deixar a origem clara; o schema também possui um DEFAULT para esse campo.
   let eventLogId = null;
   const eventType = String(q.type || q.topic || b.type || b.topic || b.action || 'unknown');
   const recordResult = async (result) => {
     if (!eventLogId) return;
-    const { error } = await db().from('webhook_events')
-      .update({ result })
-      .eq('id', eventLogId);
-    if (error) console.error('[webhook] falha ao atualizar auditoria:', error.message);
+    try {
+      const { error } = await db().from('webhook_events')
+        .update({ result })
+        .eq('id', eventLogId);
+      if (error) console.error('[webhook] falha ao atualizar auditoria:', error.message);
+    } catch (auditError) {
+      // Auditoria nunca deve substituir o resultado do processamento do pagamento.
+      console.error('[webhook] exceção ao atualizar auditoria:', auditError.message);
+    }
   };
   const finish = async (result, status = 200, payload = { ok: true }) => {
     await recordResult(result);
@@ -86,75 +91,81 @@ module.exports = handler(async (req, res) => {
     eventLogId = eventRow.id;
   }
 
-  const type = q.type || q.topic || b.type || b.topic;
-  if (type !== 'payment' || !paymentId) {
-    return finish('ignored:unsupported_event');
-  }
-
-  // O simulador usa IDs fictícios. Nunca consulta API nem altera pedidos em teste.
-  if (!isLive) {
-    return finish('test_notification');
-  }
-
-  const r = await fetch('https://api.mercadopago.com/v1/payments/' + encodeURIComponent(paymentId), {
-    headers: { Authorization: 'Bearer ' + env('MP_ACCESS_TOKEN') },
-  });
-  if (!r.ok) {
-    console.error('[webhook] MP respondeu', r.status);
-    return finish('error:payment_api', 502, { error: 'tente novamente' });
-  }
-  const pay = await r.json();
-  if (String(pay.id) !== paymentId) return finish('ignored:payment_id_mismatch');
-
-  const accountResponse = await fetch('https://api.mercadopago.com/users/me', {
-    headers: { Authorization: 'Bearer ' + env('MP_ACCESS_TOKEN') },
-  });
-  if (!accountResponse.ok) {
-    return finish('error:account_validation', 502, { error: 'não foi possível validar a conta recebedora' });
-  }
-  const account = await accountResponse.json();
-  if (!pay.collector_id || String(pay.collector_id) !== String(account.id)) {
-    console.error('[webhook] conta recebedora divergente');
-    return finish('ignored:collector_mismatch');
-  }
-
-  const orderId = String(pay.external_reference || '');
-  let result = 'ignored:' + String(pay.status || 'unknown');
-  if (orderId && pay.status === 'approved') {
-    if (pay.currency_id !== 'BRL' || !Number.isFinite(Number(pay.transaction_amount))) {
-      return finish('ignored:invalid_currency_or_amount');
+  try {
+    const type = q.type || q.topic || b.type || b.topic;
+    if (type !== 'payment' || !paymentId) {
+      return finish('ignored:unsupported_event');
     }
-    const { data: order, error: orderError } = await db().from('orders')
-      .select('id,total,status,mp_payment_id').eq('id', orderId).maybeSingle();
-    if (orderError) throw orderError;
-    if (!order) return finish('ignored:order_not_found');
-
-    const paid = Math.round(Number(pay.transaction_amount) * 100);
-    const expected = Math.round(Number(order.total) * 100);
-    if (paid !== expected) {
-      console.error('[webhook] valor divergente para pedido', orderId);
-      return finish('ignored:amount_mismatch');
+  
+    // O simulador usa IDs fictícios. Nunca consulta API nem altera pedidos em teste.
+    if (!isLive) {
+      return finish('test_notification');
     }
-    if (order.mp_payment_id && String(order.mp_payment_id) !== paymentId) {
-      console.error('[webhook] pedido já vinculado a outro pagamento', orderId);
-      return finish('ignored:payment_already_linked');
-    }
-
-    const { data, error } = await db().rpc('fulfill_order', {
-      p_order_id: orderId, p_payment_id: paymentId, p_paid: Number(pay.transaction_amount),
+  
+    const r = await fetch('https://api.mercadopago.com/v1/payments/' + encodeURIComponent(paymentId), {
+      headers: { Authorization: 'Bearer ' + env('MP_ACCESS_TOKEN') },
     });
-    if (error) {
-      console.error('[webhook] fulfill', error.message);
-      return finish('error:fulfill_order', 500, { error: 'tente novamente' });
+    if (!r.ok) {
+      console.error('[webhook] MP respondeu', r.status);
+      return finish('error:payment_api', 502, { error: 'tente novamente' });
     }
-    result = (data && data.result) || 'ok';
-  } else if (orderId && (pay.status === 'refunded' || pay.status === 'charged_back')) {
-    const { error } = await db().from('orders')
-      .update({ status: 'refunded', note: 'Pagamento ' + pay.status })
-      .eq('id', orderId).eq('mp_payment_id', paymentId);
-    if (error) throw error;
-    result = pay.status;
+    const pay = await r.json();
+    if (String(pay.id) !== paymentId) return finish('ignored:payment_id_mismatch');
+  
+    const accountResponse = await fetch('https://api.mercadopago.com/users/me', {
+      headers: { Authorization: 'Bearer ' + env('MP_ACCESS_TOKEN') },
+    });
+    if (!accountResponse.ok) {
+      return finish('error:account_validation', 502, { error: 'não foi possível validar a conta recebedora' });
+    }
+    const account = await accountResponse.json();
+    if (!pay.collector_id || String(pay.collector_id) !== String(account.id)) {
+      console.error('[webhook] conta recebedora divergente');
+      return finish('ignored:collector_mismatch');
+    }
+  
+    const orderId = String(pay.external_reference || '');
+    let result = 'ignored:' + String(pay.status || 'unknown');
+    if (orderId && pay.status === 'approved') {
+      if (pay.currency_id !== 'BRL' || !Number.isFinite(Number(pay.transaction_amount))) {
+        return finish('ignored:invalid_currency_or_amount');
+      }
+      const { data: order, error: orderError } = await db().from('orders')
+        .select('id,total,status,mp_payment_id').eq('id', orderId).maybeSingle();
+      if (orderError) throw orderError;
+      if (!order) return finish('ignored:order_not_found');
+  
+      const paid = Math.round(Number(pay.transaction_amount) * 100);
+      const expected = Math.round(Number(order.total) * 100);
+      if (paid !== expected) {
+        console.error('[webhook] valor divergente para pedido', orderId);
+        return finish('ignored:amount_mismatch');
+      }
+      if (order.mp_payment_id && String(order.mp_payment_id) !== paymentId) {
+        console.error('[webhook] pedido já vinculado a outro pagamento', orderId);
+        return finish('ignored:payment_already_linked');
+      }
+  
+      const { data, error } = await db().rpc('fulfill_order', {
+        p_order_id: orderId, p_payment_id: paymentId, p_paid: Number(pay.transaction_amount),
+      });
+      if (error) {
+        console.error('[webhook] fulfill', error.message);
+        return finish('error:fulfill_order', 500, { error: 'tente novamente' });
+      }
+      result = (data && data.result) || 'ok';
+    } else if (orderId && (pay.status === 'refunded' || pay.status === 'charged_back')) {
+      const { error } = await db().from('orders')
+        .update({ status: 'refunded', note: 'Pagamento ' + pay.status })
+        .eq('id', orderId).eq('mp_payment_id', paymentId);
+      if (error) throw error;
+      result = pay.status;
+    }
+  
+    return finish(result);
+  } catch (processingError) {
+    console.error('[webhook] falha no processamento:', processingError.message);
+    await recordResult('error:processing');
+    return send(res, 500, { error: 'tente novamente' });
   }
-
-  return finish(result);
 }, ['POST']);
