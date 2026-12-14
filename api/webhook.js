@@ -119,10 +119,15 @@ module.exports = handler(async (req, res) => {
     if (error) { console.error('[webhook] fulfill', error.message); return send(res, 500, { error: 'tente novamente' }); }
     result = (data && data.result) || 'ok';
   } else if (orderId && (pay.status === 'refunded' || pay.status === 'charged_back')) {
-    const { error } = await db().from('orders')
+    const { data: refunded, error } = await db().from('orders')
       .update({ status: 'refunded', note: 'Pagamento ' + pay.status })
-      .eq('id', orderId).eq('mp_payment_id', paymentId);
+      .eq('id', orderId).eq('mp_payment_id', paymentId)
+      .in('status', ['paid', 'paid_review']).select('id').maybeSingle();
     if (error) throw error;
+    if (refunded) {
+      const { error: reverseError } = await db().rpc('reverse_loyalty_for_order', { p_order_id: orderId });
+      if (reverseError) { console.error('[webhook] loyalty reversal', reverseError.message); return send(res, 500, { error: 'tente novamente' }); }
+    }
     result = pay.status;
   }
 
