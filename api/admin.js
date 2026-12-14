@@ -155,7 +155,31 @@ const actions = {
     if (error) throw error; return { ok: true };
   },
   async orders() {
-    const data = await fetchOrders(100); return { orders: data };
+    const data = await fetchOrders(100); return { orders: data.filter(o => !o.hidden_from_admin_summary) };
+  },
+  // Cancela somente pedido ainda pendente e libera reservas pela função transacional do banco.
+  async cancel_order({ id }) {
+    id = needId(id);
+    const { data: order, error: readError } = await db().from('orders').select('id,status,mp_payment_id,payment_status').eq('id', id).maybeSingle();
+    if (readError) throw readError;
+    if (!order) throw Object.assign(new Error('missing'), { status: 404, public: 'Pedido não encontrado.' });
+    if (order.status !== 'pending' || order.mp_payment_id || order.payment_status !== 'pending') throw Object.assign(new Error('state'), { status: 409, public: 'Só é possível cancelar pedidos pendentes e sem pagamento confirmado.' });
+    const { error } = await db().rpc('cancel_order', { p_order_id: id });
+    if (error) throw error;
+    const { data: after, error: checkError } = await db().from('orders').select('status').eq('id', id).single();
+    if (checkError) throw checkError;
+    if (after.status !== 'cancelled') throw Object.assign(new Error('race'), { status: 409, public: 'O pedido mudou de estado. Atualize a lista.' });
+    const { error: hideError } = await db().from('orders').update({ hidden_from_admin_summary: true, hidden_from_history: true }).eq('id', id).eq('status', 'cancelled');
+    if (hideError) throw hideError;
+    return { cancelled: true, removed_from_list: true };
+  },
+  // Limpa da interface apenas pedidos pendentes/expirados sem pagamento vinculado; preserva registros no banco.
+  async clear_unpaid_orders() {
+    const { data, error } = await db().from('orders').update({ hidden_from_admin_summary: true, hidden_from_history: true })
+      .in('status', ['pending', 'expired', 'cancelled']).is('mp_payment_id', null).eq('payment_status', 'pending')
+      .select('id');
+    if (error) throw error;
+    return { hidden: (data || []).length };
   },
 };
 
