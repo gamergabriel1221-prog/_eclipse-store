@@ -1,3 +1,6 @@
+-- Protege a lista administrativa sem apagar trilhas financeiras.
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS hidden_from_admin_orders boolean NOT NULL DEFAULT false;
+
 -- Evita que um webhook atrasado entregue um pedido que o administrador já cancelou.
 CREATE OR REPLACE FUNCTION public.fulfill_order(p_order_id text, p_payment_id text, p_paid numeric)
  RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public' AS $function$
