@@ -12,8 +12,8 @@ const dataImg = (v, max) => { if (typeof v !== 'string' || v.length > max) retur
 
 // Compatibilidade com bancos em que a migração opcional das colunas Roblox ainda não foi executada.
 async function fetchOrders(limit) {
-  const full = 'id,email,status,total,created_at,paid_at,note,roblox_user_id,roblox_username,roblox_display_name,order_items(product_name)';
-  const basic = 'id,email,status,total,created_at,paid_at,note,order_items(product_name)';
+  const full = 'id,email,status,total,created_at,paid_at,note,hidden_from_admin_summary,roblox_user_id,roblox_username,roblox_display_name,order_items(product_name)';
+  const basic = 'id,email,status,total,created_at,paid_at,note,hidden_from_admin_summary,order_items(product_name)';
   let q = await db().from('orders').select(full).order('created_at', { ascending: false }).limit(limit);
   if (q.error && /roblox_(user_id|username|display_name)|column .* does not exist/i.test(q.error.message || '')) {
     q = await db().from('orders').select(basic).order('created_at', { ascending: false }).limit(limit);
@@ -116,8 +116,18 @@ const actions = {
       productsActive: ativos.length,
       stockTotal: Object.values(counts).reduce((a, b) => a + b, 0),
       outOfStock: ativos.filter(p => !(counts[String(p.id)] > 0)).length,
-      recent: list.slice(0, 8),
+      recent: list.filter(o => !o.hidden_from_admin_summary).slice(0, 8),
     };
+  },
+  // Oculta os oito pedidos mais recentes apenas do resumo administrativo.
+  async clear_recent() {
+    const recent = await fetchOrders(8);
+    const ids = recent.map(o => o.id).filter(Boolean);
+    if (ids.length) {
+      const { error } = await db().from('orders').update({ hidden_from_admin_summary: true }).in('id', ids);
+      if (error) throw error;
+    }
+    return { hidden: ids.length };
   },
   // Confere se o Mercado Pago está configurado e se a credencial é aceita. NUNCA devolve o token.
   async mp_status() {
