@@ -119,14 +119,19 @@ module.exports = handler(async (req, res) => {
     if (error) { console.error('[webhook] fulfill', error.message); return send(res, 500, { error: 'tente novamente' }); }
     result = (data && data.result) || 'ok';
   } else if (orderId && (pay.status === 'refunded' || pay.status === 'charged_back')) {
-    const { data: refunded, error } = await db().from('orders')
-      .update({ status: 'refunded', note: 'Pagamento ' + pay.status })
-      .eq('id', orderId).eq('mp_payment_id', paymentId)
-      .in('status', ['paid', 'paid_review']).select('id').maybeSingle();
-    if (error) throw error;
-    if (refunded) {
+    const { data: orderToRefund, error: readError } = await db().from('orders')
+      .select('status').eq('id', orderId).eq('mp_payment_id', paymentId).maybeSingle();
+    if (readError) throw readError;
+    if (orderToRefund && ['paid', 'paid_review'].includes(orderToRefund.status)) {
+      // Primeiro estorna os pontos/cupom de forma idempotente; depois marca o pedido.
+      // Se a atualização falhar, o reenvio do webhook pode repetir o estorno sem duplicá-lo.
       const { error: reverseError } = await db().rpc('reverse_loyalty_for_order', { p_order_id: orderId });
       if (reverseError) { console.error('[webhook] loyalty reversal', reverseError.message); return send(res, 500, { error: 'tente novamente' }); }
+      const { error } = await db().from('orders')
+        .update({ status: 'refunded', note: 'Pagamento ' + pay.status })
+        .eq('id', orderId).eq('mp_payment_id', paymentId)
+        .in('status', ['paid', 'paid_review']);
+      if (error) throw error;
     }
     result = pay.status;
   }
