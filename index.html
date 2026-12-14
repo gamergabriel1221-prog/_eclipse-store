@@ -1433,5 +1433,13 @@ async function boot(){initConsent();a11yInit();drawPromo();drawSocial();
 try{const c=await (await fetch('/api/config')).json();if(c.supabaseUrl&&window.supabase){sb=window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey);sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(recoverM,0);setTimeout(()=>setMe(s),0)});const {data}=await sb.auth.getSession();await setMe(data.session)}}catch(e){}
 await loadProducts();initServer();loadRevs();
 const m=location.search.match(/pedido=([\w-]+)/);if(m)showDelivery(m[1])}
-addEventListener('hashchange',route);upd();authUI();drawCatGrid();render();drawRevs();route();boot();
+addEventListener('hashchange',route);
+/* Inicialização isolada: o catálogo não depende dos componentes do cabeçalho/perfil. */
+try{render()}catch(e){console.error('[Eclipse] falha ao renderizar catálogo:',e);const sec=$('#sec');if(sec)sec.innerHTML='<p class="sub" role="status">Não foi possível carregar o catálogo agora. Atualize a página em instantes.</p>'}
+try{upd()}catch(e){console.error('[Eclipse] carrinho:',e)}
+try{authUI()}catch(e){console.error('[Eclipse] conta:',e)}
+try{drawCatGrid()}catch(e){console.error('[Eclipse] categorias:',e)}
+try{drawRevs()}catch(e){console.error('[Eclipse] avaliações:',e)}
+try{route()}catch(e){console.error('[Eclipse] navegação:',e)}
+boot().catch(e=>{console.error('[Eclipse] inicialização:',e);const sec=$('#sec');if(sec&&!sec.innerHTML.trim())sec.innerHTML='<p class="sub" role="status">Catálogo temporariamente indisponível. Tente atualizar a página.</p>'});
 </script></body></html>
