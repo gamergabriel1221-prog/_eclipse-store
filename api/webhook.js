@@ -63,9 +63,17 @@ module.exports = handler(async (req, res) => {
   const type = q.type || q.topic || b.type || b.topic;
   if (type !== 'payment' || !paymentId) return send(res, 200, { ok: true, ignored: true });
 
-  // Notificações de teste servem apenas para validar o webhook; o ID do simulador
-  // pode ser fictício. Nunca consultam pagamentos nem alteram pedidos reais.
-  if (!isLive) return send(res, 200, { ok: true, test: true });
+  // Notificações de teste podem usar IDs fictícios. Registra apenas o recebimento,
+  // sem consultar a API do Mercado Pago nem alterar pedidos ou estoque reais.
+  if (!isLive) {
+    const { error: testLogError } = await db().from('webhook_events').insert({
+      payment_id: null,
+      event: 'test:' + String(type || 'unknown'),
+      result: 'test:accepted',
+    });
+    if (testLogError) console.error('[webhook] falha ao registrar teste:', testLogError.message);
+    return send(res, 200, { ok: true, test: true });
+  }
 
   const r = await fetch('https://api.mercadopago.com/v1/payments/' + encodeURIComponent(paymentId), {
     headers: { Authorization: 'Bearer ' + env('MP_ACCESS_TOKEN') },
