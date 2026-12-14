@@ -1366,9 +1366,10 @@ async function setMe(s){if(!s||!s.user){me=null;authUI();drawRevForm();return}
 let name=(s.user.user_metadata&&s.user.user_metadata.name)||s.user.email,role='customer';
 try{const {data}=await sb.from('profiles').select('name,role').eq('id',s.user.id).maybeSingle();if(data){name=data.name||name;role=data.role}}catch(e){}
 me={id:s.user.id,email:s.user.email,name,admin:role==='admin'};authUI();drawRevForm()}
+function cleanCart(){const valid=new Set(P.filter(p=>p.active!==false).map(p=>String(p.id)));const next=cart.filter(id=>valid.has(String(id)));if(next.length!==cart.length){cart=next;LS.set('es_cart',cart);upd()}}
 async function loadProducts(){
-try{if(sb){const {data,error}=await sb.from('products').select('*').eq('active',true).order('created_at').order('id');if(!error&&data&&data.length){P=data.map(fromDb);LIVE=true;render();route();return}}}catch(e){}
-try{const r=await fetch('produtos.json',{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length){P=d.map(x=>({...x,id:String(x.id)}));render();route()}}}catch(e){}}
+try{if(sb){const {data,error}=await sb.from('products').select('*').eq('active',true).order('created_at').order('id');if(!error&&data&&data.length){P=data.map(fromDb);LIVE=true;cleanCart();render();route();return}}}catch(e){}
+try{const r=await fetch('produtos.json',{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length){P=d.map(x=>({...x,id:String(x.id)}));cleanCart();render();route()}}}catch(e){}}
 async function boot(){initConsent();a11yInit();drawPromo();drawSocial();
 try{const c=await (await fetch('/api/config')).json();if(c.supabaseUrl&&window.supabase){sb=window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey);sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(recoverM,0);setTimeout(()=>setMe(s),0)});const {data}=await sb.auth.getSession();await setMe(data.session)}}catch(e){}
 await loadProducts();initServer();loadRevs();
