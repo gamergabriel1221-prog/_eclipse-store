@@ -63,6 +63,10 @@ module.exports = handler(async (req, res) => {
   const type = q.type || q.topic || b.type || b.topic;
   if (type !== 'payment' || !paymentId) return send(res, 200, { ok: true, ignored: true });
 
+  // Notificações de teste servem apenas para validar o webhook; o ID do simulador
+  // pode ser fictício. Nunca consultam pagamentos nem alteram pedidos reais.
+  if (!isLive) return send(res, 200, { ok: true, test: true });
+
   const r = await fetch('https://api.mercadopago.com/v1/payments/' + encodeURIComponent(paymentId), {
     headers: { Authorization: 'Bearer ' + env('MP_ACCESS_TOKEN') },
   });
