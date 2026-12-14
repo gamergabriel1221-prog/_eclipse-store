@@ -1,17 +1,38 @@
-// Pedidos do cliente logado. Só entrega as contas de pedidos PAGOS que pertencem a ele.
-const { db, requireUser, send, handler, rateLimit } = require('./_lib/shared');
+// Pedidos do cliente logado. A ocultação do histórico não apaga registros financeiros nem entregas.
+const { db, requireUser, send, handler, rateLimit, body } = require('./_lib/shared');
 
 module.exports = handler(async (req, res) => {
   rateLimit(req, 'order-ip', 120, 60 * 1000);
   const { user } = await requireUser(req);
   rateLimit(req, 'order-user', 60, 60 * 1000, user.id);
-  const id = String((req.query && req.query.id) || '');
 
-  if (!id) {  // histórico de compras
-    const { data } = await db().from('orders').select('id,status,total,created_at,paid_at,roblox_username,order_items(product_name,unit_price)').eq('user_id', user.id).order('created_at', { ascending: false }).limit(50);
+  if (req.method === 'DELETE') {
+    const payload = body(req);
+    const id = String(payload.id || '');
+    const eligible = ['paid', 'expired', 'cancelled', 'refunded'];
+    let query = db().from('orders').update({ hidden_from_history: true }).eq('user_id', user.id).in('status', eligible).eq('hidden_from_history', false);
+    if (id) {
+      if (!/^[\\w-]{1,64}$/.test(id)) return send(res, 400, { error: 'Pedido inválido.' });
+      query = query.eq('id', id);
+    }
+    const { data, error } = await query.select('id');
+    if (error) {
+      console.error('[orders] falha ao ocultar histórico:', error.message);
+      return send(res, 500, { error: 'Não foi possível atualizar o histórico.' });
+    }
+    return send(res, 200, { hidden: (data || []).length });
+  }
+
+  const id = String((req.query && req.query.id) || '');
+  if (!id) {
+    const { data, error } = await db().from('orders')
+      .select('id,status,total,created_at,paid_at,roblox_username,order_items(product_name,unit_price)')
+      .eq('user_id', user.id).eq('hidden_from_history', false)
+      .order('created_at', { ascending: false }).limit(50);
+    if (error) throw error;
     return send(res, 200, { orders: data || [] });
   }
-  if (!/^[\w-]{1,64}$/.test(id)) return send(res, 400, { error: 'Pedido inválido.' });
+  if (!/^[\\w-]{1,64}$/.test(id)) return send(res, 400, { error: 'Pedido inválido.' });
 
   const { data: o } = await db().from('orders').select('id,status,total,user_id,note,created_at,roblox_username').eq('id', id).maybeSingle();
   if (!o || o.user_id !== user.id) return send(res, 404, { error: 'Pedido não encontrado.' });
@@ -26,4 +47,4 @@ module.exports = handler(async (req, res) => {
     if (o.status === 'paid_review') out.review = true;
   }
   send(res, 200, out);
-}, ['GET']);
+}, ['GET', 'DELETE']);
