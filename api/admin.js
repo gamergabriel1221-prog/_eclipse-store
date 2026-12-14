@@ -12,8 +12,8 @@ const dataImg = (v, max) => { if (typeof v !== 'string' || v.length > max) retur
 
 // Compatibilidade com bancos em que a migração opcional das colunas Roblox ainda não foi executada.
 async function fetchOrders(limit) {
-  const full = 'id,email,status,total,created_at,paid_at,note,hidden_from_admin_summary,roblox_user_id,roblox_username,roblox_display_name,order_items(product_name)';
-  const basic = 'id,email,status,total,created_at,paid_at,note,hidden_from_admin_summary,order_items(product_name)';
+  const full = 'id,email,status,payment_status,mp_payment_id,total,created_at,paid_at,note,hidden_from_admin_summary,hidden_from_admin_orders,roblox_user_id,roblox_username,roblox_display_name,order_items(product_name)';
+  const basic = 'id,email,status,payment_status,mp_payment_id,total,created_at,paid_at,note,hidden_from_admin_summary,hidden_from_admin_orders,order_items(product_name)';
   let q = await db().from('orders').select(full).order('created_at', { ascending: false }).limit(limit);
   if (q.error && /roblox_(user_id|username|display_name)|column .* does not exist/i.test(q.error.message || '')) {
     q = await db().from('orders').select(basic).order('created_at', { ascending: false }).limit(limit);
@@ -155,7 +155,31 @@ const actions = {
     if (error) throw error; return { ok: true };
   },
   async orders() {
-    const data = await fetchOrders(100); return { orders: data };
+    const data = await fetchOrders(100); return { orders: data.filter(o => !o.hidden_from_admin_orders) };
+  },
+  // Cancela somente pedido ainda pendente e libera reservas pela função transacional do banco.
+  async cancel_order({ id }) {
+    id = needId(id);
+    const { data: order, error: readError } = await db().from('orders').select('id,status,mp_payment_id,payment_status').eq('id', id).maybeSingle();
+    if (readError) throw readError;
+    if (!order) throw Object.assign(new Error('missing'), { status: 404, public: 'Pedido não encontrado.' });
+    if (order.status !== 'pending' || order.mp_payment_id || order.payment_status !== 'pending') throw Object.assign(new Error('state'), { status: 409, public: 'Só é possível cancelar pedidos pendentes e sem pagamento confirmado.' });
+    const { error } = await db().rpc('cancel_order', { p_order_id: id });
+    if (error) throw error;
+    const { data: after, error: checkError } = await db().from('orders').select('status').eq('id', id).single();
+    if (checkError) throw checkError;
+    if (after.status !== 'cancelled') throw Object.assign(new Error('race'), { status: 409, public: 'O pedido mudou de estado. Atualize a lista.' });
+    const { error: hideError } = await db().from('orders').update({ hidden_from_admin_orders: true, hidden_from_admin_summary: true, hidden_from_history: true }).eq('id', id).eq('status', 'cancelled');
+    if (hideError) throw hideError;
+    return { cancelled: true, removed_from_list: true };
+  },
+  // Limpa da interface apenas pedidos pendentes/expirados sem pagamento vinculado; preserva registros no banco.
+  async clear_unpaid_orders() {
+    const { data, error } = await db().from('orders').update({ hidden_from_admin_summary: true, hidden_from_history: true })
+      .in('status', ['pending', 'expired', 'cancelled']).is('mp_payment_id', null).in('payment_status', ['pending', 'expired'])
+      .select('id');
+    if (error) throw error;
+    return { hidden: (data || []).length };
   },
 };
 
