@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const { db, env, send, handler, rateLimit } = require('./_lib/shared');
 
 function validSignature(req, dataId) {
-  const secret = env('MP_WEBHOOK_SECRET');
+  const secret = env('MP_WEBHOOK_SECRET').trim();
   const sig = String(req.headers['x-signature'] || '');
   const reqId = String(req.headers['x-request-id'] || '');
   if (!dataId || !reqId) return false;
@@ -21,7 +21,12 @@ module.exports = handler(async (req, res) => {
   rateLimit(req, 'webhook', 600, 60 * 1000);
   const q = req.query || {};
   const b = (req.body && typeof req.body === 'object') ? req.body : {};
-  const paymentId = String(q['data.id'] || (b.data && b.data.id) || q.id || '');
+  // A assinatura do Mercado Pago usa especificamente data.id da URL (query),
+  // não o data.id do corpo JSON. Ler também da URL bruta evita diferenças
+  // no parser de query da plataforma.
+  const requestUrl = new URL(req.url, 'https://' + (req.headers.host || 'localhost'));
+  const queryDataId = String(q['data.id'] || requestUrl.searchParams.get('data.id') || '');
+  const paymentId = queryDataId;
 
   // Diagnóstico temporário: registra somente presença/formato, nunca valores de cabeçalhos.
   const signatureHeader = String(req.headers['x-signature'] || '');
@@ -30,6 +35,8 @@ module.exports = handler(async (req, res) => {
     hasSignature: Boolean(signatureHeader),
     hasRequestId: Boolean(req.headers['x-request-id']),
     hasPaymentId: Boolean(paymentId),
+    hasQueryDataId: Boolean(queryDataId),
+    hasBodyDataId: Boolean(b.data && b.data.id),
     hasTimestamp: Boolean(signatureParts.ts),
     hasSignatureHash: Boolean(signatureParts.v1 && /^[a-f0-9]{64}$/i.test(signatureParts.v1)),
   });
