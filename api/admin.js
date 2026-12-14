@@ -169,7 +169,7 @@ const actions = {
     const { data: after, error: checkError } = await db().from('orders').select('status').eq('id', id).single();
     if (checkError) throw checkError;
     if (after.status !== 'cancelled') throw Object.assign(new Error('race'), { status: 409, public: 'O pedido mudou de estado. Atualize a lista.' });
-    const { error: hideError } = await db().from('orders').update({ hidden_from_admin_orders: true, hidden_from_history: true }).eq('id', id).eq('status', 'cancelled');
+    const { error: hideError } = await db().from('orders').update({ hidden_from_admin_orders: true, hidden_from_admin_summary: true, hidden_from_history: true }).eq('id', id).eq('status', 'cancelled');
     if (hideError) throw hideError;
     return { cancelled: true, removed_from_list: true };
   },
