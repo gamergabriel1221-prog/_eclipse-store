@@ -276,6 +276,13 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .rbx-card img,.rbx-ph{width:96px;height:96px;border-radius:14px;background:#0b0714;border:1px solid var(--b);object-fit:cover;flex:none}
 .rbx-ph{display:grid;place-items:center;color:var(--m);font-size:2rem}
 .rbx.ok{border-color:#22c55e66}.rbx-st{color:#86efac;font-weight:700;margin-bottom:4px}
+.rbx-results{display:grid;gap:7px;margin-top:10px;max-height:330px;overflow:auto}
+.rbx-option{display:flex;align-items:center;gap:11px;width:100%;padding:9px;background:#0b0714;border:1px solid #ffffff1c;border-radius:12px;text-align:left;cursor:pointer}
+.rbx-option:hover,.rbx-option:focus{border-color:var(--p);background:#211333}
+.rbx-option img,.rbx-option .rbx-ph{width:48px;height:48px;flex:none;border-radius:10px;object-fit:cover;background:#171022}
+.rbx-option span:nth-child(2){display:grid;min-width:0;flex:1}.rbx-option small{color:var(--m)}
+.rbx-pick{font-size:.78rem;color:#d8b4fe;font-weight:700}
+
 /* ===== Layout estilo loja: cabeçalho central, faixa de promoção, grade de 5 colunas, carrinho lateral ===== */
 .nav2{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;max-width:1280px;margin:auto;padding:10px 20px}
 .n-left{display:flex;align-items:center;gap:10px;min-width:0}
@@ -1051,26 +1058,32 @@ $('#prod').style.display='none';$('#home').style.display='block'}
 function add(id){const q=P.find(x=>x.id===id);if(q&&sold(q)){toast('Produto esgotado');return}cart.push(id);LS.set('es_cart',cart);upd();toast('Adicionado ao carrinho')}
 function buy(id){const p=P.find(x=>x.id===id);if(p&&sold(p)){toast('Produto esgotado');return}add(id);openCart()}
 function upd(){$('#cc').textContent=cart.length}
-/* ===== Conta Roblox (entrega de Gamepass): pesquisa automática pelo usuário ===== */
-let RBX=null,RBXQ='',RBXERR='',RBXLOAD=false;
+/* ===== Conta Roblox: sugestões com fotos e seleção da conta ===== */
+let RBX=null,RBXQ='',RBXERR='',RBXLOAD=false,RBXOPTIONS=[],RBXSEARCHTIMER=null,RBXSEARCHSEQ=0;
 const needsRbx=()=>cart.some(id=>{const p=P.find(x=>x.id===String(id));return p&&p.cat==='gp'});
 const rbxImg=u=>/^https:\/\/([a-z0-9-]+\.)*rbxcdn\.com\//i.test(u||'')?u:'';
 function rbxCard(r){const yr=r.created&&!isNaN(Date.parse(r.created))?new Date(r.created).getFullYear():'';
-return `<div class="rbx-card">${rbxImg(r.avatar)?`<img src="${esc(rbxImg(r.avatar))}" alt="Avatar de ${esc(r.username)}" width="96" height="96">`:'<div class="rbx-ph" aria-hidden="true">?</div>'}<div><b>${esc(r.displayName)}</b>${r.verified?' <small class="sub">(verificado)</small>':''}<br><span class="sub">@${esc(r.username)}</span><br><small class="sub">ID da conta: ${esc(r.id)}</small>${yr?`<br><small class="sub">Conta criada em ${yr}</small>`:''}${rbxImg(r.avatar)?'':'<br><small class="sub">Foto indisponível no momento. Confira o usuário e o ID.</small>'}</div></div>`}
+return `<div class="rbx-card">${rbxImg(r.avatar)?`<img src="${esc(rbxImg(r.avatar))}" alt="Foto de perfil de ${esc(r.username)}" width="96" height="96" loading="eager" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;rbx-ph&quot;>👤</div>'">`:'<div class="rbx-ph" aria-hidden="true">👤</div>'}<div><b>${esc(r.displayName)}</b>${r.verified?' <small class="sub">(verificado)</small>':''}<br><span class="sub">@${esc(r.username)}</span><br><small class="sub">ID da conta: ${esc(r.id)}</small>${yr?`<br><small class="sub">Conta criada em ${yr}</small>`:''}</div></div>`}
+function rbxOptionsHtml(){return RBXOPTIONS.length?`<div class="rbx-results" role="listbox" aria-label="Contas Roblox encontradas">${RBXOPTIONS.map((r,i)=>`<button type="button" class="rbx-option" role="option" onclick="rbxChoose(${i})"><img src="${esc(r.avatar||'')}" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;rbx-ph&quot;>👤</span>'"><span><b>${esc(r.displayName||r.username)}</b><small>@${esc(r.username)}</small></span><span class="rbx-pick">Selecionar</span></button>`).join('')}</div>`:''}
 function rbxBox(){
-if(!me)return `<div class="rbx"><h3>Conta Roblox para entrega</h3><p class="sub" style="margin-bottom:10px">Entre na sua conta da loja para informar o seu usuário Roblox.</p><button class="btn" onclick="authM('login')">Entrar</button></div>`;
-if(RBX&&RBX.confirmed)return `<div class="rbx ok"><div class="rbx-st">Conta Roblox confirmada</div>${rbxCard(RBX)}<button class="btn s" onclick="rbxReset()">Trocar conta</button></div>`;
-if(RBX)return `<div class="rbx"><h3>Essa é a sua conta Roblox?</h3>${rbxCard(RBX)}<p class="sub" style="margin:8px 0 12px">Confira a foto e o ID: a Gamepass será entregue nesta conta.</p><div class="row"><button class="btn f" onclick="rbxConfirm()">Confirmar conta</button><button class="btn" onclick="rbxReset()">Pesquisar novamente</button></div></div>`;
-return `<div class="rbx"><h3>Conta Roblox para entrega</h3><label class="fl" for="rbxu">Digite seu nome de usuário Roblox</label><div class="row"><input id="rbxu" value="${esc(RBXQ)}" maxlength="21" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Seu usuário"><button class="btn f" onclick="rbxSearch()"${RBXLOAD?' disabled':''}>${RBXLOAD?'Pesquisando…':'Pesquisar'}</button></div><p class="rbx-err" role="alert">${esc(RBXERR)}</p><small class="sub">Só o nome de usuário, sem link.</small></div>`}
+if(!me)return `<div class="rbx"><h3>Conta Roblox para entrega</h3><p class="sub" style="margin-bottom:10px">Entre na sua conta da loja para informar seu usuário Roblox.</p><button class="btn" onclick="authM('login')">Entrar</button></div>`;
+if(RBX&&RBX.confirmed)return `<div class="rbx ok"><div class="rbx-st">Conta Roblox selecionada</div>${rbxCard(RBX)}<button class="btn s" onclick="rbxReset()">Trocar conta</button></div>`;
+if(RBX)return `<div class="rbx"><h3>Confirme a conta selecionada</h3>${rbxCard(RBX)}<p class="sub" style="margin:8px 0 12px">Confira a foto e o nome. A Gamepass será enviada para esta conta.</p><div class="row"><button class="btn f" onclick="rbxConfirm()">Confirmar conta</button><button class="btn" onclick="rbxReset()">Pesquisar outra</button></div></div>`;
+return `<div class="rbx"><h3>Conta Roblox para entrega</h3><label class="fl" for="rbxu">Digite seu nome de usuário Roblox</label><div class="row"><input id="rbxu" value="${esc(RBXQ)}" maxlength="21" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Digite pelo menos 3 letras" oninput="rbxSuggest(this.value)" aria-controls="rbxresults" aria-autocomplete="list"><button class="btn f" onclick="rbxSearch()" ${RBXLOAD?'disabled':''}>${RBXLOAD?'Pesquisando…':'Pesquisar'}</button></div><div id="rbxresults">${rbxOptionsHtml()}</div><p class="rbx-err" role="alert">${esc(RBXERR)}</p><small class="sub">As sugestões mostram o nome e a foto pública do perfil. Selecione a conta correta.</small></div>`}
 const rbxFocus=()=>setTimeout(()=>{const e=$('#rbxu')||document.querySelector('.rbx .btn.f');if(e)e.focus()},90);
+function rbxSuggest(value){RBXQ=String(value||'').trim().replace(/^@/,'');RBX=null;RBXERR='';RBXOPTIONS=[];const seq=++RBXSEARCHSEQ;clearTimeout(RBXSEARCHTIMER);const out=$('#rbxresults');if(out)out.innerHTML='';
+if(RBXQ.length<3)return;
+if(!/^[A-Za-z0-9_]{3,20}$/.test(RBXQ))return;
+RBXSEARCHTIMER=setTimeout(async()=>{try{const d=await api('/api/roblox',{username:RBXQ,mode:'search'});if(seq!==RBXSEARCHSEQ)return;RBXOPTIONS=Array.isArray(d.users)?d.users:[];const target=$('#rbxresults');if(target)target.innerHTML=rbxOptionsHtml()||'<small class="sub">Nenhuma conta encontrada com esse início.</small>'}catch(e){if(seq===RBXSEARCHSEQ){const target=$('#rbxresults');if(target)target.innerHTML='<small class="sub">Não foi possível carregar as sugestões. Você ainda pode pesquisar o usuário completo.</small>'}}},350)}
+function rbxChoose(i){const r=RBXOPTIONS[i];if(!r)return;RBXQ=r.username;RBXOPTIONS=[];RBXERR='';RBXLOAD=true;openCart();rbxSearch()}
 async function rbxSearch(){const el=$('#rbxu');RBXQ=(el?el.value:RBXQ).trim().replace(/^@/,'');RBXERR='';
 if(/[\/\\.:]/.test(RBXQ)){RBXERR='Digite só o nome de usuário, sem link.';openCart();rbxFocus();return}
 if(!/^[A-Za-z0-9_]{3,20}$/.test(RBXQ)||RBXQ.startsWith('_')||RBXQ.endsWith('_')){RBXERR='Nome de usuário inválido. Use 3 a 20 letras, números ou _ (sem espaços).';openCart();rbxFocus();return}
-RBXLOAD=true;openCart();
-try{RBX=await api('/api/roblox',{username:RBXQ});RBX.confirmed=false}catch(e){RBX=null;RBXERR=e.message}
+RBXLOAD=true;RBXOPTIONS=[];openCart();
+try{RBX=await api('/api/roblox',{username:RBXQ});RBX.confirmed=false;if(!rbxImg(RBX.avatar))RBXERR='A conta foi encontrada, mas o Roblox não disponibilizou a foto agora.'}catch(e){RBX=null;RBXERR=e.message}
 RBXLOAD=false;openCart();rbxFocus()}
 function rbxConfirm(){if(RBX&&RBX.proof){RBX.confirmed=true;openCart();rbxFocus()}}
-function rbxReset(){RBX=null;RBXERR='';openCart();rbxFocus()}
+function rbxReset(){RBX=null;RBXOPTIONS=[];RBXERR='';openCart();rbxFocus()}
 /* ===== Layout: menu lateral, faixa de promoção, redes sociais, sugestões do carrinho ===== */
 function drawer(o){const d=$('#drw');d.classList.toggle('on',!!o);document.body.style.overflow=o?'hidden':'';
 if(o){const a=$('#dAcc');a.innerHTML=me?`<button class="dl" onclick="drawer(false);myOrders()">Meus pedidos</button><button class="dl" onclick="drawer(false);logout()">Sair</button>`:`<button class="dl" onclick="drawer(false);authM('login')">Entrar</button><button class="dl" onclick="drawer(false);authM('reg')">Criar conta</button>`;setTimeout(()=>{const f=d.querySelector('.pn2 a');f&&f.focus()},60)}}
