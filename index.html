@@ -994,6 +994,23 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 }
 @media(max-width:520px){.herobg{min-height:700px;background-position:34% center}.herobg .hero.hero-eclipse{min-height:700px;padding:260px 16px 34px}}
 
+
+/* HERO MINIMALISTA: fundo preto e partículas roxas */
+.herobg{min-height:560px!important;background:#050408!important;background-image:none!important}
+.herobg::before,.herobg::after{background:none!important;animation:none!important}
+.herobg .hero.hero-eclipse{display:flex!important;justify-content:center!important;align-items:center!important;min-height:560px!important;padding:64px 20px!important;text-align:center!important}
+.herobg .hero .hero-left-art{display:none!important}
+.herobg .hero-copy{width:min(100%,680px)!important;max-width:680px!important;margin:0 auto!important}
+.herobg .hero-eclipse-art,.herobg .biglogo::before{display:none!important}
+.herobg .biglogo{margin:0 0 22px!important}
+.herobg h1{font-style:normal!important;text-shadow:none!important}
+.herobg h1 em{font-style:normal!important;text-shadow:0 0 18px #a855f755!important}
+.herobg .hero p{max-width:560px;margin:14px auto 22px!important}
+.herobg .hero .row.hero-actions,.herobg .hchips{justify-content:center!important}
+.herobg .hp{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.herobg .hero.hero-eclipse{z-index:2}
+@media(max-width:899px){.herobg,.herobg .hero.hero-eclipse{min-height:520px!important}.herobg .hero.hero-eclipse{padding:56px 18px!important}}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
@@ -1552,7 +1569,7 @@ for(let i=0;i<85;i++)a.push({x:Math.random()*innerWidth,y:Math.random()*innerHei
 (function f(){x.clearRect(0,0,w,h);for(const p of a){p.y-=p.v;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba(192,132,252,'+p.o+')';x.shadowBlur=10;x.shadowColor='#a855f7';x.fill()}requestAnimationFrame(f)})()})();
 /* ----- Partículas do herói (brasas roxas e azuis subindo) ----- */
 (function(){const c=document.getElementById('hp');if(!c)return;const x=c.getContext('2d');let w=0,h=0,a=[];
-const col=['192,132,252','168,85,247','124,58,237','96,165,250','255,255,255'];
+const col=['192,132,252','168,85,247','124,58,237'];
 function mk(init){const r=Math.random()*3+.8;return{x:Math.random()*w,y:init?Math.random()*h:h+10,r,v:Math.random()*.7+.25,dx:(Math.random()-.5)*.35,o:Math.random()*.7+.3,c:col[Math.floor(Math.random()*col.length)],t:Math.random()*6.28,s:Math.random()*.04+.01}}
 function rs(){const b=c.parentElement.getBoundingClientRect();w=c.width=Math.max(1,Math.floor(b.width));h=c.height=Math.max(1,Math.floor(b.height));const n=w<760?55:120;a=[];for(let i=0;i<n;i++)a.push(mk(true))}
 rs();addEventListener('resize',rs);
