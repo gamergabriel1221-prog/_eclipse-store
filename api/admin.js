@@ -76,6 +76,9 @@ const actions = {
   },
   async stock_add({ product_id, lines }) {
     product_id = needId(product_id);
+    const { data: product, error: productError } = await db().from('products').select('section').eq('id', product_id).maybeSingle();
+    if (productError) throw productError;
+    if (product && product.section === 'Frutas Físicas') throw Object.assign(new Error('bad'), { status: 400, public: 'Frutas físicas usam quantidade em unidades, não cadastro de itens digitais.' });
     const items = String(lines || '').split('\n').map(l => l.trim()).filter(Boolean).slice(0, 500).map(l => {
       const [secret, note] = l.split('|').map(x => x.trim()); return { product_id, secret: secret.slice(0, 500), note: note ? note.slice(0, 300) : null };
     }).filter(x => x.secret);
