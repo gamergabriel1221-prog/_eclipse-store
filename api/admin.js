@@ -12,8 +12,8 @@ const dataImg = (v, max) => { if (typeof v !== 'string' || v.length > max) retur
 
 // Compatibilidade com bancos em que a migração opcional das colunas Roblox ainda não foi executada.
 async function fetchOrders(limit) {
-  const full = 'id,email,status,payment_status,mp_payment_id,total,created_at,paid_at,note,hidden_from_admin_summary,hidden_from_admin_orders,roblox_user_id,roblox_username,roblox_display_name,order_items(product_name)';
-  const basic = 'id,email,status,payment_status,mp_payment_id,total,created_at,paid_at,note,hidden_from_admin_summary,hidden_from_admin_orders,order_items(product_name)';
+  const full = 'id,email,status,payment_status,mp_payment_id,total,created_at,paid_at,note,hidden_from_admin_summary,hidden_from_admin_orders,roblox_user_id,roblox_username,roblox_display_name,order_items(product_name,delivery_status)';
+  const basic = 'id,email,status,payment_status,mp_payment_id,total,created_at,paid_at,note,hidden_from_admin_summary,hidden_from_admin_orders,order_items(product_name,delivery_status)';
   let q = await db().from('orders').select(full).order('created_at', { ascending: false }).limit(limit);
   if (q.error && /roblox_(user_id|username|display_name)|column .* does not exist/i.test(q.error.message || '')) {
     q = await db().from('orders').select(basic).order('created_at', { ascending: false }).limit(limit);
@@ -92,6 +92,20 @@ const actions = {
     id = needId(id);
     const { error } = await db().from('product_stock').delete().eq('id', id).eq('status', 'available');
     if (error) throw error; return { ok: true };
+  },
+  // Estoque de frutas físicas é contado em unidades, sem login, senha ou segredo.
+  async physical_stock_set({ product_id, quantity }) {
+    product_id = needId(product_id);
+    const n = Number(quantity);
+    if (!Number.isInteger(n) || n < 0 || n > 100000) throw Object.assign(new Error('bad'), { status: 400, public: 'Informe uma quantidade inteira válida.' });
+    const { data: product, error: readError } = await db().from('products')
+      .select('id,section,stock_reserved').eq('id', product_id).maybeSingle();
+    if (readError) throw readError;
+    if (!product || product.section !== 'Frutas Físicas') throw Object.assign(new Error('bad'), { status: 400, public: 'Este produto não é uma fruta física.' });
+    if (n < Number(product.stock_reserved || 0)) throw Object.assign(new Error('reserved'), { status: 409, public: 'A quantidade não pode ficar abaixo das unidades reservadas.' });
+    const { error } = await db().from('products').update({ stock: n }).eq('id', product_id);
+    if (error) throw error;
+    return { stock: n, reserved: Number(product.stock_reserved || 0), available: n - Number(product.stock_reserved || 0) };
   },
   async reviews() {
     const { data, error } = await db().from('reviews').select('id,author,rating,body,created_at').order('created_at', { ascending: false }).limit(100);
@@ -181,6 +195,20 @@ const actions = {
   },
   async orders() {
     const data = await fetchOrders(100); return { orders: data.filter(o => !o.hidden_from_admin_orders) };
+  },
+  // Marca a entrega presencial no jogo; não libera nem altera credenciais.
+  async mark_physical_delivery({ id }) {
+    id = needId(id);
+    const { data, error } = await db().rpc('mark_physical_delivery', { p_order_id: id });
+    if (error) {
+      const m = String(error.message || '');
+      if (m.includes('ORDER_NOT_FOUND')) throw Object.assign(new Error('missing'), { status: 404, public: 'Pedido não encontrado.' });
+      if (m.includes('ORDER_NOT_READY')) throw Object.assign(new Error('state'), { status: 409, public: 'O pagamento ainda não está confirmado para este pedido.' });
+      if (m.includes('NO_PHYSICAL_DELIVERY_PENDING')) throw Object.assign(new Error('state'), { status: 409, public: 'Não há fruta física aguardando entrega neste pedido.' });
+      if (m.includes('NON_PHYSICAL_ITEM_PENDING')) throw Object.assign(new Error('state'), { status: 409, public: 'Há outro item aguardando conferência.' });
+      throw error;
+    }
+    return data || { result: 'delivered' };
   },
   // Cancela somente pedido ainda pendente e libera reservas pela função transacional do banco.
   async cancel_order({ id }) {
