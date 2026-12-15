@@ -1017,7 +1017,7 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 /* ===== CONFIGURAÇÃO DA LOJA: preencha com os seus dados ===== */
 const CONFIG={
  whatsapp:'',   // só números com DDI e DDD, ex.: 5562999999999
- discord:'https://discord.gg/4x7rgeGpF4',    // link de convite, ex.: https://discord.gg/seuconvite
+ discord:'https://discord.gg/tXs4DRsaj6',    // link de convite, ex.: https://discord.gg/seuconvite
  email:'gamergabriel1221@gmail.com',      // e-mail de atendimento (também usado nas políticas)
  empresa:'Gabriel Augusto de Oliveira Neves',    // nome ou razão social, ex.: Fulano de Tal ME
  documento:'714.805.271-61', // CPF ou CNPJ (aparece no rodapé e nas políticas)
@@ -1248,14 +1248,18 @@ async function profileRender(){
  if(!me){root.innerHTML='<div class="profile-card"><h2>Entre na sua conta</h2><p class="profile-muted">Faça login para acessar seu perfil, compras e recompensas.</p><button class="btn f" style="margin-top:14px" onclick="authM(\'login\')">Entrar</button></div>';return}
  const full=me.name||'',parts=full.trim().split(/\s+/),first=parts.shift()||'',last=parts.join(' ');
  const initials=full.trim().split(/\\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'ES';
- const tabs='<div class="profile-tabs"><button class="btn '+(profileTab==='profile'?'f':'')+'" onclick="setProfileTab(\'profile\')">Visão geral</button><button class="btn '+(profileTab==='orders'?'f':'')+'" onclick="setProfileTab(\'orders\')">Minhas compras</button><button class="btn '+(profileTab==='favorites'?'f':'')+'" onclick="setProfileTab(\'favorites\')">❤️ Favoritos</button></div>';
+ const tabs='<div class="profile-tabs"><button class="btn '+(profileTab==='profile'?'f':'')+'" onclick="setProfileTab(\'profile\')">Visão geral</button><button class="btn '+(profileTab==='orders'?'f':'')+'" onclick="setProfileTab(\'orders\')">Minhas compras</button><button class="btn '+(profileTab==='favorites'?'f':'')+'" onclick="setProfileTab(\'favorites\')">❤️ Favoritos</button><button class="btn '+(profileTab==='support'?'f':'')+'" onclick="setProfileTab(\'support\')">🎧 Suporte</button></div>';
  const head='<section class="profile-hero"><div class="profile-identity"><div class="profile-photo-control"><div class="profile-avatar"><span class="profile-avatar-fallback">'+esc(initials)+'</span>'+(me.avatarUrl?'<img src="'+esc(me.avatarUrl)+'" alt="" onerror="this.remove()" loading="eager">':'')+'</div><label class="btn s" for="profileAvatarInput">📷 Alterar foto</label><input id="profileAvatarInput" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewProfileAvatar(this)"></div><div><span class="profile-eyebrow">ÁREA EXCLUSIVA ECLIPSE</span><h1>'+(profileTab==='orders'?'Seu histórico':'Olá, '+esc(first||'jogador')+'!')+'</h1><p class="profile-muted">'+esc(me.email)+'</p><span class="profile-member">✦ Membro Eclipse</span></div></div><a class="btn profile-back" href="#inicio">← Voltar à loja</a><div class="profile-hero-glow"></div></section>';
  if(profileTab==='favorites'){
   const saved=P.filter(p=>favorites.includes(String(p.id)));
   root.innerHTML=head+tabs+'<section class="profile-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2>❤️ Meus favoritos</h2><p class="profile-muted">Seus produtos salvos para encontrar rapidinho.</p></div><span class="profile-member">'+saved.length+' salvo'+(saved.length===1?'':'s')+'</span></div>'+(saved.length?'<div class="grid" style="margin-top:18px">'+saved.map((p,i)=>cardH(p,i)).join('')+'</div>':'<div style="text-align:center;padding:36px 12px"><div style="font-size:2.4rem">♡</div><h3>Você ainda não tem favoritos</h3><p class="profile-muted">Explore o catálogo e toque no coração dos produtos que gostar.</p><a class="btn f" href="#catalogo" style="display:inline-flex;margin-top:14px">Explorar produtos</a></div>')+'</section>';
   return;
  }
- if(profileTab==='orders'){
+ if(profileTab==='support'){
+   root.innerHTML=head+tabs+'<section class="profile-card"><h2>🎧 Central de suporte</h2><p class="profile-muted">Ajuda com pedidos, pagamentos, entregas e reembolsos.</p><div class="profile-support-actions"><a class="btn f" href="'+esc(CONFIG.discord)+'" target="_blank" rel="noopener">Abrir Discord da Eclipse</a><button class="btn" onclick="openSupport()">Ver todos os canais</button><a class="btn" href="mailto:'+esc(CONFIG.email)+'">Enviar e-mail</a></div><p class="profile-muted">Informe o número do pedido ao pedir ajuda. Nunca envie senhas, códigos de acesso ou dados completos de cartão.</p><button class="btn s" onclick="infoHub()">📚 Regras de compra e informações</button></section>';
+   return;
+  }
+  if(profileTab==='orders'){
   root.innerHTML=head+tabs+'<section class="profile-card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2>📦 Histórico de compras</h2><p class="profile-muted">Acompanhe seus pedidos e acesse suas entregas.</p></div><button class="btn s" onclick="hideOrderHistory()">Limpar histórico</button></div><p class="profile-muted" style="font-size:.82rem;margin-top:8px">Limpar oculta os pedidos concluídos desta lista; os registros de pagamento e suporte são preservados.</p><div id="profileOrders" style="margin-top:16px"><p class="sub">Carregando seus pedidos…</p></div></section><div class="profile-actions"><button class="btn" onclick="openSupport()">🎧 Suporte</button></div>';
   try{
    const d=await api('/api/order'),orders=d.orders||[],labels={pending:'Aguardando pagamento',paid:'Pago',paid_review:'Em conferência',expired:'Expirado',cancelled:'Cancelado',refunded:'Reembolsado'};
