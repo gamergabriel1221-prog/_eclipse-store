@@ -1070,7 +1070,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function toast(t){const e=$('#ts');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
 function info(t,x){openM(`<h2>${t}</h2><p class="sub">${x}</p>`)}
 function cardH(p,i){const o=pct(p),fav=favorites.includes(String(p.id));return `<article class="card" style="animation-delay:${Math.min(i,12)*50}ms"><div class="img">${imT(p)}<button class="fav-btn ${fav?'on':''}" type="button" data-id="${esc(p.id)}" onclick="toggleFavorite(this.dataset.id)" aria-label="${fav?'Remover dos':'Adicionar aos'} favoritos" aria-pressed="${fav}">${fav?'♥':'♡'}</button>${o?`<span class="bdg">-${o}%</span>`:''}${p.from?'<span class="bdg bd2">A PARTIR DE</span>':''}${sold(p)?'<div class="esg">ESTOQUE ESGOTADO</div>':''}</div><div class="cb"><h3><a href="#produto-${esc(p.id)}">${esc(p.name)}</a></h3><div class="pbox">${priceH(p)}</div>${stTag(p)}<div class="card-actions"><a class="btn" href="#produto-${esc(p.id)}">Ver detalhes do produto</a><button class="btn f" data-id="${esc(p.id)}" onclick="buy(this.dataset.id)"${sold(p)?' disabled':''}>Comprar</button></div></div></article>`}
-function drawPrices(){for(const c in CATS){const l=P.filter(p=>p.cat===c).map(p=>p.price);const e=$('#pr-'+c);if(e)e.innerHTML=l.length?'A partir de <b>'+R(Math.min(...l))+'</b>':'Em breve'}}
+function drawPrices(){for(const c in CATS){const l=P.filter(p=>p.cat===c&&Number(p.price)>0).map(p=>p.price);const e=$('#pr-'+c);if(e)e.innerHTML=l.length?'A partir de <b>'+R(Math.min(...l))+'</b>':'Preço a definir'}}
 function hsearch(v){$('#q').value=v;if(v&&location.hash!=='#catalogo')location.hash='#catalogo';render()}
 function render(){const q=$('#q').value.toLowerCase(),fc=$('#fc').value,fp=$('#fp').value;let h='';
 for(const c of Object.keys(CATS)){if(fc&&fc!==c)continue;
@@ -1486,7 +1486,7 @@ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300"><defs><
 return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 
 const pct=p=>p.old?Math.round((1-p.price/p.old)*100):0;
-const priceH=p=>`<div class="pold">${p.old?`<s>${R(p.old)}</s><span class="off">↘ ${pct(p)}% OFF</span>`:''}</div><div class="pr">${R(p.price)}${p.from?'+':''}</div><div class="pix">À vista no Pix</div>`;
+const priceH=p=>p.from&&!(Number(p.price)>0)?'<div class="pold"></div><div class="pr">Preço a definir</div><div class="pix">Valor será atualizado antes da abertura das vendas</div>':`<div class="pold">${p.old?`<s>${R(p.old)}</s><span class="off">↘ ${pct(p)}% OFF</span>`:''}</div><div class="pr">${R(p.price)}${p.from?'+':''}</div><div class="pix">À vista no Pix</div>`;
 const SECN={'Gamepass':'Gamepass do Blox Fruits','Frutas Permanentes':'Frutas Permanentes do Blox Fruits'};
 const slug=k=>'sec-'+k.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-');
 function jumpSec(id){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
