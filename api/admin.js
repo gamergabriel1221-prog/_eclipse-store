@@ -98,14 +98,15 @@ const actions = {
     product_id = needId(product_id);
     const n = Number(quantity);
     if (!Number.isInteger(n) || n < 0 || n > 100000) throw Object.assign(new Error('bad'), { status: 400, public: 'Informe uma quantidade inteira válida.' });
-    const { data: product, error: readError } = await db().from('products')
-      .select('id,section,stock_reserved').eq('id', product_id).maybeSingle();
-    if (readError) throw readError;
-    if (!product || product.section !== 'Frutas Físicas') throw Object.assign(new Error('bad'), { status: 400, public: 'Este produto não é uma fruta física.' });
-    if (n < Number(product.stock_reserved || 0)) throw Object.assign(new Error('reserved'), { status: 409, public: 'A quantidade não pode ficar abaixo das unidades reservadas.' });
-    const { error } = await db().from('products').update({ stock: n }).eq('id', product_id);
-    if (error) throw error;
-    return { stock: n, reserved: Number(product.stock_reserved || 0), available: n - Number(product.stock_reserved || 0) };
+    const { data, error } = await db().rpc('set_physical_stock', { p_product_id: product_id, p_quantity: n });
+    if (error) {
+      const m = String(error.message || '');
+      if (m.includes('NOT_A_PHYSICAL_PRODUCT')) throw Object.assign(new Error('bad'), { status: 400, public: 'Este produto não é uma fruta física.' });
+      if (m.includes('BELOW_RESERVED_STOCK')) throw Object.assign(new Error('reserved'), { status: 409, public: 'A quantidade não pode ficar abaixo das unidades reservadas.' });
+      if (m.includes('INVALID_PHYSICAL_STOCK')) throw Object.assign(new Error('bad'), { status: 400, public: 'Quantidade inválida.' });
+      throw error;
+    }
+    return data || { stock: n };
   },
   async reviews() {
     const { data, error } = await db().from('reviews').select('id,author,rating,body,created_at').order('created_at', { ascending: false }).limit(100);
