@@ -34,10 +34,10 @@ module.exports = handler(async (req, res) => {
   }
   if (!/^[\w-]{1,64}$/.test(id)) return send(res, 400, { error: 'Pedido inválido.' });
 
-  const { data: o } = await db().from('orders').select('id,status,total,user_id,note,created_at,roblox_username').eq('id', id).maybeSingle();
+  const { data: o } = await db().from('orders').select('id,status,total,user_id,note,created_at,paid_at,roblox_username,order_items(product_name,unit_price)').eq('id', id).maybeSingle();
   if (!o || o.user_id !== user.id) return send(res, 404, { error: 'Pedido não encontrado.' });
 
-  const out = { id: o.id, status: o.status, total: o.total, roblox_username: o.roblox_username || null };
+  const out = { id: o.id, status: o.status, total: o.total, created_at: o.created_at, paid_at: o.paid_at || null, roblox_username: o.roblox_username || null, items: o.order_items || [] };
   if (o.status === 'paid' || o.status === 'paid_review') {
     const { data: st } = await db().from('product_stock').select('secret,note,product_id').eq('order_id', o.id).eq('status', 'sold');
     const ids = [...new Set((st || []).map(s => s.product_id))];
