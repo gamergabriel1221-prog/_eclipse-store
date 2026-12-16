@@ -49,7 +49,7 @@ module.exports = handler(async (req, res) => {
     const total = prods.reduce((sum, p) => sum + Number(p.price || 0), 0);
     if (!Number.isFinite(total) || total <= 0) return send(res, 400, { error: 'Total inválido para o teste.' });
     const previewHost = String(process.env.VERCEL_URL || '');
-    if (!/^[a-z0-9.-]+\\.vercel\\.app$/i.test(previewHost)) {
+    if (!/^[a-z0-9.-]+\.vercel\.app$/i.test(previewHost)) {
       return send(res, 503, { error: 'A loja de teste ainda não está configurada.' });
     }
     const origin = 'https://' + previewHost;
