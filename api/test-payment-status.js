@@ -20,7 +20,7 @@ module.exports = handler(async (req, res) => {
   const { data: items, error: itemsError } = await db().from('mp_test_order_items').select('product_name,quantity').eq('order_id', order.id);
   if (itemsError) throw itemsError;
   if (!paymentId) return send(res, 200, { status: order.status, total: Number(order.total), items: items || [], test_mode: true });
-  if (!/^\\d{1,24}$/.test(paymentId)) return send(res, 400, { error: 'Identificador de pagamento inválido.' });
+  if (!/^\d{1,24}$/.test(paymentId)) return send(res, 400, { error: 'Identificador de pagamento inválido.' });
   const token = process.env.MP_ACCESS_TOKEN_TEST;
   if (!token) return send(res, 503, { error: 'A consulta do pagamento de teste ainda não está configurada.' });
 
