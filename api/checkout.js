@@ -27,9 +27,9 @@ module.exports = handler(async (req, res) => {
   if (ids.length !== raw.length) return send(res, 400, { error: 'Carrinho inválido.' });
   const email = profile.email || user.email;
   // Consulta os produtos no banco; o navegador nunca define preços ou disponibilidade.
-  const { data: prods, error: productsError } = await db().from('products').select('id,name,price,category,active').in('id', ids);
+  const { data: prods, error: productsError } = await db().from('products').select('id,name,price,category,section,active').in('id', ids);
   if (productsError) throw productsError;
-  const needsRoblox = (prods || []).some(p => p.category === 'gp');
+  const needsRoblox = (prods || []).some(p => p.category === 'gp' || (p.category === 'blox' && /frutas?\\s*f[ií]sicas?/i.test(String(p.section || '') + ' ' + String(p.name || ''))));
   let rbx = null;
   if (needsRoblox) {
     const pr = body(req).roblox;
@@ -50,7 +50,7 @@ module.exports = handler(async (req, res) => {
       // Usa o domínio único desta implantação Preview, nunca o domínio público da loja.
       const previewHost = String(process.env.VERCEL_URL || '');
       if (!/^[a-z0-9.-]+\.vercel\.app$/i.test(previewHost)) throw new Error('Preview URL inválida');
-      const q = new URLSearchParams({ total: total.toFixed(2), count: String(prods.length), names: prods.map(p => String(p.name || 'Produto').slice(0, 80)).join(' • ') });
+      const q = new URLSearchParams({ total: total.toFixed(2), count: String(prods.length), names: prods.map(p => String(p.name || 'Produto').slice(0, 80)).join(' • '), ...(rbx ? { roblox: String(rbx.username || '').slice(0, 20) } : {}) });
       return send(res, 200, { test_mode: true, url: 'https://' + previewHost + '/checkout-teste.html?' + q.toString() });
     } catch {
       return send(res, 503, { error: 'A loja de teste ainda não está configurada.' });
