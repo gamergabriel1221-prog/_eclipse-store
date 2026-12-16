@@ -1383,52 +1383,83 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .herobg .hero h1{font-weight:900!important;letter-spacing:.015em!important}
 
 
-/* HERO DESKTOP — aproxima a composição da referência do Claude:
-   planeta e nebulosa à esquerda; marca e conteúdo à direita; arte sem moldura. */
+/* HERO DESKTOP — proporções naturais da arte e tipografia da referência */
 .herobg{
   position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  width:100%!important;min-height:clamp(700px,calc(100vh - 78px),820px)!important;
+  width:100%!important;min-height:clamp(680px,calc(100vh - 78px),820px)!important;
   background:#050208!important;background-image:none!important;
 }
 .herobg::before{
   content:""!important;display:block!important;position:absolute!important;
-  inset:0 auto 0 0!important;width:100%!important;height:100%!important;
-  z-index:0!important;pointer-events:none!important;
-  background-image:url('/hero-eclipse.webp')!important;
-  background-size:100% 100%!important;background-position:center center!important;
-  background-repeat:no-repeat!important;transform:translateX(-18%)!important;
-  opacity:1!important;
+  inset:0!important;width:100%!important;height:100%!important;z-index:0!important;
+  pointer-events:none!important;background-image:url('/hero-eclipse.webp')!important;
+  background-size:cover!important;background-position:center center!important;
+  background-repeat:no-repeat!important;transform:none!important;opacity:1!important;
 }
 .herobg::after{
   content:""!important;display:block!important;position:absolute!important;
   inset:0!important;z-index:1!important;pointer-events:none!important;
-  background:linear-gradient(90deg,transparent 0%,transparent 42%,rgba(5,2,12,.12) 58%,rgba(5,2,12,.72) 100%)!important;
+  background:linear-gradient(90deg,rgba(5,2,12,.02) 0%,rgba(5,2,12,.02) 42%,rgba(5,2,12,.16) 58%,rgba(5,2,12,.68) 100%)!important;
 }
 .herobg .hero.hero-eclipse{
   display:flex!important;align-items:center!important;justify-content:flex-end!important;
   width:100%!important;max-width:1500px!important;min-height:inherit!important;
-  margin:0 auto!important;padding:118px 5.5% 58px 48%!important;
+  margin:0 auto!important;padding:112px 5.5% 54px 48%!important;
   text-align:left!important;position:relative!important;z-index:2!important;
 }
 .herobg .hero-copy{
-  width:min(100%,620px)!important;max-width:620px!important;margin:0 0 0 auto!important;
-  position:relative!important;z-index:4!important;text-align:left!important;
+  width:100%!important;max-width:620px!important;min-width:0!important;
+  margin:0 0 0 auto!important;position:relative!important;z-index:4!important;text-align:left!important;
 }
-.herobg .hero-eyebrow{text-align:left!important;letter-spacing:.28em!important}
+.herobg .hero-eyebrow{
+  font-family:'Exo 2',Impact,sans-serif!important;font-weight:900!important;
+  text-align:left!important;letter-spacing:.24em!important;
+}
 .herobg .hero-eclipse-art{display:none!important}
-.herobg .brand-lockup{display:flex!important;justify-content:flex-start!important;align-items:center!important;margin:0 0 18px!important}
-.herobg .biglogo{margin:0!important;align-items:flex-start!important}
-.herobg .biglogo .ec{font-size:clamp(3.5rem,5.5vw,5.5rem)!important}
-.herobg .biglogo .st{font-size:clamp(3rem,4.8vw,4.8rem)!important;margin:0!important;transform:none!important}
-.herobg .hero h1{max-width:610px!important;margin:14px 0 18px!important;font-size:clamp(1.6rem,2.5vw,2.2rem)!important;text-align:left!important}
+.herobg .brand-lockup{
+  display:flex!important;justify-content:flex-start!important;align-items:center!important;
+  width:100%!important;margin:0 0 18px!important;
+}
+.herobg .biglogo{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:flex-start!important;gap:0!important;margin:0!important;padding:0!important;
+  min-height:0!important;line-height:.82!important;font-family:'Exo 2',Impact,'Arial Black',sans-serif!important;
+  font-style:italic!important;font-weight:900!important;letter-spacing:-.045em!important;
+}
+.herobg .biglogo::before{display:none!important}
+.herobg .biglogo .ec{
+  display:block!important;font-family:'Exo 2',Impact,'Arial Black',sans-serif!important;
+  font-style:italic!important;font-weight:900!important;
+  font-size:clamp(3.8rem,5.4vw,5.4rem)!important;line-height:.88!important;
+  letter-spacing:-.045em!important;
+  background:linear-gradient(180deg,#fff 0%,#eee4ff 58%,#bda5e8 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+  filter:drop-shadow(0 4px 0 #3b1a6e) drop-shadow(0 0 14px #7c3aed)!important;
+}
+.herobg .biglogo .st{
+  display:block!important;font-family:'Exo 2',Impact,'Arial Black',sans-serif!important;
+  font-style:italic!important;font-weight:900!important;
+  font-size:clamp(3.3rem,4.8vw,4.8rem)!important;line-height:.9!important;
+  letter-spacing:-.04em!important;margin:0!important;transform:none!important;
+  background:linear-gradient(100deg,#e9d5ff,#a855f7 72%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+  text-shadow:0 0 22px #a855f766!important;
+}
+.herobg .hero h1{
+  max-width:610px!important;margin:14px 0 18px!important;
+  font-family:'Exo 2',Impact,'Arial Black',sans-serif!important;
+  font-style:italic!important;font-weight:900!important;
+  font-size:clamp(1.65rem,2.5vw,2.2rem)!important;line-height:1.08!important;text-align:left!important;
+}
+.herobg .hero h1 em{display:inline!important;font-style:italic!important;color:#d8b4fe!important}
 .herobg .hero p{max-width:560px!important;margin:14px 0 26px!important;text-align:left!important}
 .herobg .hero .row.hero-actions,.herobg .hchips{justify-content:flex-start!important}
 .herobg .hsoc{text-align:left!important}
 .herobg .hp{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:3!important;pointer-events:none!important}
 @media(max-width:900px){
   .herobg{min-height:760px!important}
-  .herobg::before{transform:translateX(-7%)!important;background-size:100% 100%!important}
-  .herobg .hero.hero-eclipse{justify-content:center!important;padding:145px 24px 48px!important}
+  .herobg::before{background-size:cover!important;background-position:42% center!important}
+  .herobg .hero.hero-eclipse{justify-content:center!important;padding:142px 24px 48px!important}
   .herobg .hero-copy{max-width:620px!important;margin:0 auto!important;text-align:center!important}
   .herobg .hero-eyebrow,.herobg .hero h1,.herobg .hero p{text-align:center!important}
   .herobg .brand-lockup,.herobg .hero .row.hero-actions,.herobg .hchips{justify-content:center!important}
@@ -1438,13 +1469,12 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 }
 @media(max-width:520px){
   .herobg{min-height:760px!important}
-  .herobg::before{transform:translateX(-5%)!important}
-  .herobg .hero.hero-eclipse{padding:142px 16px 36px!important}
-  .herobg .biglogo .ec{font-size:clamp(2.7rem,12vw,3.8rem)!important}
-  .herobg .biglogo .st{font-size:clamp(2.3rem,10vw,3.2rem)!important}
+  .herobg::before{background-position:38% center!important}
+  .herobg .hero.hero-eclipse{padding:140px 16px 36px!important}
+  .herobg .biglogo .ec{font-size:clamp(2.7rem,11vw,3.8rem)!important}
+  .herobg .biglogo .st{font-size:clamp(2.3rem,9.8vw,3.2rem)!important}
   .herobg .hero h1{font-size:clamp(1.5rem,7vw,2rem)!important}
 }
-
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
