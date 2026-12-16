@@ -1066,6 +1066,28 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
  .herobg .hero .hero-left-art{height:230px!important;min-height:230px!important;border-radius:18px!important}
 }
 
+
+/* CORREÇÃO FINAL: carregar a arte Hero como imagem HTML dentro do quadro */
+.herobg .hero.hero-eclipse .hero-left-art{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;overflow:hidden!important;
+  min-height:440px!important;height:clamp(360px,38vw,500px)!important;
+  border:1px solid #a855f788!important;border-radius:24px!important;
+  background:#090611!important;box-shadow:0 18px 65px #7c3aed33!important;
+}
+.herobg .hero.hero-eclipse .hero-left-img{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  object-fit:cover!important;object-position:center!important;
+  opacity:1!important;visibility:visible!important;z-index:1!important;
+}
+@media(max-width:899px){
+ .herobg .hero.hero-eclipse .hero-left-art{height:320px!important;min-height:320px!important}
+}
+@media(max-width:520px){
+ .herobg .hero.hero-eclipse .hero-left-art{height:230px!important;min-height:230px!important}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
@@ -1082,7 +1104,7 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 <div class="herobg" id="inicio">
 <canvas id="hp" class="hp" aria-hidden="true"></canvas>
 <div class="wrap hero hero-eclipse">
-<div class="hero-left-art" aria-hidden="true"></div>
+<div class="hero-left-art" aria-hidden="true"><img class="hero-left-img" src="/hero-eclipse.webp" alt="" fetchpriority="high"></div>
 <div class="hero-copy">
 <div class="hero-eyebrow">LOJA DE PRODUTOS DIGITAIS PARA JOGOS</div>
 <div class="brand-lockup"><div class="biglogo"><span class="ec">ECLIPSE</span><span class="st">STORE</span></div><div class="hero-eclipse-art" aria-hidden="true"><div class="eclipse-ring"><span class="eclipse-star">✦</span></div></div></div>
