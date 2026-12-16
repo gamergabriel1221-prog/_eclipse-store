@@ -26,7 +26,37 @@ module.exports = handler(async (req, res) => {
   const ids = raw.map(String).filter(x => /^[\w-]{1,64}$/.test(x));
   if (ids.length !== raw.length) return send(res, 400, { error: 'Carrinho inválido.' });
   const email = profile.email || user.email;
-  // Valida a configuração antes de reservar estoque: evita pedidos presos se faltar variável na Vercel.
+  // Consulta os produtos no banco; o navegador nunca define preços ou disponibilidade.
+  const { data: prods, error: productsError } = await db().from('products').select('id,name,price,category,active').in('id', ids);
+  if (productsError) throw productsError;
+  const needsRoblox = (prods || []).some(p => p.category === 'gp');
+  let rbx = null;
+  if (needsRoblox) {
+    const pr = body(req).roblox;
+    rbx = verifyProof(pr && pr.proof, user.id);
+    if (!rbx) return send(res, 400, { error: 'Confirme sua conta Roblox para continuar.', code: 'ROBLOX_REQUIRED' });
+  }
+
+  // Simulação isolada: só funciona no Preview desta branch. Não cria pedido,
+  // não reserva estoque, não chama Mercado Pago e não pode marcar pagamento.
+  const isCheckoutPreview = process.env.VERCEL_ENV === 'preview'
+    && process.env.VERCEL_GIT_COMMIT_REF === 'design/hero-desktop-reference-test';
+  if (isCheckoutPreview) {
+    if (!Array.isArray(prods) || prods.length !== ids.length || prods.some(p => !p.active)) {
+      return send(res, 400, { error: 'Um dos produtos não está disponível para o teste.' });
+    }
+    const total = prods.reduce((sum, p) => sum + Number(p.price || 0), 0);
+    try {
+      const parsed = new URL(siteUrl());
+      if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.pathname !== '/' || parsed.search || parsed.hash) throw new Error('SITE_URL inválida');
+      const q = new URLSearchParams({ total: total.toFixed(2), count: String(prods.length), names: prods.map(p => String(p.name || 'Produto').slice(0, 80)).join(' • ') });
+      return send(res, 200, { test_mode: true, url: parsed.origin + '/checkout-teste.html?' + q.toString() });
+    } catch {
+      return send(res, 503, { error: 'A loja de teste ainda não está configurada.' });
+    }
+  }
+
+  // Fora da simulação, segue o checkout real com as validações normais.
   const mpToken = env('MP_ACCESS_TOKEN');
   const site = siteUrl();
   let siteOrigin;
@@ -35,18 +65,7 @@ module.exports = handler(async (req, res) => {
     if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.pathname !== '/' || parsed.search || parsed.hash) throw new Error('SITE_URL inválida');
     siteOrigin = parsed.origin;
   } catch {
-    return send(res, 503, { error: 'A loja ainda não está configurada para receber pagamentos. Tente mais tarde.' });
-  }
-
-  // Gamepass (categoria "gp") é entregue numa conta Roblox: exige a conta confirmada e assinada pelo servidor.
-  const { data: prods, error: productsError } = await db().from('products').select('id,category').in('id', ids);
-  if (productsError) throw productsError;
-  const needsRoblox = (prods || []).some(p => p.category === 'gp');
-  let rbx = null;
-  if (needsRoblox) {
-    const pr = body(req).roblox;
-    rbx = verifyProof(pr && pr.proof, user.id);
-    if (!rbx) return send(res, 400, { error: 'Confirme sua conta Roblox para continuar.', code: 'ROBLOX_REQUIRED' });
+    return send(res, 503, { error: 'A loja ainda não está configurada para receber pagamentos. Tente novamente em breve.' });
   }
 
   const { data, error } = await db().rpc('create_order', { p_user: user.id, p_email: email, p_product_ids: ids, p_minutes: 30 });
