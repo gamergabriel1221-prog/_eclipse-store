@@ -1227,6 +1227,26 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
  .herobg h1{font-size:clamp(2rem,9vw,3.1rem)!important}
 }
 
+
+/* Mostrar a arte hero COMPLETA, sem recortar as laterais nem ampliar apenas o planeta */
+.herobg{
+ background-size:contain!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+ background-color:#050408!important;
+ min-height:0!important;
+ aspect-ratio:2/1!important;
+}
+.herobg .hero{min-height:0!important}
+@media(max-width:899px){
+ .herobg{aspect-ratio:auto!important;min-height:680px!important;background-size:contain!important;background-position:center center!important}
+ .herobg .hero{min-height:680px!important}
+}
+@media(max-width:520px){
+ .herobg{min-height:680px!important;background-size:contain!important;background-position:center center!important}
+ .herobg .hero{min-height:680px!important}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
