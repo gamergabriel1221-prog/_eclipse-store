@@ -30,72 +30,61 @@ button{width:100%;margin-top:16px;padding:15px 18px;border:1px solid #b68af8;bor
 <main>
 <div class="logo"><span class="logo-mark">☾</span><span>ECLIPSE STORE<span class="brand-sub">SUA JORNADA COMEÇA AQUI</span></span></div>
 <span class="tag">AMBIENTE DE DEMONSTRAÇÃO</span><div class="steps" aria-label="Etapas do checkout"><span class="on"></span><span></span><span></span></div>
-<section id="choose" class="panel active">
-<h1>Revise seu pedido</h1>
-<p class="muted">Veja como a etapa de pagamento aparece para um cliente. Nenhum dado de pagamento será solicitado.</p>
-<div id="accountBox" class="account" style="display:none"><small>Conta Roblox para entrega</small><strong id="robloxName"></strong></div>
+<section id="result" class="panel active">
+<div class="step">Checkout Pro · Ambiente de teste</div>
+<h1 id="heading">Conferindo seu pagamento</h1>
+<p class="muted" id="description">Estamos consultando o Mercado Pago para verificar o resultado do pedido de teste.</p>
 <div class="line"></div>
-<div class="row"><span>Quantidade de itens</span><strong id="count">—</strong></div>
-<div class="row"><span>Produtos</span><strong id="names" style="text-align:right;max-width:65%">—</strong></div>
-<div class="row"><span>Total do pedido</span><strong class="total" id="total">R$ 0,00</strong></div>
-<div class="line"></div>
-<strong>Como deseja pagar?</strong>
-<div class="methods">
-<label class="method"><input type="radio" name="payment" value="Pix" checked><span class="symbol">▦</span><span><strong>Pix</strong><small>Pagamento instantâneo</small></span></label>
-<label class="method"><input type="radio" name="payment" value="Cartão de crédito"><span class="symbol">💳</span><span><strong>Cartão de crédito</strong><small>Pagamento com cartão em ambiente seguro</small></span></label>
-</div>
-<button id="continue" type="button">Continuar para pagamento</button>
+<div class="row"><span>Pedido</span><strong id="orderRef">—</strong></div>
+<div class="row"><span>Produtos</span><strong id="items" style="text-align:right;max-width:65%">Carregando…</strong></div>
+<div class="row"><span>Total</span><strong class="total" id="total">—</strong></div>
+<div class="status" id="statusBox" role="status" aria-live="polite">Aguardando consulta segura…</div>
+<button id="refresh" type="button">Consultar novamente</button>
+<button class="secondary" type="button" onclick="location.href='/'">Voltar para a loja de teste</button>
 </section>
-<section id="payment" class="panel">
-<div class="step">Etapa 2 de 3 · Pagamento</div><h1 id="paymentTitle">Pagamento via Pix</h1>
-<p class="muted" id="paymentDescription"></p>
-<div id="pixDemo" style="display:none">
-<div class="fakeqr" aria-label="Imagem ilustrativa, não é um QR Pix válido"></div>
-<p class="muted" style="text-align:center">QR ilustrativo — não pode ser escaneado.</p>
-<div class="status">Em uma compra real, o Mercado Pago exibiria aqui o QR Code e o código Pix válido.</div>
-</div>
-<div id="cardDemo" style="display:none" class="status">Em uma compra real, o Mercado Pago abriria o formulário seguro para inserir os dados do cartão. Esta demonstração não coleta número, validade ou código de segurança.</div>
-<button id="waiting" type="button">Ver etapa de acompanhamento</button>
-<button class="secondary back" type="button">Voltar</button>
-</section>
-<section id="waitingPanel" class="panel">
-<div class="step">Etapa 3 de 3 · Acompanhamento</div><h1>Pedido aguardando pagamento</h1>
-<p class="muted">É assim que a loja pode apresentar o status enquanto espera a confirmação do provedor.</p>
-<div class="status"><span class="pill">PENDENTE · DEMONSTRAÇÃO</span><p style="margin-top:10px">Referência fictícia: <strong id="ref"></strong></p><p>Total: <strong id="waitingTotal"></strong></p></div>
-<button id="simulate" type="button">Simular retorno de pagamento aprovado</button>
-<button class="secondary back" type="button">Voltar</button>
-</section>
-<section id="done" class="panel">
-<div class="step">Resultado da demonstração</div><h1>Etapa de confirmação visualizada</h1>
-<div class="status"><span class="pill">APROVADO · SOMENTE SIMULAÇÃO</span><p style="margin-top:10px">Esta tela demonstra como poderia aparecer a confirmação após o provedor confirmar o pagamento.</p></div>
-<p class="muted" style="margin-top:14px">Nenhum pagamento foi enviado, nenhuma cobrança ocorreu, nenhum pedido foi gravado e nenhum estoque ou produto foi entregue.</p>
-<button id="restart" type="button">Recomeçar demonstração</button>
-</section>
-<div class="notice"><strong>Importante:</strong> teste visual isolado. Não existe conexão com o Mercado Pago nesta página. O QR é falso, a referência é fictícia e o botão de aprovação apenas troca a tela no navegador.</div>
+<div class="notice"><strong>Ambiente de teste:</strong> este pedido usa somente credenciais de teste do Mercado Pago. Não altera estoque, pedidos reais, pontos nem entrega produtos. Não faça pagamentos reais nesta página.</div>
 <button class="secondary" type="button" onclick="location.href='/'">Voltar para a loja</button>
 </main>
 <script>
-const q=new URLSearchParams(location.search), amount=Number(q.get('total')||0);
-const money=Number.isFinite(amount)?amount.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'R$ 0,00';
-document.getElementById('count').textContent=q.get('count')||'0';
-document.getElementById('names').textContent=q.get('names')||'—';
-document.getElementById('total').textContent=money;\nconst robloxName=(q.get('roblox')||'').trim();if(robloxName){document.getElementById('accountBox').style.display='block';document.getElementById('robloxName').textContent='@'+robloxName;}
-document.getElementById('waitingTotal').textContent=money;
-document.getElementById('ref').textContent='TESTE-'+Date.now().toString().slice(-8);
-let selected='Pix';
-function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');const n=id==='choose'?1:(id==='done'?3:2);document.querySelectorAll('.steps span').forEach((e,i)=>e.classList.toggle('on',i<n));window.scrollTo({top:0,behavior:'smooth'});}
-document.getElementById('continue').addEventListener('click',()=>{
- selected=document.querySelector('input[name="payment"]:checked').value;
- const pix=selected==='Pix';
- document.getElementById('paymentTitle').textContent=pix?'Pagamento via Pix':'Pagamento com cartão';
- document.getElementById('paymentDescription').textContent=pix?'Confira a aparência da etapa Pix. Nenhum código real será gerado.':'Confira a etapa de cartão. Nenhum dado de cartão será solicitado ou armazenado.';
- document.getElementById('pixDemo').style.display=pix?'block':'none';
- document.getElementById('cardDemo').style.display=pix?'none':'block';
- show('payment');
-});
-document.getElementById('waiting').addEventListener('click',()=>show('waitingPanel'));
-document.getElementById('simulate').addEventListener('click',()=>show('done'));
-document.getElementById('restart').addEventListener('click',()=>show('choose'));
-document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>show('choose')));
+const params = new URLSearchParams(location.search);
+const orderId = params.get('order_id') || '';
+const paymentId = params.get('payment_id') || params.get('collection_id') || '';
+const money = value => Number(value || 0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const el = id => document.getElementById(id);
+el('orderRef').textContent = orderId ? orderId.slice(0,8).toUpperCase() : 'Não identificado';
+let checking = false;
+async function checkStatus(){
+  if(checking) return;
+  checking = true;
+  el('statusBox').textContent = 'Consultando o status no servidor…';
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(orderId)){
+    el('heading').textContent='Pedido não identificado';
+    el('description').textContent='Volte à loja de teste e inicie o checkout novamente.';
+    el('statusBox').textContent='Não encontramos um identificador válido de pedido.';
+    checking=false;return;
+  }
+  try{
+    const url='/api/test-payment-status?order_id='+encodeURIComponent(orderId)+(paymentId?'&payment_id='+encodeURIComponent(paymentId):'');
+    const response=await fetch(url,{cache:'no-store'});
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error||'Não foi possível consultar o pagamento.');
+    el('total').textContent=money(data.total);
+    el('items').textContent=(data.items||[]).map(x=>(x.quantity>1?x.quantity+' × ':'')+x.product_name).join(', ')||'—';
+    const messages={
+      approved:['Pagamento de teste aprovado','O Mercado Pago confirmou a aprovação deste pagamento de teste. Nenhum produto será entregue e o estoque não foi alterado.','<span class="pill">APROVADO · TESTE</span>'],
+      pending:['Pagamento ainda pendente','O Mercado Pago ainda não confirmou o pagamento. Se acabou de pagar na conta de teste, aguarde um pouco e consulte novamente.','<span class="pill">PENDENTE · TESTE</span>'],
+      rejected:['Pagamento de teste recusado','O Mercado Pago recusou esta tentativa de teste. Você pode voltar à loja de teste e tentar novamente.','<span class="pill">RECUSADO · TESTE</span>'],
+      cancelled:['Pagamento cancelado','Esta tentativa de pagamento de teste foi cancelada.','<span class="pill">CANCELADO · TESTE</span>'],
+      expired:['Pedido expirado','Este pedido de teste expirou. Inicie um novo checkout na loja de teste.','<span class="pill">EXPIRADO · TESTE</span>'],
+      review:['Pagamento em análise','O status retornado precisa de conferência. Nenhuma entrega ou alteração de estoque será feita.','<span class="pill">EM ANÁLISE · TESTE</span>']
+    };
+    const item=messages[data.status]||messages.pending;
+    el('heading').textContent=item[0];el('description').textContent=item[1];el('statusBox').innerHTML=item[2];
+  }catch(error){
+    el('statusBox').textContent=error.message;
+  }finally{checking=false;}
+}
+el('refresh').addEventListener('click',checkStatus);
+checkStatus();
 </script>
 </body></html>
