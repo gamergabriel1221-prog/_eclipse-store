@@ -1144,6 +1144,55 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
  .herobg .hero h1{font-size:clamp(2rem,9vw,3rem)!important}
 }
 
+
+/* AJUSTE DEFINITIVO: arte apenas como fundo amplo; remover qualquer quadro/símbolo lateral */
+.herobg{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ width:100%!important;min-height:min(860px,calc(100vh - 64px))!important;
+ background-color:#050408!important;
+ background-image:
+  linear-gradient(90deg,rgba(5,4,8,.28) 0%,rgba(5,4,8,.18) 45%,rgba(5,4,8,.50) 100%),
+  linear-gradient(0deg,rgba(5,4,8,.78) 0%,rgba(5,4,8,.05) 55%,rgba(5,4,8,.28) 100%),
+  url('/hero-eclipse.webp')!important;
+ background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+}
+.herobg .hero .hero-left-art,.herobg .hero-eclipse-art,.herobg .brand-lockup .hero-eclipse-art{
+ display:none!important;visibility:hidden!important;width:0!important;height:0!important;
+}
+.herobg .hero.hero-eclipse{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;max-width:1440px!important;min-height:inherit!important;
+ margin:0 auto!important;padding:72px 24px!important;
+ text-align:center!important;position:relative!important;z-index:2!important;
+}
+.herobg .hero-copy{
+ width:min(100%,920px)!important;max-width:920px!important;margin:0 auto!important;
+ position:relative!important;z-index:4!important;text-align:center!important;
+}
+.herobg .hero-eyebrow{text-align:center!important}
+.herobg .brand-lockup{display:flex!important;justify-content:center!important;align-items:center!important;margin:0 auto 18px!important}
+.herobg .biglogo{margin:0 auto!important;filter:drop-shadow(0 5px 28px #000)!important}
+.herobg .biglogo .ec,.herobg .biglogo .st{
+ text-shadow:0 4px 26px #000,0 0 34px #a855f777!important;
+}
+.herobg .hero h1{
+ max-width:950px!important;margin:12px auto 18px!important;
+ font-size:clamp(2.2rem,5.2vw,4.9rem)!important;
+ text-shadow:0 4px 28px #000,0 0 22px #000!important;
+}
+.herobg .hero p{max-width:700px!important;margin:14px auto 26px!important;text-shadow:0 3px 20px #000!important}
+.herobg .hero .row.hero-actions,.herobg .hchips{justify-content:center!important}
+.herobg .hp{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:3!important;pointer-events:none!important}
+@media(max-width:899px){
+ .herobg,.herobg .hero.hero-eclipse{min-height:700px!important}
+ .herobg .hero.hero-eclipse{padding:58px 20px!important}
+}
+@media(max-width:520px){
+ .herobg,.herobg .hero.hero-eclipse{min-height:620px!important}
+ .herobg .hero.hero-eclipse{padding:42px 16px!important}
+ .herobg .hero h1{font-size:clamp(2rem,9vw,3.1rem)!important}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
@@ -1160,7 +1209,7 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 <div class="herobg" id="inicio">
 <canvas id="hp" class="hp" aria-hidden="true"></canvas>
 <div class="wrap hero hero-eclipse">
-<div class="hero-left-art" aria-hidden="true"><img class="hero-left-img" src="/hero-eclipse.webp" alt="" fetchpriority="high"></div>
+
 <div class="hero-copy">
 <div class="hero-eyebrow">LOJA DE PRODUTOS DIGITAIS PARA JOGOS</div>
 <div class="brand-lockup"><div class="biglogo"><span class="ec">ECLIPSE</span><span class="st">STORE</span></div><div class="hero-eclipse-art" aria-hidden="true"><div class="eclipse-ring"><span class="eclipse-star">✦</span></div></div></div>
