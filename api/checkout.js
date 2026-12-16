@@ -37,23 +37,71 @@ module.exports = handler(async (req, res) => {
     if (!rbx) return send(res, 400, { error: 'Confirme sua conta Roblox para continuar.', code: 'ROBLOX_REQUIRED' });
   }
 
-  // Simulação isolada: só funciona no Preview desta branch. Não cria pedido,
-  // não reserva estoque, não chama Mercado Pago e não pode marcar pagamento.
+  // Checkout real de TESTE: só nesta branch Preview e sem tocar em pedidos/estoque reais.
   const isCheckoutPreview = process.env.VERCEL_ENV === 'preview'
     && process.env.VERCEL_GIT_COMMIT_REF === 'design/hero-desktop-reference-test';
   if (isCheckoutPreview) {
-    if (!Array.isArray(prods) || prods.length !== ids.length || prods.some(p => !p.active)) {
+    if (!Array.isArray(prods) || prods.length !== ids.length || prods.some(p => !p.active) || new Set(ids).size !== ids.length) {
       return send(res, 400, { error: 'Um dos produtos não está disponível para o teste.' });
     }
+    const mpTokenTest = process.env.MP_ACCESS_TOKEN_TEST;
+    if (!mpTokenTest) return send(res, 503, { error: 'O pagamento de teste ainda não está configurado.' });
     const total = prods.reduce((sum, p) => sum + Number(p.price || 0), 0);
-    try {
-      // Usa o domínio único desta implantação Preview, nunca o domínio público da loja.
-      const previewHost = String(process.env.VERCEL_URL || '');
-      if (!/^[a-z0-9.-]+\.vercel\.app$/i.test(previewHost)) throw new Error('Preview URL inválida');
-      const q = new URLSearchParams({ total: total.toFixed(2), count: String(prods.length), names: prods.map(p => String(p.name || 'Produto').slice(0, 80)).join(' • '), ...(rbx ? { roblox: String(rbx.username || '').slice(0, 20) } : {}) });
-      return send(res, 200, { test_mode: true, url: 'https://' + previewHost + '/checkout-teste.html?' + q.toString() });
-    } catch {
+    if (!Number.isFinite(total) || total <= 0) return send(res, 400, { error: 'Total inválido para o teste.' });
+    const previewHost = String(process.env.VERCEL_URL || '');
+    if (!/^[a-z0-9.-]+\\.vercel\\.app$/i.test(previewHost)) {
       return send(res, 503, { error: 'A loja de teste ainda não está configurada.' });
+    }
+    const origin = 'https://' + previewHost;
+    let testOrder;
+    try {
+      const { data: created, error: createError } = await db().from('mp_test_orders').insert({
+        user_id: user.id, email, total: Number(total.toFixed(2)), currency: 'BRL',
+        status: 'pending', test_only: true
+      }).select('id,total').single();
+      if (createError || !created) throw createError || new Error('Pedido de teste não criado');
+      testOrder = created;
+      const itemRows = prods.map(p => ({
+        order_id: testOrder.id, product_id: p.id,
+        product_name: String(p.name || 'Produto').slice(0, 250),
+        unit_price: Number(Number(p.price || 0).toFixed(2)), quantity: 1
+      }));
+      const { error: itemError } = await db().from('mp_test_order_items').insert(itemRows);
+      if (itemError) throw itemError;
+      const preference = {
+        items: itemRows.map(i => ({ title: i.product_name, quantity: 1, unit_price: i.unit_price, currency_id: 'BRL' })),
+        payer: email ? { email } : undefined,
+        external_reference: testOrder.id,
+        back_urls: {
+          success: origin + '/checkout-teste.html?order_id=' + encodeURIComponent(testOrder.id),
+          pending: origin + '/checkout-teste.html?order_id=' + encodeURIComponent(testOrder.id),
+          failure: origin + '/checkout-teste.html?order_id=' + encodeURIComponent(testOrder.id)
+        },
+        auto_return: 'approved',
+        statement_descriptor: 'ECLIPSE STORE TESTE',
+        payment_methods: { excluded_payment_types: [{ id: 'ticket' }] }
+      };
+      const response = await fetch('https://api.mercadopago.com/checkout/preferences', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + mpTokenTest, 'X-Idempotency-Key': testOrder.id },
+        body: JSON.stringify(preference)
+      });
+      const mp = await response.json();
+      if (!response.ok || !mp.id || !mp.sandbox_init_point || !safeMpUrl(mp.sandbox_init_point)) {
+        console.error('[checkout-test] Mercado Pago recusou preferência:', response.status);
+        throw new Error('Preferência de teste não criada');
+      }
+      const { error: saveError } = await db().from('mp_test_orders')
+        .update({ mp_preference_id: mp.id, updated_at: new Date().toISOString() })
+        .eq('id', testOrder.id).eq('user_id', user.id);
+      if (saveError) throw saveError;
+      return send(res, 200, { test_mode: true, id: testOrder.id, url: mp.sandbox_init_point });
+    } catch (e) {
+      if (testOrder && testOrder.id) {
+        await db().from('mp_test_orders').delete().eq('id', testOrder.id).eq('user_id', user.id);
+      }
+      console.error('[checkout-test] falha ao preparar pagamento de teste:', e && e.message);
+      return send(res, 502, { error: 'Não foi possível iniciar o pagamento de teste. Nenhuma compra real foi feita.' });
     }
   }
 
