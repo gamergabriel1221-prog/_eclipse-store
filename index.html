@@ -1360,7 +1360,30 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
   #promo .promo-in{min-height:52px!important;padding:7px 10px!important}
 }
 
-</style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
+
+/* TIPOGRAFIA DO INDEX.HTML ORIGINAL — Exo 2 itálica, peso extra-bold */
+.herobg .biglogo,
+.herobg .biglogo .ec,
+.herobg .biglogo .st,
+.herobg .hero h1{
+ font-family:'Exo 2',Impact,'Arial Black',sans-serif!important;
+ font-style:italic!important;font-weight:900!important;
+}
+.herobg .biglogo{line-height:.82!important;letter-spacing:-.035em!important}
+.herobg .biglogo .ec{
+ background:linear-gradient(180deg,#fff 0%,#cfc3e6 60%,#8b7fa5 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+ filter:drop-shadow(0 4px 0 #3b1a6e) drop-shadow(0 0 14px #7c3aed)!important;
+}
+.herobg .biglogo .st{
+ background:linear-gradient(100deg,#e9d5ff,#a855f7 70%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+ text-shadow:0 0 24px #a855f7!important;
+}
+.herobg .hero h1{font-weight:900!important;letter-spacing:.015em!important}
+
+</style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
+</head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
 <a class="logo n-logo" href="#inicio" aria-label="Eclipse Store, início"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a>
