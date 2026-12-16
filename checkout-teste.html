@@ -1,5 +1,62 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout de teste — Eclipse Store</title>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout — Eclipse Store</title>
 <style>
-:root{color-scheme:dark;font-family:Inter,system-ui,Arial,sans-serif;background:#08060d;color:#f7f4ff}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#32145b 0,transparent 55%),#08060d}main{width:min(100%,520px);padding:30px;border:1px solid #7540b7;border-radius:22px;background:#120d1c;box-shadow:0 20px 80px #0009}.logo{color:#c9a5ff;font-weight:900;letter-spacing:.18em;font-size:13px}h1{font-size:28px;margin:14px 0 8px}.tag{display:inline-block;padding:6px 10px;border-radius:99px;background:#392052;color:#e7d5ff;font-size:12px;font-weight:700}p{color:#c8bfd5;line-height:1.55}.line{height:1px;background:#382744;margin:22px 0}.row{display:flex;justify-content:space-between;gap:16px;margin:12px 0;color:#cfc5dc}.total{font-size:27px;font-weight:800;color:#fff}.warning{padding:13px;border:1px solid #815d2d;background:#2b2114;border-radius:12px;color:#ffe0a6;font-size:13px;line-height:1.5}button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:12px;background:#8b5cf6;color:white;font-size:15px;font-weight:800;cursor:pointer}small{display:block;text-align:center;color:#9f94ad;margin-top:14px}
-</style></head><body><main><div class="logo">ECLIPSE STORE</div><h1>Finalizar compra</h1><span class="tag">MODO DE TESTE</span><p>Simulação visual do checkout para conferir se o carrinho encaminha corretamente.</p><div class="line"></div><div class="row"><span>Itens</span><strong id="count">—</strong></div><div class="row"><span>Produtos</span><strong id="names" style="text-align:right;max-width:65%">—</strong></div><div class="row"><span>Total simulado</span><strong class="total" id="total">R$ 0,00</strong></div><div class="line"></div><div class="warning"><strong>Importante:</strong> nenhuma cobrança será feita. Nenhum pedido será criado, nenhum estoque será reservado e nenhuma Gamepass será entregue.</div><button type="button" onclick="location.href='/'">Voltar para a loja</button><small>Ambiente de teste • Não é o Mercado Pago</small></main><script>const q=new URLSearchParams(location.search);const n=Number(q.get('total')||0);document.getElementById('count').textContent=q.get('count')||'0';document.getElementById('names').textContent=q.get('names')||'—';document.getElementById('total').textContent=Number.isFinite(n)?n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'R$ 0,00';</script></body></html>
+:root{color-scheme:dark;font-family:Inter,system-ui,Arial,sans-serif;background:#08060d;color:#f7f4ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,#32145b 0,transparent 55%),#08060d}
+main{width:min(100%,560px);margin:20px auto;padding:28px;border:1px solid #7540b7;border-radius:22px;background:#120d1c;box-shadow:0 20px 80px #0009}
+.logo{color:#c9a5ff;font-weight:900;letter-spacing:.18em;font-size:13px}
+h1{font-size:27px;margin:14px 0 7px}.muted{color:#c8bfd5;line-height:1.5}
+.tag{display:inline-block;padding:6px 10px;border-radius:99px;background:#392052;color:#e7d5ff;font-size:12px;font-weight:800}
+.line{height:1px;background:#382744;margin:21px 0}.row{display:flex;justify-content:space-between;gap:16px;margin:11px 0;color:#cfc5dc}.total{font-size:25px;font-weight:850;color:#fff}
+.methods{display:grid;gap:11px;margin-top:14px}
+.method{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #49365c;border-radius:14px;background:#191225;cursor:pointer;transition:.15s}
+.method:has(input:checked){border-color:#a879f5;background:#241635;box-shadow:0 0 0 1px #a879f5}
+.method input{accent-color:#a879f5;width:18px;height:18px}
+.symbol{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#30203f;font-size:20px}
+.method strong{display:block;font-size:15px}.method small{color:#aa9db9;display:block;margin-top:3px}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:#8b5cf6;color:white;font-size:15px;font-weight:800;cursor:pointer}
+button.secondary{background:#2b2037;border:1px solid #5d4774}
+.notice{padding:13px;border:1px solid #815d2d;background:#2b2114;border-radius:12px;color:#ffe0a6;font-size:13px;line-height:1.5;margin-top:18px}
+#result{display:none;margin-top:14px;padding:13px;border-radius:12px;background:#201832;border:1px solid #7951a5;color:#e9d9ff;line-height:1.5}
+@media(max-width:480px){main{padding:22px 18px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+<div class="logo">ECLIPSE STORE</div>
+<h1>Escolha como pagar</h1>
+<span class="tag">MODO DE TESTE</span>
+<p class="muted">Selecione uma forma de pagamento para testar a apresentação do checkout.</p>
+<div class="line"></div>
+<div class="row"><span>Quantidade de itens</span><strong id="count">—</strong></div>
+<div class="row"><span>Produtos</span><strong id="names" style="text-align:right;max-width:65%">—</strong></div>
+<div class="row"><span>Total</span><strong class="total" id="total">R$ 0,00</strong></div>
+<div class="line"></div>
+<strong>Forma de pagamento</strong>
+<div class="methods">
+<label class="method"><input type="radio" name="payment" value="Pix" checked><span class="symbol">▦</span><span><strong>Pix</strong><small>Pagamento instantâneo</small></span></label>
+<label class="method"><input type="radio" name="payment" value="Cartão de crédito"><span class="symbol">💳</span><span><strong>Cartão de crédito</strong><small>Simulação da opção de cartão</small></span></label>
+<label class="method"><input type="radio" name="payment" value="Boleto"><span class="symbol">▤</span><span><strong>Boleto</strong><small>Simulação da opção de boleto</small></span></label>
+</div>
+<button type="button" id="continue">Continuar</button>
+<div id="result" role="status"></div>
+<div class="notice"><strong>Ambiente de teste:</strong> nenhuma cobrança será feita. Não será criado pedido, reservado estoque, gerado código Pix/boleto ou entregue Gamepass. As opções são apenas para testar a tela.</div>
+<button type="button" class="secondary" onclick="location.href='/'">Voltar para a loja</button>
+</main>
+<script>
+const q=new URLSearchParams(location.search);
+const n=Number(q.get('total')||0);
+document.getElementById('count').textContent=q.get('count')||'0';
+document.getElementById('names').textContent=q.get('names')||'—';
+document.getElementById('total').textContent=Number.isFinite(n)?n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'R$ 0,00';
+document.getElementById('continue').addEventListener('click',()=>{
+ const selected=document.querySelector('input[name="payment"]:checked');
+ const result=document.getElementById('result');
+ result.style.display='block';
+ result.textContent='Opção selecionada: '+selected.value+'. Esta é somente uma simulação visual; nenhum pagamento foi iniciado.';
+});
+</script>
+</body></html>
