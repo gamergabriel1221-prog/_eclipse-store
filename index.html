@@ -1088,6 +1088,62 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
  .herobg .hero.hero-eclipse .hero-left-art{height:230px!important;min-height:230px!important}
 }
 
+
+/* HERO FULL-BLEED: imagem cobre toda a área, marca e texto à frente */
+.herobg{
+  position:relative!important;isolation:isolate!important;
+  min-height: min(780px, calc(100vh - 70px))!important;
+  background-color:#050408!important;
+  background-image:
+    linear-gradient(90deg,rgba(5,4,8,.78) 0%,rgba(5,4,8,.38) 48%,rgba(5,4,8,.68) 100%),
+    linear-gradient(0deg,rgba(5,4,8,.86) 0%,rgba(5,4,8,.08) 48%,rgba(5,4,8,.28) 100%),
+    url('/hero-eclipse.webp')!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+}
+.herobg::before,.herobg::after{display:none!important}
+.herobg .hero.hero-eclipse{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:1400px!important;
+  min-height:min(780px,calc(100vh - 70px))!important;
+  padding:76px 24px!important;text-align:center!important;
+  position:relative!important;z-index:2!important;
+}
+.herobg .hero .hero-left-art{display:none!important}
+.herobg .hero-copy{
+  width:min(100%,900px)!important;max-width:900px!important;
+  margin:0 auto!important;position:relative!important;z-index:4!important;
+  text-align:center!important;
+}
+.herobg .hero-eyebrow{text-align:center!important}
+.herobg .brand-lockup{justify-content:center!important}
+.herobg .biglogo{margin:0 auto 20px!important;filter:drop-shadow(0 5px 24px #000)!important}
+.herobg .biglogo .ec,.herobg .biglogo .st{
+  text-shadow:0 5px 26px #000,0 0 32px #a855f766!important;
+}
+.herobg .hero h1{
+  max-width:900px!important;margin:10px auto 16px!important;
+  font-size:clamp(2.3rem,5vw,4.8rem)!important;
+  text-shadow:0 4px 24px #000,0 0 28px #000!important;
+}
+.herobg .hero p{
+  max-width:680px!important;margin:14px auto 26px!important;
+  text-shadow:0 3px 18px #000!important;
+}
+.herobg .hero .row.hero-actions,.herobg .hchips{justify-content:center!important}
+.herobg .hero .btn{box-shadow:0 8px 28px #0008!important}
+.herobg .hp{z-index:3!important}
+@media(max-width:899px){
+ .herobg,.herobg .hero.hero-eclipse{min-height:650px!important}
+ .herobg .hero.hero-eclipse{padding:64px 20px!important}
+}
+@media(max-width:520px){
+ .herobg,.herobg .hero.hero-eclipse{min-height:600px!important}
+ .herobg .hero.hero-eclipse{padding:48px 16px!important}
+ .herobg .hero h1{font-size:clamp(2rem,9vw,3rem)!important}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
