@@ -29,7 +29,7 @@ module.exports = handler(async (req, res) => {
   // Consulta os produtos no banco; o navegador nunca define preços ou disponibilidade.
   const { data: prods, error: productsError } = await db().from('products').select('id,name,price,category,section,active').in('id', ids);
   if (productsError) throw productsError;
-  const needsRoblox = (prods || []).some(p => p.category === 'gp' || (p.category === 'blox' && /frutas?\\s*f[ií]sicas?/i.test(String(p.section || '') + ' ' + String(p.name || ''))));
+  const needsRoblox = (prods || []).some(p => p.category === 'gp' || (p.category === 'blox' && /frutas?\s*f[ií]sicas?/i.test(String(p.section || '') + ' ' + String(p.name || ''))));
   let rbx = null;
   if (needsRoblox) {
     const pr = body(req).roblox;
