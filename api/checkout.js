@@ -70,7 +70,6 @@ module.exports = handler(async (req, res) => {
       if (itemError) throw itemError;
       const preference = {
         items: itemRows.map(i => ({ title: i.product_name, quantity: 1, unit_price: i.unit_price, currency_id: 'BRL' })),
-        payer: email ? { email } : undefined,
         external_reference: testOrder.id,
         back_urls: {
           success: origin + '/checkout-teste.html?order_id=' + encodeURIComponent(testOrder.id),
@@ -78,7 +77,7 @@ module.exports = handler(async (req, res) => {
           failure: origin + '/checkout-teste.html?order_id=' + encodeURIComponent(testOrder.id)
         },
         auto_return: 'approved',
-        statement_descriptor: 'ECLIPSE STORE TESTE',
+        statement_descriptor: 'ECLIPSE STORE',
         payment_methods: { excluded_payment_types: [{ id: 'ticket' }] }
       };
       const response = await fetch('https://api.mercadopago.com/checkout/preferences', {
