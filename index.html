@@ -1608,7 +1608,7 @@ function buy(id){const p=P.find(x=>x.id===id);if(p&&sold(p)){toast('Produto esgo
 function upd(){$('#cc').textContent=cart.length}
 /* ===== Conta Roblox: sugestões com fotos e seleção da conta ===== */
 let RBX=null,RBXQ='',RBXERR='',RBXLOAD=false,RBXOPTIONS=[],RBXSEARCHTIMER=null,RBXSEARCHSEQ=0;
-const needsRbx=()=>cart.some(id=>{const p=P.find(x=>x.id===String(id));return p&&p.cat==='gp'});
+const needsRbx=()=>cart.some(id=>{const p=P.find(x=>x.id===String(id));return !!p&&(p.cat==='gp'||(p.cat==='blox'&&/frutas?\\s*f[ií]sicas?/i.test((p.sec||'')+' '+(p.name||''))))});
 const rbxImg=u=>/^https:\/\/([a-z0-9-]+\.)*rbxcdn\.com\//i.test(u||'')?u:'';
 function rbxCard(r){const yr=r.created&&!isNaN(Date.parse(r.created))?new Date(r.created).getFullYear():'';
 return `<div class="rbx-card">${rbxImg(r.avatar)?`<img src="${esc(rbxImg(r.avatar))}" alt="Foto de perfil de ${esc(r.username)}" width="96" height="96" loading="eager" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;rbx-ph&quot;>👤</div>'">`:'<div class="rbx-ph" aria-hidden="true">👤</div>'}<div><b>${esc(r.displayName)}</b>${r.verified?' <small class="sub">(verificado)</small>':''}<br><span class="sub">@${esc(r.username)}</span><br><small class="sub">ID da conta: ${esc(r.id)}</small>${yr?`<br><small class="sub">Conta criada em ${yr}</small>`:''}</div></div>`}
