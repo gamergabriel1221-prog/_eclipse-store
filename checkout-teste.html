@@ -4,25 +4,26 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checkout de demonstração — Eclipse Store</title>
 <style>
-:root{color-scheme:dark;font-family:Inter,system-ui,Arial,sans-serif;background:#08060d;color:#f7f4ff}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 14px;background:radial-gradient(ellipse at 50% 0%,#32145b 0,transparent 55%),#08060d}
-main{width:min(100%,580px);margin:18px auto;padding:clamp(20px,5vw,30px);border:1px solid #7540b7;border-radius:22px;background:#120d1c;box-shadow:0 20px 80px #0009}
-.logo{color:#c9a5ff;font-weight:900;letter-spacing:.22em;font-size:13px;display:flex;align-items:center;gap:10px}.logo-mark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d8b4fe,#7c3aed 55%,#160b26);box-shadow:0 0 22px #9333ea88;font-size:17px}.brand-sub{display:block;color:#9385aa;font-size:10px;letter-spacing:.12em;margin-top:3px}
-h1{font-size:clamp(23px,5vw,29px);margin:14px 0 7px}.muted{color:#c8bfd5;line-height:1.55}
-.tag{display:inline-block;padding:6px 10px;border-radius:99px;background:#392052;color:#e7d5ff;font-size:12px;font-weight:800;border:1px solid #7045a0}.steps{display:flex;gap:7px;margin:18px 0 4px}.steps span{height:4px;flex:1;border-radius:9px;background:#382744}.steps span.on{background:linear-gradient(90deg,#a855f7,#7c3aed)}.account{margin:14px 0;padding:13px 15px;border:1px solid #68419a;border-radius:13px;background:linear-gradient(120deg,#241533,#171020)}.account small{display:block;color:#b9a9cc;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.account strong{display:block;margin-top:3px;color:#e9d5ff;font-size:16px}
-.line{height:1px;background:#382744;margin:20px 0}.row{display:flex;justify-content:space-between;gap:16px;margin:11px 0;color:#cfc5dc}.total{font-size:25px;font-weight:850;color:#fff}
-.methods{display:grid;gap:11px;margin-top:14px}.method{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #49365c;border-radius:14px;background:#191225;cursor:pointer}
-.method:has(input:checked){border-color:#a879f5;background:#241635;box-shadow:0 0 0 1px #a879f5}
-.method input{accent-color:#a879f5;width:18px;height:18px}.symbol{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#30203f;font-size:20px}
-.method strong{display:block;font-size:15px}.method small{color:#aa9db9;display:block;margin-top:3px}
-button{width:100%;margin-top:15px;padding:14px;border:0;border-radius:12px;background:#8b5cf6;color:white;font-size:15px;font-weight:800;cursor:pointer}
-button.secondary{background:#2b2037;border:1px solid #5d4774}.notice{padding:13px;border:1px solid #815d2d;background:#2b2114;border-radius:12px;color:#ffe0a6;font-size:13px;line-height:1.5;margin-top:18px}
-.panel{display:none}.panel.active{display:block}.step{color:#c9a5ff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:18px 0 8px}
-.fakeqr{width:166px;height:166px;margin:18px auto;background:repeating-conic-gradient(#171020 0 25%,#f4eaff 0 50%) 0/18px 18px;border:10px solid #fff;border-radius:8px;position:relative}
-.fakeqr:after{content:"EXEMPLO";position:absolute;inset:0;display:grid;place-items:center;background:#fff;color:#27133b;font-weight:900;letter-spacing:2px;transform:rotate(-35deg);font-size:19px}
-.status{padding:16px;border:1px solid #7951a5;border-radius:14px;background:#201832;line-height:1.6;margin-top:14px}
-.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#392052;color:#e7d5ff;font-size:12px;font-weight:800}
-@media(max-width:480px){main{margin:5px auto}.row{align-items:flex-start}}
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Arial,sans-serif;background:#07050c;color:#f8f5ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:30px 15px;overflow-x:hidden;background:radial-gradient(ellipse at 50% -10%,#55218a 0,rgba(45,17,74,.55) 22%,transparent 58%),radial-gradient(circle at 8% 70%,#30104a66,transparent 30%),#07050c}
+body:before,body:after{content:"";position:fixed;pointer-events:none;border-radius:50%;filter:blur(1px);opacity:.65}
+body:before{width:4px;height:4px;left:12%;top:24%;background:#d8b4fe;box-shadow:0 0 14px 3px #a855f7,23vw 18vh 0 #c084fc,70vw 9vh 0 #a855f7,84vw 60vh 0 #d8b4fe,34vw 72vh 0 #a855f7}
+body:after{width:2px;height:2px;left:80%;top:15%;background:#fff;box-shadow:-60vw 45vh 0 #c084fc,-20vw 60vh 0 #a855f7,8vw 42vh 0 #fff}
+main{position:relative;width:min(100%,620px);margin:12px auto;padding:clamp(22px,5vw,38px);border:1px solid #7540b788;border-radius:26px;background:linear-gradient(155deg,rgba(27,17,40,.97),rgba(13,9,20,.98) 58%);box-shadow:0 28px 100px #000b,0 0 55px #7e22ce22;backdrop-filter:blur(16px)}
+.logo{color:#e9d5ff;font-weight:900;letter-spacing:.2em;font-size:13px;display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo-mark{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#e9d5ff,#9333ea 52%,#241033);box-shadow:0 0 26px #9333ea77;font-size:20px}.brand-sub{display:block;color:#9b8bac;font-size:9px;letter-spacing:.16em;margin-top:4px}
+h1{font-size:clamp(25px,5vw,32px);letter-spacing:-.035em;margin:17px 0 8px;line-height:1.12}.muted{color:#bdb1cc;line-height:1.65;font-size:14px}
+.tag{display:inline-flex;padding:7px 11px;border-radius:99px;background:#301b46;color:#e9d5ff;font-size:10px;font-weight:850;letter-spacing:.12em;border:1px solid #7045a0}
+.steps{display:flex;gap:8px;margin:19px 0 26px}.steps span{height:4px;flex:1;border-radius:9px;background:#382744}.steps span.on{background:linear-gradient(90deg,#d8b4fe,#9333ea);box-shadow:0 0 12px #a855f788}
+.line{height:1px;background:linear-gradient(90deg,transparent,#63447d,transparent);margin:22px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:13px 0;color:#cfc5dc;font-size:14px}.row strong{color:#f8f5ff}.total{font-size:28px;font-weight:900;color:#fff;text-shadow:0 0 22px #a855f755}
+.methods{display:grid;gap:11px;margin-top:16px}.method{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid #49365c;border-radius:16px;background:linear-gradient(120deg,#1d1428,#171020);cursor:pointer;transition:.18s ease}.method:hover{border-color:#9b6bd0;transform:translateY(-1px)}.method:has(input:checked){border-color:#b78af3;background:linear-gradient(110deg,#322044,#21152e);box-shadow:0 0 0 1px #a879f5,0 8px 28px #7c3aed22}.method input{accent-color:#a879f5;width:18px;height:18px}.symbol{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#493064,#251632);font-size:20px;border:1px solid #67468a}.method strong{display:block;font-size:15px;color:#fff}.method small{color:#aa9db9;display:block;margin-top:4px;font-size:12px}
+button{width:100%;margin-top:16px;padding:15px 18px;border:1px solid #b68af8;border-radius:14px;background:linear-gradient(100deg,#9333ea,#6d28d9);color:white;font-size:14px;font-weight:850;letter-spacing:.01em;cursor:pointer;box-shadow:0 9px 26px #7c3aed44;transition:.18s ease}button:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 12px 32px #7c3aed66}button:active{transform:translateY(0)}button.secondary{background:#21172d;border:1px solid #57416e;color:#e9d5ff;box-shadow:none}
+.notice{padding:14px 15px;border:1px solid #73552e;background:linear-gradient(120deg,#2c2115,#21190f);border-radius:14px;color:#f6dba8;font-size:12px;line-height:1.6;margin-top:22px}
+.panel{display:none}.panel.active{display:block;animation:appear .24s ease}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.step{color:#c9a5ff;font-size:10px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;margin:8px 0 10px}
+.account{margin:17px 0;padding:15px 17px;border:1px solid #8056a8;border-radius:15px;background:linear-gradient(120deg,#2a1b3c,#171020);box-shadow:inset 0 0 25px #9333ea12}.account small{display:block;color:#b9a9cc;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.account strong{display:block;margin-top:5px;color:#e9d5ff;font-size:17px}
+.fakeqr{width:166px;height:166px;margin:20px auto;background:repeating-conic-gradient(#171020 0 25%,#f4eaff 0 50%) 0/18px 18px;border:10px solid #fff;border-radius:10px;position:relative}.fakeqr:after{content:"EXEMPLO";position:absolute;inset:0;display:grid;place-items:center;background:#ffffffd9;color:#27133b;font-weight:900;letter-spacing:2px;transform:rotate(-35deg);font-size:19px}
+.status{padding:17px;border:1px solid #7951a5;border-radius:16px;background:linear-gradient(135deg,#261936,#181020);line-height:1.65;margin-top:16px;color:#e9ddf7}.pill{display:inline-block;padding:6px 10px;border-radius:99px;background:#392052;color:#e7d5ff;font-size:10px;font-weight:900;letter-spacing:.08em}
+@media(max-width:480px){body{padding:12px 10px}main{margin:4px auto;padding:22px 18px;border-radius:21px}.row{align-items:flex-start}.total{font-size:24px}}
 </style>
 </head>
 <body>
@@ -32,6 +33,7 @@ button.secondary{background:#2b2037;border:1px solid #5d4774}.notice{padding:13p
 <section id="choose" class="panel active">
 <h1>Revise seu pedido</h1>
 <p class="muted">Veja como a etapa de pagamento aparece para um cliente. Nenhum dado de pagamento será solicitado.</p>
+<div id="accountBox" class="account" style="display:none"><small>Conta Roblox para entrega</small><strong id="robloxName"></strong></div>
 <div class="line"></div>
 <div class="row"><span>Quantidade de itens</span><strong id="count">—</strong></div>
 <div class="row"><span>Produtos</span><strong id="names" style="text-align:right;max-width:65%">—</strong></div>
