@@ -7,9 +7,9 @@
 :root{color-scheme:dark;font-family:Inter,system-ui,Arial,sans-serif;background:#08060d;color:#f7f4ff}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 14px;background:radial-gradient(ellipse at 50% 0%,#32145b 0,transparent 55%),#08060d}
 main{width:min(100%,580px);margin:18px auto;padding:clamp(20px,5vw,30px);border:1px solid #7540b7;border-radius:22px;background:#120d1c;box-shadow:0 20px 80px #0009}
-.logo{color:#c9a5ff;font-weight:900;letter-spacing:.18em;font-size:13px}
+.logo{color:#c9a5ff;font-weight:900;letter-spacing:.22em;font-size:13px;display:flex;align-items:center;gap:10px}.logo-mark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d8b4fe,#7c3aed 55%,#160b26);box-shadow:0 0 22px #9333ea88;font-size:17px}.brand-sub{display:block;color:#9385aa;font-size:10px;letter-spacing:.12em;margin-top:3px}
 h1{font-size:clamp(23px,5vw,29px);margin:14px 0 7px}.muted{color:#c8bfd5;line-height:1.55}
-.tag{display:inline-block;padding:6px 10px;border-radius:99px;background:#392052;color:#e7d5ff;font-size:12px;font-weight:800}
+.tag{display:inline-block;padding:6px 10px;border-radius:99px;background:#392052;color:#e7d5ff;font-size:12px;font-weight:800;border:1px solid #7045a0}.steps{display:flex;gap:7px;margin:18px 0 4px}.steps span{height:4px;flex:1;border-radius:9px;background:#382744}.steps span.on{background:linear-gradient(90deg,#a855f7,#7c3aed)}.account{margin:14px 0;padding:13px 15px;border:1px solid #68419a;border-radius:13px;background:linear-gradient(120deg,#241533,#171020)}.account small{display:block;color:#b9a9cc;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.account strong{display:block;margin-top:3px;color:#e9d5ff;font-size:16px}
 .line{height:1px;background:#382744;margin:20px 0}.row{display:flex;justify-content:space-between;gap:16px;margin:11px 0;color:#cfc5dc}.total{font-size:25px;font-weight:850;color:#fff}
 .methods{display:grid;gap:11px;margin-top:14px}.method{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #49365c;border-radius:14px;background:#191225;cursor:pointer}
 .method:has(input:checked){border-color:#a879f5;background:#241635;box-shadow:0 0 0 1px #a879f5}
@@ -27,8 +27,8 @@ button.secondary{background:#2b2037;border:1px solid #5d4774}.notice{padding:13p
 </head>
 <body>
 <main>
-<div class="logo">ECLIPSE STORE</div>
-<span class="tag">AMBIENTE DE DEMONSTRAÇÃO</span>
+<div class="logo"><span class="logo-mark">☾</span><span>ECLIPSE STORE<span class="brand-sub">SUA JORNADA COMEÇA AQUI</span></span></div>
+<span class="tag">AMBIENTE DE DEMONSTRAÇÃO</span><div class="steps" aria-label="Etapas do checkout"><span class="on"></span><span></span><span></span></div>
 <section id="choose" class="panel active">
 <h1>Revise seu pedido</h1>
 <p class="muted">Veja como a etapa de pagamento aparece para um cliente. Nenhum dado de pagamento será solicitado.</p>
@@ -77,11 +77,11 @@ const q=new URLSearchParams(location.search), amount=Number(q.get('total')||0);
 const money=Number.isFinite(amount)?amount.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'R$ 0,00';
 document.getElementById('count').textContent=q.get('count')||'0';
 document.getElementById('names').textContent=q.get('names')||'—';
-document.getElementById('total').textContent=money;
+document.getElementById('total').textContent=money;\nconst robloxName=(q.get('roblox')||'').trim();if(robloxName){document.getElementById('accountBox').style.display='block';document.getElementById('robloxName').textContent='@'+robloxName;}
 document.getElementById('waitingTotal').textContent=money;
 document.getElementById('ref').textContent='TESTE-'+Date.now().toString().slice(-8);
 let selected='Pix';
-function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');const n=id==='choose'?1:(id==='done'?3:2);document.querySelectorAll('.steps span').forEach((e,i)=>e.classList.toggle('on',i<n));window.scrollTo({top:0,behavior:'smooth'});}
 document.getElementById('continue').addEventListener('click',()=>{
  selected=document.querySelector('input[name="payment"]:checked').value;
  const pix=selected==='Pix';
