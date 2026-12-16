@@ -47,10 +47,11 @@ module.exports = handler(async (req, res) => {
     }
     const total = prods.reduce((sum, p) => sum + Number(p.price || 0), 0);
     try {
-      const parsed = new URL(siteUrl());
-      if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.pathname !== '/' || parsed.search || parsed.hash) throw new Error('SITE_URL inválida');
+      // Usa o domínio único desta implantação Preview, nunca o domínio público da loja.
+      const previewHost = String(process.env.VERCEL_URL || '');
+      if (!/^[a-z0-9.-]+\.vercel\.app$/i.test(previewHost)) throw new Error('Preview URL inválida');
       const q = new URLSearchParams({ total: total.toFixed(2), count: String(prods.length), names: prods.map(p => String(p.name || 'Produto').slice(0, 80)).join(' • ') });
-      return send(res, 200, { test_mode: true, url: parsed.origin + '/checkout-teste.html?' + q.toString() });
+      return send(res, 200, { test_mode: true, url: 'https://' + previewHost + '/checkout-teste.html?' + q.toString() });
     } catch {
       return send(res, 503, { error: 'A loja de teste ainda não está configurada.' });
     }
