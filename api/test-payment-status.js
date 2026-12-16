@@ -1,5 +1,5 @@
 // Confirma apenas pagamentos do Checkout Pro de TESTE. Nunca altera orders ou estoque.
-const { db, requireUser, send, handler, rateLimit } = require('./_lib/shared');
+const { db, send, handler, rateLimit } = require('./_lib/shared');
 
 const isTestPreview = () => process.env.VERCEL_ENV === 'preview'
   && process.env.VERCEL_GIT_COMMIT_REF === 'design/hero-desktop-reference-test';
@@ -7,7 +7,6 @@ const isTestPreview = () => process.env.VERCEL_ENV === 'preview'
 module.exports = handler(async (req, res) => {
   if (!isTestPreview()) return send(res, 404, { error: 'Rota indisponível.' });
   rateLimit(req, 'mp-test-status-ip', 60, 60 * 1000);
-  const { user } = await requireUser(req);
   const orderId = String((req.query && req.query.order_id) || '').trim();
   const paymentId = String((req.query && req.query.payment_id) || '').trim();
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(orderId)) {
@@ -15,10 +14,12 @@ module.exports = handler(async (req, res) => {
   }
   const { data: order, error: orderError } = await db().from('mp_test_orders')
     .select('id,user_id,status,total,currency,mp_preference_id,mp_payment_id')
-    .eq('id', orderId).eq('user_id', user.id).eq('test_only', true).maybeSingle();
+    .eq('id', orderId).eq('test_only', true).maybeSingle();
   if (orderError) throw orderError;
   if (!order) return send(res, 404, { error: 'Pedido de teste não encontrado.' });
-  if (!paymentId) return send(res, 200, { status: order.status, total: Number(order.total), test_mode: true });
+  const { data: items, error: itemsError } = await db().from('mp_test_order_items').select('product_name,quantity').eq('order_id', order.id);
+  if (itemsError) throw itemsError;
+  if (!paymentId) return send(res, 200, { status: order.status, total: Number(order.total), items: items || [], test_mode: true });
   if (!/^\\d{1,24}$/.test(paymentId)) return send(res, 400, { error: 'Identificador de pagamento inválido.' });
   const token = process.env.MP_ACCESS_TOKEN_TEST;
   if (!token) return send(res, 503, { error: 'A consulta do pagamento de teste ainda não está configurada.' });
@@ -62,7 +63,7 @@ module.exports = handler(async (req, res) => {
     mp_status: String(payment.status || '').slice(0, 60),
     mp_payment_id: paymentId,
     updated_at: new Date().toISOString()
-  }).eq('id', order.id).eq('user_id', user.id).eq('test_only', true);
+  }).eq('id', order.id).eq('test_only', true);
   if (updateError) throw updateError;
-  return send(res, 200, { status: nextStatus, total: Number(order.total), test_mode: true });
+  return send(res, 200, { status: nextStatus, total: Number(order.total), items: items || [], test_mode: true });
 }, ['GET']);
