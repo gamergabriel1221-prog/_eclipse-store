@@ -18,6 +18,10 @@ module.exports = handler(async (req, res) => {
   const { user, profile } = await requireUser(req);
   rateLimit(req, 'checkout-user', 6, 60 * 1000, user.id);
   const raw = body(req).ids;
+  const couponCode = String(body(req).coupon_code || '').trim().slice(0, 40);
+  const pointsToUse = Number(body(req).points_to_use || 0);
+  if (!Number.isInteger(pointsToUse) || pointsToUse < 0 || pointsToUse > 10000000 || (pointsToUse > 0 && pointsToUse % 100 !== 0)) return send(res, 400, { error: 'Use pontos em múltiplos de 100.' });
+  if (couponCode && !/^[A-Za-z0-9_-]{3,40}$/.test(couponCode)) return send(res, 400, { error: 'Código de cupom inválido.' });
   if (!Array.isArray(raw) || raw.length === 0 || raw.length > 20) return send(res, 400, { error: 'Carrinho inválido.' });
   const ids = raw.map(String).filter(x => /^[\w-]{1,64}$/.test(x));
   if (ids.length !== raw.length) return send(res, 400, { error: 'Carrinho inválido.' });
@@ -60,6 +64,28 @@ module.exports = handler(async (req, res) => {
     console.error('[checkout] create_order não retornou order_id');
     throw Object.assign(new Error('create_order sem order_id'), { public: 'Não foi possível criar o pedido. Tente novamente.' });
   }
+  if (couponCode) {
+    const { error: couponError } = await db().rpc('apply_coupon_to_order', { p_order_id: orderId, p_user: user.id, p_code: couponCode });
+    if (couponError) {
+      await db().rpc('cancel_order', { p_order_id: orderId });
+      const m = String(couponError.message || '');
+      const messages = { COUPON_INVALID: 'Cupom não encontrado ou desativado.', COUPON_NOT_STARTED: 'Este cupom ainda não começou.', COUPON_EXPIRED: 'Este cupom expirou.', COUPON_LIMIT: 'Este cupom atingiu o limite de utilizações.', COUPON_MIN_ORDER: 'O carrinho não atingiu o valor mínimo deste cupom.', COUPON_ZERO_TOTAL: 'O desconto precisa ser menor que o valor do pedido.', COUPON_ALREADY_APPLIED: 'Este pedido já possui um cupom.', ORDER_NOT_PENDING: 'O pedido não está mais disponível.' };
+      const key = Object.keys(messages).find(k => m.includes(k));
+      if (key) return send(res, 400, { error: messages[key] });
+      throw couponError;
+    }
+  }
+  if (pointsToUse > 0) {
+    const { error: pointsError } = await db().rpc('apply_points_to_order', { p_order_id: orderId, p_user: user.id, p_points: pointsToUse });
+    if (pointsError) {
+      await db().rpc('cancel_order', { p_order_id: orderId });
+      const m = String(pointsError.message || '');
+      const messages = { POINTS_INVALID: 'A quantidade de pontos precisa ser múltipla de 100.', POINTS_INSUFFICIENT: 'Você não tem pontos suficientes.', POINTS_EXCEED_TOTAL: 'O desconto em pontos não pode ser maior que o valor do pedido.', POINTS_ALREADY_APPLIED: 'Os pontos já foram aplicados neste pedido.', ORDER_NOT_PENDING: 'O pedido não está mais disponível.' };
+      const key = Object.keys(messages).find(k => m.includes(k));
+      if (key) return send(res, 400, { error: messages[key] });
+      throw pointsError;
+    }
+  }
   if (rbx) {
     const { error: ue } = await db().from('orders').update({ roblox_user_id: rbx.id, roblox_username: rbx.username, roblox_display_name: rbx.displayName }).eq('id', orderId);
     if (ue) { await db().rpc('cancel_order', { p_order_id: orderId }); console.error('[checkout] falha ao salvar a conta Roblox:', ue.message); return send(res, 500, { error: 'Erro interno. Tente novamente.' }); }
@@ -72,8 +98,16 @@ module.exports = handler(async (req, res) => {
     return send(res, 500, { error: 'Não foi possível preparar os itens do pedido. Nenhuma cobrança foi iniciada.' });
   }
 
+  const { data: orderTotal, error: totalError } = await db().from('orders').select('total').eq('id', orderId).single();
+  if (totalError || !orderTotal) {
+    await db().rpc('cancel_order', { p_order_id: orderId });
+    throw totalError || new Error('Order total unavailable');
+  }
+  const mpItems = (couponCode || pointsToUse > 0)
+    ? [{ title: 'Pedido Eclipse Store', quantity: 1, unit_price: Number(orderTotal.total), currency_id: 'BRL' }]
+    : (items || []).map(i => ({ title: String(i.product_name).slice(0, 250), quantity: i.quantity, unit_price: Number(i.unit_price), currency_id: 'BRL' }));
   const pref = {
-    items: (items || []).map(i => ({ title: String(i.product_name).slice(0, 250), quantity: i.quantity, unit_price: Number(i.unit_price), currency_id: 'BRL' })),
+    items: mpItems,
     payer: { email },
     external_reference: orderId,
     notification_url: siteOrigin + '/api/webhook',

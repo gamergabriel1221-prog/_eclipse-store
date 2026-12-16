@@ -26,7 +26,7 @@ module.exports = handler(async (req, res) => {
   const id = String((req.query && req.query.id) || '');
   if (!id) {
     const { data, error } = await db().from('orders')
-      .select('id,status,total,created_at,paid_at,roblox_username,order_items(product_name,unit_price)')
+      .select('id,status,total,created_at,paid_at,roblox_username,order_items(product_name,unit_price,delivery_status)')
       .eq('user_id', user.id).eq('hidden_from_history', false)
       .order('created_at', { ascending: false }).limit(50);
     if (error) throw error;
@@ -34,10 +34,17 @@ module.exports = handler(async (req, res) => {
   }
   if (!/^[\w-]{1,64}$/.test(id)) return send(res, 400, { error: 'Pedido inválido.' });
 
-  const { data: o } = await db().from('orders').select('id,status,total,user_id,note,created_at,roblox_username').eq('id', id).maybeSingle();
+  const { data: o } = await db().from('orders').select('id,status,total,user_id,note,created_at,paid_at,roblox_username,order_items(product_name,unit_price,product_id,delivery_status)').eq('id', id).maybeSingle();
   if (!o || o.user_id !== user.id) return send(res, 404, { error: 'Pedido não encontrado.' });
 
-  const out = { id: o.id, status: o.status, total: o.total, roblox_username: o.roblox_username || null };
+  const out = { id: o.id, status: o.status, total: o.total, created_at: o.created_at, paid_at: o.paid_at || null, roblox_username: o.roblox_username || null, items: o.order_items || [] };
+  const itemIds = [...new Set((o.order_items || []).map(i => i.product_id).filter(Boolean))];
+  if (itemIds.length) {
+    const { data: products } = await db().from('products').select('id,section').in('id', itemIds);
+    const sections = new Map((products || []).map(p => [String(p.id), p.section]));
+    const physicalItems = (o.order_items || []).filter(i => sections.get(String(i.product_id)) === 'Frutas Físicas');
+    if (physicalItems.length) out.manual_delivery_status = physicalItems.every(i => i.delivery_status === 'delivered') ? 'delivered' : 'pending'; 
+  }
   if (o.status === 'paid' || o.status === 'paid_review') {
     const { data: st } = await db().from('product_stock').select('secret,note,product_id').eq('order_id', o.id).eq('status', 'sold');
     const ids = [...new Set((st || []).map(s => s.product_id))];
