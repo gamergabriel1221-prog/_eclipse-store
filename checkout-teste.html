@@ -2,61 +2,78 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Checkout — Eclipse Store</title>
+<title>Checkout de teste — Eclipse Store</title>
 <style>
 :root{color-scheme:dark;font-family:Inter,system-ui,Arial,sans-serif;background:#08060d;color:#f7f4ff}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,#32145b 0,transparent 55%),#08060d}
-main{width:min(100%,560px);margin:20px auto;padding:28px;border:1px solid #7540b7;border-radius:22px;background:#120d1c;box-shadow:0 20px 80px #0009}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 14px;background:radial-gradient(ellipse at 50% 0%,#32145b 0,transparent 55%),#08060d}
+main{width:min(100%,590px);margin:16px auto;padding:26px;border:1px solid #7540b7;border-radius:22px;background:#120d1c;box-shadow:0 20px 80px #0009}
 .logo{color:#c9a5ff;font-weight:900;letter-spacing:.18em;font-size:13px}
-h1{font-size:27px;margin:14px 0 7px}.muted{color:#c8bfd5;line-height:1.5}
+h1{font-size:26px;margin:13px 0 7px}.muted{color:#c8bfd5;line-height:1.5}
 .tag{display:inline-block;padding:6px 10px;border-radius:99px;background:#392052;color:#e7d5ff;font-size:12px;font-weight:800}
-.line{height:1px;background:#382744;margin:21px 0}.row{display:flex;justify-content:space-between;gap:16px;margin:11px 0;color:#cfc5dc}.total{font-size:25px;font-weight:850;color:#fff}
-.methods{display:grid;gap:11px;margin-top:14px}
-.method{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #49365c;border-radius:14px;background:#191225;cursor:pointer;transition:.15s}
+.line{height:1px;background:#382744;margin:19px 0}.row{display:flex;justify-content:space-between;gap:16px;margin:10px 0;color:#cfc5dc}.total{font-size:25px;font-weight:850;color:#fff}
+.methods{display:grid;gap:10px;margin-top:13px}.method{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid #49365c;border-radius:14px;background:#191225;cursor:pointer}
 .method:has(input:checked){border-color:#a879f5;background:#241635;box-shadow:0 0 0 1px #a879f5}
-.method input{accent-color:#a879f5;width:18px;height:18px}
-.symbol{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#30203f;font-size:20px}
+.method input{accent-color:#a879f5;width:18px;height:18px}.symbol{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#30203f;font-size:20px}
 .method strong{display:block;font-size:15px}.method small{color:#aa9db9;display:block;margin-top:3px}
-button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:#8b5cf6;color:white;font-size:15px;font-weight:800;cursor:pointer}
-button.secondary{background:#2b2037;border:1px solid #5d4774}
-.notice{padding:13px;border:1px solid #815d2d;background:#2b2114;border-radius:12px;color:#ffe0a6;font-size:13px;line-height:1.5;margin-top:18px}
-#result{display:none;margin-top:14px;padding:13px;border-radius:12px;background:#201832;border:1px solid #7951a5;color:#e9d9ff;line-height:1.5}
-@media(max-width:480px){main{padding:22px 18px}h1{font-size:24px}}
+button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:#8b5cf6;color:white;font-size:15px;font-weight:800;cursor:pointer}
+button.secondary{background:#2b2037;border:1px solid #5d4774}.notice{padding:13px;border:1px solid #815d2d;background:#2b2114;border-radius:12px;color:#ffe0a6;font-size:13px;line-height:1.5;margin-top:17px}
+.panel{display:none;margin-top:18px;padding:17px;border:1px solid #65428a;border-radius:15px;background:#1a1226}.panel.show{display:block}
+.qr{width:150px;height:150px;margin:14px auto;border:8px solid white;border-radius:8px;background:repeating-conic-gradient(#21152d 0 25%,white 0 50%) 0/18px 18px;display:grid;place-items:center;color:#21152d;font-weight:900;text-align:center;font-size:12px}
+.pill{display:inline-block;background:#392052;color:#e9d5ff;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}
+.steps{display:flex;gap:7px;margin:18px 0}.steps span{height:5px;flex:1;background:#3b2b4d;border-radius:8px}.steps span.active{background:#a855f7}
+.success{font-size:38px;text-align:center;margin:8px}.center{text-align:center}
+@media(max-width:480px){main{padding:21px 17px}h1{font-size:23px}}
 </style>
 </head>
-<body>
-<main>
+<body><main>
 <div class="logo">ECLIPSE STORE</div>
-<h1>Escolha como pagar</h1>
-<span class="tag">MODO DE TESTE</span>
-<p class="muted">Selecione uma forma de pagamento para testar a apresentação do checkout.</p>
+<div class="steps"><span class="active" id="s1"></span><span id="s2"></span><span id="s3"></span></div>
+<h1 id="heading">Revise seu pedido</h1>
+<span class="tag">AMBIENTE DE TESTE • SEM COBRANÇA</span>
+<p class="muted" id="intro">Confira os itens e escolha como gostaria de pagar, como um cliente faria.</p>
 <div class="line"></div>
 <div class="row"><span>Quantidade de itens</span><strong id="count">—</strong></div>
 <div class="row"><span>Produtos</span><strong id="names" style="text-align:right;max-width:65%">—</strong></div>
 <div class="row"><span>Total</span><strong class="total" id="total">R$ 0,00</strong></div>
-<div class="line"></div>
-<strong>Forma de pagamento</strong>
+<section id="choose">
+<div class="line"></div><strong>Forma de pagamento</strong>
 <div class="methods">
 <label class="method"><input type="radio" name="payment" value="Pix" checked><span class="symbol">▦</span><span><strong>Pix</strong><small>Pagamento instantâneo</small></span></label>
-<label class="method"><input type="radio" name="payment" value="Cartão de crédito"><span class="symbol">💳</span><span><strong>Cartão de crédito</strong><small>Simulação da opção de cartão</small></span></label>
-<label class="method"><input type="radio" name="payment" value="Boleto"><span class="symbol">▤</span><span><strong>Boleto</strong><small>Simulação da opção de boleto</small></span></label>
+<label class="method"><input type="radio" name="payment" value="Cartão de crédito"><span class="symbol">💳</span><span><strong>Cartão de crédito</strong><small>Cartão — simulação de interface</small></span></label>
+<label class="method"><input type="radio" name="payment" value="Boleto"><span class="symbol">▤</span><span><strong>Boleto</strong><small>Boleto bancário — simulação</small></span></label>
 </div>
 <button type="button" id="continue">Continuar</button>
-<div id="result" role="status"></div>
-<div class="notice"><strong>Ambiente de teste:</strong> nenhuma cobrança será feita. Não será criado pedido, reservado estoque, gerado código Pix/boleto ou entregue Gamepass. As opções são apenas para testar a tela.</div>
-<button type="button" class="secondary" onclick="location.href='/'">Voltar para a loja</button>
+</section>
+<section class="panel" id="paymentPanel" aria-live="polite"></section>
+<section class="panel center" id="done" aria-live="polite">
+<div class="success">✓</div><span class="pill">TESTE CONCLUÍDO</span>
+<h2>Experiência de compra simulada!</h2>
+<p class="muted">Você percorreu as etapas de demonstração do checkout. Nenhum pedido real foi criado e nenhum pagamento foi aprovado.</p>
+<button type="button" id="again">Testar outra forma de pagamento</button>
+</section>
+<div class="notice"><strong>Importante:</strong> esta página é uma demonstração visual. Não informe dados de cartão, senhas ou códigos reais. O QR ilustrativo não pode ser escaneado. Nenhuma cobrança, pedido, reserva de estoque ou entrega de Gamepass acontece aqui.</div>
+<button type="button" class="secondary" id="back">Voltar para a loja</button>
 </main>
 <script>
-const q=new URLSearchParams(location.search);
-const n=Number(q.get('total')||0);
+const q=new URLSearchParams(location.search), n=Number(q.get('total')||0);
+const money=Number.isFinite(n)?n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'R$ 0,00';
 document.getElementById('count').textContent=q.get('count')||'0';
 document.getElementById('names').textContent=q.get('names')||'—';
-document.getElementById('total').textContent=Number.isFinite(n)?n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'R$ 0,00';
-document.getElementById('continue').addEventListener('click',()=>{
- const selected=document.querySelector('input[name="payment"]:checked');
- const result=document.getElementById('result');
- result.style.display='block';
- result.textContent='Opção selecionada: '+selected.value+'. Esta é somente uma simulação visual; nenhum pagamento foi iniciado.';
-});
-</script>
-</body></html>
+document.getElementById('total').textContent=money;
+const choose=document.getElementById('choose'), panel=document.getElementById('paymentPanel'), done=document.getElementById('done');
+function step(a){['s1','s2','s3'].forEach((id,i)=>document.getElementById(id).classList.toggle('active',i<a))}
+function finish(){panel.classList.remove('show');done.classList.add('show');document.getElementById('heading').textContent='Etapa final';document.getElementById('intro').textContent='Demonstração encerrada com segurança.';step(3)}
+function showPayment(){
+ const method=document.querySelector('input[name="payment"]:checked').value;
+ choose.style.display='none';panel.classList.add('show');step(2);
+ document.getElementById('heading').textContent='Como ficaria o pagamento';
+ document.getElementById('intro').textContent='Veja a próxima etapa que o cliente encontraria. Tudo abaixo é fictício.';
+ if(method==='Pix') panel.innerHTML='<span class="pill">PIX • DEMONSTRAÇÃO</span><h2 style="margin:10px 0">Pagar com Pix</h2><p class="muted">Em um pagamento real, o Mercado Pago mostraria aqui um QR Code válido e a opção de copiar o código Pix.</p><div class="qr">QR DE TESTE<br>NÃO PAGÁVEL</div><p class="center muted">Código Pix não gerado nesta simulação.</p>';
+ else if(method==='Cartão de crédito') panel.innerHTML='<span class="pill">CARTÃO • DEMONSTRAÇÃO</span><h2 style="margin:10px 0">Pagamento com cartão</h2><p class="muted">Em um checkout real, o provedor seguro exibiria os campos de cartão. Para sua segurança, esta demonstração não solicita nem armazena dados de cartão.</p><div class="row"><span>Forma escolhida</span><strong>Cartão de crédito</strong></div><div class="row"><span>Total demonstrativo</span><strong>'+money+'</strong></div>';
+ else panel.innerHTML='<span class="pill">BOLETO • DEMONSTRAÇÃO</span><h2 style="margin:10px 0">Pagamento com boleto</h2><p class="muted">Em um checkout real, o provedor apresentaria o boleto e a data de vencimento.</p><div class="row"><span>Status</span><strong>Boleto não emitido</strong></div><div class="row"><span>Total demonstrativo</span><strong>'+money+'</strong></div>';
+ const b=document.createElement('button');b.type='button';b.textContent='Simular próxima etapa';b.addEventListener('click',finish);panel.appendChild(b);
+}
+document.getElementById('continue').addEventListener('click',showPayment);
+document.getElementById('again').addEventListener('click',()=>{done.classList.remove('show');panel.classList.remove('show');choose.style.display='block';document.getElementById('heading').textContent='Revise seu pedido';document.getElementById('intro').textContent='Confira os itens e escolha como gostaria de pagar, como um cliente faria.';step(1)});
+document.getElementById('back').addEventListener('click',()=>location.href='/');
+</script></body></html>
