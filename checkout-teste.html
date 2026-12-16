@@ -2,78 +2,98 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Checkout de teste — Eclipse Store</title>
+<title>Checkout de demonstração — Eclipse Store</title>
 <style>
 :root{color-scheme:dark;font-family:Inter,system-ui,Arial,sans-serif;background:#08060d;color:#f7f4ff}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 14px;background:radial-gradient(ellipse at 50% 0%,#32145b 0,transparent 55%),#08060d}
-main{width:min(100%,590px);margin:16px auto;padding:26px;border:1px solid #7540b7;border-radius:22px;background:#120d1c;box-shadow:0 20px 80px #0009}
+main{width:min(100%,580px);margin:18px auto;padding:clamp(20px,5vw,30px);border:1px solid #7540b7;border-radius:22px;background:#120d1c;box-shadow:0 20px 80px #0009}
 .logo{color:#c9a5ff;font-weight:900;letter-spacing:.18em;font-size:13px}
-h1{font-size:26px;margin:13px 0 7px}.muted{color:#c8bfd5;line-height:1.5}
+h1{font-size:clamp(23px,5vw,29px);margin:14px 0 7px}.muted{color:#c8bfd5;line-height:1.55}
 .tag{display:inline-block;padding:6px 10px;border-radius:99px;background:#392052;color:#e7d5ff;font-size:12px;font-weight:800}
-.line{height:1px;background:#382744;margin:19px 0}.row{display:flex;justify-content:space-between;gap:16px;margin:10px 0;color:#cfc5dc}.total{font-size:25px;font-weight:850;color:#fff}
-.methods{display:grid;gap:10px;margin-top:13px}.method{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid #49365c;border-radius:14px;background:#191225;cursor:pointer}
+.line{height:1px;background:#382744;margin:20px 0}.row{display:flex;justify-content:space-between;gap:16px;margin:11px 0;color:#cfc5dc}.total{font-size:25px;font-weight:850;color:#fff}
+.methods{display:grid;gap:11px;margin-top:14px}.method{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #49365c;border-radius:14px;background:#191225;cursor:pointer}
 .method:has(input:checked){border-color:#a879f5;background:#241635;box-shadow:0 0 0 1px #a879f5}
 .method input{accent-color:#a879f5;width:18px;height:18px}.symbol{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#30203f;font-size:20px}
 .method strong{display:block;font-size:15px}.method small{color:#aa9db9;display:block;margin-top:3px}
-button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:#8b5cf6;color:white;font-size:15px;font-weight:800;cursor:pointer}
-button.secondary{background:#2b2037;border:1px solid #5d4774}.notice{padding:13px;border:1px solid #815d2d;background:#2b2114;border-radius:12px;color:#ffe0a6;font-size:13px;line-height:1.5;margin-top:17px}
-.panel{display:none;margin-top:18px;padding:17px;border:1px solid #65428a;border-radius:15px;background:#1a1226}.panel.show{display:block}
-.qr{width:150px;height:150px;margin:14px auto;border:8px solid white;border-radius:8px;background:repeating-conic-gradient(#21152d 0 25%,white 0 50%) 0/18px 18px;display:grid;place-items:center;color:#21152d;font-weight:900;text-align:center;font-size:12px}
-.pill{display:inline-block;background:#392052;color:#e9d5ff;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}
-.steps{display:flex;gap:7px;margin:18px 0}.steps span{height:5px;flex:1;background:#3b2b4d;border-radius:8px}.steps span.active{background:#a855f7}
-.success{font-size:38px;text-align:center;margin:8px}.center{text-align:center}
-@media(max-width:480px){main{padding:21px 17px}h1{font-size:23px}}
+button{width:100%;margin-top:15px;padding:14px;border:0;border-radius:12px;background:#8b5cf6;color:white;font-size:15px;font-weight:800;cursor:pointer}
+button.secondary{background:#2b2037;border:1px solid #5d4774}.notice{padding:13px;border:1px solid #815d2d;background:#2b2114;border-radius:12px;color:#ffe0a6;font-size:13px;line-height:1.5;margin-top:18px}
+.panel{display:none}.panel.active{display:block}.step{color:#c9a5ff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:18px 0 8px}
+.fakeqr{width:166px;height:166px;margin:18px auto;background:repeating-conic-gradient(#171020 0 25%,#f4eaff 0 50%) 0/18px 18px;border:10px solid #fff;border-radius:8px;position:relative}
+.fakeqr:after{content:"EXEMPLO";position:absolute;inset:0;display:grid;place-items:center;background:#fff;color:#27133b;font-weight:900;letter-spacing:2px;transform:rotate(-35deg);font-size:19px}
+.status{padding:16px;border:1px solid #7951a5;border-radius:14px;background:#201832;line-height:1.6;margin-top:14px}
+.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#392052;color:#e7d5ff;font-size:12px;font-weight:800}
+@media(max-width:480px){main{margin:5px auto}.row{align-items:flex-start}}
 </style>
 </head>
-<body><main>
+<body>
+<main>
 <div class="logo">ECLIPSE STORE</div>
-<div class="steps"><span class="active" id="s1"></span><span id="s2"></span><span id="s3"></span></div>
-<h1 id="heading">Revise seu pedido</h1>
-<span class="tag">AMBIENTE DE TESTE • SEM COBRANÇA</span>
-<p class="muted" id="intro">Confira os itens e escolha como gostaria de pagar, como um cliente faria.</p>
+<span class="tag">AMBIENTE DE DEMONSTRAÇÃO</span>
+<section id="choose" class="panel active">
+<h1>Revise seu pedido</h1>
+<p class="muted">Veja como a etapa de pagamento aparece para um cliente. Nenhum dado de pagamento será solicitado.</p>
 <div class="line"></div>
 <div class="row"><span>Quantidade de itens</span><strong id="count">—</strong></div>
 <div class="row"><span>Produtos</span><strong id="names" style="text-align:right;max-width:65%">—</strong></div>
-<div class="row"><span>Total</span><strong class="total" id="total">R$ 0,00</strong></div>
-<section id="choose">
-<div class="line"></div><strong>Forma de pagamento</strong>
+<div class="row"><span>Total do pedido</span><strong class="total" id="total">R$ 0,00</strong></div>
+<div class="line"></div>
+<strong>Como deseja pagar?</strong>
 <div class="methods">
 <label class="method"><input type="radio" name="payment" value="Pix" checked><span class="symbol">▦</span><span><strong>Pix</strong><small>Pagamento instantâneo</small></span></label>
-<label class="method"><input type="radio" name="payment" value="Cartão de crédito"><span class="symbol">💳</span><span><strong>Cartão de crédito</strong><small>Cartão — simulação de interface</small></span></label>
-<label class="method"><input type="radio" name="payment" value="Boleto"><span class="symbol">▤</span><span><strong>Boleto</strong><small>Boleto bancário — simulação</small></span></label>
+<label class="method"><input type="radio" name="payment" value="Cartão de crédito"><span class="symbol">💳</span><span><strong>Cartão de crédito</strong><small>Pagamento com cartão em ambiente seguro</small></span></label>
 </div>
-<button type="button" id="continue">Continuar</button>
+<button id="continue" type="button">Continuar para pagamento</button>
 </section>
-<section class="panel" id="paymentPanel" aria-live="polite"></section>
-<section class="panel center" id="done" aria-live="polite">
-<div class="success">✓</div><span class="pill">TESTE CONCLUÍDO</span>
-<h2>Experiência de compra simulada!</h2>
-<p class="muted">Você percorreu as etapas de demonstração do checkout. Nenhum pedido real foi criado e nenhum pagamento foi aprovado.</p>
-<button type="button" id="again">Testar outra forma de pagamento</button>
+<section id="payment" class="panel">
+<div class="step">Etapa 2 de 3 · Pagamento</div><h1 id="paymentTitle">Pagamento via Pix</h1>
+<p class="muted" id="paymentDescription"></p>
+<div id="pixDemo" style="display:none">
+<div class="fakeqr" aria-label="Imagem ilustrativa, não é um QR Pix válido"></div>
+<p class="muted" style="text-align:center">QR ilustrativo — não pode ser escaneado.</p>
+<div class="status">Em uma compra real, o Mercado Pago exibiria aqui o QR Code e o código Pix válido.</div>
+</div>
+<div id="cardDemo" style="display:none" class="status">Em uma compra real, o Mercado Pago abriria o formulário seguro para inserir os dados do cartão. Esta demonstração não coleta número, validade ou código de segurança.</div>
+<button id="waiting" type="button">Ver etapa de acompanhamento</button>
+<button class="secondary back" type="button">Voltar</button>
 </section>
-<div class="notice"><strong>Importante:</strong> esta página é uma demonstração visual. Não informe dados de cartão, senhas ou códigos reais. O QR ilustrativo não pode ser escaneado. Nenhuma cobrança, pedido, reserva de estoque ou entrega de Gamepass acontece aqui.</div>
-<button type="button" class="secondary" id="back">Voltar para a loja</button>
+<section id="waitingPanel" class="panel">
+<div class="step">Etapa 3 de 3 · Acompanhamento</div><h1>Pedido aguardando pagamento</h1>
+<p class="muted">É assim que a loja pode apresentar o status enquanto espera a confirmação do provedor.</p>
+<div class="status"><span class="pill">PENDENTE · DEMONSTRAÇÃO</span><p style="margin-top:10px">Referência fictícia: <strong id="ref"></strong></p><p>Total: <strong id="waitingTotal"></strong></p></div>
+<button id="simulate" type="button">Simular retorno de pagamento aprovado</button>
+<button class="secondary back" type="button">Voltar</button>
+</section>
+<section id="done" class="panel">
+<div class="step">Resultado da demonstração</div><h1>Etapa de confirmação visualizada</h1>
+<div class="status"><span class="pill">APROVADO · SOMENTE SIMULAÇÃO</span><p style="margin-top:10px">Esta tela demonstra como poderia aparecer a confirmação após o provedor confirmar o pagamento.</p></div>
+<p class="muted" style="margin-top:14px">Nenhum pagamento foi enviado, nenhuma cobrança ocorreu, nenhum pedido foi gravado e nenhum estoque ou produto foi entregue.</p>
+<button id="restart" type="button">Recomeçar demonstração</button>
+</section>
+<div class="notice"><strong>Importante:</strong> teste visual isolado. Não existe conexão com o Mercado Pago nesta página. O QR é falso, a referência é fictícia e o botão de aprovação apenas troca a tela no navegador.</div>
+<button class="secondary" type="button" onclick="location.href='/'">Voltar para a loja</button>
 </main>
 <script>
-const q=new URLSearchParams(location.search), n=Number(q.get('total')||0);
-const money=Number.isFinite(n)?n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'R$ 0,00';
+const q=new URLSearchParams(location.search), amount=Number(q.get('total')||0);
+const money=Number.isFinite(amount)?amount.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'R$ 0,00';
 document.getElementById('count').textContent=q.get('count')||'0';
 document.getElementById('names').textContent=q.get('names')||'—';
 document.getElementById('total').textContent=money;
-const choose=document.getElementById('choose'), panel=document.getElementById('paymentPanel'), done=document.getElementById('done');
-function step(a){['s1','s2','s3'].forEach((id,i)=>document.getElementById(id).classList.toggle('active',i<a))}
-function finish(){panel.classList.remove('show');done.classList.add('show');document.getElementById('heading').textContent='Etapa final';document.getElementById('intro').textContent='Demonstração encerrada com segurança.';step(3)}
-function showPayment(){
- const method=document.querySelector('input[name="payment"]:checked').value;
- choose.style.display='none';panel.classList.add('show');step(2);
- document.getElementById('heading').textContent='Como ficaria o pagamento';
- document.getElementById('intro').textContent='Veja a próxima etapa que o cliente encontraria. Tudo abaixo é fictício.';
- if(method==='Pix') panel.innerHTML='<span class="pill">PIX • DEMONSTRAÇÃO</span><h2 style="margin:10px 0">Pagar com Pix</h2><p class="muted">Em um pagamento real, o Mercado Pago mostraria aqui um QR Code válido e a opção de copiar o código Pix.</p><div class="qr">QR DE TESTE<br>NÃO PAGÁVEL</div><p class="center muted">Código Pix não gerado nesta simulação.</p>';
- else if(method==='Cartão de crédito') panel.innerHTML='<span class="pill">CARTÃO • DEMONSTRAÇÃO</span><h2 style="margin:10px 0">Pagamento com cartão</h2><p class="muted">Em um checkout real, o provedor seguro exibiria os campos de cartão. Para sua segurança, esta demonstração não solicita nem armazena dados de cartão.</p><div class="row"><span>Forma escolhida</span><strong>Cartão de crédito</strong></div><div class="row"><span>Total demonstrativo</span><strong>'+money+'</strong></div>';
- else panel.innerHTML='<span class="pill">BOLETO • DEMONSTRAÇÃO</span><h2 style="margin:10px 0">Pagamento com boleto</h2><p class="muted">Em um checkout real, o provedor apresentaria o boleto e a data de vencimento.</p><div class="row"><span>Status</span><strong>Boleto não emitido</strong></div><div class="row"><span>Total demonstrativo</span><strong>'+money+'</strong></div>';
- const b=document.createElement('button');b.type='button';b.textContent='Simular próxima etapa';b.addEventListener('click',finish);panel.appendChild(b);
-}
-document.getElementById('continue').addEventListener('click',showPayment);
-document.getElementById('again').addEventListener('click',()=>{done.classList.remove('show');panel.classList.remove('show');choose.style.display='block';document.getElementById('heading').textContent='Revise seu pedido';document.getElementById('intro').textContent='Confira os itens e escolha como gostaria de pagar, como um cliente faria.';step(1)});
-document.getElementById('back').addEventListener('click',()=>location.href='/');
-</script></body></html>
+document.getElementById('waitingTotal').textContent=money;
+document.getElementById('ref').textContent='TESTE-'+Date.now().toString().slice(-8);
+let selected='Pix';
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('continue').addEventListener('click',()=>{
+ selected=document.querySelector('input[name="payment"]:checked').value;
+ const pix=selected==='Pix';
+ document.getElementById('paymentTitle').textContent=pix?'Pagamento via Pix':'Pagamento com cartão';
+ document.getElementById('paymentDescription').textContent=pix?'Confira a aparência da etapa Pix. Nenhum código real será gerado.':'Confira a etapa de cartão. Nenhum dado de cartão será solicitado ou armazenado.';
+ document.getElementById('pixDemo').style.display=pix?'block':'none';
+ document.getElementById('cardDemo').style.display=pix?'none':'block';
+ show('payment');
+});
+document.getElementById('waiting').addEventListener('click',()=>show('waitingPanel'));
+document.getElementById('simulate').addEventListener('click',()=>show('done'));
+document.getElementById('restart').addEventListener('click',()=>show('choose'));
+document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>show('choose')));
+</script>
+</body></html>
