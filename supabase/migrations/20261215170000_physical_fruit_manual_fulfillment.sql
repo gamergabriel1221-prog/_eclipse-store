@@ -363,3 +363,16 @@ revoke all on function public.mark_physical_delivery(text) from public, anon, au
 grant execute on function public.mark_physical_delivery(text) to service_role;
 revoke all on function public.set_physical_stock(uuid,integer) from public, anon, authenticated;
 grant execute on function public.set_physical_stock(uuid,integer) to service_role;
+
+-- Todas estas rotinas alteram pedidos/estoque ou executam operações privilegiadas.
+-- Devem ser chamadas somente pelo backend autenticado com a chave service_role.
+revoke all on function public.stock_counts() from public, anon, authenticated;
+grant execute on function public.stock_counts() to service_role;
+revoke all on function public.create_order(uuid,text,text[],integer) from public, anon, authenticated;
+grant execute on function public.create_order(uuid,text,text[],integer) to service_role;
+revoke all on function public.cancel_order(text) from public, anon, authenticated;
+grant execute on function public.cancel_order(text) to service_role;
+revoke all on function public.fulfill_order(text,text,numeric) from public, anon, authenticated;
+grant execute on function public.fulfill_order(text,text,numeric) to service_role;
+revoke all on function public.release_expired() from public, anon, authenticated;
+grant execute on function public.release_expired() to service_role;
