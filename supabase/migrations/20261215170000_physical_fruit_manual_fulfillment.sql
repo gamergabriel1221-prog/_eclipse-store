@@ -222,7 +222,7 @@ begin
         where oi.order_id=o.id and p.section='Frutas Físicas'
       ) then now()
       else null end,
-    note=case when v_missing=0 then null else 'Pago confirmado; pedido precisa de conferência de estoque' end
+    note=case when v_missing=0 then null else 'Pagamento confirmado; pedido precisa de conferência de estoque' end
     where id=o.id;
 
   v_points:=greatest(0,floor(least(p_paid,o.total))::integer);
@@ -249,7 +249,7 @@ begin
   -- paid_review é aceito exclusivamente quando a revisão foi causada por estoque.
   if o.status <> 'paid'
      and not (o.status = 'paid_review'
-       and o.note = 'Pago confirmado; pedido precisa de conferência de estoque') then
+       and o.note = 'Pagamento confirmado; pedido precisa de conferência de estoque') then
     raise exception 'ORDER_NOT_READY';
   end if;
   if not exists (
@@ -305,13 +305,13 @@ begin
       set delivered_at=now(),
           status=case
             when status='paid_review'
-              and note='Pago confirmado; pedido precisa de conferência de estoque'
+              and note='Pagamento confirmado; pedido precisa de conferência de estoque'
             then 'paid'
             else status
           end,
           note=case
             when status='paid_review'
-              and note='Pago confirmado; pedido precisa de conferência de estoque'
+              and note='Pagamento confirmado; pedido precisa de conferência de estoque'
             then null
             else note
           end
