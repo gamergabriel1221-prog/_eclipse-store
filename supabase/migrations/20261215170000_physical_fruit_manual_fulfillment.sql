@@ -241,7 +241,7 @@ CREATE OR REPLACE FUNCTION public.mark_physical_delivery(p_order_id text)
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-declare o public.orders%rowtype; v_count integer;
+declare o public.orders%rowtype; r record; v_count integer;
 begin
   select * into o from public.orders where id::text=p_order_id for update;
   if not found then raise exception 'ORDER_NOT_FOUND'; end if;
