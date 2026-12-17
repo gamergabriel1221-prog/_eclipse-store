@@ -3,6 +3,35 @@
 alter table public.order_items
   add column if not exists physical_stock_reserved boolean not null default false;
 
+-- Backfill conservador para pedidos pendentes criados antes desta coluna.
+-- Só associa reservas quando o total reservado no produto coincide exatamente
+-- com a soma de todas as unidades físicas de pedidos ainda pendentes.
+-- Se houver divergência, não adivinha quais pedidos possuem reserva: esses casos
+-- ficam para reconciliação administrativa antes de qualquer baixa de estoque.
+with pending_physical as (
+  select oi.product_id, sum(oi.quantity)::bigint as pending_qty
+  from public.order_items oi
+  join public.orders o on o.id = oi.order_id
+  join public.products p on p.id = oi.product_id
+  where o.status = 'pending'
+    and p.section = 'Frutas Físicas'
+  group by oi.product_id
+), exact_matches as (
+  select p.id as product_id
+  from public.products p
+  join pending_physical pp on pp.product_id = p.id
+  where p.stock_reserved = pp.pending_qty
+)
+update public.order_items oi
+set physical_stock_reserved = true
+from public.orders o, public.products p, exact_matches em
+where oi.order_id = o.id
+  and oi.product_id = p.id
+  and em.product_id = p.id
+  and o.status = 'pending'
+  and p.section = 'Frutas Físicas'
+  and oi.physical_stock_reserved = false;
+
 create or replace function public.create_order(p_user uuid, p_email text, p_product_ids text[], p_minutes integer default 30)
 returns jsonb
 language plpgsql
