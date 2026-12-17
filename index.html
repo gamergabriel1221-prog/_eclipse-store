@@ -1897,9 +1897,15 @@ async function hideOrderHistory(id){
  if(!confirm(msg+' Os registros de pagamento e suporte serão preservados.'))return;
  try{const d=await api('/api/order',id?{id}:{},'DELETE');toast((d.hidden||0)+' pedido(s) ocultado(s) do histórico');profileRender()}catch(e){toast(e.message||'Não foi possível atualizar o histórico')}
 }
+async function cancelTestOrder(id){
+ if(!me||!id)return;
+ if(!confirm('Cancelar este pedido de teste? Nenhum pagamento real será feito.'))return;
+ try{await api('/api/order',{id,cancel_test_order:true},'DELETE');toast('Pedido de teste cancelado');await myOrders()}
+ catch(e){toast(e.message||'Não foi possível cancelar o pedido')}
+}
 async function myOrders(){if(!me)return;openM('<h2>📦 Meus pedidos</h2><p class="sub">Carregando…</p>');
 try{const d=await api('/api/order'),L={pending:'aguardando pagamento',paid:'pago',paid_review:'em conferência',expired:'expirado',cancelled:'cancelado',refunded:'reembolsado'};
-openM(`<h2>📦 Meus pedidos</h2>${d.orders.length?d.orders.map(o=>`<div class="ci"><span>${esc((o.order_items||[]).map(i=>i.product_name).join(', ')||'Pedido')}<br><small style="color:var(--m)">${new Date(o.created_at).toLocaleString('pt-BR')} · ${esc(L[o.status]||o.status)}${o.roblox_username?' · Roblox: @'+esc(o.roblox_username):''}</small></span><span>${R(o.total)} ${(o.status==='paid'||o.status==='paid_review')?`<button class="btn s" data-id="${esc(o.id)}" onclick="showDelivery(this.dataset.id)\">Ver entrega</button>`:''}</span></div>`).join(''):'<p class="sub">Você ainda não fez pedidos.</p>'}`)}catch(e){toast(e.message)}}
+openM(`<h2>📦 Meus pedidos</h2>${d.orders.length?d.orders.map(o=>`<div class="ci"><span>${esc((o.order_items||[]).map(i=>i.product_name).join(', ')||'Pedido')}<br><small style="color:var(--m)">${new Date(o.created_at).toLocaleString('pt-BR')} · ${esc(L[o.status]||o.status)}${o.roblox_username?' · Roblox: @'+esc(o.roblox_username):''}</small></span><span>${R(o.total)} ${(o.status==='paid'||o.status==='paid_review')?`<button class="btn s" data-id="${esc(o.id)}" onclick="showDelivery(this.dataset.id)\">Ver entrega</button>`:o.test_order&&o.status==='pending'?`<button class="btn s" data-id="${esc(o.id)}" onclick="cancelTestOrder(this.dataset.id)">Cancelar</button>`:''}</span></div>`).join(''):'<p class="sub">Você ainda não fez pedidos.</p>'}`)}catch(e){toast(e.message)}}
 async function loadProfileLoyalty(){
  const box=$('#pfLoyaltyHistory');if(!box)return;
  box.innerHTML='<p class="profile-muted">Carregando extrato…</p>';
