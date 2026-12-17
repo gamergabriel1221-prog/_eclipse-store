@@ -2,6 +2,10 @@
 -- Aplicar somente no projeto TEST. O estoque inicial permanece zerado.
 alter table public.products
   add column if not exists stock_reserved integer not null default 0;
+
+-- Registra se a unidade física já foi baixada do estoque no pagamento.
+alter table public.order_items
+  add column if not exists physical_stock_deducted boolean not null default false;
 alter table public.products
   drop constraint if exists products_stock_reserved_nonnegative;
 alter table public.products
@@ -156,12 +160,16 @@ begin
     select stock_reserved into v_reserved from public.products where id=r.product_id for update;
     if coalesce(v_reserved,0) < r.qty then
       v_missing := v_missing + r.qty;
+      update public.order_items
+        set delivery_status='pending', physical_stock_deducted=false
+        where order_id=o.id and product_id=r.product_id;
     else
       update public.products
         set stock=greatest(0,stock-r.qty),
             stock_reserved=greatest(0,stock_reserved-r.qty)
         where id=r.product_id;
-      update public.order_items set delivery_status='pending'
+      update public.order_items
+        set delivery_status='pending', physical_stock_deducted=true
         where order_id=o.id and product_id=r.product_id;
     end if;
   end loop;
@@ -253,9 +261,36 @@ begin
   if exists (
     select 1 from public.order_items oi
     join public.products p on p.id=oi.product_id
-    where oi.order_id=o.id and oi.delivery_status='pending'
+    where oi.order_id=o.id and oi.delivery_status is distinct from 'delivered'
       and p.section is distinct from 'Frutas Físicas'
   ) then raise exception 'NON_PHYSICAL_ITEM_PENDING'; end if;
+
+  -- Se a reserva física não existia quando o pagamento foi confirmado,
+  -- só baixa o estoque agora se houver unidades realmente disponíveis.
+  if exists (
+    select 1 from public.order_items
+    where order_id=o.id and delivery_status='pending'
+      and physical_stock_deducted=false
+  ) then
+    for r in
+      select oi.product_id, sum(oi.quantity)::integer as qty
+      from public.order_items oi
+      where oi.order_id=o.id and oi.delivery_status='pending'
+        and oi.physical_stock_deducted=false
+      group by oi.product_id
+      order by oi.product_id
+    loop
+      update public.products
+        set stock=stock-r.qty
+        where id=r.product_id and section='Frutas Físicas'
+          and stock-stock_reserved >= r.qty;
+      if not found then raise exception 'PHYSICAL_STOCK_UNAVAILABLE'; end if;
+      update public.order_items
+        set physical_stock_deducted=true
+        where order_id=o.id and product_id=r.product_id
+          and delivery_status='pending';
+    end loop;
+  end if;
 
   update public.order_items oi
     set delivery_status='delivered', delivered_at=now()
@@ -264,7 +299,7 @@ begin
       and p.section='Frutas Físicas' and oi.delivery_status='pending';
 
   select count(*) into v_count from public.order_items
-    where order_id=o.id and delivery_status='pending';
+    where order_id=o.id and delivery_status is distinct from 'delivered';
   if v_count=0 then
     update public.orders
       set delivered_at=now(),
