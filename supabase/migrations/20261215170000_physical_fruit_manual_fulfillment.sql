@@ -237,7 +237,13 @@ declare o public.orders%rowtype; v_count integer;
 begin
   select * into o from public.orders where id::text=p_order_id for update;
   if not found then raise exception 'ORDER_NOT_FOUND'; end if;
-  if o.status <> 'paid' then raise exception 'ORDER_NOT_READY'; end if;
+  -- Só permite entrega manual após confirmação integral do pagamento.
+  -- paid_review é aceito exclusivamente quando a revisão foi causada por estoque.
+  if o.status <> 'paid'
+     and not (o.status = 'paid_review'
+       and o.note = 'Pago confirmado; pedido precisa de conferência de estoque') then
+    raise exception 'ORDER_NOT_READY';
+  end if;
   if not exists (
     select 1 from public.order_items oi
     join public.products p on p.id=oi.product_id
@@ -260,7 +266,21 @@ begin
   select count(*) into v_count from public.order_items
     where order_id=o.id and delivery_status='pending';
   if v_count=0 then
-    update public.orders set delivered_at=now(),note=null where id=o.id;
+    update public.orders
+      set delivered_at=now(),
+          status=case
+            when status='paid_review'
+              and note='Pago confirmado; pedido precisa de conferência de estoque'
+            then 'paid'
+            else status
+          end,
+          note=case
+            when status='paid_review'
+              and note='Pago confirmado; pedido precisa de conferência de estoque'
+            then null
+            else note
+          end
+      where id=o.id;
   end if;
   return jsonb_build_object('result','delivered','items_delivered',(
     select count(*) from public.order_items oi
