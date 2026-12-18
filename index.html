@@ -1491,34 +1491,28 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
   .herobg .hero h1{font-size:clamp(1.5rem,7vw,2rem)!important}
 }
 
-/* ===== Tipografia Eclipse: futurista, legível e alinhada ao hero ===== */
-:root{--d:'Orbitron',sans-serif;--font-ui:'Rajdhani',sans-serif}
-body{font-family:var(--font-ui);font-size:17px;letter-spacing:.12px}
-.logo,.lt,.biglogo,.hero-eyebrow,.herobg .hero h1,h2,.cb h3,.tile b,.cat b,.chip,.secnav a,.btn{font-family:var(--d),sans-serif}
-.logo{letter-spacing:1.2px}
-.nav nav{font-family:var(--font-ui);font-size:1.08rem;font-weight:700;letter-spacing:.3px}
-.hero-eyebrow{font-size:clamp(.68rem,1vw,.88rem);font-weight:700;letter-spacing:clamp(2px,.42vw,4px);text-shadow:0 0 18px #a855f766}
-.biglogo .ec{font-weight:900;letter-spacing:-.055em;background:linear-gradient(180deg,#fff 8%,#eee5ff 48%,#a78bfa 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #32145f) drop-shadow(0 0 20px #9333ea99)}
-.biglogo .st{font-weight:900;letter-spacing:.015em;background:linear-gradient(100deg,#f3e8ff 0%,#c084fc 42%,#7c3aed 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 15px #a855f788)}
-.herobg .hero h1{font-family:var(--d);font-weight:800;letter-spacing:.015em;text-shadow:0 2px 18px #000,0 0 22px #7c3aed33}
-.herobg .hero h1 em{font-weight:900;text-shadow:0 0 18px #a855f7aa}
-.herobg .hero p{font-family:var(--font-ui);font-size:clamp(1.08rem,1.45vw,1.28rem);font-weight:600;letter-spacing:.25px;color:#ded4f0}
-.herobg .hchips span{font-family:var(--font-ui);font-weight:700;font-size:.88rem;letter-spacing:1.35px}
-h2{font-weight:800;letter-spacing:-.025em}
-.sub,.cb p,.box p,.box li,.fg,.ci{font-family:var(--font-ui);font-size:1.02rem;font-weight:600}
-.cb h3{font-size:.9rem;line-height:1.35;font-weight:700;letter-spacing:-.02em}
-.pr{font-family:var(--d);letter-spacing:-.035em}
-.btn{font-size:.76rem;font-weight:700;letter-spacing:.035em}
-.tools input,.tools select,.f2 input,.f2 select,.f2 textarea{font-family:var(--font-ui);font-size:1.05rem;font-weight:600}
-@media(max-width:899px){
- .biglogo .ec{letter-spacing:-.06em}
- .herobg .hero h1{letter-spacing:0;font-size:clamp(1.15rem,4vw,1.8rem)}
- .hero-eyebrow{letter-spacing:2px}
- .herobg .hchips span{letter-spacing:.8px}
+/* Somente o título principal usa a tipografia do arquivo de referência Claude. */
+.herobg .hero h1{
+  font-family:'Exo 2','Archivo Black',Impact,sans-serif!important;
+  text-transform:uppercase;
+  font-size:clamp(1.8rem,3vw,2.9rem)!important;
+  line-height:1.08;
+  margin:6px 0 0!important;
+  text-shadow:0 2px 20px #0008;
+}
+.herobg .hero h1 em{
+  display:inline!important;
+  font-style:italic;
+  background:linear-gradient(90deg,#f3e8ff,#b05cff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+  text-shadow:none!important;
+  filter:drop-shadow(0 0 14px #a855f799);
 }
 
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
