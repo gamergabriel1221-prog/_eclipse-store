@@ -1254,8 +1254,10 @@ function cancelProfileAvatar(){
 async function saveProfileAvatar(){
  const file=pendingAvatarFile;if(!file||!me||!sb)return;
  try{
-  const path=me.id+'/avatar';
-  const {error:uploadError}=await sb.storage.from('avatars').upload(path,file,{cacheControl:'0',upsert:true,contentType:file.type});
+  // Nome único evita depender da permissão UPDATE ao trocar uma foto já existente.
+  const safeName=(file.name||'avatar').replace(/[^a-zA-Z0-9._-]/g,'_').slice(-80);
+  const path=me.id+'/'+Date.now()+'-'+safeName;
+  const {error:uploadError}=await sb.storage.from('avatars').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
   if(uploadError)throw uploadError;
   const {data}=sb.storage.from('avatars').getPublicUrl(path);
   const avatarUrl=data.publicUrl+'?v='+Date.now();
@@ -1265,7 +1267,10 @@ async function saveProfileAvatar(){
   if(pendingAvatarPreview)URL.revokeObjectURL(pendingAvatarPreview);
   pendingAvatarFile=null;pendingAvatarPreview='';
   closeM();authUI();profileRender();toast('Foto de perfil atualizada!');
- }catch(e){toast('Não foi possível salvar a foto. Tente novamente.')}
+ }catch(e){
+  console.error('[profile-avatar] Falha ao atualizar foto:',e&&e.message?e.message:e);
+  toast('Falha ao salvar a foto: '+(e&&e.message?e.message:'erro desconhecido'));
+ }
 }
 
 async function showOrderDetails(id){
