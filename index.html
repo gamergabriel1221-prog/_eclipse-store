@@ -1703,139 +1703,6 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 }
 
 
-/* Cards no padrão visual da referência BloxRealm: somente apresentação dos produtos */
-.reference-product-card{
-  overflow:hidden!important;
-  border:1px solid #51252d!important;
-  border-radius:15px!important;
-  background:#310d13!important;
-  box-shadow:0 8px 22px #0008!important;
-}
-.reference-product-card:hover{border-color:#a72a55!important;transform:translateY(-3px)}
-.reference-product-card .img{
-  position:relative!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  height:232px!important;
-  min-height:232px!important;
-  padding:52px 18px 12px!important;
-  overflow:hidden!important;
-  background:
-    radial-gradient(ellipse at 50% 58%,#f000d455 0%,transparent 47%),
-    repeating-linear-gradient(145deg,transparent 0 22px,#ff36d522 23px 31px,transparent 32px 54px),
-    linear-gradient(135deg,#27002e 0%,#8d007c 48%,#260025 100%)!important;
-  border-bottom:2px solid #d32b91!important;
-}
-.reference-product-card .img:before{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(120deg,#fff0 15%,#ffb8f322 48%,#fff0 72%);
-  pointer-events:none;z-index:0;
-}
-.reference-product-card .promo-banner-title{
-  position:absolute;z-index:2;top:13px;left:8px;right:8px;
-  color:#fff;text-align:center;text-transform:uppercase;
-  font-size:clamp(19px,2vw,27px);line-height:.95;font-weight:1000;
-  letter-spacing:-.7px;text-shadow:2px 3px 0 #39002d,0 0 12px #ff39d8;
-  -webkit-text-stroke:.45px #fff;
-}
-.reference-product-card .promo-banner-title small{
-  display:block;margin-top:5px;font-size:9px;letter-spacing:1px;
-  -webkit-text-stroke:0;color:#fff;text-shadow:1px 2px 2px #280020;
-}
-.reference-product-card .img img{
-  position:relative!important;z-index:1!important;
-  display:block;width:148px!important;height:148px!important;
-  max-width:82%!important;max-height:148px!important;
-  object-fit:contain!important;padding:7px!important;
-  border:3px solid #f04be4!important;border-radius:20px!important;
-  background:linear-gradient(145deg,#3c0756dd,#18051ddd)!important;
-  box-shadow:0 0 0 3px #24002b,0 0 20px #ff22d899!important;
-  filter:drop-shadow(0 7px 8px #0009)!important;
-}
-.reference-product-card .cb{
-  padding:12px!important;background:#310d13!important;color:#fff!important;
-}
-.reference-product-card .cb h3{min-height:40px;font-size:14px!important;line-height:1.25}
-.reference-product-card .cb h3 a{color:#fff!important}
-.reference-product-card .pr{color:#fff!important;font-size:1.3rem!important;text-shadow:none!important}
-.reference-product-card .card-actions{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}
-.reference-product-card .card-actions .btn,
-.reference-product-card .card-actions .btn.f{
-  min-height:42px!important;border:0!important;border-radius:10px!important;
-  background:#d51e3d!important;color:#fff!important;font-weight:850!important;
-  box-shadow:0 3px 0 #8f1029!important;
-}
-.reference-product-card .fav-btn{z-index:5!important}
-.reference-product-card .bdg,.reference-product-card .bd2{z-index:4}
-@media(max-width:640px){
- .reference-product-card .img{height:210px!important;min-height:210px!important}
- .reference-product-card .img img{width:132px!important;height:132px!important}
-}
-
-/* Eclipse Store: cards de produtos em preto e roxo */
-.reference-product-card,
-.physical-fruit-card{
-  border:1px solid #7026b9!important;
-  border-radius:15px!important;
-  background:linear-gradient(145deg,#100817 0%,#08060d 72%,#190b25 100%)!important;
-  box-shadow:0 9px 25px #000b,inset 0 1px 0 #c084fc22!important;
-}
-.reference-product-card:hover,
-.physical-fruit-card:hover{
-  border-color:#c084fc!important;
-  box-shadow:0 0 0 1px #a855f755,0 14px 32px #6b21a855!important;
-}
-.reference-product-card .img,
-.physical-fruit-card .img{
-  background:
-    radial-gradient(ellipse at 50% 60%,#8b35d744 0%,transparent 56%),
-    repeating-linear-gradient(145deg,transparent 0 24px,#a855f71a 25px 32px,transparent 33px 58px),
-    linear-gradient(145deg,#160b20,#050408)!important;
-  border-bottom:1px solid #8b35d7!important;
-}
-.reference-product-card .promo-banner-title{
-  color:#fff!important;
-  text-shadow:2px 3px 0 #210b30,0 0 12px #a855f7!important;
-}
-.reference-product-card .promo-banner-title small{color:#ead7ff!important}
-.reference-product-card .img img,
-.physical-fruit-card .img img{
-  border-color:#a855f7!important;
-  background:linear-gradient(145deg,#261039ee,#0b0712ee)!important;
-  box-shadow:0 0 0 3px #100817,0 0 20px #9333ea88!important;
-}
-.reference-product-card .cb,
-.physical-fruit-card .cb{
-  background:linear-gradient(180deg,#100817,#08060d)!important;
-  color:#fff!important;
-}
-.reference-product-card .cb h3 a,
-.physical-fruit-card .cb h3 a{color:#f5edff!important}
-.reference-product-card .pr,
-.physical-fruit-card .pr{
-  color:#e9d5ff!important;
-  text-shadow:0 0 14px #9333ea66!important;
-}
-.reference-product-card .card-actions .btn,
-.physical-fruit-card .card-actions .btn{
-  background:#171020!important;
-  border:1px solid #7e22ce!important;
-  color:#f3e8ff!important;
-  box-shadow:none!important;
-}
-.reference-product-card .card-actions .btn.f,
-.physical-fruit-card .card-actions .btn.f{
-  background:linear-gradient(110deg,#6b21a8,#9333ea)!important;
-  border-color:#c084fc!important;
-  color:#fff!important;
-  box-shadow:0 5px 16px #7e22ce55!important;
-}
-.reference-product-card .fav-btn,
-.physical-fruit-card .fav-btn{
-  background:#09070ddd!important;border:1px solid #a855f7!important;color:#e9d5ff!important;
-}
-
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
@@ -1949,7 +1816,7 @@ const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(t){const e=$('#ts');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
 function info(t,x){openM(`<h2>${t}</h2><p class="sub">${x}</p>`)}
-function cardH(p,i){const o=pct(p),fav=favorites.includes(String(p.id)),physical=p.sec==='Frutas Físicas',isBox=/caixa|box/i.test((p.sec||'')+' '+(p.name||'')),refCard=physical||p.cat==='gp'||isBox,bannerTitle=physical?'FRUTAS FÍSICAS':p.sec==='Frutas Permanentes'?'FRUTAS PERMANENTES':isBox?'CAIXAS':p.cat==='gp'?'GAMEPASS':'PRODUTOS';return `<article class="card ${physical?'physical-fruit-card':''} ${refCard?'reference-product-card':''}" style="animation-delay:${Math.min(i,12)*50}ms"><div class="img">${refCard?`<div class="promo-banner-title">${bannerTitle}<small>DIRETO NA CONTA</small></div>`:''}${imT(p)}<button class="fav-btn ${fav?'on':''}" type="button" data-id="${esc(p.id)}" onclick="toggleFavorite(this.dataset.id)" aria-label="${fav?'Remover dos':'Adicionar aos'} favoritos" aria-pressed="${fav}">${fav?'♥':'♡'}</button>${physical?'<span class="fruit-label">FRUTA FÍSICA</span>':''}${o?`<span class="bdg">-${o}%</span>`:''}${p.from?'<span class="bdg bd2">A PARTIR DE</span>':''}${sold(p)?'<div class="esg">ESTOQUE ESGOTADO</div>':''}</div><div class="cb"><h3><a href="#produto-${esc(p.id)}">${esc(p.name)}</a></h3>${physical?'<div class="fruit-delivery">✦ ENTREGA MANUAL NO BLOX FRUITS</div>':''}<div class="pbox">${priceH(p)}</div>${stTag(p)}<div class="card-actions"><a class="btn" href="#produto-${esc(p.id)}">Ver detalhes</a><button class="btn f" data-id="${esc(p.id)}" onclick="buy(this.dataset.id)"${sold(p)?' disabled':''}>Comprar</button></div></div></article>`}
+function cardH(p,i){const o=pct(p),fav=favorites.includes(String(p.id)),physical=p.sec==='Frutas Físicas';return `<article class="card ${physical?'physical-fruit-card':''}" style="animation-delay:${Math.min(i,12)*50}ms"><div class="img">${imT(p)}<button class="fav-btn ${fav?'on':''}" type="button" data-id="${esc(p.id)}" onclick="toggleFavorite(this.dataset.id)" aria-label="${fav?'Remover dos':'Adicionar aos'} favoritos" aria-pressed="${fav}">${fav?'♥':'♡'}</button>${physical?'<span class="fruit-label">FRUTA FÍSICA</span>':''}${o?`<span class="bdg">-${o}%</span>`:''}${p.from?'<span class="bdg bd2">A PARTIR DE</span>':''}${sold(p)?'<div class="esg">ESTOQUE ESGOTADO</div>':''}</div><div class="cb"><h3><a href="#produto-${esc(p.id)}">${esc(p.name)}</a></h3>${physical?'<div class="fruit-delivery">✦ ENTREGA MANUAL NO BLOX FRUITS</div>':''}<div class="pbox">${priceH(p)}</div>${stTag(p)}<div class="card-actions"><a class="btn" href="#produto-${esc(p.id)}">Ver detalhes</a><button class="btn f" data-id="${esc(p.id)}" onclick="buy(this.dataset.id)"${sold(p)?' disabled':''}>Comprar</button></div></div></article>`}
 function drawPrices(){for(const c in CATS){const l=P.filter(p=>p.cat===c&&Number(p.price)>0).map(p=>p.price);const e=$('#pr-'+c);if(e)e.innerHTML=l.length?'A partir de <b>'+R(Math.min(...l))+'</b>':'Preço a definir'}}
 function hsearch(v){$('#q').value=v;if(v&&location.hash!=='#catalogo')location.hash='#catalogo';render()}
 function render(){const q=$('#q').value.toLowerCase(),fc=$('#fc').value,fp=$('#fp').value;let h='';
