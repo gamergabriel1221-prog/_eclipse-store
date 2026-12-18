@@ -5,10 +5,18 @@
       "use": "@vercel/static-build",
       "config": { "distDir": "public" }
     },
-    {
-      "src": "api/**/*.js",
-      "use": "@vercel/node"
-    }
+    { "src": "api/admin.js", "use": "@vercel/node" },
+    { "src": "api/checkout.js", "use": "@vercel/node" },
+    { "src": "api/config.js", "use": "@vercel/node" },
+    { "src": "api/coupon.js", "use": "@vercel/node" },
+    { "src": "api/loyalty.js", "use": "@vercel/node" },
+    { "src": "api/order.js", "use": "@vercel/node" },
+    { "src": "api/review.js", "use": "@vercel/node" },
+    { "src": "api/roblox-user.js", "use": "@vercel/node" },
+    { "src": "api/roblox.js", "use": "@vercel/node" },
+    { "src": "api/stock.js", "use": "@vercel/node" },
+    { "src": "api/test-payment-status.js", "use": "@vercel/node" },
+    { "src": "api/webhook.js", "use": "@vercel/node" }
   ],
   "headers": [
     {
