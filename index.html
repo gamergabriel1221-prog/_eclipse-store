@@ -1511,6 +1511,33 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
   filter:drop-shadow(0 0 14px #a855f799);
 }
 
+
+/* Destaque preto e pequeno símbolo de eclipse apenas no título principal */
+.herobg .hero-copy h1{
+  display:inline-block;
+  max-width:100%;
+  padding:12px 18px;
+  border:1px solid #29232f;
+  border-radius:12px;
+  background:linear-gradient(135deg,#030205 0%,#0b0810 100%);
+  box-shadow:0 8px 28px #000a, inset 0 0 18px #a855f711;
+}
+.herobg .hero-copy h1::after{
+  content:"";
+  display:inline-block;
+  width:25px;
+  height:25px;
+  margin-left:10px;
+  vertical-align:middle;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#d8b4fe 0 28%,#08050d 31% 54%,#a855f7 57% 65%,transparent 68%);
+  box-shadow:0 0 13px #a855f799;
+}
+@media(max-width:560px){
+  .herobg .hero-copy h1{padding:10px 12px}
+  .herobg .hero-copy h1::after{width:18px;height:18px;margin-left:6px}
+}
+
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
