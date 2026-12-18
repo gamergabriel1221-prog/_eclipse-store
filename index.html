@@ -1547,6 +1547,103 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .tile.t1 .timg{background-image:url('/blox-fruits-eclipse.svg')!important;background-size:cover;background-position:center}
 .tile.t2 .timg{background-image:url('/gamepass-eclipse.svg')!important;background-size:cover;background-position:center}
 .tile.t3 .timg{background-image:url('/outros-jogos-eclipse.svg')!important;background-size:cover;background-position:center}
+
+/* Acabamento Eclipse Store para frutas físicas */
+.physical-fruit-card{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #7137b8;
+  border-radius:18px;
+  background:linear-gradient(155deg,#171020 0%,#0b0911 72%,#08070c 100%);
+  box-shadow:0 12px 30px #0008,inset 0 1px 0 #c084fc24;
+}
+.physical-fruit-card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:2px;
+  z-index:2;
+  background:linear-gradient(90deg,transparent,#a855f7,#e9d5ff,#a855f7,transparent);
+  opacity:.8;
+}
+.physical-fruit-card .img{
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:190px;
+  background:radial-gradient(ellipse at 50% 58%,#7c3aed55 0%,#32145b30 38%,transparent 72%),linear-gradient(145deg,#171020,#09070e);
+  border-bottom:1px solid #8b5cf644;
+}
+.physical-fruit-card .img::after{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid #a855f722;
+  border-radius:13px;
+  pointer-events:none;
+}
+.physical-fruit-card .img img{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  max-height:178px;
+  object-fit:contain;
+  padding:15px;
+  filter:drop-shadow(0 8px 18px #a855f755);
+}
+.physical-fruit-card .fruit-label{
+  z-index:3;
+  top:12px;
+  left:12px;
+  background:linear-gradient(100deg,#6d28d9,#a855f7);
+  border:1px solid #d8b4fe66;
+  color:#fff;
+  box-shadow:0 4px 16px #7c3aed66;
+}
+.physical-fruit-card .cb{
+  background:linear-gradient(180deg,#100c18,#09070e);
+  padding:15px;
+}
+.physical-fruit-card .cb h3 a{
+  color:#fff;
+  text-shadow:0 0 16px #a855f733;
+}
+.physical-fruit-card .fruit-delivery{
+  border-color:#8b5cf666;
+  background:linear-gradient(90deg,#7c3aed26,#a855f70d);
+  color:#dfc5ff;
+}
+.physical-fruit-card .pr{
+  color:#e9d5ff;
+  text-shadow:0 0 16px #9333ea66;
+}
+.physical-fruit-card .card-actions .btn{
+  border:1px solid #8b5cf677;
+  background:#171020;
+  color:#f3e8ff;
+}
+.physical-fruit-card .card-actions .btn.f{
+  border-color:#a855f7;
+  background:linear-gradient(110deg,#6d28d9,#9333ea);
+  color:#fff;
+  box-shadow:0 5px 16px #7c3aed44;
+}
+.physical-fruit-card .card-actions .btn:hover{
+  border-color:#d8b4fe;
+  filter:brightness(1.12);
+}
+.physical-fruit-card .fav-btn{
+  z-index:4;
+  border:1px solid #a855f799;
+  background:#09070ddd;
+  color:#e9d5ff;
+}
+@media(max-width:640px){
+  .physical-fruit-card .img{min-height:170px}
+  .physical-fruit-card .img img{max-height:158px;padding:12px}
+}
+
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
