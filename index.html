@@ -1268,6 +1268,17 @@ async function saveProfileAvatar(){
  }catch(e){toast('Não foi possível salvar a foto. Tente novamente.')}
 }
 
+async function showOrderDetails(id){
+ if(!me)return;
+ openM('<h2>📦 Detalhes do pedido</h2><p class="sub">Carregando informações…</p>');
+ try{
+  const d=await api('/api/order?id='+encodeURIComponent(id));
+  const labels={pending:'Aguardando pagamento',paid:'Pago',paid_review:'Em conferência',expired:'Expirado',cancelled:'Cancelado',refunded:'Reembolsado'};
+  const products=(d.items||[]).map(i=>'<div class="ci"><span>'+esc(i.product_name||'Produto')+'</span><b>'+R(i.unit_price||0)+'</b></div>').join('');
+  openM('<h2>📦 Pedido</h2><p class="profile-status">'+esc(labels[d.status]||d.status)+'</p><div class="ci"><span>Número do pedido</span><b>'+esc(d.id)+'</b></div><div class="ci"><span>Data da compra</span><b>'+esc(d.created_at?new Date(d.created_at).toLocaleString('pt-BR'):'-')+'</b></div><div class="ci"><span>Pagamento confirmado</span><b>'+esc(d.paid_at?new Date(d.paid_at).toLocaleString('pt-BR'):'Ainda não confirmado')+'</b></div><div class="ci"><span>Usuário Roblox</span><b>'+(d.roblox_username?'@'+esc(d.roblox_username):'Não se aplica')+'</b></div><h3 style="margin-top:16px">Produtos</h3>'+(products||'<p class="sub">Itens não disponíveis.</p>')+'<div class="ci"><b>Total</b><b>'+R(d.total||0)+'</b></div><button class="btn f" onclick="closeM();setProfileTab(\'support\')">Preciso de ajuda</button>'+(d.status==='paid'||d.status==='paid_review'?'<button class="btn" onclick="showDelivery(\''+esc(d.id)+'\')">Ver entrega</button>':''));
+ }catch(e){openM('<h2>Detalhes do pedido</h2><p class="sub">'+esc(e.message||'Não foi possível carregar os detalhes.')+'</p>')}
+}
+
 async function hideOrderHistory(id){
  if(!me)return;
  const msg=id?'Ocultar este pedido do seu histórico?':'Ocultar todos os pedidos concluídos do histórico?';
@@ -1422,7 +1433,7 @@ if(!r.ok)throw new Error(d.error||'Erro no servidor');return d}
 async function setMe(s){if(!s||!s.user){me=null;authUI();drawRevForm();return}
 let name=(s.user.user_metadata&&s.user.user_metadata.name)||s.user.email,role='customer';
 try{const {data}=await sb.from('profiles').select('name,role').eq('id',s.user.id).maybeSingle();if(data){name=data.name||name;role=data.role}}catch(e){}
-me={id:s.user.id,email:s.user.email,name,admin:role==='admin'};authUI();drawRevForm()}
+me={id:s.user.id,email:s.user.email,name,avatarUrl:(s.user.user_metadata&&s.user.user_metadata.avatar_url)||'',admin:role==='admin'};authUI();drawRevForm()}
 function cleanCart(){const valid=new Set(P.filter(p=>p.active!==false).map(p=>String(p.id)));const next=cart.filter(id=>valid.has(String(id)));if(next.length!==cart.length){cart=next;LS.set('es_cart',cart);upd()}}
 async function loadProducts(){
 try{if(sb){const {data,error}=await sb.from('products').select('*').eq('active',true).order('created_at').order('id');if(!error&&data&&data.length){P=data.map(fromDb);LIVE=true;cleanCart();render();route();return}}}catch(e){}
