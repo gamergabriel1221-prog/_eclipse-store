@@ -29,6 +29,35 @@ module.exports = handler(async (req, res) => {
   if (/[\/\\.:]/.test(name)) return send(res, 400, { error: 'Digite só o nome de usuário, sem link.' });
   if (!NAME.test(name) || name.startsWith('_') || name.endsWith('_')) return send(res, 400, { error: 'Nome de usuário inválido. Use 3 a 20 letras, números ou _ (sem espaços).' });
 
+  // Sugestões para autocomplete: retorna até 10 perfis e suas fotos públicas.
+  if (body(req).mode === 'search') {
+    let found;
+    try {
+      const q = new URL('https://users.roblox.com/v1/users/search');
+      q.searchParams.set('keyword', name);
+      q.searchParams.set('limit', '10');
+      found = await rfetch(q.toString());
+    } catch (e) { return send(res, 502, { error: UNAVAILABLE }); }
+    if (found.status === 429) return send(res, 503, { error: 'O Roblox está recebendo muitas consultas. Tente novamente em alguns segundos.' });
+    if (!found.ok || !found.json || !Array.isArray(found.json.data)) return send(res, 502, { error: UNAVAILABLE });
+    const users = found.json.data.filter(x => x && Number.isSafeInteger(x.id) && x.id > 0 && NAME.test(String(x.name || ''))).slice(0, 10);
+    if (!users.length) return send(res, 200, { users: [] });
+    let thumbs = {};
+    try {
+      const ids = users.map(x => x.id).join(',');
+      const t = await rfetch('https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=' + ids + '&size=150x150&format=Png&isCircular=false');
+      if (t.ok && t.json && Array.isArray(t.json.data)) {
+        for (const item of t.json.data) {
+          if (item && item.state === 'Completed' && typeof item.imageUrl === 'string' && RBX_IMG.test(item.imageUrl)) thumbs[String(item.targetId)] = item.imageUrl;
+        }
+      }
+    } catch (e) { /* mostra os perfis mesmo se o serviço de miniaturas estiver indisponível */ }
+    return send(res, 200, { users: users.map(x => ({
+      id: String(x.id), username: x.name, displayName: String(x.displayName || x.name).slice(0, 60),
+      verified: !!x.hasVerifiedBadge, avatar: thumbs[String(x.id)] || null
+    })) });
+  }
+
   // 1) usuário -> ID
   let r1;
   try {
