@@ -3,6 +3,9 @@
   "version": "2.0.0",
   "private": true,
   "engines": { "node": ">=18" },
-  "dependencies": { "@supabase/supabase-js": "^2.45.4",
-    "mercadopago": "^3.7.0" }
+  "scripts": { "build": "node scripts/prepare-static.js" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "mercadopago": "^3.7.0"
+  }
 }
