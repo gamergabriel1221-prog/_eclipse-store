@@ -1512,15 +1512,19 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 }
 
 
-/* Destaque preto e pequeno símbolo de eclipse apenas no título principal */
+/* Fundo preto contínuo em todo o título principal */
 .herobg .hero-copy h1{
-  display:inline-block;
+  display:block;
+  width:fit-content;
   max-width:100%;
-  padding:12px 18px;
+  margin:12px auto 0;
+  padding:14px 20px;
   border:1px solid #29232f;
   border-radius:12px;
-  background:linear-gradient(135deg,#030205 0%,#0b0810 100%);
+  background:#030205;
   box-shadow:0 8px 28px #000a, inset 0 0 18px #a855f711;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
 }
 .herobg .hero-copy h1::after{
   content:"";
