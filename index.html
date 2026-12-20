@@ -1816,6 +1816,93 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .trust>div:hover{transform:translateY(-4px);border-color:#8b5cf7;box-shadow:0 12px 28px #7c3aed22}
 @media(prefers-reduced-motion:reduce){.herobg::before,.brand-lockup .eclipse-ring,.brand-lockup .eclipse-ring::before,.brand-lockup .eclipse-star,.herobg .hero .hero-left-art,.hero-copy,.hero-eyebrow,.brand-lockup,.herobg .hero h1,.herobg .hero p,.herobg .hero .hero-actions,.category-heading .chip,.cgc,#aval .chip{animation:none!important}.card,.cgc,.trust>div,#como .steps li{transition:none!important}}
 
+
+/* Eclipse Store visual system refresh — BloxRealm-inspired structure, original Eclipse identity */
+:root{--eclipse-ink:#08060d;--eclipse-panel:#100b18;--eclipse-panel2:#171022;--eclipse-line:#342047;--eclipse-violet:#8b5cf6;--eclipse-lilac:#c4a1ff;--eclipse-text:#f7f2ff;--eclipse-muted:#b9abc9}
+html{scroll-behavior:smooth;scroll-padding-top:94px}
+body{background:radial-gradient(ellipse at 50% -12%,#32145a55,transparent 44%),#08060d;color:var(--eclipse-text)}
+header{position:sticky;top:0;z-index:80;background:#09060feF;backdrop-filter:blur(18px);border-bottom:1px solid #6d28d944;box-shadow:0 8px 30px #0007}
+.nav2{max-width:1320px;margin:auto;min-height:76px}
+.logo{filter:drop-shadow(0 0 13px #8b5cf644)}
+.n-right nav a{font-weight:700;transition:color .2s,text-shadow .2s}
+.n-right nav a:hover{color:#d8b4fe;text-shadow:0 0 15px #a855f7}
+.hq,.tools input,.tools select{background:#100b18;border:1px solid #49305e;border-radius:12px;color:#fff;transition:border-color .2s,box-shadow .2s}
+.hq:focus,.tools input:focus,.tools select:focus{outline:none;border-color:#a855f7;box-shadow:0 0 0 3px #9333ea30}
+.promo{background:linear-gradient(90deg,#211039,#3b1763,#211039);border-block:1px solid #7542a7;color:#fff}
+.promo-in{max-width:1320px;margin:auto}
+#home>.herobg{border-bottom:1px solid #3c2454}
+.herobg{isolation:isolate}
+.herobg::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#a855f7,transparent);opacity:.7}
+.hero h1,.herobg h1{letter-spacing:-.045em;text-wrap:balance;text-shadow:0 6px 34px #7c3aed35}
+.hero p{color:#d4c5e6;line-height:1.75}
+.btn{border-radius:12px;font-weight:800;letter-spacing:.01em;transition:transform .22s,box-shadow .22s,background .22s,border-color .22s}
+.btn:hover{transform:translateY(-2px)}
+.btn.f{background:linear-gradient(110deg,#6d28d9,#9333ea 48%,#7c3aed);border:1px solid #c084fc88;box-shadow:0 8px 25px #7c3aed40}
+.btn.f:hover{box-shadow:0 12px 32px #9333ea66}
+.wrap{max-width:1320px}
+.wrap>section{padding-top:36px;padding-bottom:36px}
+.wrap h2{letter-spacing:-.035em;text-wrap:balance}
+.wrap h2 b{color:#c084fc}
+.sub{color:#b8a9c8;line-height:1.7}
+.category-section{padding-top:42px!important}
+.category-heading{margin-bottom:6px}
+.category-heading .chip,.chip{background:#211333;border:1px solid #7846a8;color:#d8b4fe;letter-spacing:.12em;font-weight:900}
+.cgrid{gap:14px}
+.cgc{min-height:118px;border-radius:17px;background:linear-gradient(135deg,#1b102a,#0c0812);border-color:#49305e;box-shadow:0 8px 24px #0005}
+.cgc b{font-size:1.03rem}
+.cgc:hover{background:linear-gradient(135deg,#291541,#100a19);border-color:#b276f5;box-shadow:0 14px 32px #7c3aed30}
+#catalogo>section{padding-top:28px}
+.tools{padding:14px;border:1px solid #332044;border-radius:17px;background:#0e0915;box-shadow:0 10px 30px #0004}
+.catalog-shelf{padding:24px;border-radius:20px;border:1px solid #38244e;background:linear-gradient(145deg,#120b1d,#09070e 78%);box-shadow:0 14px 36px #0005}
+.shelf-heading{border-bottom:1px solid #39264d;padding-bottom:14px;margin-bottom:20px}
+.shelf-kicker{font-size:.65rem;letter-spacing:.16em}
+.catalog-shelf .ch{font-size:clamp(1.35rem,2vw,1.8rem);margin:0}
+.catalog-shelf .ch small{font-size:.78rem;color:#bba8d0;font-weight:600}
+.secnav{gap:9px}
+.secnav a,.secnav button{border:1px solid #4b3262;background:#170f22;border-radius:999px;color:#d9c6ef;padding:8px 13px;font-weight:700}
+.secnav a:hover,.secnav button:hover{border-color:#a855f7;background:#28143b}
+.grid{gap:18px}
+.card{border:1px solid #352447!important;border-radius:17px!important;background:linear-gradient(155deg,#171021,#0c0912)!important;box-shadow:0 10px 28px #0006;overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s}
+.card:hover{transform:translateY(-6px);border-color:#9859d5!important;box-shadow:0 18px 38px #0008,0 0 24px #7c3aed22}
+.card .img{background:radial-gradient(ellipse at 50% 45%,#4c1d9555,transparent 70%),#0c0812}
+.card .cb{padding:15px}
+.card .cb h3{line-height:1.35;letter-spacing:-.02em}
+.card .pr,.pp-price .pr{color:#d8b4fe;text-shadow:0 0 18px #9333ea44;font-weight:900}
+.card .btn{min-height:42px}
+.tag,.bdg-i{border-radius:999px}
+#aval>section{border:1px solid #342047;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#4c1d9525,transparent 65%),#0d0913;padding:34px;margin-top:20px}
+#revs{gap:16px}
+#como .steps{gap:16px}
+#como .steps li{background:linear-gradient(145deg,#171021,#0d0913);border:1px solid #3b2850;border-radius:17px;padding:22px}
+#como .steps .n{background:linear-gradient(135deg,#7c3aed,#a855f7);box-shadow:0 0 22px #9333ea55}
+#faq{border:1px solid #342047;border-radius:22px;background:#0d0913;padding:30px;margin-block:24px}
+#faq details{border-bottom:1px solid #342047;padding:16px 4px}
+#faq summary{font-weight:800;color:#eee2ff;cursor:pointer}
+#faq details p{color:#bbaacb;line-height:1.7}
+footer{border-top:1px solid #563477;background:linear-gradient(180deg,#100a18,#07050b)}
+footer .fg2{gap:34px}
+footer h4{color:#d8b4fe}
+footer a{color:#c6b5d8;transition:color .2s}
+footer a:hover{color:#fff}
+.pay-b{border:1px solid #573775;background:#180f25;border-radius:10px;padding:9px 12px;color:#e8d8ff}
+.modal .mb,.cart-panel,.profile-card,.profile-hero,.box{background:linear-gradient(145deg,#171021,#0b0811)!important;border:1px solid #49305e!important;border-radius:18px!important;box-shadow:0 18px 55px #0009}
+.pp{gap:28px}
+.pp-img{border:1px solid #49305e;border-radius:20px;background:radial-gradient(ellipse at center,#4c1d9544,transparent 70%),#0c0812}
+.pp-info h1{letter-spacing:-.04em}
+.pp-desc{color:#c4b5d4;line-height:1.8}
+#perfil{background:radial-gradient(ellipse at 50% 0%,#4c1d9533,transparent 55%)}
+.profile-hero{background:linear-gradient(120deg,#211039,#100b18)!important}
+#prod{max-width:1200px;margin:auto;padding:28px 18px}
+#drw .pn2{background:#100b18;border-right:1px solid #51316c}
+#drw .pn2>a,#drw .pn2 button{border-radius:10px}
+.adm{background:#09060e}
+.adm-side{background:#100b18;border-right:1px solid #39244f}
+.adm-main{background:#0b0811}
+input,select,textarea{accent-color:#a855f7}
+::selection{background:#7c3aed;color:#fff}
+@media(max-width:760px){.nav2{min-height:64px}.catalog-shelf{padding:16px;margin:18px 0 26px}.wrap>section{padding-top:25px;padding-bottom:25px}#aval>section,#faq{padding:20px;margin-inline:0}.tools{padding:10px}.grid{gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn,.cgc,.n-right nav a{transition:none!important}}
+
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
