@@ -2715,6 +2715,9 @@ creation:'https://blox-fruits.com/wp-content/uploads/2023/10/Barrier-Fruit-Blox-
 };
 const fruitImageKey=name=>{const n=String(name||'').toLowerCase();if(n.includes('bundle'))return '';const aliases=[['lightning',['lightning','rumble']],['t-rex',['t-rex','trex']],['creation',['creation','barrier']],['buddha',['buddha']],['magma',['magma']],['eagle',['eagle','falcon']],['flame',['flame']],['dragon',['dragon']],['light',['light perm','light fruit']],['ice',['ice']],['magnet',['magnet']],['kitsune',['kitsune']],['control',['control']],['portal',['portal']],['pain',['pain']],['blizzard',['blizzard']],['gravity',['gravity']],['mammoth',['mammoth']],['dough',['dough']],['shadow',['shadow']],['venom',['venom']],['gas',['gas','gás']],['spirit',['spirit']],['tiger',['tiger']],['yeti',['yeti']]];for(const [key,words] of aliases)if(words.some(w=>n.includes(w)))return key;return ''};
 const catalogProductImages=[
+{match:p=>/3x mythical scroll/i.test(p.name),src:'https://www.game.guide/_next/image?q=75&url=%2Fimages%2Fblox-fruits%2F3x-mythical-scroll.webp&w=640'},
+{match:p=>/5x legendary scroll/i.test(p.name),src:'https://bloxify.net/cdn/shop/files/5x-Legendary-Scrolls.png?v=1767778161'},
+{match:p=>/dark blade/i.test(p.name),src:'https://bloxfruitswiki.org/branding/live/logo.png'},
 {match:p=>/soulfire bundle/i.test(p.name),src:'https://sevenblox.com.br/img/303'},
 {match:p=>p.sec==='Caixas do Blox Fruits'&&/frutas físicas/i.test(p.name),src:'https://bloxfruitswiki.org/wiki/_assets/img/cce24279f4239419d28b999a5f096557.webp'},
 {match:p=>/fruit notifier/i.test(p.name),src:'https://cdn.shopify.com/s/files/1/0700/1836/7797/files/Fruit_Notifier.webp?v=1768482262'},
@@ -2739,14 +2742,16 @@ const catalogProductImages=[
 {match:p=>p.sec==='Caixas do Blox Fruits'&&/magnet/i.test(p.name),src:physicalFruitImages.magnet},
 {match:p=>p.sec==='Caixas do Blox Fruits'&&/dragon/i.test(p.name),src:physicalFruitImages.dragon},
 {match:p=>p.sec==='Fruta no Inventário',src:'https://img.gamemarket.com.br/general/general-1778171536038-674005384.webp'},
-{match:p=>p.sec==='Contas do Blox Fruits'||p.sec==='Raça V4 FULL',src:'https://bloxfruitswiki.org/branding/live/logo.png'},
+{match:p=>p.sec==='Contas do Blox Fruits'||p.sec==='Raça V4 FULL',src:'https://prod.assets.earlygamecdn.com/images/Blox-Fruits-Dragon-Update.jpg?transform=Article+Webp'},
 {match:p=>p.sec==='Caixas do Blox Fruits'&&/frutas físicas/i.test(p.name),src:'https://img.gamemarket.com.br/general/general-1778171536038-674005384.webp'},
 {match:p=>p.sec==='Caixas do Blox Fruits'&&/gamepass/i.test(p.name),src:'https://bloxfruitswiki.org/branding/live/logo.png'}
 ];
 const productImg=(src,p,cls,alt)=>{const fallback=bnr(p);return '<img class="'+(cls||'product-art')+'" loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(alt||p.name)+'" onerror="this.onerror=null;this.src=\''+fallback+'\';">'};
 const fruitMosaic=(keys,label)=>'<div class="es-fruit-mosaic" role="img" aria-label="'+label+'">'+keys.map(k=>'<img loading="lazy" decoding="async" src="'+physicalFruitImages[k]+'" alt="" onerror="this.onerror=null;this.style.display=\'none\'">').join('')+'</div>';
 const imT=p=>{const nm=String(p.name||'').toLowerCase(),physical=String(p.sec||'').toLowerCase()==='frutas físicas',permanent=String(p.sec||'').toLowerCase()==='frutas permanentes',key=fruitImageKey(nm);
+if(/caixa de gamepass e frutas permanentes/.test(nm))return fruitMosaic(['kitsune','tiger','yeti','control'],'Frutas permanentes incluídas em combos de Blox Fruits');
 if(/caixa de frutas f[ií]sicas/.test(nm))return productImg('https://ultimatebloxx.com/cdn/stores/9973/packages/icons/19f64ee8-f503-477e-abfe-d8691cf39670.png',p,'product-art es-box-art','Caixa aberta com frutas físicas do Blox Fruits');
+if(/pacote com os 6 gamepasses/.test(nm))return productImg('https://cdn-offer-photos.zeusx.com/f06ae158-eb1b-46bb-8f63-af3dc0c0b6c1.jpg',p,'product-art','Pacote com seis gamepasses de Jujutsu Shenanigans');
 if(/conta com fruta m[ií]tica aleat[oó]ria/.test(nm))return fruitMosaic(['kitsune','tiger','yeti','control'],'Exemplos de frutas míticas no inventário');
 if(/conta com fruta no invent[aá]rio/.test(nm))return fruitMosaic(['kitsune','dough','t-rex','portal'],'Exemplos de frutas no inventário');
 if(/combo fruta/.test(nm))return fruitMosaic(['portal','dough','lightning','kitsune'],'Ilustração de combo com frutas do Blox Fruits');
