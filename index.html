@@ -2019,8 +2019,8 @@ section .sub{transition:color .3s}
 #prod .pp-info .btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #7c3aed66}
 .modal .mb{animation:es-modal-in .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes es-modal-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-.es-reveal{opacity:0;filter:blur(7px);transform:translate3d(0,34px,0) scale(.975);transition:opacity .7s ease,filter .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);will-change:opacity,transform,filter}
-.es-reveal.es-visible{opacity:1;filter:blur(0);transform:translate3d(0,0,0) scale(1)}
+.es-reveal{opacity:0;transform:translate3d(0,16px,0);transition:opacity .42s ease,transform .48s cubic-bezier(.2,.75,.25,1)}
+.es-reveal.es-visible{opacity:1;transform:translate3d(0,0,0)}
 main .grid .card:nth-child(2),main .cgrid .cgc:nth-child(2){transition-delay:.07s}
 main .grid .card:nth-child(3),main .cgrid .cgc:nth-child(3){transition-delay:.14s}
 main .grid .card:nth-child(4),main .cgrid .cgc:nth-child(4){transition-delay:.21s}
@@ -2185,8 +2185,7 @@ function renderEmergencyCatalog(){
   const items=SEED.filter(p=>p.cat===c&&String(p.name+' '+(p.desc||'')).toLowerCase().includes(q));
   if(!items.length)return '';
   return '<section class="catalog-shelf" id="'+c+'"><div class="shelf-heading"><span class="shelf-kicker">CATEGORIA</span><h2 class="ch">'+esc(CATS[c])+' <small>'+items.length+' produtos</small></h2></div><div class="grid">'+items.map(p=>{
-   const img=safeImg(p.img||'');
-   return '<article class="card"><div class="img">'+(img?'<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'')+'</div><div class="cb"><h3>'+esc(p.name)+'</h3><div class="pbox"><b>'+R(p.price)+'</b></div><div class="card-actions"><a class="btn" href="#produto-'+esc(p.id)+'">Ver detalhes</a><button class="btn f" data-id="'+esc(p.id)+'" onclick="buy(this.dataset.id)">Comprar</button></div></div></article>';
+   return cardH(p,0);
   }).join('')+'</div></section>';
  }).join('');
  sec.innerHTML=groups||'<p class="sub catalog-empty">Nenhum produto encontrado nesta busca.</p>';
@@ -2691,16 +2690,18 @@ const catalogProductImages=[
 {match:p=>p.sec==='Caixas do Blox Fruits'&&/frutas físicas/i.test(p.name),src:'https://img.gamemarket.com.br/general/general-1778171536038-674005384.webp'},
 {match:p=>p.sec==='Caixas do Blox Fruits'&&/gamepass/i.test(p.name),src:'https://bloxfruitswiki.org/branding/live/logo.png'}
 ];
-const fruitMosaic=(keys,label)=>`<div class="es-fruit-mosaic" role="img" aria-label="${label}">${keys.map(k=>`<img loading="lazy" decoding="async" src="${physicalFruitImages[k]}" alt="">`).join('')}</div>`;
+const productImg=(src,p,cls,alt)=>{const fallback=bnr(p);return '<img class="'+(cls||'product-art')+'" loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(alt||p.name)+'" onerror="this.onerror=null;this.src=\''+fallback+'\';">'};
+const fruitMosaic=(keys,label)=>'<div class="es-fruit-mosaic" role="img" aria-label="'+label+'">'+keys.map(k=>'<img loading="lazy" decoding="async" src="'+physicalFruitImages[k]+'" alt="" onerror="this.onerror=null;this.style.display=\'none\'">').join('')+'</div>';
 const imT=p=>{const nm=String(p.name||'').toLowerCase(),physical=String(p.sec||'').toLowerCase()==='frutas físicas',permanent=String(p.sec||'').toLowerCase()==='frutas permanentes',key=fruitImageKey(nm);
-if(/caixa de frutas f[ií]sicas/.test(nm))return '<img class="product-art es-box-art" loading="lazy" decoding="async" src="https://ultimatebloxx.com/cdn/stores/9973/packages/icons/19f64ee8-f503-477e-abfe-d8691cf39670.png" alt="Caixa aberta com frutas físicas do Blox Fruits" onerror="this.onerror=null;this.style.visibility=\'hidden\';">';
+if(/caixa de frutas f[ií]sicas/.test(nm))return productImg('https://ultimatebloxx.com/cdn/stores/9973/packages/icons/19f64ee8-f503-477e-abfe-d8691cf39670.png',p,'product-art es-box-art','Caixa aberta com frutas físicas do Blox Fruits');
 if(/conta com fruta m[ií]tica aleat[oó]ria/.test(nm))return fruitMosaic(['kitsune','tiger','yeti','control'],'Exemplos de frutas míticas no inventário');
 if(/conta com fruta no invent[aá]rio/.test(nm))return fruitMosaic(['kitsune','dough','t-rex','portal'],'Exemplos de frutas no inventário');
 if(/combo fruta/.test(nm))return fruitMosaic(['portal','dough','lightning','kitsune'],'Ilustração de combo com frutas do Blox Fruits');
-if(/godhuman/i.test(nm))return '<img class="product-art" loading="lazy" decoding="async" src="https://api.ultimatenotifier.app/cdn/a969170d-e667-4774-88d4-b0286315ca13.png" alt="Ícone Godhuman do Blox Fruits" onerror="this.onerror=null;this.style.visibility=\'hidden\';">';
-if((physical||permanent)&&key&&physicalFruitImages[key])return `<img class="fruit-art" loading="lazy" decoding="async" src="${physicalFruitImages[key]}" alt="Fruta ${esc(p.name)}" onerror="this.onerror=null;this.style.visibility='hidden';">`;
-const art=catalogProductImages.find(x=>x.match(p));if(art)return `<img class="product-art" loading="lazy" decoding="async" src="${art.src}" alt="${esc(p.name)}" onerror="this.onerror=null;this.style.visibility='hidden';">`;
-return safeImg(p.img)?`<img src="${safeImg(p.img)}" alt="${esc(p.name)}">`:(p.bn?`<img src="${bnr(p)}" alt="${esc(p.name)}">`:esc(p.icon));};
+if(/godhuman/i.test(nm))return productImg('https://api.ultimatenotifier.app/cdn/a969170d-e667-4774-88d4-b0286315ca13.png',p,'product-art',p.name);
+if((physical||permanent)&&key&&physicalFruitImages[key])return productImg(physicalFruitImages[key],p,'fruit-art','Fruta '+p.name);
+const art=catalogProductImages.find(x=>x.match(p));if(art)return productImg(art.src,p,'product-art',p.name);
+const direct=safeImg(p.img);if(direct)return productImg(direct,p,'product-art',p.name);
+return p.bn?productImg(bnr(p),p,'product-art',p.name):esc(p.icon||'🎮')};
 function showPrev(){const e=$('#pprev');if(!e)return;e.src=window._img||'';e.style.display=window._img?'block':'none'}
 function pickImg(inp){const f=inp.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=520,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);window._img=c.toDataURL('image/jpeg',.75);showPrev()};im.onerror=()=>toast('Imagem inválida');im.src=fr.result};fr.readAsDataURL(f)}
 const icnFrom=f=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const k=Math.min(128/im.width,128/im.height),w=im.width*k,h=im.height*k;c.getContext('2d').drawImage(im,(128-w)/2,(128-h)/2,w,h);res(c.toDataURL('image/png'))};im.onerror=()=>res('');im.src=fr.result};fr.onerror=()=>res('');fr.readAsDataURL(f)});
@@ -2753,6 +2754,6 @@ try{drawRevs()}catch(e){console.error('[Eclipse] avaliações:',e)}
 try{route()}catch(e){console.error('[Eclipse] navegação:',e)}
 boot().catch(e=>{console.error('[Eclipse] inicialização:',e);const sec=$('#sec');if(sec&&!sec.innerHTML.trim())sec.innerHTML='<p class="sub" role="status">Catálogo temporariamente indisponível. Tente atualizar a página.</p>'});
 
-/* Scroll reveal: elementos entram suavemente ao descer e podem animar novamente ao voltar à tela. */
-(function(){try{if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observed=new WeakSet();const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('es-visible');else entry.target.classList.remove('es-visible')}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});function watch(root){if(!root||!root.querySelectorAll)return;root.querySelectorAll('main section,main .category-heading,main .card,main .rv,main .steps li,main .trust>div,main .cgc').forEach(el=>{if(observed.has(el))return;observed.add(el);el.classList.add('es-reveal');io.observe(el)})}watch(document);const main=document.querySelector('main');if(main)new MutationObserver(()=>watch(main)).observe(main,{childList:true,subtree:true})}catch(e){console.debug('Eclipse scroll reveal:',e)}})();
+/* Scroll reveal leve: anima uma vez, sem blur e sem reanimar elementos fora da tela. */
+(function(){try{if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observed=new WeakSet();const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;entry.target.classList.add('es-visible');io.unobserve(entry.target)}),{threshold:.04,rootMargin:'0px 0px -3% 0px'});function watch(root){if(!root||!root.querySelectorAll)return;root.querySelectorAll('main section,main .shelf-heading,main .category-heading,main .cgc,main .trust>div').forEach(el=>{if(observed.has(el))return;observed.add(el);el.classList.add('es-reveal');io.observe(el)})}watch(document);const main=document.querySelector('main');if(main)new MutationObserver(()=>watch(main)).observe(main,{childList:true,subtree:true})}catch(e){console.debug('Eclipse scroll reveal:',e)}})();
 </script></body></html>
