@@ -1750,6 +1750,8 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .physical-fruit-card .fav-btn,.permanent-fruit-card .fav-btn{z-index:4}
 .physical-fruit-card .img .esg,.permanent-fruit-card .img .esg{z-index:3}
 
+
+.product-art{width:100%;height:100%;max-width:154px;max-height:154px;object-fit:contain;object-position:center;display:block;margin:auto;filter:drop-shadow(0 8px 14px #0009)}
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
@@ -2331,7 +2333,31 @@ flame:'https://blox-fruits.com/wp-content/uploads/2023/10/Flame-Fruit-Blox-Fruit
 creation:'https://blox-fruits.com/wp-content/uploads/2023/10/Barrier-Fruit-Blox-Fruits.webp'
 };
 const fruitImageKey=name=>{const n=String(name||'').toLowerCase();if(n.includes('bundle'))return '';const aliases=[['lightning',['lightning','rumble']],['t-rex',['t-rex','trex']],['creation',['creation','barrier']],['buddha',['buddha']],['magma',['magma']],['eagle',['eagle','falcon']],['flame',['flame']],['dragon',['dragon']],['light',['light perm','light fruit']],['ice',['ice']],['magnet',['magnet']],['kitsune',['kitsune']],['control',['control']],['portal',['portal']],['pain',['pain']],['blizzard',['blizzard']],['gravity',['gravity']],['mammoth',['mammoth']],['dough',['dough']],['shadow',['shadow']],['venom',['venom']],['gas',['gas','gás']],['spirit',['spirit']],['tiger',['tiger']],['yeti',['yeti']]];for(const [key,words] of aliases)if(words.some(w=>n.includes(w)))return key;return ''};
-const imT=p=>{const nm=String(p.name||'').toLowerCase(),physical=String(p.sec||'').toLowerCase()==='frutas físicas',permanent=String(p.sec||'').toLowerCase()==='frutas permanentes',key=fruitImageKey(nm);if((physical||permanent)&&key&&physicalFruitImages[key])return `<img class="fruit-art" loading="lazy" decoding="async" src="${physicalFruitImages[key]}" alt="Fruta ${esc(p.name)}" onerror="this.onerror=null;this.style.visibility='hidden';">`;return safeImg(p.img)?`<img src="${safeImg(p.img)}" alt="${esc(p.name)}">`:(p.bn?`<img src="${bnr(p)}" alt="${esc(p.name)}">`:esc(p.icon));};
+const catalogProductImages=[
+{match:p=>/fruit notifier/i.test(p.name),src:'https://cdn.shopify.com/s/files/1/0700/1836/7797/files/Fruit_Notifier.webp?v=1768482262'},
+{match:p=>/2x money/i.test(p.name)&&p.sec==='Steal a Brainrot',src:'https://img.ssegold.com/images/items/all-server-2x-money.png'},
+{match:p=>/2x money/i.test(p.name),src:'https://cdn.shopify.com/s/files/1/0700/1836/7797/files/2x_Money.webp?v=1768482257'},
+{match:p=>/2x mastery/i.test(p.name),src:'https://cdn.shopify.com/s/files/1/0700/1836/7797/files/2x_Mastery.webp?v=1768482257'},
+{match:p=>/2x boss drops/i.test(p.name),src:'https://cdn.shopify.com/s/files/1/0700/1836/7797/files/2x_Drop_Chance.webp?v=1768482256'},
+{match:p=>/\+1 storage/i.test(p.name),src:'https://cdn.shopify.com/s/files/1/0700/1836/7797/files/1_Fruit_Storage.webp?v=1768482258'},
+{match:p=>/fast boats/i.test(p.name),src:'https://cdn.shopify.com/s/files/1/0700/1836/7797/files/Fast_Boats.webp?v=1768482669'},
+{match:p=>/mythical scroll/i.test(p.name),src:'https://bloxfruits.puffermeme.com.tw/assets/img/scrolls/mythical_scroll.webp'},
+{match:p=>/legendary scroll/i.test(p.name),src:'https://bloxfruitswiki.org/wiki/_assets/img/0a6a7427cf8116f62903110fd46e9eb7.webp'},
+{match:p=>p.sec==='Brookhaven RP'&&/premium/i.test(p.name),src:'https://static.wikia.nocookie.net/official-brookhaven/images/1/1d/Premium_Pass.png/revision/latest?cb=20250513175334'},
+{match:p=>p.sec==='Brookhaven RP'&&/estates/i.test(p.name),src:'https://static.wikia.nocookie.net/official-brookhaven/images/e/e4/Estates_Unlocked.png/revision/latest?cb=20250513174556'},
+{match:p=>p.sec==='Brookhaven RP'&&/vip/i.test(p.name),src:'https://static.wikia.nocookie.net/official-brookhaven-rp/images/8/8b/GamepassesMain.png/revision/latest/scale-to-width-down/1200?cb=20250710122040'},
+{match:p=>p.sec==='Steal a Brainrot'&&/vip/i.test(p.name),src:'https://staticg.sportskeeda.com/editor/2025/08/5972d-17546889583634-1920.jpg?w=1200'},
+{match:p=>p.sec==='Jujutsu Shenanigans'&&/awakening outfits/i.test(p.name),src:'https://d1x91p7vw3vuq8.cloudfront.net/itemku-upload/2025216/uy6pxk5ss5pbsowguukmkt.jpg'},
+{match:p=>p.sec==='Jujutsu Shenanigans'&&/custom kill sound/i.test(p.name),src:'https://d1x91p7vw3vuq8.cloudfront.net/itemku-upload/2026213/naydre29otk6jj7o6gllai.jpg'},
+{match:p=>p.sec==='Jujutsu Shenanigans'&&/more build saves/i.test(p.name),src:'https://production-gameflipusercontent.fingershock.com/us-east-1%3A52cd16f8-81c7-42de-954f-a7629f6dbcd7/77b1f3ca-c010-454e-a047-2e778218a253/fb24b25c-bb69-4778-92ef-0d2351cbd3fd/640x640.webp'},
+{match:p=>p.sec==='Jujutsu Shenanigans'&&/more emote slots/i.test(p.name),src:'https://jujutsushenaniganswiki.com/wiki/_assets/img/b85c481953a89abbb12f4bab51ad4277.webp'},
+{match:p=>p.sec==='Jujutsu Shenanigans'&&/early access/i.test(p.name),src:'https://cdn-offer-photos.zeusx.com/f8125018-732d-4a35-897a-26f8d0b94431.jpg'},
+{match:p=>p.sec==='Jujutsu Shenanigans'&&/second emotes page/i.test(p.name),src:'https://jujutsushenaniganswiki.com/wiki/_assets/img/b85c481953a89abbb12f4bab51ad4277.webp'},
+{match:p=>p.sec==='Caixas do Blox Fruits'&&/magnet/i.test(p.name),src:physicalFruitImages.magnet},
+{match:p=>p.sec==='Caixas do Blox Fruits'&&/dragon/i.test(p.name),src:physicalFruitImages.dragon},
+{match:p=>p.sec==='Fruta no Inventário',src:'https://blox-fruits.puffermeme.com.tw/assets/img/scrolls/mythical_scroll.webp'}
+];
+const imT=p=>{const nm=String(p.name||'').toLowerCase(),physical=String(p.sec||'').toLowerCase()==='frutas físicas',permanent=String(p.sec||'').toLowerCase()==='frutas permanentes',key=fruitImageKey(nm);if((physical||permanent)&&key&&physicalFruitImages[key])return `<img class="fruit-art" loading="lazy" decoding="async" src="${physicalFruitImages[key]}" alt="Fruta ${esc(p.name)}" onerror="this.onerror=null;this.style.visibility='hidden';">`;const art=catalogProductImages.find(x=>x.match(p));if(art)return `<img class="product-art" loading="lazy" decoding="async" src="${art.src}" alt="${esc(p.name)}" onerror="this.onerror=null;this.style.visibility='hidden';">`;return safeImg(p.img)?`<img src="${safeImg(p.img)}" alt="${esc(p.name)}">`:(p.bn?`<img src="${bnr(p)}" alt="${esc(p.name)}">`:esc(p.icon));};
 function showPrev(){const e=$('#pprev');if(!e)return;e.src=window._img||'';e.style.display=window._img?'block':'none'}
 function pickImg(inp){const f=inp.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=520,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);window._img=c.toDataURL('image/jpeg',.75);showPrev()};im.onerror=()=>toast('Imagem inválida');im.src=fr.result};fr.readAsDataURL(f)}
 const icnFrom=f=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const k=Math.min(128/im.width,128/im.height),w=im.width*k,h=im.height*k;c.getContext('2d').drawImage(im,(128-w)/2,(128-h)/2,w,h);res(c.toDataURL('image/png'))};im.onerror=()=>res('');im.src=fr.result};fr.onerror=()=>res('');fr.readAsDataURL(f)});
