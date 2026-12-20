@@ -1780,6 +1780,7 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 
 
 .product-art{width:100%;height:100%;max-width:154px;max-height:154px;object-fit:contain;object-position:center;display:block;margin:auto;filter:drop-shadow(0 8px 14px #0009)}
+.draco-character-art{max-width:220px;max-height:220px;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 12px 24px #f9731688) drop-shadow(0 0 14px #9333ea66)}
 .es-box-art{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 22px #7c3aed55)}
 .es-fruit-mosaic{width:100%;height:100%;min-height:170px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;place-items:center;padding:13px;background:radial-gradient(ellipse at 50% 55%,#54208055,transparent 72%)}
 .es-fruit-mosaic img{width:100%;height:100%;max-width:100px;max-height:100px;object-fit:contain;filter:drop-shadow(0 7px 12px #000b);transition:transform .3s ease}
@@ -2750,6 +2751,7 @@ const catalogProductImages=[
 const productImg=(src,p,cls,alt)=>{const fallback=bnr(p);return '<img class="'+(cls||'product-art')+'" loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(alt||p.name)+'" onerror="this.onerror=null;this.src=\''+fallback+'\';">'};
 const fruitMosaic=(keys,label)=>'<div class="es-fruit-mosaic" role="img" aria-label="'+label+'">'+keys.map(k=>'<img loading="lazy" decoding="async" src="'+physicalFruitImages[k]+'" alt="" onerror="this.onerror=null;this.style.display=\'none\'">').join('')+'</div>';
 const imT=p=>{const nm=String(p.name||'').toLowerCase(),physical=String(p.sec||'').toLowerCase()==='frutas físicas',permanent=String(p.sec||'').toLowerCase()==='frutas permanentes',key=fruitImageKey(nm);
+if(/conta com raça draco v4 full/i.test(p.name||''))return productImg('https://cdn-offer-photos.zeusx.com/f83820b1-0ec4-455b-ae16-be7c482ac1bf.jpg',p,'product-art draco-character-art','Personagem usando a raça Draco V4 no Blox Fruits');
 if(/caixa de gamepass e frutas permanentes/.test(nm))return fruitMosaic(['kitsune','tiger','yeti','control'],'Frutas permanentes incluídas em combos de Blox Fruits');
 if(/caixa de frutas f[ií]sicas/.test(nm))return productImg('https://ultimatebloxx.com/cdn/stores/9973/packages/icons/19f64ee8-f503-477e-abfe-d8691cf39670.png',p,'product-art es-box-art','Caixa aberta com frutas físicas do Blox Fruits');
 if(/pacote com os 6 gamepasses/.test(nm))return productImg('https://cdn-offer-photos.zeusx.com/f06ae158-eb1b-46bb-8f63-af3dc0c0b6c1.jpg',p,'product-art','Pacote com seis gamepasses de Jujutsu Shenanigans');
