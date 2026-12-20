@@ -2013,8 +2013,12 @@ section .sub{transition:color .3s}
 #prod .pp-info .btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #7c3aed66}
 .modal .mb{animation:es-modal-in .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes es-modal-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-.es-reveal{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
-.es-reveal.es-visible{opacity:1;transform:translateY(0)}
+.es-reveal{opacity:0;filter:blur(7px);transform:translate3d(0,34px,0) scale(.975);transition:opacity .7s ease,filter .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);will-change:opacity,transform,filter}
+.es-reveal.es-visible{opacity:1;filter:blur(0);transform:translate3d(0,0,0) scale(1)}
+main .grid .card:nth-child(2),main .cgrid .cgc:nth-child(2){transition-delay:.07s}
+main .grid .card:nth-child(3),main .cgrid .cgc:nth-child(3){transition-delay:.14s}
+main .grid .card:nth-child(4),main .cgrid .cgc:nth-child(4){transition-delay:.21s}
+main .grid .card:nth-child(5),main .cgrid .cgc:nth-child(5){transition-delay:.28s}
 .es-float-deco{position:absolute;pointer-events:none;z-index:2;opacity:.55;filter:drop-shadow(0 0 14px #a855f7);animation:es-deco-drift 7s ease-in-out infinite}
 .es-float-deco.one{top:18%;left:5%;font-size:26px}
 .es-float-deco.two{top:60%;right:7%;font-size:32px;animation-delay:-3s}
@@ -2734,6 +2738,6 @@ try{drawRevs()}catch(e){console.error('[Eclipse] avaliações:',e)}
 try{route()}catch(e){console.error('[Eclipse] navegação:',e)}
 boot().catch(e=>{console.error('[Eclipse] inicialização:',e);const sec=$('#sec');if(sec&&!sec.innerHTML.trim())sec.innerHTML='<p class="sub" role="status">Catálogo temporariamente indisponível. Tente atualizar a página.</p>'});
 
-/* Motion reveal: anima seções e cartões ao entrarem na tela, inclusive itens carregados depois. */
-(function(){try{if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const seen=new WeakSet();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('es-visible');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});function watch(root){if(!root||!root.querySelectorAll)return;root.querySelectorAll('main section,main .category-heading,main .card,main .rv,main .steps li,main .trust>div').forEach(el=>{if(seen.has(el))return;seen.add(el);el.classList.add('es-reveal');io.observe(el)})}watch(document);const main=document.querySelector('main');if(main)new MutationObserver(()=>watch(main)).observe(main,{childList:true,subtree:true})}catch(e){console.debug('Eclipse motion enhancement:',e)}})();
+/* Scroll reveal: elementos entram suavemente ao descer e podem animar novamente ao voltar à tela. */
+(function(){try{if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observed=new WeakSet();const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('es-visible');else entry.target.classList.remove('es-visible')}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});function watch(root){if(!root||!root.querySelectorAll)return;root.querySelectorAll('main section,main .category-heading,main .card,main .rv,main .steps li,main .trust>div,main .cgc').forEach(el=>{if(observed.has(el))return;observed.add(el);el.classList.add('es-reveal');io.observe(el)})}watch(document);const main=document.querySelector('main');if(main)new MutationObserver(()=>watch(main)).observe(main,{childList:true,subtree:true})}catch(e){console.debug('Eclipse scroll reveal:',e)}})();
 </script></body></html>
