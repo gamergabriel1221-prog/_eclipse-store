@@ -2336,12 +2336,36 @@ header:after{top:48px;border-color:#a855f7;filter:drop-shadow(0 0 8px #c084fc)}
  .eclipse-holiday-compact .eclipse-holiday-full-art{object-fit:cover!important;object-position:42% center!important}
 }
 
+
+/* Eclipse holiday home: wider artwork, compact top section, crowned brand */
+.eclipse-holiday-compact{min-height:0!important;height:auto!important;padding:14px 0 10px!important}
+.eclipse-holiday-compact .holiday-hero-wrap{width:min(1480px,calc(100% - 28px))!important;max-width:none!important;margin:0 auto!important;padding:0!important}
+.eclipse-holiday-compact .holiday-hero{width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;aspect-ratio:3.70/1!important;padding:0!important;margin:0!important;border-radius:18px!important;overflow:hidden!important;background:#080511!important;box-shadow:0 12px 44px #000a,0 0 34px #9333ea55!important}
+.eclipse-holiday-compact .eclipse-holiday-full-art{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;image-rendering:auto!important}
+.eclipse-holiday-compact .holiday-hero:before,.eclipse-holiday-compact .holiday-hero:after{display:none!important}
+.eclipse-holiday-compact .holiday-hero-copy,.eclipse-holiday-compact .holiday-hero-character,.eclipse-holiday-compact .holiday-deco{display:none!important}
+.eclipse-holiday-compact+.wrap .category-section{padding-top:18px!important}
+.n-logo{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;min-width:112px!important;line-height:.92!important;text-decoration:none!important}
+.n-logo .eclipse-crown-mark{display:block!important;width:42px!important;height:28px!important;filter:drop-shadow(0 0 7px #a855f7)!important;margin-bottom:-2px!important}
+.n-logo .lt{display:flex!important;flex-direction:column!important;align-items:center!important;gap:1px!important;font-size:14px!important;line-height:.92!important;letter-spacing:1.2px!important;font-weight:1000!important}
+.n-logo .lt i{font-style:normal!important;color:#fff!important}
+.n-logo .lt i.p{color:#c084fc!important}
+.n-logo .eclipse-santa-cap{position:absolute!important;top:-9px!important;right:12px!important;font-size:18px!important;line-height:1!important;transform:rotate(18deg)!important;filter:drop-shadow(0 0 5px #ef4444)!important}
+@media(max-width:700px){
+ .eclipse-holiday-compact .holiday-hero-wrap{width:calc(100% - 16px)!important}
+ .eclipse-holiday-compact .holiday-hero{aspect-ratio:2.35/1!important;border-radius:12px!important}
+ .n-logo{min-width:88px!important}
+ .n-logo .lt{font-size:11px!important}
+ .n-logo .eclipse-crown-mark{width:34px!important;height:23px!important}
+ .n-logo .eclipse-santa-cap{font-size:14px!important;right:7px!important}
+}
+
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
-<a class="logo n-logo" href="#inicio" aria-label="Eclipse Store, início"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a>
+<a class="logo n-logo" href="#inicio" aria-label="Eclipse Store, início"><svg class="eclipse-crown-mark" width="38" height="30" viewBox="0 0 48 36" aria-hidden="true"><path d="M5 10 14 18 23 4 32 18 43 9 39 29H9Z" fill="#a855f7" stroke="#d8b4fe" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 32H38" stroke="#d8b4fe" stroke-width="2.5" stroke-linecap="round"/><circle cx="5" cy="8" r="2.5" fill="#f5d0fe"/><circle cx="23" cy="3" r="2.5" fill="#f5d0fe"/><circle cx="44" cy="7" r="2.5" fill="#f5d0fe"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b><span class="eclipse-santa-cap" aria-hidden="true">🎅</span></a>
 <div class="n-right"><nav aria-label="Principal"><a href="#catalogo">Catálogo</a><a href="#gp">Gamepass</a><a href="#faq">FAQ</a><a href="#" onclick="openSupport();return false">Suporte</a></nav><button class="btn s" id="bAdm" style="display:none" onclick="openAdmin()">Admin</button>
 <button class="btn s cartb" onclick="openCart()" aria-label="Abrir carrinho"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.500"/><circle cx="18" cy="20" r="1.500"/><path d="M2 3h3l2.600 12.400a1 1 0 0 0 1 .8h9.200a1 1 0 0 0 1-.8L21 7H6"/></svg><span id="cc">0</span></button><span id="auth"></span></div></div></header>
 <div class="promo" id="promo" hidden><div class="promo-in"><span></span><a class="btn f" href="#catalogo">Ver ofertas</a></div></div>
