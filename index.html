@@ -2231,7 +2231,7 @@ async function admSave(){const n=$('#pn').value.trim(),pr=parseFloat($('#pp').va
 const id=$('#pi').value,old=AD.products.find(p=>p.id===id)||{};
 const o={...old,dbid:id?old.dbid:undefined,cat:$('#pc').value,name:n,price:pr,icon:$('#pe').value||'🎮',desc:$('#pd').value,info:$('#pf').value,img:window._img||'',icn:window._icn||'',sec:$('#ps').value.trim(),old:parseFloat($('#po').value)||0,active:$('#pa').checked};
 try{await admApi('save',{product:toDb(o)});toast('Produto salvo');closeM();await loadProducts();await admReload()}catch(e){toast(e.message)}}
-function stockIsGamepass(){const p=AD.products.find(x=>String(x.dbid)===$('#sp')?.value);return !!p&&p.cat==='gp'}
+function stockIsGamepass(){const p=AD.products.find(x=>String(x.dbid)===$('#sp')?.value);return !!p&&(p.cat==='gp'||p.cat==='gamepass_blox'||p.cat==='gamepass_vox')}
 function stockIsPhysical(){const p=AD.products.find(x=>String(x.dbid)===$('#sp')?.value);return !!p&&p.sec==='Frutas Físicas'}
 function stockProductChanged(){const p=AD.products.find(x=>String(x.dbid)===$('#sp')?.value),physical=!!p&&p.sec==='Frutas Físicas',gp=stockIsGamepass(),digital=$('#digital-stock-controls'),manual=$('#physical-stock-controls'),qty=$('#physical-stock-qty');if(digital)digital.hidden=physical;if(manual)manual.hidden=!physical;if(qty&&p)qty.value=String(Number(p.stock||0));const label=$('label[for="sl"]'),field=$('#sl');if(field){if(label)label.textContent=gp?'Código, link ou instrução de entrega (um por linha)':'Dados do item digital (um por linha)';field.placeholder=gp?'Ex.: código ou instrução necessária para entrega':'Conteúdo de entrega digital, sem compartilhar credenciais de terceiros';}const hint=$('#stock-hint');if(hint)hint.textContent=physical?'Frutas físicas: informe somente a quantidade disponível. A entrega será feita manualmente no jogo.':'Estoque digital: cadastre os itens de entrega automática. Não cadastre senhas de contas.'}
 function vEstoque(){const rows=AD.products.filter(p=>p.active).sort((a,b)=>(AD.counts[a.id]||0)-(AD.counts[b.id]||0)),first=AD.products[0],firstPhysical=!!first&&first.sec==='Frutas Físicas';
@@ -2288,7 +2288,7 @@ if(s==='Fruta no Inventário')return['#f43f5e','#4c0519'];
 if(s==='Contas do Blox Fruits')return['#38bdf8','#082f49'];
 if(p.cat==='gp')return['#ec4899','#4a044e'];
 return['#a855f7','#2e1065']}
-function tagOf(p){const n=(p.name||'').toUpperCase(),s=p.sec||'';if(/ PERM /.test(n)||s==='Frutas Permanentes')return'PERMANENTE';if(p.cat==='gp')return'GAMEPASS';if(/^CONTA/.test(n))return'CONTA';if(/^CAIXA/.test(n))return'CAIXA';return'DIGITAL'}
+function tagOf(p){const n=(p.name||'').toUpperCase(),s=p.sec||'';if(/ PERM /.test(n)||s==='Frutas Permanentes')return'PERMANENTE';if(p.cat==='gp'||p.cat==='gamepass_blox'||p.cat==='gamepass_vox')return'GAMEPASS';if(/^CONTA/.test(n))return'CONTA';if(/^CAIXA/.test(n))return'CAIXA';return'DIGITAL'}
 function bnr(p){const n=p.name||'',[a,d]=themeOf(p),L=(p.bn||[n,'','']),l1=L[0]||'',l2=L[1]||'',sb=L[2]||'',tg=tagOf(p);
 const fs=(t,mx)=>Math.max(14,Math.min(mx,Math.floor(200/Math.max(1,t.length*.74))));
 const tx=(t,y,f,c)=>t?`<text x="252" y="${y}" font-size="${f}" fill="${c}" font-family="Impact,'Arial Black','Archivo Black',sans-serif" font-weight="900" font-style="italic" stroke="#000" stroke-opacity=".4" stroke-width="1.2" paint-order="stroke">${esc(t)}</text>`:'';
