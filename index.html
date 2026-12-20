@@ -2171,6 +2171,49 @@ main .grid .card:nth-child(5),main .cgrid .cgc:nth-child(5){transition-delay:.28
  .gift-two{left:7%;top:48%}.gift-three{left:auto;right:7%;bottom:20%}
 }
 
+
+/* Holiday header inspired by the user's reference */
+body:before{content:"";position:absolute;z-index:20;top:0;left:0;right:0;height:78px;pointer-events:none;background:
+ radial-gradient(ellipse at 8% 0%,#7e22ce88,transparent 30%),
+ radial-gradient(ellipse at 92% 0%,#7e22ce88,transparent 30%)}
+header{position:relative;z-index:30}
+header:before{content:"";position:absolute;z-index:2;pointer-events:none;left:0;right:0;top:-8px;height:68px;background:
+ radial-gradient(ellipse at 8% 0%,#2b1744 0 20%,transparent 21%),
+ radial-gradient(ellipse at 92% 0%,#2b1744 0 20%,transparent 21%),
+ repeating-linear-gradient(105deg,transparent 0 22px,#16803c 23px 25px,transparent 27px 42px);
+ opacity:.78;filter:drop-shadow(0 3px 5px #a855f7)}
+header:after{content:"";position:absolute;z-index:3;pointer-events:none;left:4%;right:4%;top:48px;height:18px;border-top:2px dotted #a855f7;border-radius:50%;filter:drop-shadow(0 0 7px #c084fc)}
+.eclipse-holiday-compact{position:relative;overflow:hidden;padding:18px 0 24px;background:radial-gradient(ellipse at 50% 25%,#30104d 0%,#10091c 58%,#07060b 100%)}
+.eclipse-holiday-compact:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.36;background-image:radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),radial-gradient(2px 2px at 76% 34%,#d8b4fe 98%,transparent),radial-gradient(3px 3px at 43% 72%,#fff 98%,transparent);background-size:180px 180px;animation:eclipseSnow 14s linear infinite}
+.eclipse-holiday-compact .eclipse-holiday-banner{display:none}
+.eclipse-holiday-compact .holiday-hero-wrap{position:relative;z-index:2}
+.eclipse-holiday-compact .holiday-hero{min-height:138px;height:138px;grid-template-columns:1fr .5fr;gap:0;padding:12px 5%;border:1px solid #a855f7;border-radius:17px;background:radial-gradient(ellipse at 80% 45%,#8b35ef66,transparent 44%),linear-gradient(100deg,#160b27 0%,#251044 55%,#10091c 100%);box-shadow:0 0 26px #9333ea44,inset 0 0 22px #9333ea22}
+.eclipse-holiday-compact .holiday-hero:before{opacity:.35;background:repeating-linear-gradient(135deg,transparent 0 26px,#c084fc18 27px 29px,transparent 30px 58px)}
+.eclipse-holiday-compact .holiday-hero-copy{padding-left:20%;text-align:center}
+.eclipse-holiday-compact .holiday-kicker{font-size:.62rem;letter-spacing:2px;margin-bottom:4px}
+.eclipse-holiday-compact .holiday-hero h1{font-size:clamp(1.35rem,3.1vw,2.45rem);line-height:1.05;letter-spacing:-.6px;margin:0 0 9px}
+.eclipse-holiday-compact .holiday-hero h1 em{display:inline;color:#c084fc;background:none}
+.eclipse-holiday-compact .holiday-offer-btn{min-height:32px;padding:6px 24px;font-size:.72rem;border-radius:30px}
+.eclipse-holiday-compact .holiday-hero-character{min-height:128px;height:128px;align-items:flex-end}
+.eclipse-holiday-compact .holiday-hero-character img{height:155px;width:min(100%,210px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 17px #9333ea)}
+.eclipse-holiday-compact .holiday-character-glow{width:75%;height:30%;bottom:0}
+.eclipse-holiday-compact .holiday-santa-hat{top:0;left:50%;width:38%;height:29%;transform:translateX(-50%) rotate(-10deg)}
+.eclipse-holiday-compact .holiday-deco{font-size:1.4rem}
+.eclipse-holiday-compact .gift-one{top:12%;right:4%}
+.eclipse-holiday-compact .gift-two{top:15%;left:4%}
+.eclipse-holiday-compact .gift-three{bottom:12%;left:50%}
+@media(max-width:700px){
+ .eclipse-holiday-compact{padding:12px 0 18px}
+ .eclipse-holiday-compact .holiday-hero{height:auto;min-height:150px;grid-template-columns:1fr 110px;padding:12px 10px}
+ .eclipse-holiday-compact .holiday-hero-copy{padding-left:0;text-align:left}
+ .eclipse-holiday-compact .holiday-kicker{font-size:.53rem;letter-spacing:1px}
+ .eclipse-holiday-compact .holiday-hero h1{font-size:clamp(1.1rem,5vw,1.6rem)}
+ .eclipse-holiday-compact .holiday-hero-character{height:130px;min-height:130px}
+ .eclipse-holiday-compact .holiday-hero-character img{height:145px;width:120px}
+ .eclipse-holiday-compact .holiday-santa-hat{top:1%;width:47%;height:27%}
+ .eclipse-holiday-compact .holiday-deco{font-size:1rem}
+}
+
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
@@ -2186,23 +2229,19 @@ main .grid .card:nth-child(5),main .cgrid .cgc:nth-child(5){transition-delay:.28
 </header>
 
 <main id="home">
-<div class="herobg eclipse-holiday" id="inicio">
-<div class="eclipse-holiday-banner"><span>✦</span> O NATAL CHEGOU À ECLIPSE STORE <span>✦</span><small>Ofertas especiais e muita magia gamer nesta temporada 💜</small></div>
-<canvas id="hp" class="hp" aria-hidden="true"></canvas>
+<div class="herobg eclipse-holiday eclipse-holiday-compact" id="inicio">
+<div class="eclipse-holiday-banner"><span>✦</span> O NATAL CHEGOU NA ECLIPSE STORE <span>✦</span><small>Entre no clima e aproveite a temporada especial 💜</small></div>
 <div class="wrap holiday-hero-wrap">
 <section class="holiday-hero">
 <div class="holiday-hero-copy">
 <div class="holiday-kicker">✦ EDIÇÃO ESPECIAL DE NATAL ✦</div>
-<h1>SEU NATAL <em>É NA ECLIPSE.</em></h1>
-<p>Entre no clima natalino e encontre seus produtos favoritos com a identidade preta e roxa da Eclipse Store.</p>
-<div class="holiday-hero-actions"><a class="btn f" href="#catalogo">VER OFERTAS</a><a class="btn" href="#categorias">EXPLORAR CATEGORIAS</a></div>
-<div class="holiday-trust"><span>❄️ NOVIDADES NATALINAS</span><span>💜 UNIVERSO ECLIPSE</span></div>
+<h1>O Natal chegou na <em>Eclipse Store!</em></h1>
+<a class="btn f holiday-offer-btn" href="#catalogo">VER OFERTAS</a>
 </div>
 <div class="holiday-hero-character">
 <div class="holiday-character-glow"></div>
 <img id="eclipseHolidayMascot" alt="Mascote da Eclipse Store com gorro de Natal" loading="eager">
-<div class="holiday-santa-hat" aria-hidden="true"><i></i></div>
-<div class="holiday-character-tag">MASCOTE OFICIAL • EDIÇÃO NATAL</div>
+<div class="holiday-santa-hat" aria-hidden="true"></div>
 </div>
 <div class="holiday-deco gift-one">🎁</div><div class="holiday-deco gift-two">✦</div><div class="holiday-deco gift-three">❄</div>
 </section>
