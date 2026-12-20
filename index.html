@@ -2517,9 +2517,33 @@ header:before,header:after{pointer-events:none!important}
 .account-inventory-art,.account-gameplay-art{object-fit:contain!important;object-position:center!important;padding:9px!important;background:radial-gradient(ellipse at 50% 55%,#7c3aed35,transparent 72%),#0d0915!important}
 .account-inventory-art{filter:drop-shadow(0 8px 18px #9333ea44)}
 
+
+/* Decoração de inverno global: neve branca e presentes flutuantes */
+.eclipse-global-winter{position:fixed;inset:0;z-index:24;pointer-events:none;overflow:hidden;contain:strict}
+.eclipse-global-winter:before,.eclipse-global-winter:after{content:"";position:absolute;inset:-18%;pointer-events:none;background-image:
+ radial-gradient(2px 2px at 8% 12%,#fff 98%,transparent),
+ radial-gradient(2px 2px at 24% 68%,#fff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 41% 34%,#fff 98%,transparent),
+ radial-gradient(2px 2px at 63% 82%,#fff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 79% 21%,#fff 98%,transparent),
+ radial-gradient(2px 2px at 92% 57%,#fff 98%,transparent);
+ background-size:260px 240px;opacity:.62;animation:eclipseGlobalSnow 18s linear infinite}
+.eclipse-global-winter:after{background-size:370px 330px;background-position:80px 40px;opacity:.36;animation-duration:27s;animation-direction:reverse}
+@keyframes eclipseGlobalSnow{from{transform:translate3d(0,-4%,0);background-position:0 -240px,0 -120px,0 -80px,0 -200px,0 -40px,0 -150px}to{transform:translate3d(-1%,5%,0);background-position:0 520px,0 420px,0 480px,0 600px,0 380px,0 500px}}
+.winter-gift{position:absolute;display:block;font-size:clamp(22px,2.5vw,38px);filter:drop-shadow(0 0 10px #a855f7) drop-shadow(0 5px 8px #000);opacity:.8;animation:eclipseGlobalGift 7s ease-in-out infinite;will-change:transform}
+.winter-gift.gift-a{left:2.5%;top:28%}
+.winter-gift.gift-b{right:3%;top:42%;animation-delay:-2s;font-size:clamp(26px,3vw,44px)}
+.winter-gift.gift-c{left:7%;bottom:14%;animation-delay:-4s;font-size:clamp(18px,2vw,30px)}
+.winter-gift.gift-d{right:8%;bottom:17%;animation-delay:-5.5s;font-size:clamp(18px,2vw,30px)}
+@keyframes eclipseGlobalGift{0%,100%{transform:translate3d(0,0,0) rotate(-7deg) scale(.94)}50%{transform:translate3d(0,-22px,0) rotate(8deg) scale(1.06)}}
+.eclipse-holiday-compact .eclipse-holiday-full-art{image-rendering:auto!important;backface-visibility:hidden!important;transform:translateZ(0) scale(1.002)!important;filter:contrast(1.09) saturate(1.12) brightness(1.025)!important}
+@media(max-width:700px){.winter-gift.gift-a{left:1%;top:34%}.winter-gift.gift-b{right:1%;top:48%}.winter-gift.gift-c{left:2%;bottom:10%}.winter-gift.gift-d{right:3%;bottom:12%}.winter-gift{font-size:22px;opacity:.58}}
+@media(prefers-reduced-motion:reduce){.eclipse-global-winter:before,.eclipse-global-winter:after,.winter-gift{animation:none!important}}
+
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
+<div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
 <a class="logo n-logo" href="#inicio" aria-label="Eclipse Store, início"><svg class="eclipse-crown-mark" width="46" height="36" viewBox="0 0 56 44" aria-hidden="true"><path d="M7 17 16 24 27 9 38 24 49 15 45 37H11Z" fill="#a855f7" stroke="#e9d5ff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 40H44" stroke="#d8b4fe" stroke-width="2.5" stroke-linecap="round"/><circle cx="7" cy="15" r="2.5" fill="#f5d0fe"/><circle cx="27" cy="8" r="2.5" fill="#f5d0fe"/><circle cx="49" cy="13" r="2.5" fill="#f5d0fe"/><path d="M22 10C18 4 20 1 27 1c8 0 14 6 18 13l-5 5c-5-6-10-8-18-9Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/><path d="M19 11c9-2 19 1 26 8l-3 5c-7-6-15-8-24-7Z" fill="#fff" stroke="#e5e7eb" stroke-width="1.4"/><circle cx="47" cy="23" r="5" fill="#fff" stroke="#e5e7eb" stroke-width="1.2"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a>
