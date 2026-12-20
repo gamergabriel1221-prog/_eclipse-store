@@ -2355,7 +2355,10 @@ const catalogProductImages=[
 {match:p=>p.sec==='Jujutsu Shenanigans'&&/second emotes page/i.test(p.name),src:'https://jujutsushenaniganswiki.com/wiki/_assets/img/b85c481953a89abbb12f4bab51ad4277.webp'},
 {match:p=>p.sec==='Caixas do Blox Fruits'&&/magnet/i.test(p.name),src:physicalFruitImages.magnet},
 {match:p=>p.sec==='Caixas do Blox Fruits'&&/dragon/i.test(p.name),src:physicalFruitImages.dragon},
-{match:p=>p.sec==='Fruta no Inventário',src:'https://blox-fruits.puffermeme.com.tw/assets/img/scrolls/mythical_scroll.webp'}
+{match:p=>p.sec==='Fruta no Inventário',src:'https://img.gamemarket.com.br/general/general-1778171536038-674005384.webp'},
+{match:p=>p.sec==='Contas do Blox Fruits'||p.sec==='Raça V4 FULL',src:'https://bloxfruitswiki.org/branding/live/logo.png'},
+{match:p=>p.sec==='Caixas do Blox Fruits'&&/frutas físicas/i.test(p.name),src:'https://img.gamemarket.com.br/general/general-1778171536038-674005384.webp'},
+{match:p=>p.sec==='Caixas do Blox Fruits'&&/gamepass/i.test(p.name),src:'https://bloxfruitswiki.org/branding/live/logo.png'}
 ];
 const imT=p=>{const nm=String(p.name||'').toLowerCase(),physical=String(p.sec||'').toLowerCase()==='frutas físicas',permanent=String(p.sec||'').toLowerCase()==='frutas permanentes',key=fruitImageKey(nm);if((physical||permanent)&&key&&physicalFruitImages[key])return `<img class="fruit-art" loading="lazy" decoding="async" src="${physicalFruitImages[key]}" alt="Fruta ${esc(p.name)}" onerror="this.onerror=null;this.style.visibility='hidden';">`;const art=catalogProductImages.find(x=>x.match(p));if(art)return `<img class="product-art" loading="lazy" decoding="async" src="${art.src}" alt="${esc(p.name)}" onerror="this.onerror=null;this.style.visibility='hidden';">`;return safeImg(p.img)?`<img src="${safeImg(p.img)}" alt="${esc(p.name)}">`:(p.bn?`<img src="${bnr(p)}" alt="${esc(p.name)}">`:esc(p.icon));};
 function showPrev(){const e=$('#pprev');if(!e)return;e.src=window._img||'';e.style.display=window._img?'block':'none'}
