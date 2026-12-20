@@ -2397,6 +2397,8 @@ creation:'https://blox-fruits.com/wp-content/uploads/2023/10/Barrier-Fruit-Blox-
 };
 const fruitImageKey=name=>{const n=String(name||'').toLowerCase();if(n.includes('bundle'))return '';const aliases=[['lightning',['lightning','rumble']],['t-rex',['t-rex','trex']],['creation',['creation','barrier']],['buddha',['buddha']],['magma',['magma']],['eagle',['eagle','falcon']],['flame',['flame']],['dragon',['dragon']],['light',['light perm','light fruit']],['ice',['ice']],['magnet',['magnet']],['kitsune',['kitsune']],['control',['control']],['portal',['portal']],['pain',['pain']],['blizzard',['blizzard']],['gravity',['gravity']],['mammoth',['mammoth']],['dough',['dough']],['shadow',['shadow']],['venom',['venom']],['gas',['gas','gás']],['spirit',['spirit']],['tiger',['tiger']],['yeti',['yeti']]];for(const [key,words] of aliases)if(words.some(w=>n.includes(w)))return key;return ''};
 const catalogProductImages=[
+{match:p=>/soulfire bundle/i.test(p.name),src:'https://sevenblox.com.br/img/303'},
+{match:p=>p.sec==='Caixas do Blox Fruits'&&/frutas físicas/i.test(p.name),src:'https://bloxfruitswiki.org/wiki/_assets/img/cce24279f4239419d28b999a5f096557.webp'},
 {match:p=>/fruit notifier/i.test(p.name),src:'https://cdn.shopify.com/s/files/1/0700/1836/7797/files/Fruit_Notifier.webp?v=1768482262'},
 {match:p=>/2x money/i.test(p.name)&&p.sec==='Steal a Brainrot',src:'https://img.ssegold.com/images/items/all-server-2x-money.png'},
 {match:p=>/2x money/i.test(p.name),src:'https://cdn.shopify.com/s/files/1/0700/1836/7797/files/2x_Money.webp?v=1768482257'},
