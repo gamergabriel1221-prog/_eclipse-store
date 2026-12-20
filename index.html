@@ -325,7 +325,7 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:18px;min-height:170px;border-radius:18px;overflow:hidden;border:1px solid #a855f755;background:#0e0a19;isolation:isolate;transition:.3s}
 .tile:hover{transform:translateY(-4px);border-color:var(--p);box-shadow:0 14px 40px #7c3aed55}
 .tile .timg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;display:grid;place-items:center;font-size:4.2rem;padding-bottom:30px}
-.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,#07060bee)}
+.tile .tile-pixel-icon{width:76px;height:76px;image-rendering:pixelated;filter:drop-shadow(0 5px 8px #0009)}.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,#07060bee)}
 .tile b{font-size:1.15rem;font-style:italic;letter-spacing:1px}.tile small{color:#d9d2ea}
 .tile.t2 .timg{background:radial-gradient(circle at 50% 40%,#ec489966,transparent 65%),linear-gradient(135deg,#6d1a54,#2a1056)}
 .tile.t3 .timg{background:radial-gradient(circle at 50% 40%,#818cf866,transparent 65%),linear-gradient(135deg,#1e1b4b,#312e81)}
@@ -1734,8 +1734,8 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 </div></div>
 <div class="wrap"><div class="tiles">
 <a class="tile t1" href="#blox"><span class="timg i1" aria-hidden="true"></span><b>BLOX FRUITS</b><small id="pr-blox"></small></a>
-<a class="tile t2" href="#gp"><span class="timg" aria-hidden="true">🎟️</span><b>GAMEPASS</b><small id="pr-gp"></small></a>
-<a class="tile t3" href="#gp" onclick="setTimeout(()=>jumpSec('sec-brookhaven-rp'),50)"><span class="timg" aria-hidden="true">🎮</span><b>OUTROS JOGOS</b><small>Brookhaven, Jujutsu e mais</small></a>
+<a class="tile t2" href="#gp"><span class="timg" aria-hidden="true"><svg class="tile-pixel-icon" viewBox="0 0 96 72" role="img" aria-label="Ticket dourado"><path fill="#08060b" d="M17 5h62v6h7v7h5v36h-5v7h-7v6H17v-6h-7v-7H5V18h5v-7h7z"/><path fill="#facc15" d="M21 12h54v5h7v7h4v23h-4v7h-7v5H21v-5h-7v-7h-4V24h4v-7h7z"/><path fill="#f59e0b" d="M25 19h46v5h6v19h-6v5H25v-5h-6V24h6z"/><path fill="#fcd34d" d="M29 25h38v17H29z"/><path fill="#b45309" d="M35 27h5v13h-5zM56 27h5v13h-5zM43 28h10v5H43zM43 35h10v4H43z"/></svg></span><b>GAMEPASS</b><small id="pr-gp"></small></a>
+<a class="tile t3" href="#gp" onclick="setTimeout(()=>jumpSec('sec-brookhaven-rp'),50)"><span class="timg" aria-hidden="true"><svg class="tile-pixel-icon" viewBox="0 0 96 72" role="img" aria-label="Controle de videogame"><path fill="#08060b" d="M22 9h11v-4h30v4h11v5h8v8h5v24h-5v9h-8v6H64v-4H32v4H22v-6h-8v-9H9V22h5v-8h8z"/><path fill="#4b5563" d="M23 16h10v-4h30v4h10v5h8v23h-7v8H63v-4H33v4H22v-8h-7V21h8z"/><path fill="#9ca3af" d="M27 25h7v7h-7zM24 28h13v3H24zM29 23h3v13h-3zM57 39h7v7h-7z"/><path fill="#facc15" d="M67 22h6v6h-6z"/><path fill="#ef4444" d="M75 30h6v6h-6z"/><path fill="#3b82f6" d="M67 38h6v6h-6z"/><path fill="#22c55e" d="M59 30h6v6h-6z"/><path fill="#e5e7eb" d="M43 24h6v6h-6z"/></svg></span><b>OUTROS JOGOS</b><small>Brookhaven, Jujutsu e mais</small></a>
 </div></div>
 <div class="wrap" id="catalogo"><section>
 <h2>Catálogo <b>Eclipse</b></h2><p class="sub">Pesquise e filtre por categoria e preço.</p>
