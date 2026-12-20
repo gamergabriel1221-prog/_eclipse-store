@@ -2426,6 +2426,28 @@ header:before,header:after{pointer-events:none!important}
 }
 @media(prefers-reduced-motion:reduce){.eclipse-floating-gift,.eclipse-snow-layer{animation:none!important}}
 
+
+/* Organização do catálogo: atalhos claros, grupos consistentes e imagens sem cortes */
+.eclipse-category-jump{display:flex;gap:9px;align-items:center;overflow-x:auto;padding:12px 2px 18px;margin:4px 0 12px;scrollbar-width:thin;scrollbar-color:#9333ea #10091b}
+.eclipse-category-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #7137b8;border-radius:999px;background:linear-gradient(120deg,#1b1028,#0c0913);color:#f3e8ff;text-decoration:none;font-size:13px;font-weight:850;white-space:nowrap;transition:transform .2s,border-color .2s,box-shadow .2s}
+.eclipse-category-chip span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#6d28d9;color:#fff;font-size:11px}
+.eclipse-category-chip:hover{transform:translateY(-2px);border-color:#d8b4fe;box-shadow:0 0 18px #9333ea66}
+.catalog-shelf{scroll-margin-top:112px;margin:24px 0 38px}
+.catalog-shelf .shelf-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;padding:0 0 12px;border-bottom:1px solid #8b5cf655;margin-bottom:16px}
+.catalog-shelf .shelf-kicker{color:#c084fc;font-size:10px;font-weight:950;letter-spacing:2px}
+.catalog-shelf .ch{margin:3px 0 0;font-size:clamp(21px,2.5vw,30px);font-weight:950}
+.catalog-shelf .ch small{display:inline-block;margin-left:8px;padding:4px 9px;border:1px solid #8b5cf655;border-radius:999px;color:#d8b4fe;font-size:11px;vertical-align:middle}
+.catalog-shelf .secnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.catalog-shelf .secnav a{padding:7px 11px;border-radius:999px;border:1px solid #7137b8;background:#130d1e;color:#e9d5ff;font-size:12px;font-weight:800;text-decoration:none}
+.catalog-shelf .secnav a:hover{background:#4c1d95;border-color:#c084fc}
+.catalog-shelf .chip{display:inline-flex;margin:14px 0 10px;padding:7px 11px;border:1px solid #8b5cf677;border-radius:999px;background:#160d24;color:#e9d5ff;font-size:12px;font-weight:900}
+.catalog-shelf .grid{gap:18px}
+.catalog-shelf .card .img{background:radial-gradient(ellipse at 50% 55%,#6d28d933,transparent 68%),linear-gradient(145deg,#151020,#09070e);overflow:hidden}
+.catalog-shelf .card .img img,.catalog-shelf .card .img .product-art,.catalog-shelf .card .img .fruit-art{width:100%;height:100%;max-height:205px;object-fit:contain;object-position:center;padding:12px;image-rendering:auto;filter:drop-shadow(0 8px 18px #7e22ce55);transition:transform .3s ease,filter .3s ease}
+.catalog-shelf .card:hover .img img{transform:scale(1.055);filter:drop-shadow(0 10px 24px #a855f788)}
+.catalog-shelf .card .img img[alt*="Conta"]{object-fit:cover}
+@media(max-width:680px){.eclipse-category-jump{margin-left:-4px;margin-right:-4px}.catalog-shelf{margin:20px 0 30px}.catalog-shelf .grid{gap:12px}.catalog-shelf .card .img img{max-height:170px}.catalog-shelf .shelf-heading{align-items:start;flex-direction:column;gap:4px}}
+
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
@@ -2466,9 +2488,9 @@ header:before,header:after{pointer-events:none!important}
 <div class="wrap" id="catalogo"><section>
 <h2>Catálogo <b>Eclipse</b></h2><p class="sub">Encontre seu próximo item favorito e confira todos os detalhes antes de comprar.</p>
 <div class="tools"><input id="q" placeholder="Buscar produtos" oninput="render()">
-<select id="fc" onchange="render()"><option value="">Todas as categorias</option><option value="contas_blox">Contas Blox Fruits</option><option value="gamepass_blox">Gamepass Blox Fruits</option><option value="gamepass_vox">Gamepass Vox Seas</option><option value="steal_brainrot">Steal a Brainrot</option><option value="steal_egg">Steal an Egg</option><option value="brookhaven">Brookhaven RP</option><option value="jujutsu">Jujutsu Shenanigans</option></select>
+<select id="fc" onchange="render()"><option value="">Todas as categorias</option><option value="contas_blox">Contas Blox Fruits</option><option value="gamepass_blox">Gamepass Blox Fruits</option><option value="vox_seas">Vox Seas</option><option value="gamepass_vox">Gamepass Vox Seas</option><option value="steal_brainrot">Steal a Brainrot</option><option value="steal_egg">Steal an Egg</option><option value="brookhaven">Brookhaven RP</option><option value="jujutsu">Jujutsu Shenanigans</option></select>
 <select id="fp" onchange="render()"><option value="">Qualquer preço</option><option value="50">Até R$ 50</option><option value="150">Até R$ 150</option><option value="9999">Acima de R$ 150</option></select><button class="btn fav-filter" id="favFilter" onclick="toggleFavFilter()" type="button">♡ Favoritos <span id="favCount">0</span></button></div>
-<div id="sec"></div></section></div>
+<nav id="categoryJump" class="eclipse-category-jump" aria-label="Atalhos de categorias"></nav><div id="sec"></div></section></div>
 
 
 <div class="wrap" id="aval"><section style="text-align:center"><span class="chip">Avaliações</span><h2 style="margin-top:14px;font-size:2rem">O que nossos <b>clientes</b> dizem</h2><p class="sub">Avaliações de clientes com compra confirmada. Nada é inventado nem comprado.</p>
@@ -2571,6 +2593,7 @@ if(!h&&!q&&!fc&&!showFavorites){
 const fallback=SEED.filter(p=>CATS[p.cat]);
 if(fallback.length){P=fallback;h=Object.keys(CATS).map(c=>{const l=P.filter(p=>p.cat===c);return l.length?`<section class="catalog-shelf" id="${c}"><div class="shelf-heading"><span class="shelf-kicker">CATEGORIA</span><h2 class="ch">${CATS[c]} <small>${l.length} produtos</small></h2></div>${grp(l)}</section>`:''}).join('')}
 }
+const jump=$('#categoryJump');if(jump){const present=Object.keys(CATS).filter(c=>P.some(p=>p.cat===c));jump.innerHTML=present.map(c=>'<a href="#'+c+'" class="eclipse-category-chip">'+esc(CATS[c])+' <span>'+P.filter(p=>p.cat===c).length+'</span></a>').join('')}
 $('#sec').innerHTML=h||(showFavorites?'<p class="sub catalog-empty">Você ainda não favoritou produtos.</p>':'<p class="sub catalog-empty">Nenhum produto encontrado nesta busca. Limpe os filtros para ver o catálogo completo.</p>');
 drawPrices();const favoriteCount=$('#favCount');if(favoriteCount)favoriteCount.textContent=favorites.length;
 }
@@ -3035,7 +3058,7 @@ const SECN={'Gamepass':'Gamepass do Blox Fruits','Frutas Permanentes':'Frutas Pe
 const slug=k=>'sec-'+k.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-');
 function jumpSec(id){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
 function secNav(l){const k=[...new Set(l.map(p=>p.sec||''))].filter(Boolean);return k.length>1?`<nav class="secnav" aria-label="Jogos e seções">${k.map(x=>`<a href="#" onclick="jumpSec('${slug(x)}');return false">${esc(SECN[x]||x)}</a>`).join('')}</nav>`:''}
-function grp(l){const g=[];l.forEach(p=>{const k=p.sec||'';let x=g.find(y=>y[0]===k);if(!x)g.push(x=[k,[]]);x[1].push(p)});return g.map(([k,a])=>(k==='Frutas Físicas'?'<div class="fruit-section-panel" id="'+slug(k)+'"><span>COLEÇÃO ESPECIAL</span><strong>FRUTAS FÍSICAS</strong><small>As frutas do Blox Fruits para entrega no inventário</small></div>':k?`<span class="chip" id="${slug(k)}">${esc(SECN[k]||k)}</span>`:'')+`<div class="grid">${a.map(cardH).join('')}</div>`).join('')}
+function grp(l){const g=[];l.forEach(p=>{const k=p.sec||'';let x=g.find(y=>y[0]===k);if(!x)g.push(x=[k,[]]);x[1].push(p)});const order=p=>p.cat==='contas_blox'?({'Fruta no Inventário':0,'Caixas do Blox Fruits':1,'Contas do Blox Fruits':2,'Raça V4 FULL':3}[p[0]]??9):p.cat==='gamepass_vox'?({'Gamepass Vox Seas':0}[p[0]]??9):9;g.sort((a,b)=>order([a[0],l[0]])-order([b[0],l[0]]));return g.map(([k,a])=>(k==='Frutas Físicas'?'<div class="fruit-section-panel" id="'+slug(k)+'"><span>COLEÇÃO ESPECIAL</span><strong>FRUTAS FÍSICAS</strong><small>As frutas do Blox Fruits para entrega no inventário</small></div>':k?`<span class="chip" id="${slug(k)}">${esc(SECN[k]||k)}</span>`:'')+`<div class="grid">${a.map(cardH).join('')}</div>`).join('')}
 const safeImg=u=>{u=String(u||'').trim();if(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u))return u;if(/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/[^\s"'<>]*)?$/i.test(u))return u;if(/^\/(?!\/)[^\s"'<>]*$/.test(u))return u;return ''};
 const physicalFruitImages={
 portal:'https://wiki-media.bloxodes.com/994732206/fruits/portal-38f3800033d247f2.webp',
@@ -3101,6 +3124,7 @@ const catalogProductImages=[
 const productImg=(src,p,cls,alt)=>{const fallback=bnr(p);return '<img class="'+(cls||'product-art')+'" loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(alt||p.name)+'" onerror="this.onerror=null;this.src=\''+fallback+'\';">'};
 const fruitMosaic=(keys,label)=>'<div class="es-fruit-mosaic" role="img" aria-label="'+label+'">'+keys.map(k=>'<img loading="lazy" decoding="async" src="'+physicalFruitImages[k]+'" alt="" onerror="this.onerror=null;this.style.display=\'none\'">').join('')+'</div>';
 const imT=p=>{const nm=String(p.name||'').toLowerCase(),physical=String(p.sec||'').toLowerCase()==='frutas físicas',permanent=String(p.sec||'').toLowerCase()==='frutas permanentes',key=fruitImageKey(nm);
+if(/2x mastery.*vox seas/i.test(p.name||''))return bnr(p);
 if(/conta com raça draco v4 full/i.test(p.name||''))return productImg('https://cdn-offer-photos.zeusx.com/f83820b1-0ec4-455b-ae16-be7c482ac1bf.jpg',p,'product-art draco-character-art','Personagem usando a raça Draco V4 no Blox Fruits');
 if(/caixa de gamepass e frutas permanentes/.test(nm))return fruitMosaic(['kitsune','tiger','yeti','control'],'Frutas permanentes incluídas em combos de Blox Fruits');
 if(/caixa de frutas f[ií]sicas/.test(nm))return productImg('https://ultimatebloxx.com/cdn/stores/9973/packages/icons/19f64ee8-f503-477e-abfe-d8691cf39670.png',p,'product-art es-box-art','Caixa aberta com frutas físicas do Blox Fruits');
