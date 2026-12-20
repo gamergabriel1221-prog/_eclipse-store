@@ -1717,6 +1717,39 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 .permanent-fruit-card .img img.fruit-art{display:block;width:100%;height:100%;max-width:154px;max-height:154px;object-fit:contain;object-position:center;padding:0;margin:auto;box-sizing:border-box;filter:drop-shadow(0 8px 14px #0009);transition:transform .25s ease}
 .permanent-fruit-card:hover .img img.fruit-art{transform:scale(1.05)}
 .permanent-fruit-label{position:absolute;left:12px;top:12px;z-index:2;padding:5px 10px;border-radius:99px;background:linear-gradient(110deg,#6d28d9,#a855f7);border:1px solid #c084fc;color:#fff;font-size:.62rem;font-weight:900;letter-spacing:.8px;box-shadow:0 0 18px #9333ea99}
+
+/* Eclipse purple fruit artwork panels — physical and permanent */
+.physical-fruit-card .img,.permanent-fruit-card .img{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 50% 58%,#7134b7 0%,#35145f 34%,transparent 67%),
+  linear-gradient(125deg,#08060f 0%,#170b29 42%,#2b1050 72%,#10091c 100%)!important;
+ border-bottom:0;
+}
+.physical-fruit-card .img:before,.permanent-fruit-card .img:before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:
+  repeating-linear-gradient(132deg,transparent 0 34px,#a855f71c 35px 56px,transparent 57px 88px),
+  linear-gradient(110deg,transparent 0 35%,#9333ea22 50%,transparent 70%);
+}
+.physical-fruit-card .img:after,.permanent-fruit-card .img:after{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ width:132px;height:132px;left:50%;top:52%;transform:translate(-50%,-50%);
+ border:1px solid #c084fc55;border-radius:50%;
+ box-shadow:0 0 0 13px #9333ea12,0 0 38px #9333ea55,inset 0 0 28px #a855f722;
+}
+.physical-fruit-card .img img.fruit-art,.permanent-fruit-card .img img.fruit-art{
+ position:relative;z-index:1;max-width:154px;max-height:154px;
+ object-fit:contain;object-position:center;filter:drop-shadow(0 9px 16px #000b) drop-shadow(0 0 8px #c084fc66);
+}
+.physical-fruit-card .fruit-label,.permanent-fruit-card .permanent-fruit-label{
+ z-index:4;background:linear-gradient(110deg,#6d28d9,#9333ea 55%,#a855f7)!important;
+ border:1px solid #c084fc!important;color:#fff!important;
+ box-shadow:0 0 18px #9333ea88!important;
+}
+.physical-fruit-card .fav-btn,.permanent-fruit-card .fav-btn{z-index:4}
+.physical-fruit-card .img .esg,.permanent-fruit-card .img .esg{z-index:3}
+
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
@@ -2288,7 +2321,7 @@ yeti:'https://wiki-media.bloxodes.com/994732206/fruits/yeti-594f4911b4f3c25f.web
 magnet:'https://wiki-media.bloxodes.com/994732206/fruits/magnet-896b3a0f6578535a.webp',
 kitsune:'https://wiki-media.bloxodes.com/994732206/fruits/kitsune-bd72fada54eaca03.webp',
 control:'https://cdn.shopify.com/s/files/1/0700/1836/7797/files/Permanent_Control_Fruit.webp?v=1768480766',
-dragon:'https://blox-fruits.com/wp-content/uploads/2023/10/Dragon-Fruit-Blox-Fruits.webp',
+dragon:'https://static.wikia.nocookie.net/roblox-blox-piece/images/4/4b/Dragon_%28East%29_Fruit.png/revision/latest/scale-to-width-down/1200?cb=20241222155214',
 buddha:'https://blox-fruits.com/wp-content/uploads/2023/10/Buddha-Fruit-Blox-Fruits.webp',
 magma:'https://blox-fruits.com/wp-content/uploads/2023/10/Magma-Fruit-Blox-Fruits.webp',
 light:'https://blox-fruits.com/wp-content/uploads/2023/10/Light-Fruit-Blox-Fruits.webp',
