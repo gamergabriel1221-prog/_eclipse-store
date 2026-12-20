@@ -2139,7 +2139,7 @@ function info(t,x){openM(`<h2>${t}</h2><p class="sub">${x}</p>`)}
 function cardH(p,i){const o=pct(p),fav=favorites.includes(String(p.id)),physical=p.sec==='Frutas Físicas',permFruit=p.sec==='Frutas Permanentes'&&!String(p.name||'').toLowerCase().includes('bundle');return `<article class="card ${physical?'physical-fruit-card':''} ${permFruit?'permanent-fruit-card':''}" style="animation-delay:${Math.min(i,12)*50}ms"><div class="img">${imT(p)}<button class="fav-btn ${fav?'on':''}" type="button" data-id="${esc(p.id)}" onclick="toggleFavorite(this.dataset.id)" aria-label="${fav?'Remover dos':'Adicionar aos'} favoritos" aria-pressed="${fav}">${fav?'♥':'♡'}</button>${physical?'<span class="fruit-label">FRUTA FÍSICA</span>':''}${permFruit?'<span class="permanent-fruit-label">FRUTA PERMANENTE</span>':''}${o?`<span class="bdg">-${o}%</span>`:''}${p.from?'<span class="bdg bd2">A PARTIR DE</span>':''}${sold(p)?'<div class="esg">ESTOQUE ESGOTADO</div>':''}</div><div class="cb"><h3><a href="#produto-${esc(p.id)}">${esc(p.name)}</a></h3>${physical?'<div class="fruit-delivery">✦ ENTREGA MANUAL NO BLOX FRUITS</div>':''}<div class="pbox">${priceH(p)}</div>${stTag(p)}<div class="card-actions"><a class="btn" href="#produto-${esc(p.id)}">Ver detalhes</a><button class="btn f" data-id="${esc(p.id)}" onclick="buy(this.dataset.id)"${sold(p)?' disabled':''}>Comprar</button></div></div></article>`}
 function drawPrices(){for(const c in CATS){const l=P.filter(p=>p.cat===c&&Number(p.price)>0).map(p=>p.price);const e=$('#pr-'+c);if(e)e.innerHTML=l.length?'A partir de <b>'+R(Math.min(...l))+'</b>':'Preço a definir'}}
 function hsearch(v){$('#q').value=v;if(v&&location.hash!=='#catalogo')location.hash='#catalogo';render()}
-function render(){
+function renderCore(){
 const q=String($('#q')?.value||'').toLowerCase(),fc=$('#fc')?.value||'',fp=$('#fp')?.value||'';
 if(!Array.isArray(P)||!P.length)P=SEED.slice();
 P=P.map(p=>{const seed=SEED.find(x=>String(x.id)===String(p.id));const raw=String(p.cat||p.category||'').toLowerCase();const aliases={blox:'gamepass_blox',gp:'gamepass_blox',gamepass:'gamepass_blox',contas:'contas_blox',accounts:'contas_blox',brainrot:'steal_brainrot'};return {...p,cat:seed?seed.cat:(CATS[p.cat]?p.cat:(aliases[raw]||p.cat||p.category)),name:String(p.name||seed?.name||'Produto'),desc:String(p.desc||p.description||seed?.desc||'')}}).filter(p=>p&&p.cat);
@@ -2158,6 +2158,29 @@ if(fallback.length){P=fallback;h=Object.keys(CATS).map(c=>{const l=P.filter(p=>p
 $('#sec').innerHTML=h||(showFavorites?'<p class="sub catalog-empty">Você ainda não favoritou produtos.</p>':'<p class="sub catalog-empty">Nenhum produto encontrado nesta busca. Limpe os filtros para ver o catálogo completo.</p>');
 drawPrices();const favoriteCount=$('#favCount');if(favoriteCount)favoriteCount.textContent=favorites.length;
 }
+
+function renderEmergencyCatalog(){
+ const sec=$('#sec');if(!sec)return;
+ const q=String($('#q')?.value||'').trim().toLowerCase(),fc=$('#fc')?.value||'';
+ const groups=Object.keys(CATS).filter(c=>!fc||fc===c).map(c=>{
+  const items=SEED.filter(p=>p.cat===c&&String(p.name+' '+(p.desc||'')).toLowerCase().includes(q));
+  if(!items.length)return '';
+  return '<section class="catalog-shelf" id="'+c+'"><div class="shelf-heading"><span class="shelf-kicker">CATEGORIA</span><h2 class="ch">'+esc(CATS[c])+' <small>'+items.length+' produtos</small></h2></div><div class="grid">'+items.map(p=>{
+   const img=safeImg(p.img||'');
+   return '<article class="card"><div class="img">'+(img?'<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'')+'</div><div class="cb"><h3>'+esc(p.name)+'</h3><div class="pbox"><b>'+R(p.price)+'</b></div><div class="card-actions"><a class="btn" href="#produto-'+esc(p.id)+'">Ver detalhes</a><button class="btn f" data-id="'+esc(p.id)+'" onclick="buy(this.dataset.id)">Comprar</button></div></div></article>';
+  }).join('')+'</div></section>';
+ }).join('');
+ sec.innerHTML=groups||'<p class="sub catalog-empty">Nenhum produto encontrado nesta busca.</p>';
+}
+function render(){
+ try{renderCore()}catch(e){console.error('[Eclipse] render principal falhou:',e)}
+ const sec=$('#sec');
+ if(sec&&!sec.querySelector('.card')&&!String($('#q')?.value||'').trim()&&!($('#fc')?.value||'')&&!showFavorites){
+  console.error('[Eclipse] catálogo vazio; ativando renderização de segurança');
+  renderEmergencyCatalog();
+ }
+}
+
 function route(){
 if(location.hash==='#perfil'){ $('#home').style.display='none';$('#prod').style.display='none';$('#perfil').style.display='block';profileRender();window.scrollTo(0,0);return}
 $('#perfil').style.display='none';
