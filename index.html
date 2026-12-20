@@ -1940,6 +1940,74 @@ input,select,textarea{accent-color:#a855f7}
  #prod .pp-bottom .box{padding:18px}
 }
 @media(max-width:390px){#prod .pp-cards{grid-template-columns:1fr}#prod .pp-cards>div{min-height:58px}}
+
+
+/* ===== Eclipse Store: movimento, profundidade e energia visual ===== */
+:root{--es-glow:rgba(168,85,247,.34);--es-pink:rgba(217,70,239,.18)}
+body{background-image:radial-gradient(ellipse at 12% 18%,rgba(91,33,182,.17),transparent 34%),radial-gradient(ellipse at 88% 42%,rgba(147,51,234,.12),transparent 32%),radial-gradient(900px 500px at 70% -10%,#3b1670 0,transparent 60%)}
+header{transition:background .35s,box-shadow .35s}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#a855f7,#e879f9,#a855f7,transparent);background-size:200% 100%;animation:es-line 7s linear infinite;pointer-events:none}
+@keyframes es-line{to{background-position:200% 0}}
+.nav2{position:relative}
+.n-logo svg{filter:drop-shadow(0 0 9px #a855f7);animation:es-moon 6s ease-in-out infinite}
+@keyframes es-moon{50%{transform:rotate(-16deg) scale(1.12);filter:drop-shadow(0 0 17px #d8b4fe)}}
+.herobg{isolation:isolate}
+.herobg::before{content:"";position:absolute;inset:-20% -10%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg at 50% 45%,transparent 0 18%,rgba(124,58,237,.12) 25%,transparent 36% 58%,rgba(217,70,239,.10) 67%,transparent 80%);filter:blur(35px);animation:es-nebula 28s linear infinite}
+@keyframes es-nebula{to{transform:rotate(360deg) scale(1.12)}}
+.hero-copy{animation:es-hero-in 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes es-hero-in{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.biglogo{animation:es-logo-float 6s ease-in-out infinite;transform-origin:center}
+@keyframes es-logo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ec{filter:drop-shadow(0 0 10px #a855f7) drop-shadow(0 0 28px #7c3aed66)}
+.st{animation:es-word-glow 3.8s ease-in-out infinite alternate}
+@keyframes es-word-glow{to{text-shadow:0 0 12px #c084fc,0 0 34px #a855f7,0 0 55px #7c3aed}}
+.eclipse-ring{animation:es-ring 18s linear infinite;filter:drop-shadow(0 0 18px #a855f7)}
+@keyframes es-ring{to{transform:rotate(360deg)}}
+.hero-actions .btn{position:relative;overflow:hidden}
+.hero-actions .btn::after,.card .row .btn.f::after{content:"";position:absolute;inset:-60% auto -60% -45%;width:32%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff66,transparent);animation:es-shine 5.5s ease-in-out infinite}
+@keyframes es-shine{0%,62%{left:-45%}82%,100%{left:130%}}
+.hchips span{transition:transform .3s,box-shadow .3s}
+.hchips span:hover{transform:translateY(-4px);box-shadow:0 0 22px var(--es-glow)}
+.category-heading,.category-heading .chip{animation:es-soft-in .8s both}
+.cgrid>*{animation:es-card-enter .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--es-i,0)*75ms)}
+.cgrid>*:nth-child(2){--es-i:1}.cgrid>*:nth-child(3){--es-i:2}.cgrid>*:nth-child(4){--es-i:3}.cgrid>*:nth-child(5){--es-i:4}.cgrid>*:nth-child(6){--es-i:5}.cgrid>*:nth-child(7){--es-i:6}.cgrid>*:nth-child(8){--es-i:7}
+@keyframes es-card-enter{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.cgrid>*{position:relative;overflow:hidden}
+.cgrid>*::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.13) 48%,transparent 68%);transform:translateX(-130%);transition:transform .8s}
+.cgrid>*:hover::after{transform:translateX(130%)}
+.card{position:relative;isolation:isolate;animation:es-card-enter .65s cubic-bezier(.2,.8,.2,1) both}
+.card::before{content:"";position:absolute;inset:-1px;z-index:-1;opacity:0;border-radius:inherit;background:linear-gradient(130deg,#a855f7,#ec4899,#7c3aed);filter:blur(14px);transition:opacity .35s}
+.card:hover::before{opacity:.5}
+.card .img{overflow:hidden}
+.card .img img{will-change:transform}
+.card:hover .img img{transform:scale(1.075)}
+.card .cb{position:relative}
+.card .cb::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:linear-gradient(90deg,transparent,#c084fc,transparent);opacity:.65}
+.card .pr{ text-shadow:0 0 18px #a855f766}
+.card .row .btn{transition:transform .25s,box-shadow .25s,background .25s}
+.card .row .btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px #7c3aed55}
+section h2{position:relative;width:fit-content;max-width:100%}
+section h2 b{text-shadow:0 0 18px #a855f766}
+section .sub{transition:color .3s}
+.steps li,.trust>div,.box,.rv{transition:transform .3s,border-color .3s,box-shadow .3s}
+.steps li:hover,.trust>div:hover,.rv:hover{transform:translateY(-5px);box-shadow:0 12px 30px #7c3aed33}
+#prod .pp-img{position:relative;overflow:hidden}
+#prod .pp-img img{transition:transform .65s,filter .65s}
+#prod .pp-img:hover img{transform:scale(1.035);filter:saturate(1.12)}
+#prod .pp-info .btn{transition:transform .25s,box-shadow .25s}
+#prod .pp-info .btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #7c3aed66}
+.modal .mb{animation:es-modal-in .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes es-modal-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.es-reveal{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
+.es-reveal.es-visible{opacity:1;transform:translateY(0)}
+.es-float-deco{position:absolute;pointer-events:none;z-index:2;opacity:.55;filter:drop-shadow(0 0 14px #a855f7);animation:es-deco-drift 7s ease-in-out infinite}
+.es-float-deco.one{top:18%;left:5%;font-size:26px}
+.es-float-deco.two{top:60%;right:7%;font-size:32px;animation-delay:-3s}
+.es-float-deco.three{bottom:8%;left:13%;font-size:18px;animation-delay:-5s}
+@keyframes es-deco-drift{0%,100%{transform:translate3d(0,0,0) rotate(-8deg)}50%{transform:translate3d(10px,-18px,0) rotate(12deg)}}
+@media(max-width:700px){.es-float-deco.one{left:2%;top:10%}.es-float-deco.two{right:2%;top:70%}.es-float-deco.three{left:5%;bottom:4%}}
+@media(prefers-reduced-motion:reduce){.hero-copy,.biglogo,.st,.n-logo svg,.herobg::before,.es-float-deco,.cgrid>*,.card,.modal .mb{animation:none!important}.es-reveal{opacity:1;transform:none;transition:none}}
+
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
@@ -2601,4 +2669,7 @@ try{drawCatGrid()}catch(e){console.error('[Eclipse] categorias:',e)}
 try{drawRevs()}catch(e){console.error('[Eclipse] avaliações:',e)}
 try{route()}catch(e){console.error('[Eclipse] navegação:',e)}
 boot().catch(e=>{console.error('[Eclipse] inicialização:',e);const sec=$('#sec');if(sec&&!sec.innerHTML.trim())sec.innerHTML='<p class="sub" role="status">Catálogo temporariamente indisponível. Tente atualizar a página.</p>'});
+
+/* Motion reveal: anima seções e cartões ao entrarem na tela, inclusive itens carregados depois. */
+(function(){try{if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const seen=new WeakSet();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('es-visible');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});function watch(root){if(!root||!root.querySelectorAll)return;root.querySelectorAll('main section,main .category-heading,main .card,main .rv,main .steps li,main .trust>div').forEach(el=>{if(seen.has(el))return;seen.add(el);el.classList.add('es-reveal');io.observe(el)})}watch(document);const main=document.querySelector('main');if(main)new MutationObserver(()=>watch(main)).observe(main,{childList:true,subtree:true})}catch(e){console.debug('Eclipse motion enhancement:',e)}})();
 </script></body></html>
