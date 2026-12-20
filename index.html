@@ -2559,7 +2559,7 @@ header:before,header:after{pointer-events:none!important}
 <div class="tools"><input id="q" placeholder="Buscar produtos" oninput="render()">
 <select id="fc" onchange="render()"><option value="">Todas as categorias</option><option value="contas_blox">Contas Blox Fruits</option><option value="gamepass_blox">Gamepass Blox Fruits</option><option value="gamepass_vox">Vox Seas</option><option value="steal_brainrot">Steal a Brainrot</option><option value="steal_egg">Steal an Egg</option><option value="brookhaven">Brookhaven RP</option><option value="jujutsu">Jujutsu Shenanigans</option></select>
 <select id="fp" onchange="render()"><option value="">Qualquer preço</option><option value="50">Até R$ 50</option><option value="150">Até R$ 150</option><option value="9999">Acima de R$ 150</option></select><button class="btn fav-filter" id="favFilter" onclick="toggleFavFilter()" type="button">♡ Favoritos <span id="favCount">0</span></button></div>
-<nav id="categoryJump" class="eclipse-category-jump" aria-label="Atalhos de categorias"></nav><div id="sec"></div></section></div>
+<div id="sec"></div></section></div>
 
 
 <div class="wrap" id="aval"><section style="text-align:center"><span class="chip">Avaliações</span><h2 style="margin-top:14px;font-size:2rem">O que nossos <b>clientes</b> dizem</h2><p class="sub">Avaliações de clientes com compra confirmada. Nada é inventado nem comprado.</p>
@@ -2660,7 +2660,7 @@ if(!h&&!q&&!fc&&!showFavorites){
 const fallback=SEED.filter(p=>CATS[p.cat]);
 if(fallback.length){P=fallback;h=Object.keys(CATS).map(c=>{const l=P.filter(p=>p.cat===c);return l.length?`<section class="catalog-shelf" id="${c}"><div class="shelf-heading"><span class="shelf-kicker">CATEGORIA</span><h2 class="ch">${CATS[c]} <small>${l.length} produtos</small></h2></div>${grp(l)}</section>`:''}).join('')}
 }
-const jump=$('#categoryJump');if(jump){const present=Object.keys(CATS).filter(c=>P.some(p=>p.cat===c));jump.innerHTML=present.map(c=>'<a href="#'+c+'" class="eclipse-category-chip">'+esc(CATS[c])+' <span>'+P.filter(p=>p.cat===c).length+'</span></a>').join('')}
+
 $('#sec').innerHTML=h||(showFavorites?'<p class="sub catalog-empty">Você ainda não favoritou produtos.</p>':'<p class="sub catalog-empty">Nenhum produto encontrado nesta busca. Limpe os filtros para ver o catálogo completo.</p>');
 drawCatGrid();drawPrices();const favoriteCount=$('#favCount');if(favoriteCount)favoriteCount.textContent=favorites.length;
 }
@@ -3121,7 +3121,7 @@ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 
 const pct=p=>p.old?Math.round((1-p.price/p.old)*100):0;
 const priceH=p=>p.from&&!(Number(p.price)>0)?'<div class="pold"></div><div class="pr">Preço a definir</div><div class="pix">Valor será atualizado antes da abertura das vendas</div>':`<div class="pold">${p.old?`<s>${R(p.old)}</s><span class="off">↘ ${pct(p)}% OFF</span>`:''}</div><div class="pr">${R(p.price)}${p.from?'+':''}</div><div class="pix">À vista no Pix</div>`;
-const SECN={'Gamepass':'Gamepass do Blox Fruits','Frutas Permanentes':'Frutas Permanentes do Blox Fruits','Gamepass Vox Seas':'Gamepasses'};
+const SECN={'Gamepass':'Gamepass do Blox Fruits','Frutas Permanentes':'Frutas Permanentes do Blox Fruits','Gamepass Vox Seas':'Gamepass Vox Seas'};
 const slug=k=>'sec-'+k.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-');
 function jumpSec(id){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
 function secNav(l){const k=[...new Set(l.map(p=>p.sec||''))].filter(Boolean);return k.length>1?`<nav class="secnav" aria-label="Jogos e seções">${k.map(x=>`<a href="#" onclick="jumpSec('${slug(x)}');return false">${esc(SECN[x]||x)}</a>`).join('')}</nav>`:''}
