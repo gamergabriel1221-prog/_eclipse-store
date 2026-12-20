@@ -1765,6 +1765,57 @@ footer{background:#05040a;border-top:1px solid #ffffff14;padding:48px 0 28px;mar
 
 
 .product-art{width:100%;height:100%;max-width:154px;max-height:154px;object-fit:contain;object-position:center;display:block;margin:auto;filter:drop-shadow(0 8px 14px #0009)}
+
+/* ===== Eclipse Store: movimento e energia visual ===== */
+@keyframes eclipseAurora{0%,100%{transform:translate3d(-3%,0,0) scale(1);opacity:.55}50%{transform:translate3d(3%,2%,0) scale(1.12);opacity:.95}}
+@keyframes eclipseOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes eclipseFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes eclipsePulse{0%,100%{box-shadow:0 0 0 5px #d8b4fe,0 0 0 12px #a855f755,0 0 34px 18px #9333ea,0 0 100px 35px #7c3aed55,inset 0 0 28px #7c3aed55}50%{box-shadow:0 0 0 5px #e9d5ff,0 0 0 17px #a855f788,0 0 48px 24px #9333ea,0 0 125px 48px #7c3aedaa,inset 0 0 40px #7c3aed88}}
+@keyframes eclipseShine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes eclipseRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.herobg::before{background:radial-gradient(ellipse 40% 55% at 50% 30%,#a855f744,transparent 70%),radial-gradient(ellipse 35% 45% at 15% 75%,#6d28d944,transparent 72%),radial-gradient(ellipse 35% 45% at 85% 20%,#9333ea33,transparent 72%);background-size:150% 150%;animation:eclipseAurora 11s ease-in-out infinite alternate,gl 5s ease-in-out infinite alternate}
+.herobg .hero-copy{animation:eclipseRise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero-eyebrow{animation:eclipseRise .8s .08s both}
+.brand-lockup{animation:eclipseRise .9s .16s both}
+.herobg .hero h1{animation:eclipseRise .9s .24s both}
+.herobg .hero p{animation:eclipseRise .9s .32s both}
+.herobg .hero .hero-actions{animation:eclipseRise .9s .4s both}
+.brand-lockup .eclipse-ring{animation:eclipsePulse 5s ease-in-out infinite}
+.brand-lockup .eclipse-ring::before{border-style:dashed;animation:eclipseOrbit 28s linear infinite}
+.brand-lockup .eclipse-star{animation:eclipseFloat 3.4s ease-in-out infinite}
+.herobg .hero .hero-left-art{animation:eclipseFloat 7s ease-in-out infinite;filter:saturate(1.18) contrast(1.04)}
+.herobg .hero .hero-actions .btn.f,.btn.f{position:relative;overflow:hidden}
+.herobg .hero .hero-actions .btn.f::after,.btn.f::after{content:"";position:absolute;inset:-20% auto -20% -55%;width:42%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:eclipseShine 5s ease-in-out infinite}
+.hchips span{transition:color .25s,text-shadow .25s}
+.hchips span:hover{color:#fff;text-shadow:0 0 16px #c084fc}
+.category-heading .chip{animation:eclipseFloat 5s ease-in-out infinite}
+.cgc{isolation:isolate}
+.cgc .cth{transition:transform .35s,filter .35s}
+.cgc:hover .cth{transform:rotate(-7deg) scale(1.09);filter:drop-shadow(0 0 12px #a855f7)}
+.cgc:nth-child(4n+1){animation:eclipseRise .7s .04s both}
+.cgc:nth-child(4n+2){animation:eclipseRise .7s .12s both}
+.cgc:nth-child(4n+3){animation:eclipseRise .7s .2s both}
+.cgc:nth-child(4n){animation:eclipseRise .7s .28s both}
+.catalog-shelf{background-image:radial-gradient(ellipse at 100% 0%,#7c3aed19,transparent 48%),linear-gradient(145deg,#100b18 0%,#09070e 72%);transition:border-color .3s,box-shadow .3s}
+.catalog-shelf:hover{border-color:#70439a;box-shadow:0 18px 44px #0007,0 0 26px #7c3aed17}
+.shelf-kicker{box-shadow:0 0 18px #7c3aed22}
+.card{transform:translateZ(0);will-change:transform}
+.card .img{position:relative;overflow:hidden}
+.card .img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#ffffff14 48%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.card:hover .img::after{transform:translateX(120%)}
+.card:hover .img img{transform:scale(1.09)}
+.card .img img{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.card .cb h3 a{transition:color .25s}
+.card:hover .cb h3 a{color:#e9d5ff}
+.card .btn{transition:transform .25s,box-shadow .25s,border-color .25s}
+.card .btn:hover{transform:translateY(-2px);box-shadow:0 7px 20px #7c3aed44}
+#aval .chip{animation:eclipseFloat 5.5s ease-in-out infinite}
+#como .steps li{transition:transform .3s,border-color .3s,box-shadow .3s}
+#como .steps li:hover{transform:translateY(-5px);border-color:#8b5cf7;box-shadow:0 12px 28px #7c3aed22}
+.trust>div{transition:transform .3s,border-color .3s,box-shadow .3s}
+.trust>div:hover{transform:translateY(-4px);border-color:#8b5cf7;box-shadow:0 12px 28px #7c3aed22}
+@media(prefers-reduced-motion:reduce){.herobg::before,.brand-lockup .eclipse-ring,.brand-lockup .eclipse-ring::before,.brand-lockup .eclipse-star,.herobg .hero .hero-left-art,.hero-copy,.hero-eyebrow,.brand-lockup,.herobg .hero h1,.herobg .hero p,.herobg .hero .hero-actions,.category-heading .chip,.cgc,#aval .chip{animation:none!important}.card,.cgc,.trust>div,#como .steps li{transition:none!important}}
+
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
