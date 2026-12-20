@@ -2214,6 +2214,32 @@ header:after{content:"";position:absolute;z-index:3;pointer-events:none;left:4%;
  .eclipse-holiday-compact .holiday-deco{font-size:1rem}
 }
 
+
+/* Final Christmas hero: use the actual generated artwork, not a generic avatar thumbnail */
+.eclipse-holiday-compact{padding:14px 0 22px;background:#080610}
+.eclipse-holiday-compact .holiday-hero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;min-height:270px;height:270px;padding:26px 5%;overflow:hidden;border:1px solid #a855f7;border-radius:18px;background-color:#10091c;background-image:linear-gradient(90deg,rgba(7,5,15,.94) 0%,rgba(12,6,24,.78) 33%,rgba(12,6,24,.08) 67%,rgba(12,6,24,.05) 100%),url('/images/eclipse-christmas-banner.webp');background-size:cover;background-position:center 53%;box-shadow:0 0 30px #9333ea55}
+.eclipse-holiday-compact .holiday-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09051155,transparent 45%);pointer-events:none}
+.eclipse-holiday-compact .holiday-hero-copy{position:relative;z-index:2;width:min(47%,520px);padding:0;text-align:left}
+.eclipse-holiday-compact .holiday-kicker{font-size:.7rem;letter-spacing:2px;margin-bottom:10px;color:#e9d5ff;text-shadow:0 0 12px #9333ea}
+.eclipse-holiday-compact .holiday-hero h1{font-size:clamp(1.7rem,3.5vw,3.2rem);line-height:1.02;letter-spacing:-1px;margin:0 0 16px;color:#fff;text-shadow:0 3px 14px #000}
+.eclipse-holiday-compact .holiday-hero h1 em{display:block;font-style:normal;color:#d8b4fe;background:none;text-shadow:0 0 20px #9333ea}
+.eclipse-holiday-compact .holiday-offer-btn{min-height:38px;padding:8px 28px;border-radius:30px;font-size:.8rem;box-shadow:0 0 18px #9333ea88}
+.eclipse-holiday-compact .holiday-deco{z-index:2;pointer-events:none;text-shadow:0 0 14px #9333ea}
+.eclipse-holiday-compact .gift-one{top:12%;right:4%;font-size:1.8rem}
+.eclipse-holiday-compact .gift-two{top:15%;left:48%;font-size:1.4rem}
+.eclipse-holiday-compact .gift-three{bottom:12%;left:56%;font-size:1.5rem}
+.eclipse-holiday-compact .eclipse-holiday-banner{display:none}
+header:before{height:60px;top:-5px;opacity:.9;background:repeating-linear-gradient(115deg,transparent 0 28px,#18834a 29px 33px,transparent 34px 53px);filter:drop-shadow(0 3px 7px #9333ea)}
+header:after{top:48px;border-color:#a855f7;filter:drop-shadow(0 0 8px #c084fc)}
+@media(max-width:700px){
+ .eclipse-holiday-compact .holiday-hero{height:230px;min-height:230px;padding:18px 16px;background-position:57% center;background-image:linear-gradient(90deg,rgba(7,5,15,.92) 0%,rgba(12,6,24,.72) 48%,rgba(12,6,24,.16) 100%),url('/images/eclipse-christmas-banner.webp')}
+ .eclipse-holiday-compact .holiday-hero-copy{width:70%}
+ .eclipse-holiday-compact .holiday-kicker{font-size:.55rem;letter-spacing:1px}
+ .eclipse-holiday-compact .holiday-hero h1{font-size:clamp(1.35rem,6vw,2rem)}
+ .eclipse-holiday-compact .holiday-offer-btn{font-size:.7rem;padding:7px 18px}
+ .eclipse-holiday-compact .gift-one{font-size:1.1rem}
+}
+
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
@@ -2232,16 +2258,11 @@ header:after{content:"";position:absolute;z-index:3;pointer-events:none;left:4%;
 <div class="herobg eclipse-holiday eclipse-holiday-compact" id="inicio">
 <div class="eclipse-holiday-banner"><span>✦</span> O NATAL CHEGOU NA ECLIPSE STORE <span>✦</span><small>Entre no clima e aproveite a temporada especial 💜</small></div>
 <div class="wrap holiday-hero-wrap">
-<section class="holiday-hero">
+<section class="holiday-hero eclipse-image-hero">
 <div class="holiday-hero-copy">
 <div class="holiday-kicker">✦ EDIÇÃO ESPECIAL DE NATAL ✦</div>
 <h1>O Natal chegou na <em>Eclipse Store!</em></h1>
 <a class="btn f holiday-offer-btn" href="#catalogo">VER OFERTAS</a>
-</div>
-<div class="holiday-hero-character">
-<div class="holiday-character-glow"></div>
-<img id="eclipseHolidayMascot" alt="Mascote da Eclipse Store com gorro de Natal" loading="eager">
-<div class="holiday-santa-hat" aria-hidden="true"></div>
 </div>
 <div class="holiday-deco gift-one">🎁</div><div class="holiday-deco gift-two">✦</div><div class="holiday-deco gift-three">❄</div>
 </section>
