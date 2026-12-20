@@ -101,9 +101,9 @@ header{box-shadow:0 2px 24px #7c3aed44}.nav nav a{display:flex;align-items:cente
 /* Frutas físicas: mesmo acabamento dos cards dos outros produtos */
 .physical-fruit-card{border:0!important;background:var(--card);box-shadow:none!important;outline:0}
 .physical-fruit-card:hover{border:0!important;box-shadow:none!important;outline:0;transform:translateY(-4px)}
-.physical-fruit-card .img{height:170px;background:linear-gradient(135deg,#2a1450,#0d0818);border-bottom:0;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
-.physical-fruit-card .img img{width:100%;height:100%;max-width:142px;max-height:142px;object-fit:contain;padding:0;box-sizing:border-box;filter:none}
-.physical-fruit-card:hover .img img{transform:scale(1.03)}
+.physical-fruit-card .img{height:180px;background:radial-gradient(ellipse at 50% 55%,#32145a 0%,#170d28 48%,#0d0818 100%);border-bottom:0;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;position:relative}
+.physical-fruit-card .img img.fruit-art{display:block;width:100%;height:100%;max-width:154px;max-height:154px;object-fit:contain;object-position:center;padding:0;margin:auto;box-sizing:border-box;filter:drop-shadow(0 8px 14px #0009);transition:transform .25s ease}
+.physical-fruit-card:hover .img img.fruit-art{transform:scale(1.05)}
 .physical-fruit-card .cb{padding:14px}
 .physical-fruit-card .cb h3{font-size:1.02rem;font-weight:700;letter-spacing:0}
 .physical-fruit-card .pr{font-size:1.3rem;color:#e9d5ff;text-shadow:none}
@@ -2256,8 +2256,26 @@ function jumpSec(id){const e=document.getElementById(id);if(e)e.scrollIntoView({
 function secNav(l){const k=[...new Set(l.map(p=>p.sec||''))].filter(Boolean);return k.length>1?`<nav class="secnav" aria-label="Jogos e seções">${k.map(x=>`<a href="#" onclick="jumpSec('${slug(x)}');return false">${esc(SECN[x]||x)}</a>`).join('')}</nav>`:''}
 function grp(l){const g=[];l.forEach(p=>{const k=p.sec||'';let x=g.find(y=>y[0]===k);if(!x)g.push(x=[k,[]]);x[1].push(p)});return g.map(([k,a])=>(k?`<span class="chip" id="${slug(k)}">${esc(SECN[k]||k)}</span>`:'')+`<div class="grid">${a.map(cardH).join('')}</div>`).join('')}
 const safeImg=u=>{u=String(u||'').trim();if(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u))return u;if(/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/[^\s"'<>]*)?$/i.test(u))return u;if(/^\/(?!\/)[^\s"'<>]*$/.test(u))return u;return ''};
-const physicalFruitFiles={portal:'Portal',lightning:'Lightning',pain:'Pain',blizzard:'Blizzard',gravity:'Gravity',mammoth:'Mammoth','t-rex':'T-Rex',dough:'Dough',shadow:'Shadow',venom:'Venom',gas:'Gas',spirit:'Spirit',tiger:'Tiger',yeti:'Yeti',magnet:'Magnet',kitsune:'Kitsune',control:'Control'};
-const imT=p=>{const nm=String(p.name||'').toLowerCase(),physical=String(p.sec||'').toLowerCase()==='frutas físicas';if(physical){const key=Object.keys(physicalFruitFiles).find(k=>nm.includes(k));if(key){const file=physicalFruitFiles[key];return `<img class="fruit-art" src="https://blox-fruits.com/wp-content/uploads/2023/10/${file}-Fruit-Blox-Fruits.webp" alt="" onerror="this.onerror=null;this.style.display='none';">`;}}return safeImg(p.img)?`<img src="${safeImg(p.img)}" alt="${esc(p.name)}">`:(p.bn?`<img src="${bnr(p)}" alt="${esc(p.name)}">`:esc(p.icon));};
+const physicalFruitImages={
+portal:'https://wiki-media.bloxodes.com/994732206/fruits/portal-38f3800033d247f2.webp',
+lightning:'https://wiki-media.bloxodes.com/994732206/fruits/lightning-58440a192cc0254d.webp',
+pain:'https://wiki-media.bloxodes.com/994732206/fruits/pain-de81d21cc8060837.webp',
+blizzard:'https://wiki-media.bloxodes.com/994732206/fruits/blizzard-0d3b138ad75583a4.webp',
+gravity:'https://wiki-media.bloxodes.com/994732206/fruits/gravity-fdf048d6fc36ff5c.webp',
+mammoth:'https://wiki-media.bloxodes.com/994732206/fruits/mammoth-b47fb34f193e0534.webp',
+'t-rex':'https://wiki-media.bloxodes.com/994732206/fruits/t-rex-8fbb54e949e73710.webp',
+dough:'https://wiki-media.bloxodes.com/994732206/fruits/dough-0726ab9a5fd640ed.webp',
+shadow:'https://wiki-media.bloxodes.com/994732206/fruits/shadow-a67dc6e6eb8f3827.webp',
+venom:'https://wiki-media.bloxodes.com/994732206/fruits/venom-576f96e15e64eac0.webp',
+gas:'https://wiki-media.bloxodes.com/994732206/fruits/gas-005b4b155417c76e.webp',
+spirit:'https://wiki-media.bloxodes.com/994732206/fruits/spirit-ac5edcd55fbe6411.webp',
+tiger:'https://wiki-media.bloxodes.com/994732206/fruits/tiger-78947303bcd6952d.webp',
+yeti:'https://wiki-media.bloxodes.com/994732206/fruits/yeti-594f4911b4f3c25f.webp',
+magnet:'https://wiki-media.bloxodes.com/994732206/fruits/magnet-896b3a0f6578535a.webp',
+kitsune:'https://wiki-media.bloxodes.com/994732206/fruits/kitsune-bd72fada54eaca03.webp',
+control:'https://cdn.shopify.com/s/files/1/0700/1836/7797/files/Permanent_Control_Fruit.webp?v=1768480766'
+};
+const imT=p=>{const nm=String(p.name||'').toLowerCase(),physical=String(p.sec||'').toLowerCase()==='frutas físicas';if(physical){const key=Object.keys(physicalFruitImages).find(k=>nm.includes(k));if(key)return `<img class="fruit-art" loading="lazy" decoding="async" src="${physicalFruitImages[key]}" alt="Fruta ${esc(p.name)}" onerror="this.onerror=null;this.style.visibility='hidden';">`;}return safeImg(p.img)?`<img src="${safeImg(p.img)}" alt="${esc(p.name)}">`:(p.bn?`<img src="${bnr(p)}" alt="${esc(p.name)}">`:esc(p.icon));};
 function showPrev(){const e=$('#pprev');if(!e)return;e.src=window._img||'';e.style.display=window._img?'block':'none'}
 function pickImg(inp){const f=inp.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=520,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);window._img=c.toDataURL('image/jpeg',.75);showPrev()};im.onerror=()=>toast('Imagem inválida');im.src=fr.result};fr.readAsDataURL(f)}
 const icnFrom=f=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const k=Math.min(128/im.width,128/im.height),w=im.width*k,h=im.height*k;c.getContext('2d').drawImage(im,(128-w)/2,(128-h)/2,w,h);res(c.toDataURL('image/png'))};im.onerror=()=>res('');im.src=fr.result};fr.onerror=()=>res('');fr.readAsDataURL(f)});
