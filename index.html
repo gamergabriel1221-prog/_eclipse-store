@@ -33,13 +33,13 @@ section{padding:46px 0}h2{font-size:1.7rem;margin-bottom:6px}h2 b{color:var(--p)
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
 .tools input,.tools select,.f2 input,.f2 select,.f2 textarea{background:var(--bg2);border:1px solid var(--b);border-radius:10px;padding:10px 12px;outline:none}
 .tools input:focus,.f2 input:focus{border-color:var(--p);box-shadow:0 0 12px #a855f755}.tools input{flex:1;min-width:180px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:22px}
 .card{background:var(--card);border:1px solid var(--b);border-radius:16px;overflow:hidden;transition:.3s;animation:in .5s both}
 .card:hover{border-color:var(--p);box-shadow:0 0 28px #a855f744;transform:translateY(-4px)}
 @keyframes in{from{opacity:0;transform:translateY(12px)}}
-.img{height:150px;display:grid;place-items:center;font-size:3.4rem;background:linear-gradient(135deg,#2a1450,#0d0818)}
-.cb{padding:14px}.tag{font-size:.7rem;color:var(--p);letter-spacing:1px;text-transform:uppercase}
-.cb h3{font-size:1.02rem;margin:4px 0}.cb p{color:var(--m);font-size:.88rem;min-height:40px}
+.img{height:190px;display:grid;place-items:center;font-size:3.4rem;background:linear-gradient(135deg,#2a1450,#0d0818)}
+.cb{padding:17px}.tag{font-size:.7rem;color:var(--p);letter-spacing:1px;text-transform:uppercase}
+.cb h3{font-size:1.1rem;margin:4px 0}.cb p{color:var(--m);font-size:.88rem;min-height:40px}
 .pr{font-size:1.3rem;font-weight:800;margin:8px 0;color:#e9d5ff}.row{display:flex;gap:8px}.row .btn{flex:1;padding:8px 6px;font-size:.85rem}
 .warn{background:#2a1450;border:1px solid var(--p);border-radius:12px;padding:12px 14px;margin-bottom:18px;font-size:.9rem}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
@@ -89,7 +89,7 @@ header{box-shadow:0 2px 24px #7c3aed44}.nav nav a{display:flex;align-items:cente
 .category-section{padding-top:38px;padding-bottom:32px}
 .category-heading{text-align:center}
 .cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
-.cgc{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:8px;min-height:205px;padding:18px;border:1px solid #5b347c88;border-radius:17px;background:#100b19;overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s}
+.cgc{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:8px;min-height:270px;padding:22px;border:1px solid #5b347c88;border-radius:17px;background:#100b19;overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s}
 .cgc::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#09050b05 12%,#09050b25 42%,#09050be8 100%);pointer-events:none}
 .cgc::after{content:"";position:absolute;inset:auto 12% -42px;height:70px;z-index:0;background:#9333ea;filter:blur(42px);opacity:.28;pointer-events:none}
 .cgc:hover{border-color:#c084fc;box-shadow:0 12px 32px #7c3aed45;transform:translateY(-5px)}
@@ -102,7 +102,7 @@ header{box-shadow:0 2px 24px #7c3aed44}.nav nav a{display:flex;align-items:cente
 .vp{color:#e9d5ff;font-size:.86rem;font-weight:800;display:inline-flex;align-items:center;gap:7px;margin-top:3px;padding:7px 11px;border:1px solid #c084fc77;border-radius:8px;background:#6d28d955;backdrop-filter:blur(8px);transition:.25s}
 .cgc:hover .vp{background:#7e22ceaa;border-color:#e9d5ff}
 @media(max-width:900px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cgc{min-height:150px;padding:12px;border-radius:13px}.cgc b{font-size:.92rem}.vp{font-size:.75rem;padding:6px 8px}}
+@media(max-width:560px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cgc{min-height:195px;padding:14px;border-radius:13px}.cgc b{font-size:.92rem}.vp{font-size:.75rem;padding:6px 8px}}
 .hq{background:var(--bg2);border:1px solid var(--b);border-radius:10px;padding:8px 12px;width:190px;outline:none}.hq:focus{border-color:var(--p);box-shadow:0 0 12px #a855f755}
 .car{display:flex;align-items:center;gap:8px;margin-top:6px}.trk{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;flex:1;padding:6px 2px;scrollbar-width:none}.trk::-webkit-scrollbar{display:none}
 .rv{flex:0 0 min(320px,80%);scroll-snap-align:start;text-align:left;padding:18px;border:1px solid var(--b);border-radius:16px;background:linear-gradient(135deg,#150f26,#0b0714);transition:.3s}.rv:hover{border-color:var(--p);box-shadow:0 0 22px #a855f744}
@@ -2139,12 +2139,25 @@ function info(t,x){openM(`<h2>${t}</h2><p class="sub">${x}</p>`)}
 function cardH(p,i){const o=pct(p),fav=favorites.includes(String(p.id)),physical=p.sec==='Frutas Físicas',permFruit=p.sec==='Frutas Permanentes'&&!String(p.name||'').toLowerCase().includes('bundle');return `<article class="card ${physical?'physical-fruit-card':''} ${permFruit?'permanent-fruit-card':''}" style="animation-delay:${Math.min(i,12)*50}ms"><div class="img">${imT(p)}<button class="fav-btn ${fav?'on':''}" type="button" data-id="${esc(p.id)}" onclick="toggleFavorite(this.dataset.id)" aria-label="${fav?'Remover dos':'Adicionar aos'} favoritos" aria-pressed="${fav}">${fav?'♥':'♡'}</button>${physical?'<span class="fruit-label">FRUTA FÍSICA</span>':''}${permFruit?'<span class="permanent-fruit-label">FRUTA PERMANENTE</span>':''}${o?`<span class="bdg">-${o}%</span>`:''}${p.from?'<span class="bdg bd2">A PARTIR DE</span>':''}${sold(p)?'<div class="esg">ESTOQUE ESGOTADO</div>':''}</div><div class="cb"><h3><a href="#produto-${esc(p.id)}">${esc(p.name)}</a></h3>${physical?'<div class="fruit-delivery">✦ ENTREGA MANUAL NO BLOX FRUITS</div>':''}<div class="pbox">${priceH(p)}</div>${stTag(p)}<div class="card-actions"><a class="btn" href="#produto-${esc(p.id)}">Ver detalhes</a><button class="btn f" data-id="${esc(p.id)}" onclick="buy(this.dataset.id)"${sold(p)?' disabled':''}>Comprar</button></div></div></article>`}
 function drawPrices(){for(const c in CATS){const l=P.filter(p=>p.cat===c&&Number(p.price)>0).map(p=>p.price);const e=$('#pr-'+c);if(e)e.innerHTML=l.length?'A partir de <b>'+R(Math.min(...l))+'</b>':'Preço a definir'}}
 function hsearch(v){$('#q').value=v;if(v&&location.hash!=='#catalogo')location.hash='#catalogo';render()}
-function render(){const q=($('#q')?.value||'').toLowerCase(),fc=$('#fc')?.value||'',fp=$('#fp')?.value||'';if(!Array.isArray(P)||!P.length)P=SEED.slice();P=P.map(p=>{const seed=SEED.find(x=>String(x.id)===String(p.id));const raw=String(p.cat||p.category||'').toLowerCase();const aliases={blox:'gamepass_blox',gp:'gamepass_blox',gamepass:'gamepass_blox',contas:'contas_blox',accounts:'contas_blox',brainrot:'steal_brainrot'};return {...p,cat:seed?seed.cat:(CATS[p.cat]?p.cat:(aliases[raw]||p.cat||p.category)),name:p.name||seed?.name||'Produto',desc:p.desc||seed?.desc||''}});let h='';
-for(const c of Object.keys(CATS)){if(fc&&fc!==c)continue;
-let l=P.filter(p=>p.cat===c&&(p.name+p.desc).toLowerCase().includes(q)&&(!fp||(fp==='9999'?p.price>150:p.price<=+fp))&&(!showFavorites||favorites.includes(String(p.id))));if(!l.length)continue;if(c==='gamepass_blox'&&l.some(p=>p.sec==='Frutas Físicas')){const fo=['Portal','Lightning','Pain','Blizzard','Gravity','Mammoth','T-Rex','Dough','Shadow','Venom','Gas','Spirit','Tiger','Yeti','Magnet','Kitsune','Control'];const rank=n=>{const k=String(n).replace(/ \(Física\)$/,'');const i=fo.indexOf(k);return i<0?999:i};l.sort((a,b)=>a.sec==='Frutas Físicas'&&b.sec==='Frutas Físicas'?rank(a.name)-rank(b.name):a.sec==='Frutas Físicas'?-1:b.sec==='Frutas Físicas'?1:0);}
-h+=`<section class="catalog-shelf" id="${c}"><div class="shelf-heading"><span class="shelf-kicker">CATEGORIA</span><h2 class="ch">${CATS[c]} <small>${l.length} produto${l.length===1?'':'s'}</small></h2></div>`;
-h+=l.length?secNav(l)+grp(l):`<p class="sub">${['vox_seas','gamepass_vox','noites','mm2','steal_egg'].includes(c)?'Novidades chegando em breve.':'Nenhum produto encontrado.'}</p>`;h+='</section>'}
-if(!h&& !q && !fc && !showFavorites){P=SEED.slice();h=Object.keys(CATS).map(c=>{const l=P.filter(p=>p.cat===c);return l.length?`<section class="catalog-shelf" id="${c}"><div class="shelf-heading"><span class="shelf-kicker">CATEGORIA</span><h2 class="ch">${CATS[c]} <small>${l.length} produtos</small></h2></div>${grp(l)}</section>`:''}).join('')}$('#sec').innerHTML=h||'<p class="sub catalog-empty">Nenhum produto encontrado. Atualize a página para carregar o catálogo.</p>';drawPrices();const favoriteCount=$('#favCount');if(favoriteCount)favoriteCount.textContent=favorites.length}
+function render(){
+const q=String($('#q')?.value||'').toLowerCase(),fc=$('#fc')?.value||'',fp=$('#fp')?.value||'';
+if(!Array.isArray(P)||!P.length)P=SEED.slice();
+P=P.map(p=>{const seed=SEED.find(x=>String(x.id)===String(p.id));const raw=String(p.cat||p.category||'').toLowerCase();const aliases={blox:'gamepass_blox',gp:'gamepass_blox',gamepass:'gamepass_blox',contas:'contas_blox',accounts:'contas_blox',brainrot:'steal_brainrot'};return {...p,cat:seed?seed.cat:(CATS[p.cat]?p.cat:(aliases[raw]||p.cat||p.category)),name:String(p.name||seed?.name||'Produto'),desc:String(p.desc||p.description||seed?.desc||'')}}).filter(p=>p&&p.cat);
+let h='';
+for(const c of Object.keys(CATS)){
+if(fc&&fc!==c)continue;
+let l=P.filter(p=>p.cat===c&&(String(p.name||'')+' '+String(p.desc||'')).toLowerCase().includes(q)&&(!fp||(fp==='9999'?Number(p.price)>150:Number(p.price)<=+fp))&&(!showFavorites||favorites.includes(String(p.id))));
+if(!l.length)continue;
+if(c==='gamepass_blox'&&l.some(p=>p.sec==='Frutas Físicas')){const fo=['Portal','Lightning','Pain','Blizzard','Gravity','Mammoth','T-Rex','Dough','Shadow','Venom','Gas','Spirit','Tiger','Yeti','Magnet','Kitsune','Control'];const rank=n=>{const i=fo.indexOf(String(n).replace(/ \\(Física\\)$/,''));return i<0?999:i};l.sort((a,b)=>a.sec==='Frutas Físicas'&&b.sec==='Frutas Físicas'?rank(a.name)-rank(b.name):a.sec==='Frutas Físicas'?-1:b.sec==='Frutas Físicas'?1:0)}
+h+=`<section class="catalog-shelf" id="${c}"><div class="shelf-heading"><span class="shelf-kicker">CATEGORIA</span><h2 class="ch">${CATS[c]} <small>${l.length} produto${l.length===1?'':'s'}</small></h2></div>${secNav(l)}${grp(l)}</section>`;
+}
+if(!h&&!q&&!fc&&!showFavorites){
+const fallback=SEED.filter(p=>CATS[p.cat]);
+if(fallback.length){P=fallback;h=Object.keys(CATS).map(c=>{const l=P.filter(p=>p.cat===c);return l.length?`<section class="catalog-shelf" id="${c}"><div class="shelf-heading"><span class="shelf-kicker">CATEGORIA</span><h2 class="ch">${CATS[c]} <small>${l.length} produtos</small></h2></div>${grp(l)}</section>`:''}).join('')}
+}
+$('#sec').innerHTML=h||(showFavorites?'<p class="sub catalog-empty">Você ainda não favoritou produtos.</p>':'<p class="sub catalog-empty">Nenhum produto encontrado nesta busca. Limpe os filtros para ver o catálogo completo.</p>');
+drawPrices();const favoriteCount=$('#favCount');if(favoriteCount)favoriteCount.textContent=favorites.length;
+}
 function route(){
 if(location.hash==='#perfil'){ $('#home').style.display='none';$('#prod').style.display='none';$('#perfil').style.display='block';profileRender();window.scrollTo(0,0);return}
 $('#perfil').style.display='none';
