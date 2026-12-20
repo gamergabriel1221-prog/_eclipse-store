@@ -2240,6 +2240,49 @@ header:after{top:48px;border-color:#a855f7;filter:drop-shadow(0 0 8px #c084fc)}
  .eclipse-holiday-compact .gift-one{font-size:1.1rem}
 }
 
+
+/* FIX: Christmas hero layout and header decoration */
+.herobg.eclipse-holiday-compact{display:block;width:100%;min-height:0;padding:22px 0 30px;overflow:hidden;background:#08050f}
+.herobg.eclipse-holiday-compact:before{content:"";position:absolute;inset:0;z-index:0;opacity:.35;background:radial-gradient(ellipse at 12% 20%,#6412a8 0,transparent 34%),radial-gradient(ellipse at 88% 25%,#6412a8 0,transparent 32%),radial-gradient(2px 2px at 20% 30%,#fff 98%,transparent),radial-gradient(2px 2px at 70% 65%,#d8b4fe 98%,transparent);background-size:auto,auto,160px 160px,190px 190px;animation:eclipseSnow 16s linear infinite}
+.herobg.eclipse-holiday-compact:after{display:none!important;content:none!important}
+.eclipse-holiday-compact .holiday-hero-wrap{position:relative;z-index:2;width:min(1320px,calc(100% - 48px));max-width:1320px;margin:0 auto;padding:0}
+.eclipse-holiday-compact .holiday-hero{box-sizing:border-box;display:flex!important;align-items:center;justify-content:flex-start;width:100%!important;max-width:none!important;min-width:0;min-height:285px!important;height:285px!important;padding:30px 6%!important;gap:0;overflow:hidden;border:1px solid #a855f7;border-radius:20px;background-color:#10091c;background-image:linear-gradient(90deg,rgba(7,5,15,.93) 0%,rgba(12,6,24,.78) 35%,rgba(12,6,24,.12) 72%,rgba(12,6,24,.08) 100%),url('/images/eclipse-christmas-banner.webp')!important;background-size:cover!important;background-position:center 52%!important;box-shadow:0 12px 48px #0009,0 0 30px #9333ea55}
+.eclipse-holiday-compact .holiday-hero:before{content:none!important;display:none!important}
+.eclipse-holiday-compact .holiday-hero-copy{box-sizing:border-box;position:relative;z-index:3;display:block;width:52%!important;max-width:650px!important;min-width:0;padding:0!important;margin:0!important;text-align:left!important}
+.eclipse-holiday-compact .holiday-kicker{font-size:.72rem!important;line-height:1.4;letter-spacing:2px!important;margin:0 0 10px!important;color:#e9d5ff}
+.eclipse-holiday-compact .holiday-hero h1{display:block;width:100%;max-width:650px;margin:0 0 16px!important;font-size:clamp(2rem,3.4vw,3.45rem)!important;line-height:1.04!important;letter-spacing:-1px!important;overflow:visible;word-break:normal;overflow-wrap:normal;white-space:normal}
+.eclipse-holiday-compact .holiday-hero h1 em{display:block!important;color:#d8b4fe!important;background:none!important}
+.eclipse-holiday-compact .holiday-offer-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 28px!important;font-size:.8rem!important;border-radius:30px;white-space:nowrap}
+.eclipse-holiday-compact .holiday-deco{position:absolute;z-index:2;pointer-events:none;text-shadow:0 0 14px #9333ea}
+.eclipse-holiday-compact .gift-one{top:12%;right:4%;font-size:1.8rem}
+.eclipse-holiday-compact .gift-two{top:15%;left:48%;font-size:1.4rem}
+.eclipse-holiday-compact .gift-three{bottom:12%;left:56%;font-size:1.5rem}
+.eclipse-holiday-compact .eclipse-holiday-banner{display:none!important}
+header:before{content:"";position:absolute;z-index:2;pointer-events:none;left:0;right:0;top:-5px;height:60px;opacity:.95;background:
+ radial-gradient(ellipse at 5% 0%,#164b2d 0 18%,transparent 19%),
+ radial-gradient(ellipse at 95% 0%,#164b2d 0 18%,transparent 19%),
+ radial-gradient(ellipse at 18% 0%,#176238 0 12%,transparent 13%),
+ radial-gradient(ellipse at 82% 0%,#176238 0 12%,transparent 13%),
+ radial-gradient(circle at 8% 78%,#c084fc 0 3px,transparent 4px),
+ radial-gradient(circle at 22% 78%,#f5d0fe 0 3px,transparent 4px),
+ radial-gradient(circle at 36% 78%,#a855f7 0 3px,transparent 4px),
+ radial-gradient(circle at 50% 78%,#f5d0fe 0 3px,transparent 4px),
+ radial-gradient(circle at 64% 78%,#a855f7 0 3px,transparent 4px),
+ radial-gradient(circle at 78% 78%,#f5d0fe 0 3px,transparent 4px),
+ radial-gradient(circle at 92% 78%,#c084fc 0 3px,transparent 4px);
+ filter:drop-shadow(0 3px 7px #9333ea)}
+header:after{top:48px;border-color:#a855f7;filter:drop-shadow(0 0 8px #c084fc)}
+@media(max-width:700px){
+ .herobg.eclipse-holiday-compact{padding:14px 0 20px}
+ .eclipse-holiday-compact .holiday-hero-wrap{width:calc(100% - 24px)}
+ .eclipse-holiday-compact .holiday-hero{height:220px!important;min-height:220px!important;padding:18px 16px!important;background-position:58% center!important;background-image:linear-gradient(90deg,rgba(7,5,15,.94) 0%,rgba(12,6,24,.75) 52%,rgba(12,6,24,.18) 100%),url('/images/eclipse-christmas-banner.webp')!important}
+ .eclipse-holiday-compact .holiday-hero-copy{width:68%!important}
+ .eclipse-holiday-compact .holiday-kicker{font-size:.53rem!important;letter-spacing:1px!important}
+ .eclipse-holiday-compact .holiday-hero h1{font-size:clamp(1.35rem,6vw,2rem)!important;line-height:1.05!important}
+ .eclipse-holiday-compact .holiday-offer-btn{font-size:.68rem!important;padding:7px 17px!important}
+ .eclipse-holiday-compact .gift-one{font-size:1.1rem}
+}
+
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
