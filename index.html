@@ -2715,6 +2715,7 @@ creation:'https://blox-fruits.com/wp-content/uploads/2023/10/Barrier-Fruit-Blox-
 };
 const fruitImageKey=name=>{const n=String(name||'').toLowerCase();if(n.includes('bundle'))return '';const aliases=[['lightning',['lightning','rumble']],['t-rex',['t-rex','trex']],['creation',['creation','barrier']],['buddha',['buddha']],['magma',['magma']],['eagle',['eagle','falcon']],['flame',['flame']],['dragon',['dragon']],['light',['light perm','light fruit']],['ice',['ice']],['magnet',['magnet']],['kitsune',['kitsune']],['control',['control']],['portal',['portal']],['pain',['pain']],['blizzard',['blizzard']],['gravity',['gravity']],['mammoth',['mammoth']],['dough',['dough']],['shadow',['shadow']],['venom',['venom']],['gas',['gas','gás']],['spirit',['spirit']],['tiger',['tiger']],['yeti',['yeti']]];for(const [key,words] of aliases)if(words.some(w=>n.includes(w)))return key;return ''};
 const catalogProductImages=[
+{match:p=>p.sec==='Raça V4 FULL',src:'https://cdn.sharpify.com.br/sharpify-public/54b4569b-7e14-4b4a-977b-8ab0d9c63305.webp'},
 {match:p=>/3x mythical scroll/i.test(p.name),src:'https://www.game.guide/_next/image?q=75&url=%2Fimages%2Fblox-fruits%2F3x-mythical-scroll.webp&w=640'},
 {match:p=>/5x legendary scroll/i.test(p.name),src:'https://bloxify.net/cdn/shop/files/5x-Legendary-Scrolls.png?v=1767778161'},
 {match:p=>/dark blade/i.test(p.name),src:'https://bloxfruitswiki.org/branding/live/logo.png'},
