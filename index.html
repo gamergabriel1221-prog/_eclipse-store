@@ -2401,8 +2401,6 @@ header:before,header:after{pointer-events:none!important}
 .eclipse-floating-gift.gift-left{left:3%!important;top:18%!important}
 .eclipse-floating-gift.gift-right{right:4%!important;bottom:15%!important;animation-delay:-2s!important}
 @keyframes eclipseGiftFloat{0%,100%{translate:0 0;rotate:-5deg}50%{translate:0 -12px;rotate:5deg}}
-.eclipse-snow-layer{position:absolute!important;inset:0!important;z-index:3!important;pointer-events:none!important;background-image:radial-gradient(2px 2px at 12% 25%,#fff 98%,transparent),radial-gradient(2px 2px at 37% 72%,#e9d5ff 98%,transparent),radial-gradient(1.5px 1.5px at 75% 32%,#fff 98%,transparent),radial-gradient(2px 2px at 88% 80%,#fff 98%,transparent)!important;background-size:180px 140px!important;animation:eclipseSnowfall 12s linear infinite!important;opacity:.62!important}
-@keyframes eclipseSnowfall{from{background-position:0 -140px,0 -80px,0 -40px,0 -120px}to{background-position:0 280px,0 200px,0 240px,0 300px}}
 #categorias .category-section{padding-top:22px!important}
 #categorias .category-heading{margin-bottom:4px!important}
 #categorias .cgc{min-height:220px!important;border:1px solid #8b5cf6aa!important;border-radius:18px!important;background:linear-gradient(145deg,#1a0c2a,#080511)!important;box-shadow:0 8px 26px #0008,0 0 15px #7e22ce22!important;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease!important}
@@ -2519,26 +2517,67 @@ header:before,header:after{pointer-events:none!important}
 
 
 /* Decoração de inverno global: neve branca e presentes flutuantes */
-.eclipse-global-winter{position:fixed;inset:0;z-index:24;pointer-events:none;overflow:hidden;contain:strict}
-.eclipse-global-winter:before,.eclipse-global-winter:after{content:"";position:absolute;inset:-18%;pointer-events:none;background-image:
- radial-gradient(2px 2px at 8% 12%,#fff 98%,transparent),
- radial-gradient(2px 2px at 24% 68%,#fff 98%,transparent),
- radial-gradient(1.5px 1.5px at 41% 34%,#fff 98%,transparent),
- radial-gradient(2px 2px at 63% 82%,#fff 98%,transparent),
- radial-gradient(1.5px 1.5px at 79% 21%,#fff 98%,transparent),
- radial-gradient(2px 2px at 92% 57%,#fff 98%,transparent);
- background-size:260px 240px;opacity:.62;animation:eclipseGlobalSnow 18s linear infinite}
-.eclipse-global-winter:after{background-size:370px 330px;background-position:80px 40px;opacity:.36;animation-duration:27s;animation-direction:reverse}
-@keyframes eclipseGlobalSnow{from{transform:translate3d(0,-4%,0);background-position:0 -240px,0 -120px,0 -80px,0 -200px,0 -40px,0 -150px}to{transform:translate3d(-1%,5%,0);background-position:0 520px,0 420px,0 480px,0 600px,0 380px,0 500px}}
-.winter-gift{position:absolute;display:block;font-size:clamp(22px,2.5vw,38px);filter:drop-shadow(0 0 10px #a855f7) drop-shadow(0 5px 8px #000);opacity:.8;animation:eclipseGlobalGift 7s ease-in-out infinite;will-change:transform}
+.eclipse-global-winter{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;contain:strict}
+.winter-gift{position:absolute;display:block;font-size:clamp(22px,2.5vw,38px);filter:drop-shadow(0 0 10px #a855f7) drop-shadow(0 5px 8px #000);opacity:.55;animation:eclipseGlobalGift 7s ease-in-out infinite;will-change:transform}
 .winter-gift.gift-a{left:2.5%;top:28%}
 .winter-gift.gift-b{right:3%;top:42%;animation-delay:-2s;font-size:clamp(26px,3vw,44px)}
 .winter-gift.gift-c{left:7%;bottom:14%;animation-delay:-4s;font-size:clamp(18px,2vw,30px)}
 .winter-gift.gift-d{right:8%;bottom:17%;animation-delay:-5.5s;font-size:clamp(18px,2vw,30px)}
 @keyframes eclipseGlobalGift{0%,100%{transform:translate3d(0,0,0) rotate(-7deg) scale(.94)}50%{transform:translate3d(0,-22px,0) rotate(8deg) scale(1.06)}}
 .eclipse-holiday-compact .eclipse-holiday-full-art{image-rendering:auto!important;backface-visibility:hidden!important;transform:translateZ(0) scale(1.002)!important;filter:contrast(1.09) saturate(1.12) brightness(1.025)!important}
-@media(max-width:700px){.winter-gift.gift-a{left:1%;top:34%}.winter-gift.gift-b{right:1%;top:48%}.winter-gift.gift-c{left:2%;bottom:10%}.winter-gift.gift-d{right:3%;bottom:12%}.winter-gift{font-size:22px;opacity:.58}}
-@media(prefers-reduced-motion:reduce){.eclipse-global-winter:before,.eclipse-global-winter:after,.winter-gift{animation:none!important}}
+@media(max-width:700px){.winter-gift.gift-a{left:1%;top:34%}.winter-gift.gift-b{right:1%;top:48%}.winter-gift.gift-c{left:2%;bottom:10%}.winter-gift.gift-d{right:3%;bottom:12%}.winter-gift{font-size:22px;opacity:.35}}
+@media(prefers-reduced-motion:reduce){.winter-gift{animation:none!important}}
+
+
+/* ===== Eclipse Store: experiência de catálogo inspirada em lojas gamer modernas ===== */
+:root{--es-glow:#a855f7;--es-line:#39234f;--es-panel:#100b19}
+body{background:radial-gradient(ellipse 65% 34% at 50% 0%,#321052 0%,transparent 72%),#07060b}
+.nav2{max-width:1420px!important;padding-left:clamp(14px,3vw,38px)!important;padding-right:clamp(14px,3vw,38px)!important}
+header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!important;box-shadow:0 8px 30px #0007,0 1px 0 #a855f722!important}
+.n-right nav a{font-weight:700!important;letter-spacing:.15px!important;padding:8px 11px!important;border-radius:999px!important;transition:background .2s,color .2s,box-shadow .2s!important}
+.n-right nav a:hover{background:#a855f71c!important;box-shadow:inset 0 0 0 1px #a855f744!important}
+.herobg{max-width:1380px!important;min-height:520px!important;margin:22px auto 10px!important;border-radius:24px!important;border:1px solid #9b5de577!important;box-shadow:0 24px 70px #0008,0 0 42px #7c3aed24!important}
+.eclipse-image-hero{border-radius:22px!important;overflow:hidden!important}
+.eclipse-holiday-full-art{object-fit:cover!important;object-position:center!important}
+.eclipse-hero-copy{backdrop-filter:blur(7px)!important;text-shadow:0 3px 18px #000!important}
+.eclipse-holiday-offers{border-radius:999px!important;padding:13px 25px!important;background:linear-gradient(110deg,#c084fc,#7c3aed 65%,#5b21b6)!important;box-shadow:0 10px 28px #7c3aed66!important;font-weight:900!important;letter-spacing:.8px!important;transition:transform .2s,box-shadow .2s!important}
+.eclipse-holiday-offers:hover{transform:translateY(-3px)!important;box-shadow:0 14px 34px #a855f799!important}
+#categorias .category-section{padding:34px 0 42px!important}
+#categorias .category-heading{margin-bottom:12px!important}
+#categorias .category-heading h2{font-size:clamp(1.8rem,3vw,2.45rem)!important;letter-spacing:-.7px!important}
+#categorias .category-heading .sub{max-width:620px;margin:8px auto 0!important}
+#categorias .cgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;margin-top:26px!important}
+#categorias .cgc{min-height:245px!important;border-radius:20px!important;border:1px solid #6b3b91!important;background:#100b19!important;box-shadow:0 14px 32px #0007,0 0 20px #7c3aed18!important}
+#categorias .cgc .cth img{opacity:.9!important}
+#categorias .cgc .cgc-info{z-index:2!important;width:100%!important;padding-top:70px!important}
+#categorias .cgc .cgc-info b{font-size:1.18rem!important;letter-spacing:.1px!important;text-shadow:0 2px 10px #000!important}
+#categorias .cgc .cgc-info small{color:#d5c7e7!important}
+#categorias .cgc .vp{display:inline-flex!important;align-items:center!important;gap:8px!important;margin-top:9px!important;padding:8px 14px!important;border-radius:999px!important;background:linear-gradient(110deg,#7c3aed,#581c87)!important;border:1px solid #c084fc88!important;font-weight:800!important}
+#catalogo>section{padding-top:36px!important}
+#catalogo h2{font-size:clamp(1.8rem,3vw,2.35rem)!important;letter-spacing:-.6px!important}
+#catalogo .tools{top:76px!important;background:rgba(17,11,27,.92)!important;border:1px solid #654184!important;box-shadow:0 12px 30px #0008!important}
+.catalog-shelf{padding:clamp(14px,2vw,24px)!important;border:1px solid #4b3064!important;border-radius:22px!important;background:linear-gradient(145deg,#171020 0%,#0b0811 76%)!important;box-shadow:0 18px 42px #0007!important}
+.catalog-shelf::before{width:4px!important;top:24px!important;bottom:24px!important}
+.shelf-heading{margin-bottom:20px!important}
+.shelf-heading h2{font-size:1.5rem!important}
+.card{border:1px solid #38264c!important;border-radius:18px!important;background:linear-gradient(155deg,#171020,#0c0912 85%)!important;box-shadow:0 12px 30px #0006!important}
+.card:hover{border-color:#b57be9!important;box-shadow:0 18px 42px #7c3aed3b!important}
+.card .img{height:205px!important;background:radial-gradient(ellipse at 50% 40%,#3a2052,#100b19 74%)!important}
+.card .cb{padding:16px!important}
+.card .cb h3{font-size:1rem!important;line-height:1.3!important}
+.card .pr{font-size:1.42rem!important;color:#ead5ff!important}
+.card-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important;margin-top:13px!important}
+.card-actions .btn{min-width:0!important;border-radius:11px!important;font-weight:800!important}
+.card-actions .btn:not(.f){background:#ffffff08!important;border-color:#6d4b86!important}
+.card-actions .btn.f{background:linear-gradient(110deg,#a855f7,#6d28d9)!important;border-color:transparent!important}
+#aval .chip,#faq .chip{margin-bottom:10px!important}
+#aval #revs .rv,#faq details,.steps li,.trust>div{border:1px solid #39264e!important;border-radius:16px!important;background:linear-gradient(145deg,#15101e,#0c0912)!important}
+#como .steps li{padding:20px!important}
+#faq details{padding:16px 18px!important;margin:10px 0!important}
+#faq details[open]{border-color:#9b5de5!important;box-shadow:0 10px 28px #7c3aed22!important}
+@media(max-width:900px){#categorias .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.herobg{margin:12px 12px 8px!important;min-height:420px!important}}
+@media(max-width:560px){#categorias .cgrid{grid-template-columns:1fr 1fr!important;gap:10px!important}#categorias .cgc{min-height:185px!important;padding:14px!important}#categorias .cgc .cgc-info b{font-size:.95rem!important}#categorias .cgc .vp{font-size:.72rem!important;padding:6px 10px!important}.card .img{height:155px!important}.catalog-shelf{padding:12px!important;border-radius:17px!important}#catalogo .tools{top:0!important}.card-actions{grid-template-columns:1fr!important}.herobg{min-height:360px!important}}
+@media(prefers-reduced-motion:reduce){.eclipse-holiday-offers,.card,.cgc{transition:none!important}}
 
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
@@ -2570,7 +2609,7 @@ header:before,header:after{pointer-events:none!important}
 </div>
 <button class="eclipse-floating-gift gift-left" type="button" aria-label="Ver ofertas de Natal" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">🎁</button>
 <button class="eclipse-floating-gift gift-right" type="button" aria-label="Explorar presentes e ofertas" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">🎁</button>
-<div class="eclipse-snow-layer" aria-hidden="true"></div>
+
 </section>
 </div>
 </div>
