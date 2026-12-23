@@ -2618,6 +2618,28 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 @media(max-width:820px){.es-minimal-hero{grid-template-columns:1fr;min-height:0;padding:46px 28px 56px}.es-hero-art{position:absolute;width:210px;right:-42px;top:8px;opacity:.34;z-index:0}.es-hero-content{max-width:100%}.es-hero-content h1{font-size:clamp(2.6rem,10vw,4.2rem)}.es-hero-meta{margin-top:36px}.es-hero-hint{display:none}}
 @media(max-width:480px){.es-minimal-hero{width:calc(100% - 20px);margin-top:12px;padding:38px 20px 46px;border-radius:18px}.es-hero-art{width:175px;right:-55px;top:18px}.es-hero-actions{gap:15px}.es-hero-primary{padding:12px 15px}.es-hero-meta{gap:15px;font-size:.58rem}}
 @media(prefers-reduced-motion:reduce){.es-hero-core{animation:none!important}.es-hero-primary{transition:none!important}}
+
+/* Banner natalino Eclipse: mascote oficial com gorro e interação */
+.es-christmas-hero{--mx:0px;--my:0px;position:relative;isolation:isolate;overflow:hidden;width:min(1480px,calc(100% - 36px));aspect-ratio:3.25/1;min-height:310px;max-height:490px;margin:22px auto 12px;border:1px solid #a855f777;border-radius:22px;background:#090511;box-shadow:0 18px 58px #0009,0 0 34px #9333ea35;transform:translateZ(0)}
+.es-christmas-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .4s;will-change:transform}
+.es-christmas-hero:hover .es-christmas-art{transform:scale(1.025) translate3d(calc(var(--mx)*.006),calc(var(--my)*.006),0);filter:saturate(1.08) brightness(1.04)}
+.es-christmas-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#080510e8 0%,#0b0618c9 34%,#0b061833 65%,transparent 100%),radial-gradient(420px circle at calc(52% + var(--mx)) calc(48% + var(--my)),#a855f725,transparent 70%)}
+.es-christmas-copy{position:absolute;z-index:2;left:clamp(24px,6.5%,92px);top:50%;transform:translateY(-50%);max-width:min(48%,580px);pointer-events:none}
+.es-christmas-kicker{display:flex;align-items:center;gap:9px;color:#d8b4fe;font-size:clamp(.55rem,.8vw,.72rem);font-weight:850;letter-spacing:2.4px;margin-bottom:14px}
+.es-christmas-kicker i{width:7px;height:7px;border-radius:50%;background:#c084fc;box-shadow:0 0 14px #a855f7}
+.es-christmas-copy h1{font-size:clamp(1.8rem,4.1vw,4.3rem);line-height:1.02;letter-spacing:-.055em;font-weight:950;margin:0 0 12px;text-shadow:0 4px 22px #000b}
+.es-christmas-copy h1 b{color:#c084fc;text-shadow:0 0 26px #9333ea88}
+.es-christmas-copy p{font-size:clamp(.72rem,1.15vw,1rem);color:#e4d8f1;margin:0 0 20px;text-shadow:0 2px 12px #000}
+.es-christmas-cta{pointer-events:auto;display:inline-flex;align-items:center;gap:22px;padding:12px 19px;border-radius:9px;background:linear-gradient(120deg,#a855f7,#6d28d9);border:1px solid #d8b4fe66;color:#fff;font-size:.78rem;font-weight:900;letter-spacing:1px;box-shadow:0 8px 28px #7c3aed66;transition:transform .22s,box-shadow .22s,filter .22s}
+.es-christmas-cta:hover{transform:translateY(-3px) scale(1.025);box-shadow:0 12px 36px #9333eaaa;filter:brightness(1.12)}
+.es-christmas-cta span{font-size:1.1rem}
+.es-christmas-spark{position:absolute;z-index:2;color:#d8b4fe;text-shadow:0 0 15px #a855f7;pointer-events:none;animation:esChristmasTwinkle 3s ease-in-out infinite}
+.spark-a{left:48%;top:18%;font-size:22px}.spark-b{right:8%;top:24%;font-size:30px;animation-delay:-1s}.spark-c{right:24%;bottom:16%;font-size:17px;animation-delay:-2s}
+.es-christmas-hint{position:absolute;z-index:2;right:18px;bottom:14px;color:#e9d5ffb0;font-size:.56rem;letter-spacing:1.5px;text-shadow:0 2px 8px #000}
+.es-christmas-hint span{color:#d8b4fe;margin-left:6px}
+@keyframes esChristmasTwinkle{0%,100%{opacity:.45;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}
+@media(max-width:700px){.es-christmas-hero{width:calc(100% - 20px);aspect-ratio:1.35/1;min-height:280px;max-height:390px;margin-top:12px;border-radius:16px}.es-christmas-art{object-position:58% center}.es-christmas-shade{background:linear-gradient(90deg,#080510e8 0%,#0b0618b8 55%,#0b061855 100%),linear-gradient(0deg,#08051066,transparent 65%)}.es-christmas-copy{left:20px;top:auto;bottom:24px;transform:none;max-width:75%}.es-christmas-copy h1{font-size:clamp(1.75rem,8vw,2.7rem)}.es-christmas-copy p{max-width:230px}.es-christmas-hint{display:none}.spark-a{left:58%;top:12%}}
+@media(prefers-reduced-motion:reduce){.es-christmas-art,.es-christmas-cta{transition:none!important}.es-christmas-spark{animation:none!important}}
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
@@ -2634,27 +2656,19 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 </header>
 
 <main id="home">
-<section class="es-minimal-hero" id="inicio" aria-label="Eclipse Store">
-  <div class="es-hero-glow" aria-hidden="true"></div>
-  <div class="es-hero-orbit es-orbit-one" aria-hidden="true"></div>
-  <div class="es-hero-orbit es-orbit-two" aria-hidden="true"></div>
-  <div class="es-hero-content">
-    <span class="es-hero-eyebrow"><i></i> UNIVERSO GAMER • ECLIPSE STORE</span>
-    <h1>Seu próximo <span>nível</span><br>começa aqui.</h1>
-    <p>Explore itens, gamepasses e experiências para seus jogos favoritos.</p>
-    <div class="es-hero-actions">
-      <a class="es-hero-primary" href="#catalogo">Explorar catálogo <b aria-hidden="true">↗</b></a>
-      <a class="es-hero-secondary" href="#categorias">Descobrir categorias <span aria-hidden="true">↓</span></a>
-    </div>
-    <div class="es-hero-meta"><span><b>01</b> / ECLIPSE EXPERIENCE</span><span class="es-hero-live"><i></i> Loja online</span></div>
+<section class="es-christmas-hero" id="inicio" aria-label="Natal na Eclipse Store">
+  <img class="es-christmas-art" src="/images/eclipse-holiday-hero.webp" alt="Mascote da Eclipse Store com gorro de Natal em cenário roxo festivo" fetchpriority="high">
+  <div class="es-christmas-shade" aria-hidden="true"></div>
+  <div class="es-christmas-copy">
+    <span class="es-christmas-kicker"><i></i> EDIÇÃO ESPECIAL DE NATAL</span>
+    <h1>O Natal chegou<br>na <b>ECLIPSE STORE!</b></h1>
+    <p>Seu universo gamer em clima de Natal. Explore a loja!</p>
+    <a class="es-christmas-cta" href="#catalogo">VER OFERTAS <span>↗</span></a>
   </div>
-  <div class="es-hero-art" aria-hidden="true">
-    <div class="es-hero-core"><span class="es-core-mark">E</span><span class="es-core-ring"></span><span class="es-core-ring ring-two"></span></div>
-    <span class="es-hero-orbit-label label-top">ECLIPSE <b>✦</b></span>
-    <span class="es-hero-orbit-label label-bottom">GAME • PLAY • LEVEL UP</span>
-    <span class="es-hero-dot dot-one"></span><span class="es-hero-dot dot-two"></span><span class="es-hero-dot dot-three"></span>
-  </div>
-  <div class="es-hero-hint"><span></span> Mova o cursor para interagir</div>
+  <span class="es-christmas-spark spark-a" aria-hidden="true">✦</span>
+  <span class="es-christmas-spark spark-b" aria-hidden="true">✧</span>
+  <span class="es-christmas-spark spark-c" aria-hidden="true">✦</span>
+  <span class="es-christmas-hint">MOVA O CURSOR PARA INTERAGIR <span>✧</span></span>
 </section>
 <div class="wrap" id="categorias"><section class="category-section">
 <div class="category-heading"><span class="chip">ECLIPSE STORE</span><h2 style="margin-top:14px">Escolha uma <b>categoria</b></h2><p class="sub">Cada jogo e tipo de produto em sua própria seção.</p></div>
@@ -3378,5 +3392,8 @@ boot().catch(e=>{console.error('[Eclipse] inicialização:',e);const sec=$('#sec
 let raf=0;hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{hero.style.setProperty('--mx',x.toFixed(1));hero.style.setProperty('--my',y.toFixed(1))})});
 hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx',0);hero.style.setProperty('--my',0)});
 })();
+</script>
+<script>
+(()=>{const hero=document.querySelector('.es-christmas-hero');if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;let raf=0;hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{hero.style.setProperty('--mx',x.toFixed(1)+'px');hero.style.setProperty('--my',y.toFixed(1)+'px')})});hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx','0px');hero.style.setProperty('--my','0px')})})();
 </script>
 </body></html>
