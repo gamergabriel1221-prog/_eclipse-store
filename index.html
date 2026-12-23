@@ -3001,47 +3001,50 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 }
 
 
-/* Correção visual do banner natalino: a arte já contém texto e botão */
-.promo{position:relative!important;z-index:20!important;margin:14px auto 24px!important}
-.promo-in{max-width:1120px!important}
+
+/* Banner natalino: frase promocional integrada à arte, sem duplicar título/CTA */
+.promo{display:none!important}
 .es-christmas-hero{
-  position:relative!important;
-  display:block!important;
+  position:relative!important;display:block!important;
   width:min(1480px,calc(100% - 36px))!important;
-  aspect-ratio:1861/708!important;
-  min-height:0!important;
-  max-height:none!important;
-  height:auto!important;
-  margin:0 auto 24px!important;
-  overflow:hidden!important;
-  isolation:isolate!important;
-  border-radius:22px!important;
+  aspect-ratio:1861/708!important;height:auto!important;
+  min-height:0!important;max-height:none!important;
+  margin:18px auto 24px!important;overflow:hidden!important;
+  isolation:isolate!important;border-radius:22px!important;
   background:#080510!important;
 }
 .es-christmas-art{
   display:block!important;width:100%!important;height:100%!important;
   object-fit:cover!important;object-position:center!important;
-  transform:none!important;filter:none!important;
+  transform:none!important;filter:contrast(1.08) saturate(1.12)!important;
 }
 .es-christmas-shade{display:none!important}
 .es-christmas-copy{display:contents!important}
-.es-christmas-kicker,.es-christmas-copy h1,.es-christmas-copy p{display:none!important}
+.es-christmas-kicker,.es-christmas-copy h1{display:none!important}
+.es-christmas-copy p{
+  display:block!important;position:absolute!important;z-index:8!important;
+  left:5%!important;top:5%!important;max-width:42%!important;
+  margin:0!important;padding:10px 16px!important;
+  border:1px solid #d8b4fe88!important;border-radius:12px!important;
+  background:linear-gradient(100deg,#170b2beF,#281044d9)!important;
+  color:#fff!important;font-size:clamp(11px,1.15vw,16px)!important;
+  font-weight:800!important;letter-spacing:.25px!important;
+  line-height:1.35!important;text-shadow:0 1px 8px #000!important;
+  box-shadow:0 6px 24px #0008,0 0 18px #9333ea55!important;
+}
 .es-christmas-cta{
   position:absolute!important;z-index:10!important;
-  left:55%!important;top:72%!important;
-  width:26%!important;height:21%!important;
+  left:55%!important;top:72%!important;width:26%!important;height:21%!important;
   min-height:0!important;margin:0!important;padding:0!important;
-  opacity:0!important;background:transparent!important;
-  border:0!important;box-shadow:none!important;
-  color:transparent!important;font-size:0!important;
+  opacity:0!important;background:transparent!important;border:0!important;
+  box-shadow:none!important;color:transparent!important;font-size:0!important;
   cursor:pointer!important;border-radius:999px!important;
 }
-.es-christmas-cta span{display:none!important}
-.es-christmas-spark,.es-christmas-hint{display:none!important}
+.es-christmas-cta span,.es-christmas-spark,.es-christmas-hint{display:none!important}
 @media(max-width:700px){
- .promo{margin:10px auto 16px!important}
- .es-christmas-hero{width:calc(100% - 20px)!important;aspect-ratio:1861/708!important;min-height:0!important;max-height:none!important;border-radius:14px!important}
- .es-christmas-art{object-fit:contain!important}
+ .es-christmas-hero{width:calc(100% - 20px)!important;aspect-ratio:1861/708!important;min-height:0!important;border-radius:14px!important}
+ .es-christmas-art{object-fit:contain!important;filter:contrast(1.06) saturate(1.1)!important}
+ .es-christmas-copy p{left:3%!important;top:4%!important;max-width:54%!important;padding:6px 9px!important;font-size:10px!important;border-radius:8px!important}
  .es-christmas-cta{left:53%!important;top:71%!important;width:31%!important;height:23%!important}
 }
 
