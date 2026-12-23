@@ -3100,6 +3100,8 @@ function renderCore(){
 const q=String($('#q')?.value||'').toLowerCase(),fc=$('#fc')?.value||'',fp=$('#fp')?.value||'';
 if(!Array.isArray(P)||!P.length)P=SEED.slice();
 P=P.map(p=>{const seed=SEED.find(x=>String(x.id)===String(p.id));const sec=String(p.sec||p.section||seed?.sec||'');const raw=String(p.cat||p.category||'').toLowerCase();return {...p,cat:categoryFor(raw,sec),sec,name:String(p.name||seed?.name||'Produto'),desc:String((p.desc&&!/Informe aqui|Preço é a partir de/i.test(p.desc))?p.desc:((p.description&&!/Informe aqui|Preço é a partir de/i.test(p.description))?p.description:(seed?.desc||'')))}}).filter(p=>p&&p.cat);
+// Mantém os cinco produtos Vox Seas que existem no catálogo original, mas não estão na tabela ativa do banco.
+P.push(...SEED.filter(p=>p.cat==='gamepass_vox'&&!P.some(x=>String(x.id)===String(p.id))));
 if(!P.some(p=>p&&CATS[p.cat])) P=SEED.slice();
 let h='';
 for(const c of Object.keys(CATS)){
