@@ -2755,6 +2755,37 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
   }
 }
 </style>
+
+<style id="eclipse-tools-in-navbar">
+/* Pesquisa e filtros integrados ao espaço da busca do cabeçalho */
+@media (min-width: 1100px) {
+  .nav2{grid-template-columns:minmax(0,1fr) auto auto!important;gap:16px!important;max-width:1600px!important}
+  .n-left{min-width:0!important;width:100%!important}
+  .n-left .hq{display:none!important}
+  .n-left .tools{display:grid!important;grid-template-columns:minmax(170px,1.45fr) minmax(145px,1fr) minmax(118px,.82fr) auto!important;align-items:center!important;gap:8px!important;width:100%!important;max-width:780px!important;min-width:0!important;margin:0!important;padding:6px!important;border:1px solid #a855f766!important;border-radius:13px!important;background:#0b0714eF!important;box-shadow:0 0 16px #7c3aed22!important}
+  .n-left .tools input,.n-left .tools select,.n-left .tools button{width:100%!important;min-width:0!important;max-width:none!important;height:38px!important;min-height:38px!important;margin:0!important;padding:7px 10px!important;font-size:.82rem!important}
+  .n-left .tools .fav-filter{white-space:nowrap!important}
+  #catalogo>section{display:block!important}
+  #catalogo>section>#sec{width:100%!important;margin:18px 0 0!important}
+}
+@media (min-width: 801px) and (max-width: 1099px) {
+  .nav2{grid-template-columns:minmax(0,1fr) auto!important}
+  .n-logo{display:none!important}
+  .n-left .tools{display:grid!important;grid-template-columns:minmax(150px,1.4fr) minmax(130px,1fr) minmax(110px,.8fr) auto!important;gap:6px!important;width:100%!important;margin:0!important;padding:6px!important}
+  .n-left .tools input,.n-left .tools select,.n-left .tools button{min-width:0!important;width:100%!important;height:36px!important;padding:6px!important;font-size:.78rem!important}
+  .n-left .hq{display:none!important}
+  #catalogo>section{display:block!important}
+}
+@media (max-width: 800px) {
+  .nav2{display:flex!important;flex-wrap:wrap!important;justify-content:space-between!important}
+  .n-left{order:3!important;flex:1 0 100%!important;width:100%!important}
+  .n-left .hq{display:none!important}
+  .n-left .tools{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;width:100%!important;margin:0!important;padding:8px!important}
+  .n-left .tools input{grid-column:1/-1!important}
+  .n-left .tools input,.n-left .tools select,.n-left .tools button{width:100%!important;min-width:0!important;height:38px!important;min-height:38px!important;font-size:.8rem!important}
+  #catalogo>section{display:block!important}
+}
+</style>
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
@@ -3511,5 +3542,9 @@ hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx',0);hero.
 </script>
 <script>
 (()=>{const hero=document.querySelector('.es-christmas-hero');if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;let raf=0;hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{hero.style.setProperty('--mx',x.toFixed(1)+'px');hero.style.setProperty('--my',y.toFixed(1)+'px')})});hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx','0px');hero.style.setProperty('--my','0px')})})();
+</script>
+
+<script id="eclipse-tools-in-navbar">
+(()=>{const move=()=>{const nav=document.querySelector('header .n-left');const tools=document.querySelector('#catalogo .tools');const old=document.querySelector('#hq');if(!nav||!tools)return false;if(old)old.remove();if(tools.parentElement!==nav){nav.appendChild(tools)}return true};if(!move())document.addEventListener('DOMContentLoaded',move,{once:true});})();
 </script>
 </body></html>
