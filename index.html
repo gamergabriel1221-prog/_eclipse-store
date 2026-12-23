@@ -2674,6 +2674,14 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 <style id="eclipse-gamepass-art-sprite">
 .gp-sheet{width:100%;height:100%;max-width:154px;max-height:154px;margin:auto;background-image:url('/images/gamepass-eclipse-sprite.webp');background-repeat:no-repeat;background-size:400% 200%;filter:drop-shadow(0 8px 14px #0009);}
 .gp-money{background-position:0 0}.gp-mastery{background-position:33.333% 0}.gp-notifier{background-position:66.667% 0}.gp-darkblade{background-position:100% 0}.gp-fastboats{background-position:0 100%}.gp-storage{background-position:33.333% 100%}.gp-bossdrops{background-size:200% 200%;background-position:100% 100%}
+
+/* Recuperação de visibilidade do catálogo e movimento suave dos produtos */
+#catalogo,#catalogo section,#sec,.catalog-shelf,.catalog-shelf .grid,.catalog-shelf .card{visibility:visible!important}
+.catalog-shelf .card{opacity:1!important;animation:es-product-float 6s ease-in-out infinite!important;animation-delay:var(--float-delay,0s)!important}
+.catalog-shelf .card:nth-child(2n){--float-delay:-2s}
+.catalog-shelf .card:nth-child(3n){--float-delay:-4s}
+@keyframes es-product-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.catalog-shelf .card{animation:none!important}}
 </style>
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
@@ -2801,6 +2809,7 @@ function renderCore(){
 const q=String($('#q')?.value||'').toLowerCase(),fc=$('#fc')?.value||'',fp=$('#fp')?.value||'';
 if(!Array.isArray(P)||!P.length)P=SEED.slice();
 P=P.map(p=>{const seed=SEED.find(x=>String(x.id)===String(p.id));const raw=String(p.cat||p.category||'').toLowerCase();const aliases={blox:'gamepass_blox',gp:'gamepass_blox',gamepass:'gamepass_blox',contas:'contas_blox',accounts:'contas_blox',brainrot:'steal_brainrot',vox_seas:'gamepass_vox'};return {...p,cat:seed?seed.cat:(CATS[p.cat]?p.cat:(aliases[raw]||p.cat||p.category)),name:String(p.name||seed?.name||'Produto'),desc:String((p.desc&&!/Informe aqui|Preço é a partir de/i.test(p.desc))?p.desc:((p.description&&!/Informe aqui|Preço é a partir de/i.test(p.description))?p.description:(seed?.desc||'')))}}).filter(p=>p&&p.cat);
+if(!P.some(p=>p&&CATS[p.cat])) P=SEED.slice();
 let h='';
 for(const c of Object.keys(CATS)){
 if(fc&&fc!==c)continue;
