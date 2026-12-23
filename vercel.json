@@ -1,4 +1,34 @@
 {
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "public"
+      }
+    },
+    { "src": "api/admin.js", "use": "@vercel/node" },
+    { "src": "api/checkout.js", "use": "@vercel/node" },
+    { "src": "api/test-payment-status.js", "use": "@vercel/node" },
+    { "src": "api/config.js", "use": "@vercel/node" },
+    { "src": "api/coupon.js", "use": "@vercel/node" },
+    { "src": "api/loyalty.js", "use": "@vercel/node" },
+    { "src": "api/order.js", "use": "@vercel/node" },
+    { "src": "api/review.js", "use": "@vercel/node" },
+    { "src": "api/roblox-user.js", "use": "@vercel/node" },
+    { "src": "api/roblox.js", "use": "@vercel/node" },
+    { "src": "api/stock.js", "use": "@vercel/node" },
+    { "src": "api/webhook.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    {
+      "src": "^/api/(.*)$",
+      "dest": "/api/$1.js"
+    },
+    {
+      "handle": "filesystem"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -9,7 +39,7 @@
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
         { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
         { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests" }
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.rbxcdn.com https://*.supabase.co https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests" }
       ]
     }
   ]

@@ -12,8 +12,8 @@ const dataImg = (v, max) => { if (typeof v !== 'string' || v.length > max) retur
 
 // Compatibilidade com bancos em que a migração opcional das colunas Roblox ainda não foi executada.
 async function fetchOrders(limit) {
-  const full = 'id,email,status,payment_status,mp_payment_id,total,created_at,paid_at,note,hidden_from_admin_summary,hidden_from_admin_orders,roblox_user_id,roblox_username,roblox_display_name,order_items(product_name)';
-  const basic = 'id,email,status,payment_status,mp_payment_id,total,created_at,paid_at,note,hidden_from_admin_summary,hidden_from_admin_orders,order_items(product_name)';
+  const full = 'id,email,status,payment_status,mp_payment_id,total,created_at,paid_at,note,hidden_from_admin_summary,hidden_from_admin_orders,roblox_user_id,roblox_username,roblox_display_name,order_items(product_name,delivery_status)';
+  const basic = 'id,email,status,payment_status,mp_payment_id,total,created_at,paid_at,note,hidden_from_admin_summary,hidden_from_admin_orders,order_items(product_name,delivery_status)';
   let q = await db().from('orders').select(full).order('created_at', { ascending: false }).limit(limit);
   if (q.error && /roblox_(user_id|username|display_name)|column .* does not exist/i.test(q.error.message || '')) {
     q = await db().from('orders').select(basic).order('created_at', { ascending: false }).limit(limit);
@@ -76,6 +76,9 @@ const actions = {
   },
   async stock_add({ product_id, lines }) {
     product_id = needId(product_id);
+    const { data: product, error: productError } = await db().from('products').select('section').eq('id', product_id).maybeSingle();
+    if (productError) throw productError;
+    if (product && product.section === 'Frutas Físicas') throw Object.assign(new Error('bad'), { status: 400, public: 'Frutas físicas usam quantidade em unidades, não cadastro de itens digitais.' });
     const items = String(lines || '').split('\n').map(l => l.trim()).filter(Boolean).slice(0, 500).map(l => {
       const [secret, note] = l.split('|').map(x => x.trim()); return { product_id, secret: secret.slice(0, 500), note: note ? note.slice(0, 300) : null };
     }).filter(x => x.secret);
@@ -92,6 +95,21 @@ const actions = {
     id = needId(id);
     const { error } = await db().from('product_stock').delete().eq('id', id).eq('status', 'available');
     if (error) throw error; return { ok: true };
+  },
+  // Estoque de frutas físicas é contado em unidades, sem login, senha ou segredo.
+  async physical_stock_set({ product_id, quantity }) {
+    product_id = needId(product_id);
+    const n = Number(quantity);
+    if (!Number.isInteger(n) || n < 0 || n > 100000) throw Object.assign(new Error('bad'), { status: 400, public: 'Informe uma quantidade inteira válida.' });
+    const { data, error } = await db().rpc('set_physical_stock', { p_product_id: product_id, p_quantity: n });
+    if (error) {
+      const m = String(error.message || '');
+      if (m.includes('NOT_A_PHYSICAL_PRODUCT')) throw Object.assign(new Error('bad'), { status: 400, public: 'Este produto não é uma fruta física.' });
+      if (m.includes('BELOW_RESERVED_STOCK')) throw Object.assign(new Error('reserved'), { status: 409, public: 'A quantidade não pode ficar abaixo das unidades reservadas.' });
+      if (m.includes('INVALID_PHYSICAL_STOCK')) throw Object.assign(new Error('bad'), { status: 400, public: 'Quantidade inválida.' });
+      throw error;
+    }
+    return data || { stock: n };
   },
   async reviews() {
     const { data, error } = await db().from('reviews').select('id,author,rating,body,created_at').order('created_at', { ascending: false }).limit(100);
@@ -142,6 +160,31 @@ const actions = {
     }
     return { env, valid, account, webhookUrl: (process.env.SITE_URL || '').replace(/\/+$/, '') + '/api/webhook' };
   },
+  async coupons() {
+    const { data, error } = await db().from('coupons').select('id,code,discount_type,discount_value,min_order,max_uses,uses_count,active,starts_at,expires_at,created_at').order('created_at', { ascending: false });
+    if (error) throw error; return { coupons: data || [] };
+  },
+  async coupon_save({ coupon }) {
+    const c = coupon || {};
+    const code = String(c.code || '').trim().toUpperCase();
+    const type = c.discount_type === 'percent' ? 'percent' : c.discount_type === 'fixed' ? 'fixed' : '';
+    const value = Number(c.discount_value), min = Number(c.min_order || 0);
+    const max = c.max_uses == null || c.max_uses === '' ? null : Number(c.max_uses);
+    if (!/^[A-Z0-9_-]{3,40}$/.test(code) || !type || !Number.isFinite(value) || value <= 0 || value > (type === 'percent' ? 99.99 : 100000) || !Number.isFinite(min) || min < 0 || (max !== null && (!Number.isInteger(max) || max < 1))) throw Object.assign(new Error('bad'), { status: 400, public: 'Confira o código, desconto, valor mínimo e limite de usos.' });
+    const row = { code, discount_type: type, discount_value: Math.round(value * 100) / 100, min_order: Math.round(min * 100) / 100, max_uses: max, active: c.active !== false, starts_at: c.starts_at || null, expires_at: c.expires_at || null };
+    if (row.starts_at && Number.isNaN(Date.parse(row.starts_at))) throw Object.assign(new Error('bad'), { status: 400, public: 'Data inicial inválida.' });
+    if (row.expires_at && Number.isNaN(Date.parse(row.expires_at))) throw Object.assign(new Error('bad'), { status: 400, public: 'Data final inválida.' });
+    if (row.starts_at && row.expires_at && Date.parse(row.expires_at) <= Date.parse(row.starts_at)) throw Object.assign(new Error('bad'), { status: 400, public: 'A data final precisa ser posterior à inicial.' });
+    if (c.id) { const { data, error } = await db().from('coupons').update(row).eq('id', Number(c.id)).select().single(); if (error) throw error; return { coupon: data }; }
+    const { data, error } = await db().from('coupons').insert(row).select().single();
+    if (error) { if (String(error.code) === '23505') throw Object.assign(new Error('duplicate'), { status: 409, public: 'Já existe um cupom com esse código.' }); throw error; }
+    return { coupon: data };
+  },
+  async coupon_disable({ id }) {
+    if (!/^[0-9]{1,12}$/.test(String(id || ''))) throw Object.assign(new Error('bad'), { status: 400, public: 'Identificador inválido.' });
+    const { error } = await db().from('coupons').update({ active: false }).eq('id', Number(id));
+    if (error) throw error; return { ok: true };
+  },
   async set_active({ id, active }) {
     id = needId(id);
     const { error } = await db().from('products').update({ active: active === true }).eq('id', id);
@@ -156,6 +199,20 @@ const actions = {
   },
   async orders() {
     const data = await fetchOrders(100); return { orders: data.filter(o => !o.hidden_from_admin_orders) };
+  },
+  // Marca a entrega presencial no jogo; não libera nem altera credenciais.
+  async mark_physical_delivery({ id }) {
+    id = needId(id);
+    const { data, error } = await db().rpc('mark_physical_delivery', { p_order_id: id });
+    if (error) {
+      const m = String(error.message || '');
+      if (m.includes('ORDER_NOT_FOUND')) throw Object.assign(new Error('missing'), { status: 404, public: 'Pedido não encontrado.' });
+      if (m.includes('ORDER_NOT_READY')) throw Object.assign(new Error('state'), { status: 409, public: 'O pagamento ainda não está confirmado para este pedido.' });
+      if (m.includes('NO_PHYSICAL_DELIVERY_PENDING')) throw Object.assign(new Error('state'), { status: 409, public: 'Não há fruta física aguardando entrega neste pedido.' });
+      if (m.includes('NON_PHYSICAL_ITEM_PENDING')) throw Object.assign(new Error('state'), { status: 409, public: 'Há outro item aguardando conferência.' });
+      throw error;
+    }
+    return data || { result: 'delivered' };
   },
   // Cancela somente pedido ainda pendente e libera reservas pela função transacional do banco.
   async cancel_order({ id }) {
