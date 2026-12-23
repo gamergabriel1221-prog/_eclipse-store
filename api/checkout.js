@@ -39,7 +39,7 @@ module.exports = handler(async (req, res) => {
 
   // Checkout real de TESTE: só nesta branch Preview e sem tocar em pedidos/estoque reais.
   const isCheckoutPreview = process.env.VERCEL_ENV === 'preview'
-    && process.env.VERCEL_GIT_COMMIT_REF === 'design/hero-desktop-reference-test';
+    && ['design/hero-desktop-reference-test', 'preview/copy-test-version-20261218'].includes(process.env.VERCEL_GIT_COMMIT_REF);
   if (isCheckoutPreview) {
     if (!Array.isArray(prods) || prods.length !== ids.length || prods.some(p => !p.active) || new Set(ids).size !== ids.length) {
       return send(res, 400, { error: 'Um dos produtos não está disponível para o teste.' });
