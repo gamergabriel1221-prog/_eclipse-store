@@ -9,6 +9,7 @@
     },
     { "src": "api/admin.js", "use": "@vercel/node" },
     { "src": "api/checkout.js", "use": "@vercel/node" },
+    { "src": "api/test-payment-status.js", "use": "@vercel/node" },
     { "src": "api/config.js", "use": "@vercel/node" },
     { "src": "api/coupon.js", "use": "@vercel/node" },
     { "src": "api/loyalty.js", "use": "@vercel/node" },
