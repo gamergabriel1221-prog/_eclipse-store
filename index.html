@@ -3002,113 +3002,86 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 
 
 
-/* Banner natalino: frase promocional integrada à arte, sem duplicar título/CTA */
+
+/* Eclipse Store — banner minimalista preto e roxo */
 .promo{display:none!important}
+.eclipse-global-winter{display:none!important}
 .es-christmas-hero{
-  position:relative!important;display:block!important;
-  width:min(1480px,calc(100% - 36px))!important;
-  aspect-ratio:1861/708!important;height:auto!important;
-  min-height:0!important;max-height:none!important;
-  margin:18px auto 24px!important;overflow:hidden!important;
-  isolation:isolate!important;border-radius:22px!important;
-  background:#080510!important;
+ position:relative!important;display:block!important;
+ width:min(1480px,calc(100% - 36px))!important;
+ aspect-ratio:1875/644!important;height:auto!important;
+ min-height:0!important;max-height:none!important;
+ margin:18px auto 26px!important;overflow:hidden!important;
+ isolation:isolate!important;border-radius:20px!important;
+ border:1px solid #8b5cf688!important;background:#050408!important;
+ box-shadow:0 16px 48px #000b,0 0 22px #6d28d955!important;
+ animation:esMinimalGlow 6s ease-in-out infinite!important;
 }
 .es-christmas-art{
-  display:block!important;width:100%!important;height:100%!important;
-  object-fit:cover!important;object-position:center!important;
-  transform:none!important;filter:contrast(1.08) saturate(1.12)!important;
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center!important;
+ filter:brightness(.88) contrast(1.08) saturate(.9)!important;
+ transform-origin:center!important;
+ animation:esMinimalDrift 22s ease-in-out infinite alternate!important;
+ will-change:transform,filter;
 }
 .es-christmas-shade{display:none!important}
 .es-christmas-copy{display:contents!important}
 .es-christmas-kicker,.es-christmas-copy h1{display:none!important}
 .es-christmas-copy p{
-  display:block!important;position:absolute!important;z-index:8!important;
-  left:5%!important;top:5%!important;max-width:42%!important;
-  margin:0!important;padding:10px 16px!important;
-  border:1px solid #d8b4fe88!important;border-radius:12px!important;
-  background:linear-gradient(100deg,#170b2beF,#281044d9)!important;
-  color:#fff!important;font-size:clamp(11px,1.15vw,16px)!important;
-  font-weight:800!important;letter-spacing:.25px!important;
-  line-height:1.35!important;text-shadow:0 1px 8px #000!important;
-  box-shadow:0 6px 24px #0008,0 0 18px #9333ea55!important;
+ display:block!important;position:absolute!important;z-index:8!important;
+ left:4%!important;top:6%!important;max-width:42%!important;
+ margin:0!important;padding:9px 14px!important;
+ border:1px solid #a78bfa55!important;border-radius:9px!important;
+ background:linear-gradient(100deg,#080610d9,#160b28b8)!important;
+ color:#f5f3ff!important;font-size:clamp(11px,1vw,14px)!important;
+ font-weight:650!important;letter-spacing:.2px!important;line-height:1.4!important;
+ box-shadow:0 5px 18px #0007!important;
+ animation:esMinimalText 5s ease-in-out infinite!important;
 }
 .es-christmas-cta{
-  position:absolute!important;z-index:10!important;
-  left:55%!important;top:72%!important;width:26%!important;height:21%!important;
-  min-height:0!important;margin:0!important;padding:0!important;
-  opacity:0!important;background:transparent!important;border:0!important;
-  box-shadow:none!important;color:transparent!important;font-size:0!important;
-  cursor:pointer!important;border-radius:999px!important;
+ position:absolute!important;z-index:10!important;
+ left:52%!important;top:72%!important;width:27%!important;height:21%!important;
+ min-height:0!important;margin:0!important;padding:0!important;
+ opacity:0!important;background:transparent!important;border:0!important;
+ box-shadow:none!important;color:transparent!important;font-size:0!important;
+ cursor:pointer!important;border-radius:999px!important;
+ transition:filter .25s ease,transform .25s ease!important;
 }
+.es-christmas-cta:hover{opacity:.1!important;filter:drop-shadow(0 0 14px #a855f7)!important;transform:scale(1.035)!important}
 .es-christmas-cta span,.es-christmas-spark,.es-christmas-hint{display:none!important}
-@media(max-width:700px){
- .es-christmas-hero{width:calc(100% - 20px)!important;aspect-ratio:1861/708!important;min-height:0!important;border-radius:14px!important}
- .es-christmas-art{object-fit:contain!important;filter:contrast(1.06) saturate(1.1)!important}
- .es-christmas-copy p{left:3%!important;top:4%!important;max-width:54%!important;padding:6px 9px!important;font-size:10px!important;border-radius:8px!important}
- .es-christmas-cta{left:53%!important;top:71%!important;width:31%!important;height:23%!important}
-}
-
-
-/* Eclipse Christmas motion layer: brilho, partículas e movimento suave */
-.es-christmas-hero{
-  border:1px solid #c084fc99!important;
-  box-shadow:0 18px 58px #000b,0 0 28px #9333ea55!important;
-  animation:esHolidayGlow 5s ease-in-out infinite!important;
-}
-.es-christmas-art{
-  transform-origin:center!important;
-  animation:esHolidayFloat 18s ease-in-out infinite alternate!important;
-  will-change:transform,filter;
-}
 .es-christmas-hero::before{
-  content:"";position:absolute;inset:-30% -60%;z-index:4;
-  pointer-events:none;opacity:0;
-  background:linear-gradient(112deg,transparent 42%,#ffffff08 47%,#e9d5ff44 50%,#ffffff0b 53%,transparent 58%);
-  transform:translateX(-65%) skewX(-12deg);
-  animation:esHolidaySweep 8s ease-in-out infinite;
+ content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+ background:linear-gradient(110deg,#05030a33 0%,transparent 38%,#6d28d911 72%,#05030a22 100%);
 }
 .es-christmas-hero::after{
-  content:"✦       ·          ✧          ·       ✦";
-  position:absolute;inset:12% 4% auto auto;z-index:5;
-  width:40%;height:75%;pointer-events:none;
-  color:#f3e8ff;font-size:clamp(12px,1.5vw,22px);
-  letter-spacing:clamp(10px,3vw,38px);
-  text-shadow:0 0 8px #c084fc,0 0 22px #9333ea;
-  opacity:.45;animation:esHolidayTwinkle 3.2s ease-in-out infinite;
+ content:"";position:absolute;z-index:4;pointer-events:none;
+ top:0;bottom:0;left:-35%;width:18%;
+ background:linear-gradient(90deg,transparent,#c4b5fd20,transparent);
+ transform:skewX(-18deg);animation:esMinimalSweep 10s ease-in-out infinite;
 }
-.es-christmas-copy p{
-  animation:esHolidayTagFloat 4.5s ease-in-out infinite!important;
-  backdrop-filter:blur(8px)!important;
+@keyframes esMinimalGlow{
+ 0%,100%{box-shadow:0 16px 48px #000b,0 0 18px #6d28d944;border-color:#8b5cf666}
+ 50%{box-shadow:0 16px 48px #000b,0 0 30px #8b5cf677;border-color:#a78bfa99}
 }
-.es-christmas-cta{
-  transition:filter .2s ease,transform .2s ease!important;
+@keyframes esMinimalDrift{
+ from{transform:scale(1.005) translateX(-.15%);filter:brightness(.87) contrast(1.08) saturate(.88)}
+ to{transform:scale(1.035) translateX(.15%);filter:brightness(.94) contrast(1.1) saturate(1)}
 }
-.es-christmas-cta:hover{opacity:.12!important;filter:drop-shadow(0 0 15px #c084fc)!important;transform:scale(1.035)!important}
-@keyframes esHolidayGlow{
-  0%,100%{box-shadow:0 18px 58px #000b,0 0 22px #9333ea44}
-  50%{box-shadow:0 18px 58px #000b,0 0 42px #a855f788}
+@keyframes esMinimalSweep{
+ 0%,62%{left:-35%;opacity:0}
+ 70%{opacity:.9}
+ 88%,100%{left:120%;opacity:0}
 }
-@keyframes esHolidayFloat{
-  0%{transform:scale(1.015) translate3d(-.25%,0,0);filter:contrast(1.08) saturate(1.12)}
-  100%{transform:scale(1.055) translate3d(.25%,-.25%,0);filter:contrast(1.1) saturate(1.2) brightness(1.035)}
-}
-@keyframes esHolidaySweep{
-  0%,58%{opacity:0;transform:translateX(-65%) skewX(-12deg)}
-  68%{opacity:.9}
-  90%,100%{opacity:0;transform:translateX(65%) skewX(-12deg)}
-}
-@keyframes esHolidayTwinkle{0%,100%{opacity:.18;transform:translateY(0)}50%{opacity:.7;transform:translateY(-8px)}}
-@keyframes esHolidayTagFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes esMinimalText{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media(max-width:700px){
- .es-christmas-art{animation:esHolidayFloatMobile 18s ease-in-out infinite alternate!important}
- .es-christmas-hero::after{font-size:12px;letter-spacing:8px}
-}
-@keyframes esHolidayFloatMobile{
-  0%{transform:scale(1.005);filter:contrast(1.06) saturate(1.1)}
-  100%{transform:scale(1.025);filter:contrast(1.08) saturate(1.15) brightness(1.025)}
+ .es-christmas-hero{width:calc(100% - 20px)!important;aspect-ratio:1875/850!important;border-radius:14px!important}
+ .es-christmas-art{object-fit:cover!important;object-position:center!important}
+ .es-christmas-copy p{left:3%!important;top:5%!important;max-width:62%!important;padding:7px 9px!important;font-size:10px!important}
+ .es-christmas-cta{left:51%!important;top:72%!important;width:31%!important;height:22%!important}
 }
 @media(prefers-reduced-motion:reduce){
- .es-christmas-hero,.es-christmas-art,.es-christmas-hero::before,.es-christmas-hero::after,.es-christmas-copy p{animation:none!important}
+ .es-christmas-hero,.es-christmas-art,.es-christmas-copy p,.es-christmas-hero::after{animation:none!important}
 }
 
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
@@ -3131,7 +3104,7 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
   <div class="es-christmas-copy">
     <span class="es-christmas-kicker"><i></i> EDIÇÃO ESPECIAL DE NATAL</span>
     <h1>O Natal chegou<br>na <b>ECLIPSE STORE!</b></h1>
-    <p>Seu universo gamer em clima de Natal. Explore a loja!</p>
+    <p>Gamepasses e frutas permanentes com entrega digital.</p>
     <a class="es-christmas-cta" href="#catalogo" aria-label="Ver oferta e ir diretamente aos produtos">VER OFERTA <span aria-hidden="true">↗</span></a>
   </div>
   <span class="es-christmas-spark spark-a" aria-hidden="true">✦</span>
