@@ -3177,6 +3177,59 @@ footer::before{
  .winter-gift{opacity:.28!important}
 }
 
+
+/* Edição especial de Natal — acabamento visual Eclipse Store */
+.eclipse-global-winter{z-index:3!important}
+.winter-gift{opacity:.34!important;filter:drop-shadow(0 0 12px #a855f7)!important}
+header{position:sticky!important;overflow:visible!important}
+header::after{
+ content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;
+ background:linear-gradient(90deg,transparent 0%,#6d28d9 20%,#c084fc 50%,#6d28d9 80%,transparent 100%);
+ box-shadow:0 0 12px #a855f7;opacity:.8;
+}
+header .nav2{position:relative}
+header .nav2::before{
+ content:"✦  ·  ✧  ·  ✦";position:absolute;right:12px;top:-9px;
+ color:#d8b4fe;font-size:9px;letter-spacing:5px;opacity:.6;
+ text-shadow:0 0 10px #a855f7;pointer-events:none;
+}
+.eclipse-promo-callout{
+ border-radius:18px!important;
+ background:radial-gradient(ellipse at 50% -15%,#7e22ce44,transparent 65%),linear-gradient(135deg,#08060d,#170b25 55%,#08060d)!important;
+ box-shadow:0 14px 42px #0009,0 0 25px #7c3aed2b!important;
+}
+.eclipse-promo-callout p::before{content:"✧  ";color:#c084fc;text-shadow:0 0 9px #a855f7}
+.eclipse-promo-callout p::after{content:"  ✧";color:#c084fc;text-shadow:0 0 9px #a855f7}
+.eclipse-promo-button{letter-spacing:1.25px!important}
+.category-heading .chip{
+ box-shadow:0 0 18px #9333ea22!important;
+}
+#catalogo h2,#gp h2,#categorias h2{
+ text-shadow:0 0 22px #7c3aed22;
+}
+#catalogo section,#gp section,#categorias section{
+ position:relative;
+}
+#catalogo section::before,#gp section::before,#categorias section::before{
+ content:"";display:block;width:76px;height:2px;margin:0 0 13px;
+ background:linear-gradient(90deg,#7c3aed,#c084fc,transparent);
+ box-shadow:0 0 10px #a855f755;
+}
+footer{
+ background:radial-gradient(ellipse at 50% 0%,#32105255,transparent 65%),linear-gradient(180deg,#0c0812,#050408)!important;
+}
+footer .fbrand .logo{filter:drop-shadow(0 0 10px #9333ea55)}
+@keyframes eclipseHolidayStar{
+ 0%,100%{opacity:.3;transform:translateY(0)}
+ 50%{opacity:.85;transform:translateY(-3px)}
+}
+header .nav2::before{animation:eclipseHolidayStar 4s ease-in-out infinite}
+@media(max-width:700px){
+ header .nav2::before{right:6px;letter-spacing:3px;font-size:8px}
+ .winter-gift{opacity:.22!important}
+}
+@media(prefers-reduced-motion:reduce){header .nav2::before{animation:none}}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
