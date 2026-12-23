@@ -2928,6 +2928,16 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 @media(min-width:1200px){#catalogo #sec>.catalog-shelf .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(min-width:850px) and (max-width:1199px){#catalogo #sec>.catalog-shelf .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:700px){#catalogo.wrap{width:calc(100% - 24px)!important}#catalogo #sec>.catalog-shelf .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#catalogo #sec .card .img{height:155px!important;min-height:155px!important}}
+</style><style id="eclipse-catalog-fullwidth-grid-v2">
+#catalogo.wrap{display:block!important;width:min(1540px,calc(100% - 56px))!important;max-width:1540px!important;margin-inline:auto!important}
+#catalogo>section,#catalogo #sec{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
+#catalogo #sec>.catalog-shelf{display:block!important;float:none!important;clear:both!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
+#catalogo #sec>.catalog-shelf .grid{display:grid!important;width:100%!important;max-width:none!important;min-width:0!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important;align-items:stretch!important;justify-content:stretch!important;box-sizing:border-box!important}
+#catalogo #sec .card{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
+#catalogo #sec .card .img{width:100%!important;height:210px!important;min-height:210px!important}
+#catalogo #sec .card .img img{width:100%!important;height:100%!important;object-fit:contain!important}
+@media(min-width:760px) and (max-width:1100px){#catalogo #sec>.catalog-shelf .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:759px){#catalogo.wrap{width:calc(100% - 24px)!important}#catalogo #sec>.catalog-shelf .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#catalogo #sec .card .img{height:155px!important;min-height:155px!important}}
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
@@ -3024,7 +3034,33 @@ const CONFIG={
 const $=s=>document.querySelector(s);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const CATS={contas_blox:'Contas Blox Fruits',gamepass_blox:'Gamepass Blox Fruits',gamepass_vox:'Vox Seas',steal_brainrot:'Steal a Brainrot',brookhaven:'Brookhaven RP',jujutsu:'Jujutsu Shenanigans'};
-function categoryFor(raw,section){const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[_-]+/g,' ').trim();const c=norm(raw),sec=norm(section),v=c+' '+sec;if(/brookhaven/.test(v))return 'brookhaven';if(/jujutsu/.test(v))return 'jujutsu';if(/steal\s*a?\s*brainrot|brainrot/.test(v))return 'steal_brainrot';if(/vox\s*seas|\bvox\b/.test(v))return 'gamepass_vox';if(/contas do blox|caixas do blox|fruta no inventario|raca v4/.test(sec))return 'contas_blox';if(/frutas permanentes|frutas fisicas|^gamepass$/.test(sec))return 'gamepass_blox';if(CATS[c])return c;const aliases={blox:'gamepass_blox',gp:'gamepass_blox',gamepass:'gamepass_blox',contas:'contas_blox',accounts:'contas_blox'};return aliases[c]||c;}
+function categoryFor(raw,section){
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
+ const c=norm(raw),sec=norm(section),v=c+' '+sec;
+ const sectionMap={
+  'contas do blox fruits':'contas_blox',
+  'caixas do blox fruits':'contas_blox',
+  'fruta no inventario':'contas_blox',
+  'raca v4 full':'contas_blox',
+  'frutas fisicas':'gamepass_blox',
+  'frutas permanentes':'gamepass_blox',
+  'gamepass':'gamepass_blox',
+  'vox seas':'gamepass_vox',
+  'brookhaven rp':'brookhaven',
+  'jujutsu shenanigans':'jujutsu',
+  'steal a brainrot':'steal_brainrot'
+ };
+ if(sectionMap[sec])return sectionMap[sec];
+ if(/brookhaven/.test(v))return 'brookhaven';
+ if(/jujutsu/.test(v))return 'jujutsu';
+ if(/steal\s*a?\s*brainrot|brainrot/.test(v))return 'steal_brainrot';
+ if(/vox\s*seas|\bvox\b/.test(v))return 'gamepass_vox';
+ if(/contas do blox|caixas do blox|fruta no inventario|raca v4/.test(sec))return 'contas_blox';
+ if(/frutas permanentes|frutas fisicas|^gamepass$/.test(sec))return 'gamepass_blox';
+ if(CATS[c])return c;
+ const aliases={blox:'gamepass_blox',gp:'gamepass_blox',gamepass:'gamepass_blox',contas:'contas_blox',accounts:'contas_blox'};
+ return aliases[c]||c;
+}
 const META={contas_blox:['👤','#7c3aed,#1e1b4b'],gamepass_blox:['🎟️','#7c3aed,#2e1065'],gamepass_vox:['🌊','#312e81,#581c87'],steal_brainrot:['🧠','#581c87,#312e81'],brookhaven:['🏡','#312e81,#6b21a8'],jujutsu:['⚡','#4c1d95,#1e1b4b']};
 const IMG={};
 const CATEGORY_ART={
