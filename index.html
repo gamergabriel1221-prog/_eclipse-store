@@ -2640,6 +2640,36 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 @keyframes esChristmasTwinkle{0%,100%{opacity:.45;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}
 @media(max-width:700px){.es-christmas-hero{width:calc(100% - 20px);aspect-ratio:1.35/1;min-height:280px;max-height:390px;margin-top:12px;border-radius:16px}.es-christmas-art{object-position:58% center}.es-christmas-shade{background:linear-gradient(90deg,#080510e8 0%,#0b0618b8 55%,#0b061855 100%),linear-gradient(0deg,#08051066,transparent 65%)}.es-christmas-copy{left:20px;top:auto;bottom:24px;transform:none;max-width:75%}.es-christmas-copy h1{font-size:clamp(1.75rem,8vw,2.7rem)}.es-christmas-copy p{max-width:230px}.es-christmas-hint{display:none}.spark-a{left:58%;top:12%}}
 @media(prefers-reduced-motion:reduce){.es-christmas-art,.es-christmas-cta{transition:none!important}.es-christmas-spark{animation:none!important}}
+
+/* ===== Eclipse Control: identidade visual do painel ===== */
+.adm{background:radial-gradient(ellipse at 72% -12%,#35145b55 0,transparent 42%),#07050d;color:#f7f2ff}
+.adm-side{width:254px;background:linear-gradient(180deg,#10091d 0%,#090711 100%);border-right:1px solid #a855f72b;padding:24px 16px 18px;position:relative}
+.adm-side:after{content:"";position:absolute;top:0;right:-1px;width:1px;height:100%;background:linear-gradient(180deg,#c084fc88,transparent 42%,#a855f722)}
+.adm-brand{gap:12px;padding:2px 8px 24px;border-bottom:1px solid #ffffff12;margin-bottom:12px}
+.adm-brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #c084fc55;border-radius:14px;background:linear-gradient(145deg,#5b21b655,#1b102c);box-shadow:0 0 24px #9333ea25}
+.adm-brand strong{display:block;font-size:.9rem;letter-spacing:.08em;color:#fff}.adm-brand strong i{font-style:normal;color:#c084fc}.adm-brand small{margin-top:4px;font-size:.66rem;letter-spacing:.12em;color:#9688ad}
+.adm-side-label{padding:8px 12px 6px;color:#766887;font-size:.65rem;font-weight:800;letter-spacing:.16em}
+#admnav{gap:6px;padding-top:5px}
+#admnav .tab{position:relative;padding:12px 14px;border-radius:11px;color:#a99dbb;font-size:.88rem;letter-spacing:.01em}
+#admnav .tab:hover{background:#ffffff0a;color:#fff;transform:translateX(2px)}
+#admnav .tab.on{background:linear-gradient(100deg,#7029b633,#32164f55);border-color:#b76cff55;color:#fff;box-shadow:inset 3px 0 #c084fc,0 6px 22px #0003}
+.adm-side-bottom{margin-top:auto}.adm-online{display:flex;align-items:center;gap:8px;padding:12px;color:#9c91ad;font-size:.72rem;border-top:1px solid #ffffff12}.adm-online i,.adm-live i{width:7px;height:7px;border-radius:50%;background:#a78bfa;box-shadow:0 0 10px #a78bfa;display:inline-block}
+.adm-foot{padding:8px 4px 0}.adm-foot .btn{width:100%;border-color:#ffffff1c;background:#ffffff08;color:#d9cdec}
+.adm-main{padding:0 clamp(18px,3vw,42px) 60px;background:radial-gradient(ellipse at 88% 0%,#35145b20,transparent 36%)}
+.adm-topbar{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff12;margin-bottom:28px}
+.adm-topbar>div{display:grid;gap:4px}.adm-eyebrow{font-size:.63rem;letter-spacing:.18em;font-weight:800;color:#a78bfa}.adm-topbar>div>b{font-size:.94rem;letter-spacing:.01em}
+.adm-live{display:flex;align-items:center;gap:8px;border:1px solid #a855f733;background:#a855f70c;border-radius:999px;padding:7px 11px;color:#cbb8e6;font-size:.72rem}
+.adm-main h1{font-size:clamp(1.55rem,2.4vw,1.9rem);letter-spacing:-.045em;margin-bottom:5px}
+.adm-main h2{letter-spacing:-.02em}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:22px}
+.kpi{position:relative;overflow:hidden;border:1px solid #b779f52b;border-radius:16px;background:linear-gradient(145deg,#171025,#0e0a17 78%);padding:19px;box-shadow:0 12px 30px #0002;transition:transform .2s,border-color .2s}
+.kpi:after{content:"";position:absolute;width:90px;height:90px;right:-35px;top:-42px;border-radius:50%;background:#a855f718;filter:blur(5px)}
+.kpi:hover{transform:translateY(-2px);border-color:#c084fc66}.kpi small{color:#a99bbd;font-weight:600}.kpi b{font-size:1.55rem;letter-spacing:-.035em}
+.tw,.card2{border-color:#b779f52a;background:linear-gradient(145deg,#110d1b,#0b0912);border-radius:16px;box-shadow:0 14px 36px #0002}
+.tbl th{color:#a99bbd;background:#ffffff04}.tbl td{border-top-color:#ffffff10}.tbl tbody tr:hover{background:#a855f70a}
+.adm input:focus,.adm select:focus,.adm textarea:focus{border-color:#c084fc;box-shadow:0 0 0 3px #a855f71c}
+@media(max-width:860px){.adm{flex-direction:column}.adm-side{width:auto;gap:8px;padding:10px 12px}.adm-side:after,.adm-side-label,.adm-brand small,.adm-side-bottom{display:none}.adm-brand{padding:0 5px;margin:0;border:0}.adm-brand-mark{width:34px;height:34px;border-radius:10px}.adm-brand strong{font-size:.72rem}#admnav{overflow-x:auto;scrollbar-width:none}#admnav::-webkit-scrollbar{display:none}#admnav .tab{padding:9px 11px;font-size:.8rem}.adm-foot{margin:0;padding:0}.adm-foot .btn{white-space:nowrap;width:auto}.adm-main{padding:0 14px 44px}.adm-topbar{min-height:64px;margin-bottom:22px}.adm-live{font-size:.65rem;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){#admnav .tab,.kpi{transition:none}}
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 
@@ -3294,7 +3324,7 @@ header .nav2::before{animation:eclipseHolidayStar 4s ease-in-out infinite}
 </footer>
 <div class="fsoc" id="fsoc"></div>
 
-<div id="adm" class="adm" hidden role="dialog" aria-modal="true" aria-label="Painel administrativo"><aside class="adm-side"><div class="adm-brand"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><div>Painel<small>Eclipse Store</small></div></div><nav id="admnav" aria-label="Seções do painel"></nav><div class="adm-foot"><button class="btn s" onclick="closeAdmin()">Voltar à loja</button></div></aside><main class="adm-main" id="admc"></main></div>
+<div id="adm" class="adm" hidden role="dialog" aria-modal="true" aria-label="Painel administrativo"><aside class="adm-side"><div class="adm-brand"><span class="adm-brand-mark"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#c084fc"/><circle cx="29" cy="10" r="3" fill="#fff"/></svg></span><div><strong>ECLIPSE <i>CONTROL</i></strong><small>Central administrativa</small></div></div><div class="adm-side-label">GERENCIAMENTO</div><nav id="admnav" aria-label="Seções do painel"></nav><div class="adm-side-bottom"><span class="adm-online"><i></i> Painel protegido</span><div class="adm-foot"><button class="btn s" onclick="closeAdmin()">← Voltar à loja</button></div></div></aside><main class="adm-main"><div class="adm-topbar"><div><span class="adm-eyebrow">ECLIPSE STORE / ADMIN</span><b>Central de controle</b></div><span class="adm-live"><i></i> Área administrativa</span></div><div id="admc"></div></main></div>
 <div class="modal" id="md" role="dialog" aria-modal="true"><div class="mb"><button class="x" onclick="closeM()" aria-label="Fechar janela">×</button><div id="mc"></div></div></div>
 <div class="modal" id="md2" role="dialog" aria-modal="true"><div class="mb"><button class="x" onclick="closeM2()" aria-label="Fechar janela">×</button><div id="mc2"></div></div></div>
 <div class="toast" id="ts" role="status" aria-live="polite"></div>
