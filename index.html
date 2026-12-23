@@ -2786,6 +2786,35 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
   #catalogo>section{display:block!important}
 }
 </style>
+
+<style id="eclipse-catalog-layout-fix">
+/* Cabeçalho alinhado mais à esquerda e catálogo com largura bem aproveitada */
+@media (min-width: 1100px) {
+  .nav2{width:calc(100% - 24px)!important;max-width:none!important;margin:0 12px!important;padding-left:0!important;padding-right:0!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:14px!important}
+  .n-left{justify-content:flex-start!important}
+  .n-left .tools{margin-left:0!important;max-width:760px!important}
+  #catalogo.wrap{width:calc(100% - 48px)!important;max-width:1500px!important;margin-left:24px!important;margin-right:24px!important}
+  #catalogo>section{width:100%!important;max-width:none!important}
+  #catalogo #sec{width:100%!important;max-width:none!important;margin:18px 0 0!important}
+  #catalogo .catalog-shelf{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;text-align:left!important}
+  #catalogo .shelf-heading{display:flex!important;justify-content:flex-start!important;align-items:center!important;text-align:left!important;width:100%!important}
+  #catalogo .catalog-shelf .secnav{display:flex!important;justify-content:flex-start!important;flex-wrap:wrap!important}
+  #catalogo .catalog-shelf .grid{display:grid!important;width:100%!important;grid-template-columns:repeat(auto-fill,minmax(225px,1fr))!important;gap:18px!important;justify-content:start!important}
+  #catalogo .catalog-shelf .card{width:100%!important;min-width:0!important;max-width:none!important}
+}
+@media (min-width: 801px) and (max-width: 1099px) {
+  .nav2{width:calc(100% - 24px)!important;margin:0 12px!important}
+  #catalogo .catalog-shelf .grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))!important}
+}
+#catalogo .catalog-shelf .img{height:205px!important;min-height:205px!important;overflow:hidden!important;position:relative!important}
+#catalogo .catalog-shelf .img>.product-art,
+#catalogo .catalog-shelf .img>img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;padding:10px!important;box-sizing:border-box!important}
+#catalogo .catalog-shelf .img.image-unavailable::after{content:"🎮";font-size:64px;filter:drop-shadow(0 0 14px #a855f7);opacity:.9}
+@media (max-width:800px) {
+  #catalogo .catalog-shelf .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  #catalogo .catalog-shelf .img{height:150px!important;min-height:150px!important}
+}
+</style>
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
@@ -3454,7 +3483,7 @@ const catalogProductImages=[
 {match:p=>p.sec==='Caixas do Blox Fruits'&&/frutas físicas/i.test(p.name),src:'https://img.gamemarket.com.br/general/general-1778171536038-674005384.webp'},
 {match:p=>p.sec==='Caixas do Blox Fruits'&&/gamepass/i.test(p.name),src:'https://bloxfruitswiki.org/branding/live/logo.png'}
 ];
-const productImg=(src,p,cls,alt)=>{const fallback=bnr(p);return '<img class="'+(cls||'product-art')+'" loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(alt||p.name)+'" onerror="this.onerror=null;this.src=\''+fallback+'\';">'};
+const productImg=(src,p,cls,alt)=>{const fallback=bnr(p);return '<img class="'+(cls||'product-art')+'" loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(alt||p.name)+'" onerror="if(this.dataset.fallbackTried){this.onerror=null;this.style.display=\'none\';this.parentElement.classList.add(\'image-unavailable\')}else{this.dataset.fallbackTried=\'1\';this.src=\''+fallback+'\'}">'};
 const fruitMosaic=(keys,label)=>'<div class="es-fruit-mosaic" role="img" aria-label="'+label+'">'+keys.map(k=>'<img loading="lazy" decoding="async" src="'+physicalFruitImages[k]+'" alt="" onerror="this.onerror=null;this.style.display=\'none\'">').join('')+'</div>';
 const imT=p=>{const nm=String(p.name||'').toLowerCase(),physical=String(p.sec||'').toLowerCase()==='frutas físicas',permanent=String(p.sec||'').toLowerCase()==='frutas permanentes',key=fruitImageKey(nm);
 if(p.cat==='gamepass_vox'){const seedVox=SEED.find(x=>String(x.id)===String(p.id));const voxSrc=safeImg(p.img)||safeImg(seedVox&&seedVox.img);if(voxSrc)return productImg(voxSrc,p,'product-art vox-seas-art',p.name+' — arte oficial do Vox Seas');}
