@@ -3121,6 +3121,62 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 }
 @media(prefers-reduced-motion:reduce){.eclipse-promo-callout::before{animation:none}}
 
+
+/* Tema especial de Natal Eclipse Store — preto, roxo e detalhes festivos */
+.eclipse-global-winter{display:block!important}
+.winter-gift{
+ opacity:.46!important;filter:drop-shadow(0 0 9px #a855f7) drop-shadow(0 3px 8px #000)!important;
+}
+header{
+ border-bottom:1px solid #8b5cf688!important;
+ box-shadow:0 8px 30px #0008,0 1px 0 #a855f744!important;
+}
+header::before{
+ content:"";display:block;position:absolute;top:0;left:0;right:0;height:3px;
+ background:linear-gradient(90deg,transparent,#7c3aed,#c084fc,#7c3aed,transparent);
+ opacity:.9;pointer-events:none;
+}
+.n-logo{text-shadow:0 0 12px #a855f7,0 0 26px #6d28d9!important}
+.eclipse-promo-callout{
+ background:radial-gradient(ellipse at 50% 0%,#54208055 0%,transparent 62%),linear-gradient(135deg,#09070f,#170b25 55%,#08060d)!important;
+ border-color:#a855f788!important;
+}
+.eclipse-promo-callout::after{
+ content:"✦  ✧  ✦";position:absolute;right:22px;top:14px;
+ color:#d8b4fe;font-size:14px;letter-spacing:9px;opacity:.6;
+ text-shadow:0 0 12px #a855f7;pointer-events:none;
+}
+.eclipse-promo-button{
+ background:linear-gradient(110deg,#c084fc,#7c3aed 60%,#581c87)!important;
+ box-shadow:0 6px 24px #7c3aed66,0 0 0 1px #e9d5ff33 inset!important;
+}
+.category-section,.wrap#catalogo>section,.wrap#gp>section{
+ position:relative;
+}
+.category-heading .chip{
+ border-color:#a855f766!important;color:#e9d5ff!important;
+ background:#6d28d922!important;
+}
+.product-card,.pcard,.product,.category-card,.cat-card{
+ transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease!important;
+}
+.product-card:hover,.pcard:hover,.product:hover,.category-card:hover,.cat-card:hover{
+ box-shadow:0 12px 34px #7c3aed2b,0 0 0 1px #a855f755!important;
+}
+footer{
+ position:relative;border-top:1px solid #8b5cf655!important;
+ background:linear-gradient(180deg,#0b0712,#07060b)!important;
+}
+footer::before{
+ content:"";position:absolute;left:0;right:0;top:-1px;height:2px;
+ background:linear-gradient(90deg,transparent,#7c3aed,#c084fc,#7c3aed,transparent);
+ opacity:.65;pointer-events:none;
+}
+@media(max-width:700px){
+ .eclipse-promo-callout::after{right:12px;top:8px;font-size:11px;letter-spacing:5px}
+ .winter-gift{opacity:.28!important}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
