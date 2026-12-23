@@ -2658,6 +2658,18 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 #sec .catalog-shelf .shelf-heading{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
 #sec .catalog-shelf .shelf-kicker{border:0!important;box-shadow:none!important}
 </style>
+
+<style id="eclipse-product-float">
+/* Movimento flutuante suave dos produtos, como no visual anterior */
+@keyframes eclipseProductFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+#catalogo .grid>.card,.catalog-shelf .grid>.card{animation:eclipseProductFloat 4s ease-in-out infinite!important;will-change:transform}
+#catalogo .grid>.card:nth-child(4n+1),.catalog-shelf .grid>.card:nth-child(4n+1){animation-delay:0s!important}
+#catalogo .grid>.card:nth-child(4n+2),.catalog-shelf .grid>.card:nth-child(4n+2){animation-delay:.45s!important}
+#catalogo .grid>.card:nth-child(4n+3),.catalog-shelf .grid>.card:nth-child(4n+3){animation-delay:.9s!important}
+#catalogo .grid>.card:nth-child(4n),.catalog-shelf .grid>.card:nth-child(4n){animation-delay:1.35s!important}
+#catalogo .grid>.card:hover,.catalog-shelf .grid>.card:hover{animation-play-state:paused!important;box-shadow:0 14px 30px #7c3aed35!important}
+@media(prefers-reduced-motion:reduce){#catalogo .grid>.card,.catalog-shelf .grid>.card{animation:none!important}}
+</style>
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
