@@ -2815,6 +2815,44 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
   #catalogo .catalog-shelf .img{height:150px!important;min-height:150px!important}
 }
 </style>
+
+<style id="eclipse-centered-crown-and-catalog">
+/* Centraliza a coroa/logo no cabeçalho sem sobrepor pesquisa ou navegação */
+@media (min-width: 1100px) {
+  .nav2{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important}
+  .n-left{grid-column:1!important;grid-row:1!important;min-width:0!important}
+  .n-logo{grid-column:2!important;grid-row:1!important;justify-self:center!important;align-self:center!important;position:relative!important;left:auto!important;transform:none!important;margin:0 18px!important}
+  .n-right{grid-column:3!important;grid-row:1!important;justify-self:end!important;min-width:0!important;gap:12px!important}
+  .n-right nav{gap:12px!important}
+}
+/* Catálogo: remove deslocamentos laterais e deixa as prateleiras usarem a largura disponível */
+#catalogo.wrap{width:min(1500px,calc(100% - 48px))!important;max-width:1500px!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}
+#catalogo>section{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important}
+#catalogo>section>h2,#catalogo>section>.sub{text-align:center!important}
+#catalogo .tools{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:18px 0 24px!important}
+#catalogo #sec{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
+#catalogo .catalog-shelf{display:block!important;position:relative!important;width:100%!important;max-width:none!important;min-width:0!important;margin:24px 0 34px!important;padding:22px!important;box-sizing:border-box!important;text-align:left!important;overflow:visible!important}
+#catalogo .catalog-shelf .shelf-heading{display:flex!important;justify-content:flex-start!important;align-items:center!important;width:100%!important;text-align:left!important}
+#catalogo .catalog-shelf .ch{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:baseline!important;text-align:left!important;margin:8px 0 16px!important;padding-bottom:12px!important;border-bottom:1px solid #352149!important}
+#catalogo .catalog-shelf .ch::after{display:none!important}
+#catalogo .catalog-shelf .secnav{display:flex!important;justify-content:flex-start!important;align-items:center!important;flex-wrap:wrap!important;width:100%!important;margin:0 0 18px!important}
+#catalogo .catalog-shelf .chip{margin:18px 0 12px!important;justify-content:flex-start!important;width:fit-content!important}
+#catalogo .catalog-shelf .grid{display:grid!important;width:100%!important;max-width:none!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;justify-content:start!important;align-items:stretch!important;gap:18px!important;margin:12px 0 0!important}
+#catalogo .catalog-shelf .card{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
+#catalogo .catalog-shelf .img{width:100%!important;height:205px!important;min-height:205px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+#catalogo .catalog-shelf .img>img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;padding:10px!important;box-sizing:border-box!important}
+@media (min-width: 760px) and (max-width: 1099px) {
+  .nav2{grid-template-columns:minmax(0,1fr) auto!important}
+  .n-logo{grid-column:2!important;grid-row:1!important}
+  .n-right{grid-column:1/-1!important;grid-row:2!important;justify-self:end!important}
+}
+@media (max-width: 759px) {
+  #catalogo.wrap{width:calc(100% - 24px)!important}
+  #catalogo .catalog-shelf{padding:15px!important}
+  #catalogo .catalog-shelf .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  #catalogo .catalog-shelf .img{height:150px!important;min-height:150px!important}
+}
+</style>
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
