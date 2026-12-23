@@ -2853,6 +2853,67 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
   #catalogo .catalog-shelf .img{height:150px!important;min-height:150px!important}
 }
 </style>
+
+<style id="eclipse-product-grid-and-image-repair">
+/* Grade responsiva real: os cards ocupam a largura da prateleira sem ficar comprimidos */
+#catalogo,
+#catalogo>section,
+#catalogo #sec,
+#catalogo .catalog-shelf,
+#catalogo .catalog-shelf .grid{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#catalogo .catalog-shelf{display:block!important;overflow:visible!important}
+#catalogo .catalog-shelf .grid{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:18px!important;
+}
+#catalogo .catalog-shelf .card{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+#catalogo .catalog-shelf .img{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:210px!important;
+  min-height:210px!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+#catalogo .catalog-shelf .img .es-fruit-mosaic{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  grid-template-columns:1fr 1fr!important;
+  grid-template-rows:1fr 1fr!important;
+  gap:8px!important;
+  padding:16px!important;
+  box-sizing:border-box!important;
+}
+#catalogo .catalog-shelf .img .es-fruit-mosaic img{
+  width:100%!important;
+  height:100%!important;
+  max-width:112px!important;
+  max-height:92px!important;
+  object-fit:contain!important;
+}
+@media(max-width:700px){
+ #catalogo .catalog-shelf .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ #catalogo .catalog-shelf .img{height:155px!important;min-height:155px!important}
+}
+@media(max-width:390px){
+ #catalogo .catalog-shelf .grid{grid-template-columns:1fr!important}
+}
+</style>
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
@@ -3526,8 +3587,8 @@ const fruitMosaic=(keys,label)=>'<div class="es-fruit-mosaic" role="img" aria-la
 const imT=p=>{const nm=String(p.name||'').toLowerCase(),physical=String(p.sec||'').toLowerCase()==='frutas físicas',permanent=String(p.sec||'').toLowerCase()==='frutas permanentes',key=fruitImageKey(nm);
 if(p.cat==='gamepass_vox'){const seedVox=SEED.find(x=>String(x.id)===String(p.id));const voxSrc=safeImg(p.img)||safeImg(seedVox&&seedVox.img);if(voxSrc)return productImg(voxSrc,p,'product-art vox-seas-art',p.name+' — arte oficial do Vox Seas');}
 if(/conta com raça draco v4 full/i.test(p.name||''))return productImg('https://cdn-offer-photos.zeusx.com/f83820b1-0ec4-455b-ae16-be7c482ac1bf.jpg',p,'product-art draco-character-art','Personagem usando a raça Draco V4 no Blox Fruits');
-if(/conta com fruta m[ií]tica aleat[oó]ria/i.test(nm))return productImg('https://s3-images.playhub.com/offer/a11ee7c5-66f3-457b-8ab3-48881a52430a/OxzkPy9CFRtRh3ZKsZBLiM6rd7XkbvKssQc5rmUL.jpg',p,'product-art account-inventory-art','Exemplo ilustrativo de inventário de frutas no Blox Fruits');
-if(/conta com fruta no invent[aá]rio/i.test(nm))return productImg('https://cdn-offer-photos.zeusx.com/52e1533c-8f9e-4861-9b88-9ed3b7e572dc.jpg',p,'product-art account-inventory-art','Exemplo ilustrativo de inventário de frutas no Blox Fruits');
+if(/conta com fruta m[ií]tica aleat[oó]ria/i.test(nm))return fruitMosaic(['kitsune','tiger','yeti','control'],'Frutas míticas disponíveis em conta de Blox Fruits');
+if(/conta com fruta no invent[aá]rio/i.test(nm))return fruitMosaic(['kitsune','dough','t-rex','portal'],'Frutas disponíveis no inventário de Blox Fruits');
 if(/contas com godhuman/i.test(p.name||''))return productImg('https://prod.assets.earlygamecdn.com/images/Blox-Fruits-Dragon-Update.jpg?transform=Article+Webp',p,'product-art account-gameplay-art','Arte geral de gameplay do Blox Fruits');
 if(/contas com shark anchor/i.test(p.name||''))return productImg('https://prod.assets.earlygamecdn.com/images/Blox-Fruits-Dragon-Update.jpg?transform=Article+Webp',p,'product-art account-gameplay-art','Arte geral de gameplay do Blox Fruits');
 if(/conta com raça v4 full/i.test(p.name||''))return productImg('https://cdn-offer-photos.zeusx.com/36f276df-06da-4221-ad43-fd11c51c72c9.jpg',p,'product-art account-gameplay-art','Exemplo ilustrativo de personagem e inventário no Blox Fruits');
