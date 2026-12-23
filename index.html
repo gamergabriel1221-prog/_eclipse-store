@@ -3084,6 +3084,43 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
  .es-christmas-hero,.es-christmas-art,.es-christmas-copy p,.es-christmas-hero::after{animation:none!important}
 }
 
+
+/* Chamada minimalista no lugar do banner ilustrado */
+.promo{display:none!important}
+.eclipse-promo-callout{
+  width:min(1120px,calc(100% - 36px));min-height:150px;
+  margin:34px auto 42px;padding:34px 28px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:20px;text-align:center;position:relative;overflow:hidden;
+  border:1px solid #8b5cf677;border-radius:18px;
+  background:radial-gradient(ellipse at 50% 0%,#4c1d9566 0%,transparent 58%),linear-gradient(135deg,#09070f,#130a20 55%,#08060d);
+  box-shadow:0 12px 38px #0009,0 0 22px #7c3aed22;
+}
+.eclipse-promo-callout::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(110deg,transparent 25%,#c4b5fd0c 50%,transparent 75%);
+ transform:translateX(-100%);animation:eclipsePromoShimmer 7s ease-in-out infinite;
+}
+.eclipse-promo-callout p{
+ position:relative;margin:0;color:#f5f3ff;
+ font-size:clamp(16px,2vw,23px);font-weight:700;letter-spacing:.2px;
+}
+.eclipse-promo-button{
+ position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+ min-height:46px;padding:0 25px;border-radius:10px;
+ color:#fff;text-decoration:none;font-size:13px;font-weight:900;letter-spacing:1px;
+ background:linear-gradient(110deg,#a855f7,#6d28d9);
+ border:1px solid #d8b4fe88;box-shadow:0 6px 24px #7c3aed55;
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.eclipse-promo-button:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 10px 30px #9333ea88}
+@keyframes eclipsePromoShimmer{0%,65%{transform:translateX(-100%)}90%,100%{transform:translateX(100%)}}
+@media(max-width:600px){
+ .eclipse-promo-callout{width:calc(100% - 24px);min-height:130px;margin:22px auto 30px;padding:25px 16px;border-radius:14px;gap:16px}
+ .eclipse-promo-callout p{font-size:16px;line-height:1.4}
+}
+@media(prefers-reduced-motion:reduce){.eclipse-promo-callout::before{animation:none}}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
@@ -3098,19 +3135,9 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 </header>
 
 <main id="home">
-<section class="es-christmas-hero" id="inicio" aria-label="Natal na Eclipse Store">
-  <img class="es-christmas-art" src="/images/eclipse-holiday-hero.webp" alt="Mascote da Eclipse Store com gorro de Natal em cenário roxo festivo" fetchpriority="high">
-  <div class="es-christmas-shade" aria-hidden="true"></div>
-  <div class="es-christmas-copy">
-    <span class="es-christmas-kicker"><i></i> EDIÇÃO ESPECIAL DE NATAL</span>
-    <h1>O Natal chegou<br>na <b>ECLIPSE STORE!</b></h1>
-    <p>Gamepasses e frutas permanentes com entrega digital.</p>
-    <a class="es-christmas-cta" href="#catalogo" aria-label="Ver oferta e ir diretamente aos produtos">VER OFERTA <span aria-hidden="true">↗</span></a>
-  </div>
-  <span class="es-christmas-spark spark-a" aria-hidden="true">✦</span>
-  <span class="es-christmas-spark spark-b" aria-hidden="true">✧</span>
-  <span class="es-christmas-spark spark-c" aria-hidden="true">✦</span>
-  <span class="es-christmas-hint">MOVA O CURSOR PARA INTERAGIR <span>✧</span></span>
+<section class="eclipse-promo-callout" id="inicio" aria-label="Oferta Eclipse Store">
+  <p>Gamepasses e frutas permanentes com entrega digital.</p>
+  <a href="#catalogo" class="eclipse-promo-button" aria-label="Ver ofertas e ir diretamente aos produtos">VER OFERTAS <span aria-hidden="true">↗</span></a>
 </section>
 <div class="wrap" id="categorias"><section class="category-section">
 <div class="category-heading"><span class="chip">ECLIPSE STORE</span><h2 style="margin-top:14px">Escolha uma <b>categoria</b></h2><p class="sub">Cada jogo e tipo de produto em sua própria seção.</p></div>
