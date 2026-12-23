@@ -2,7 +2,7 @@
 const { db, requireUser, send, handler, rateLimit, body } = require('./_lib/shared');
 
 const isCheckoutPreview = () => process.env.VERCEL_ENV === 'preview'
-  && process.env.VERCEL_GIT_COMMIT_REF === 'design/hero-desktop-reference-test';
+  && ['design/hero-desktop-reference-test', 'preview/copy-test-version-20261218'].includes(process.env.VERCEL_GIT_COMMIT_REF);
 
 module.exports = handler(async (req, res) => {
   rateLimit(req, 'order-ip', 120, 60 * 1000);
