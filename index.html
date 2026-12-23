@@ -2579,6 +2579,45 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 @media(max-width:560px){#categorias .cgrid{grid-template-columns:1fr 1fr!important;gap:10px!important}#categorias .cgc{min-height:185px!important;padding:14px!important}#categorias .cgc .cgc-info b{font-size:.95rem!important}#categorias .cgc .vp{font-size:.72rem!important;padding:6px 10px!important}.card .img{height:155px!important}.catalog-shelf{padding:12px!important;border-radius:17px!important}#catalogo .tools{top:0!important}.card-actions{grid-template-columns:1fr!important}.herobg{min-height:360px!important}}
 @media(prefers-reduced-motion:reduce){.eclipse-holiday-offers,.card,.cgc{transition:none!important}}
 
+
+/* Eclipse Store — banner minimalista interativo */
+.es-minimal-hero{--mx:0;--my:0;position:relative;isolation:isolate;overflow:hidden;min-height:510px;max-width:1480px;width:calc(100% - 36px);margin:24px auto 12px;padding:clamp(38px,6vw,82px) clamp(24px,7vw,100px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;border:1px solid #a855f755;border-radius:26px;background:linear-gradient(115deg,#0c0912 0%,#120b1e 55%,#090711 100%);box-shadow:0 18px 60px #0008,0 0 42px #7c3aed16;transform-style:preserve-3d}
+.es-minimal-hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(500px circle at calc(50% + var(--mx)*1px) calc(50% + var(--my)*1px),#9333ea20,transparent 65%)}
+.es-hero-glow{position:absolute;width:420px;height:420px;right:13%;top:50%;transform:translate3d(calc(var(--mx)*.025px),calc(-50% + var(--my)*.025px),0);border-radius:50%;background:#7c3aed18;filter:blur(55px);pointer-events:none}
+.es-hero-content{position:relative;z-index:2;max-width:610px}
+.es-hero-eyebrow{display:inline-flex;align-items:center;gap:10px;color:#c4a5fd;font-size:.7rem;font-weight:800;letter-spacing:2.4px;margin-bottom:22px}
+.es-hero-eyebrow i,.es-hero-live i{width:7px;height:7px;border-radius:50%;background:#c084fc;box-shadow:0 0 12px #a855f7}
+.es-hero-content h1{font-size:clamp(2.6rem,5.4vw,5.2rem);font-weight:900;letter-spacing:-.065em;line-height:.99;margin:0 0 20px}
+.es-hero-content h1 span{color:#c084fc;text-shadow:0 0 28px #9333ea66}
+.es-hero-content>p{max-width:440px;color:#b6adc5;font-size:clamp(.95rem,1.4vw,1.1rem);line-height:1.7;margin:0 0 28px}
+.es-hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.es-hero-primary{display:inline-flex;align-items:center;gap:22px;padding:13px 19px;border-radius:10px;background:linear-gradient(120deg,#a855f7,#7c3aed);font-weight:800;box-shadow:0 8px 28px #7c3aed44;transition:transform .25s,box-shadow .25s}
+.es-hero-primary:hover{transform:translateY(-3px);box-shadow:0 12px 34px #9333ea88}
+.es-hero-primary b{font-size:1.15rem}
+.es-hero-secondary{color:#cfc4dc;font-size:.9rem;transition:color .2s}
+.es-hero-secondary:hover{color:#fff}
+.es-hero-secondary span{color:#c084fc;margin-left:7px}
+.es-hero-meta{display:flex;gap:24px;align-items:center;margin-top:52px;color:#81768f;font-size:.65rem;letter-spacing:1.6px}
+.es-hero-meta b{color:#c084fc;margin-right:7px}
+.es-hero-live{display:inline-flex;align-items:center;gap:7px;color:#b7a9c8;letter-spacing:.4px}
+.es-hero-live i{width:6px;height:6px;background:#86efac;box-shadow:0 0 10px #4ade80}
+.es-hero-art{position:relative;justify-self:center;width:min(100%,390px);aspect-ratio:1;display:grid;place-items:center;transform:translate3d(calc(var(--mx)*-.018px),calc(var(--my)*-.018px),0);transition:transform .15s ease-out}
+.es-hero-core{position:relative;width:48%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#d8b4fe 0,#9333ea 24%,#32104f 62%,#0a0711 76%);box-shadow:0 0 65px #9333ea55,inset -15px -18px 35px #050309;animation:esCoreFloat 5s ease-in-out infinite}
+.es-core-mark{font-size:clamp(4rem,8vw,7rem);font-weight:950;font-style:italic;letter-spacing:-.12em;color:#fff;text-shadow:0 4px 0 #581c87,0 0 28px #fff8;transform:translateX(-4px)}
+.es-core-ring{position:absolute;inset:-27%;border:1px solid #c084fc55;border-radius:50%;transform:rotate(-28deg) scaleY(.36);box-shadow:0 0 18px #9333ea22}
+.es-core-ring.ring-two{inset:-43%;transform:rotate(48deg) scaleY(.36);border-color:#7c3aed77}
+.es-hero-orbit{position:absolute;right:10%;top:15%;width:320px;height:320px;border:1px solid #a855f718;border-radius:50%;pointer-events:none}
+.es-orbit-two{right:3%;top:4%;width:430px;height:430px;border-color:#a855f710}
+.es-hero-orbit-label{position:absolute;color:#a78bbd;font-size:.58rem;letter-spacing:3px}
+.label-top{top:12%;right:20%}.label-top b{color:#c084fc}.label-bottom{bottom:12%;right:15%;font-size:.52rem}
+.es-hero-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#c084fc;box-shadow:0 0 18px 4px #9333ea88}
+.dot-one{top:21%;left:24%}.dot-two{right:14%;top:54%;width:5px;height:5px}.dot-three{left:25%;bottom:19%;width:4px;height:4px}
+.es-hero-hint{position:absolute;bottom:18px;right:24px;display:flex;align-items:center;gap:8px;color:#71657e;font-size:.65rem;letter-spacing:.7px}
+.es-hero-hint span{width:5px;height:5px;border-radius:50%;background:#a855f7;box-shadow:0 0 9px #a855f7}
+@keyframes esCoreFloat{50%{transform:translateY(-9px) rotate(3deg)}}
+@media(max-width:820px){.es-minimal-hero{grid-template-columns:1fr;min-height:0;padding:46px 28px 56px}.es-hero-art{position:absolute;width:210px;right:-42px;top:8px;opacity:.34;z-index:0}.es-hero-content{max-width:100%}.es-hero-content h1{font-size:clamp(2.6rem,10vw,4.2rem)}.es-hero-meta{margin-top:36px}.es-hero-hint{display:none}}
+@media(max-width:480px){.es-minimal-hero{width:calc(100% - 20px);margin-top:12px;padding:38px 20px 46px;border-radius:18px}.es-hero-art{width:175px;right:-55px;top:18px}.es-hero-actions{gap:15px}.es-hero-primary{padding:12px 15px}.es-hero-meta{gap:15px;font-size:.58rem}}
+@media(prefers-reduced-motion:reduce){.es-hero-core{animation:none!important}.es-hero-primary{transition:none!important}}
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
@@ -2595,24 +2634,28 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 </header>
 
 <main id="home">
-<div class="herobg eclipse-holiday eclipse-holiday-compact" id="inicio">
-<div class="eclipse-holiday-banner"><span>✦</span> O NATAL CHEGOU NA ECLIPSE STORE <span>✦</span><small>Entre no clima e aproveite a temporada especial 💜</small></div>
-<div class="wrap holiday-hero-wrap">
-<section class="holiday-hero eclipse-image-hero" aria-label="O Natal chegou na Eclipse Store">
-<img class="eclipse-holiday-full-art" src="/images/eclipse-holiday-hero.webp" alt="Mascote Roblox com gorro de Natal em cenário de inverno roxo da Eclipse Store">
-<div class="eclipse-hero-copy">
-  <span class="eclipse-hero-crown" aria-hidden="true">♛</span>
-  <p>O Natal chegou na</p>
-  <h1>ECLIPSE <em>STORE!</em></h1>
-  <span class="eclipse-hero-sub">🎁 Presentes, ofertas e muito mais!</span>
-  <a class="eclipse-holiday-offers" href="#catalogo" aria-label="Ver ofertas e ir para o catálogo" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});return false">VER OFERTAS <span aria-hidden="true">›</span></a>
-</div>
-<button class="eclipse-floating-gift gift-left" type="button" aria-label="Ver ofertas de Natal" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">🎁</button>
-<button class="eclipse-floating-gift gift-right" type="button" aria-label="Explorar presentes e ofertas" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">🎁</button>
-
+<section class="es-minimal-hero" id="inicio" aria-label="Eclipse Store">
+  <div class="es-hero-glow" aria-hidden="true"></div>
+  <div class="es-hero-orbit es-orbit-one" aria-hidden="true"></div>
+  <div class="es-hero-orbit es-orbit-two" aria-hidden="true"></div>
+  <div class="es-hero-content">
+    <span class="es-hero-eyebrow"><i></i> UNIVERSO GAMER • ECLIPSE STORE</span>
+    <h1>Seu próximo <span>nível</span><br>começa aqui.</h1>
+    <p>Explore itens, gamepasses e experiências para seus jogos favoritos.</p>
+    <div class="es-hero-actions">
+      <a class="es-hero-primary" href="#catalogo">Explorar catálogo <b aria-hidden="true">↗</b></a>
+      <a class="es-hero-secondary" href="#categorias">Descobrir categorias <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="es-hero-meta"><span><b>01</b> / ECLIPSE EXPERIENCE</span><span class="es-hero-live"><i></i> Loja online</span></div>
+  </div>
+  <div class="es-hero-art" aria-hidden="true">
+    <div class="es-hero-core"><span class="es-core-mark">E</span><span class="es-core-ring"></span><span class="es-core-ring ring-two"></span></div>
+    <span class="es-hero-orbit-label label-top">ECLIPSE <b>✦</b></span>
+    <span class="es-hero-orbit-label label-bottom">GAME • PLAY • LEVEL UP</span>
+    <span class="es-hero-dot dot-one"></span><span class="es-hero-dot dot-two"></span><span class="es-hero-dot dot-three"></span>
+  </div>
+  <div class="es-hero-hint"><span></span> Mova o cursor para interagir</div>
 </section>
-</div>
-</div>
 <div class="wrap" id="categorias"><section class="category-section">
 <div class="category-heading"><span class="chip">ECLIPSE STORE</span><h2 style="margin-top:14px">Escolha uma <b>categoria</b></h2><p class="sub">Cada jogo e tipo de produto em sua própria seção.</p></div>
 <div class="cgrid" id="cgrid" aria-label="Categorias da Eclipse Store"></div>
@@ -3328,5 +3371,12 @@ boot().catch(e=>{console.error('[Eclipse] inicialização:',e);const sec=$('#sec
 (function(){try{if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observed=new WeakSet();const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;entry.target.classList.add('es-visible');io.unobserve(entry.target)}),{threshold:.04,rootMargin:'0px 0px -3% 0px'});function watch(root){if(!root||!root.querySelectorAll)return;root.querySelectorAll('main section,main .shelf-heading,main .category-heading,main .cgc,main .trust>div').forEach(el=>{if(observed.has(el))return;observed.add(el);el.classList.add('es-reveal');io.observe(el)})}watch(document);const main=document.querySelector('main');if(main)new MutationObserver(()=>watch(main)).observe(main,{childList:true,subtree:true})}catch(e){console.debug('Eclipse scroll reveal:',e)}})();
 </script><script>
 (async()=>{try{const r=await fetch('https://thumbnails.roblox.com/v1/users/avatar?userIds=6009740869&size=720x720&format=Png&isCircular=false');if(!r.ok)throw new Error('Roblox thumbnail unavailable');const j=await r.json();const u=j.data&&j.data[0]&&j.data[0].imageUrl;const img=document.getElementById('eclipseHolidayMascot');if(u&&img)img.src=u;}catch(e){console.warn('Mascote de Natal:',e)}})();
+</script>
+<script>
+/* Interação sutil do banner: luz e núcleo acompanham o cursor, sem bloquear navegação. */
+(()=>{const hero=document.querySelector('.es-minimal-hero');if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let raf=0;hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{hero.style.setProperty('--mx',x.toFixed(1));hero.style.setProperty('--my',y.toFixed(1))})});
+hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx',0);hero.style.setProperty('--my',0)});
+})();
 </script>
 </body></html>
