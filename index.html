@@ -2947,6 +2947,59 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 #catalogo #sec .catalog-shelf .card .img{width:100%!important;height:220px!important;min-height:220px!important;flex:none!important}
 @media(min-width:760px) and (max-width:1100px){#catalogo #sec .catalog-shelf>.grid,#catalogo #sec .catalog-shelf .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:759px){#catalogo.wrap{width:calc(100% - 24px)!important}#catalogo #sec .catalog-shelf>.grid,#catalogo #sec .catalog-shelf .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#catalogo #sec .catalog-shelf .card .img{height:155px!important;min-height:155px!important}}
+
+/* Ajuste final do banner de Natal: texto e CTA integrados ao hero */
+.es-christmas-hero{
+  width:min(1480px,calc(100% - 36px))!important;
+  aspect-ratio:2.35/1!important;
+  min-height:360px!important;
+  max-height:620px!important;
+  margin:20px auto 14px!important;
+  border:1px solid #a855f788!important;
+  border-radius:22px!important;
+  overflow:hidden!important;
+}
+.es-christmas-art{object-fit:cover!important;object-position:center 48%!important}
+.es-christmas-shade{
+  background:linear-gradient(90deg,rgba(5,3,12,.94) 0%,rgba(9,5,20,.78) 37%,rgba(9,5,20,.18) 70%,transparent 100%)!important;
+}
+.es-christmas-copy{
+  left:clamp(24px,6.5%,92px)!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  max-width:min(49%,620px)!important;
+}
+.es-christmas-copy h1{font-size:clamp(2rem,4.2vw,4.6rem)!important;line-height:1.02!important}
+.es-christmas-copy p{font-size:clamp(.8rem,1.15vw,1.05rem)!important}
+.es-christmas-cta{
+  position:relative!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:48px!important;
+  margin-top:4px!important;
+  padding:13px 24px!important;
+  border-radius:10px!important;
+  background:linear-gradient(110deg,#c084fc,#7c3aed 65%,#5b21b6)!important;
+  border:1px solid #e9d5ff99!important;
+  box-shadow:0 8px 30px #7c3aed88, inset 0 1px #ffffff55!important;
+  color:#fff!important;
+  font-weight:950!important;
+  letter-spacing:1.2px!important;
+  text-decoration:none!important;
+}
+.es-christmas-cta:hover{transform:translateY(-3px) scale(1.035)!important;box-shadow:0 12px 38px #a855f7bb!important}
+@media(max-width:700px){
+ .es-christmas-hero{width:calc(100% - 20px)!important;aspect-ratio:1.28/1!important;min-height:320px!important;max-height:440px!important;border-radius:16px!important}
+ .es-christmas-art{object-position:58% center!important}
+ .es-christmas-shade{background:linear-gradient(90deg,rgba(5,3,12,.92),rgba(9,5,20,.66) 62%,rgba(9,5,20,.25))!important}
+ .es-christmas-copy{left:20px!important;right:18px!important;max-width:84%!important}
+ .es-christmas-copy h1{font-size:clamp(1.85rem,8vw,2.8rem)!important}
+ .es-christmas-copy p{font-size:.82rem!important;max-width:280px}
+ .es-christmas-cta{min-height:44px!important;padding:11px 18px!important;font-size:.76rem!important}
+ .es-christmas-hint{display:none!important}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
