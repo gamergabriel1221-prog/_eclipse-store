@@ -2683,6 +2683,78 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 @keyframes es-product-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @media(prefers-reduced-motion:reduce){.catalog-shelf .card{animation:none!important}}
 </style>
+
+<style id="eclipse-catalog-sidebar-search">
+/* Barra de filtros lateral compacta; produtos permanecem na coluna principal */
+@media (min-width: 980px) {
+  #catalogo > section {
+    display: grid !important;
+    grid-template-columns: 248px minmax(0, 1fr) !important;
+    column-gap: 26px !important;
+    row-gap: 12px !important;
+    align-items: start !important;
+  }
+  #catalogo > section > h2,
+  #catalogo > section > .sub {
+    grid-column: 1 / -1 !important;
+    text-align: left !important;
+  }
+  #catalogo > section > .tools {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    width: 100% !important;
+    max-width: 248px !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 12px !important;
+    margin: 8px 0 0 !important;
+    position: sticky !important;
+    top: 92px !important;
+    z-index: 5 !important;
+    border-radius: 15px !important;
+  }
+  #catalogo > section > .tools input,
+  #catalogo > section > .tools select,
+  #catalogo > section > .tools button {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+  }
+  #catalogo > section > #sec {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  #catalogo #sec .grid,
+  #catalogo .catalog-shelf .grid {
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+@media (max-width: 979px) {
+  #catalogo > section > .tools {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+}
+@media (max-width: 600px) {
+  #catalogo > section > .tools {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+  #catalogo > section > .tools input {
+    grid-column: 1 / -1 !important;
+  }
+}
+</style>
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
