@@ -5,7 +5,7 @@ const ID = /^[\w-]{1,64}$/;
 const B64 = /^[A-Za-z0-9+/]+={0,2}$/;
 const needId = v => { if (typeof v !== 'string' && typeof v !== 'number') throw Object.assign(new Error('bad'), { status: 400, public: 'Identificador inválido.' }); const x = String(v); if (!ID.test(x)) throw Object.assign(new Error('bad'), { status: 400, public: 'Identificador inválido.' }); return x; };
 
-const CATS = ['blox', 'gp', 'ff', 'xit', 'roblox', 'outros'];
+const CATS = ['blox', 'gp', 'ff', 'xit', 'roblox', 'outros', 'contas_blox', 'gamepass_blox', 'gamepass_vox', 'steal_brainrot', 'brookhaven', 'jujutsu'];
 const str = (v, n) => (v == null ? null : String(v).slice(0, n));
 // Só PNG, JPEG ou WebP em base64 válido (SVG é bloqueado: pode carregar código).
 const dataImg = (v, max) => { if (typeof v !== 'string' || v.length > max) return null; const m = v.match(/^data:image\/(png|jpeg|webp);base64,([\s\S]+)$/); return m && B64.test(m[2]) ? v : null; };
