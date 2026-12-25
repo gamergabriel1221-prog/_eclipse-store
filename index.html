@@ -3260,6 +3260,62 @@ header .nav2::before{animation:eclipseHolidayStar 4s ease-in-out infinite}
 }
 @media(prefers-reduced-motion:reduce){header .nav2::before{animation:none}}
 
+
+/* ===== Ajustes responsivos finais: experiência mobile ===== */
+@media(max-width:700px){
+ html,body{width:100%;max-width:100%;overflow-x:hidden}
+ body{font-size:14px}
+ .wrap{width:100%;max-width:100%;padding-left:12px;padding-right:12px}
+ header{position:sticky!important;top:0;z-index:100}
+ .nav2{display:grid!important;grid-template-columns:42px minmax(0,1fr) auto!important;gap:9px!important;padding:9px 12px!important;min-height:62px}
+ .n-left{display:contents!important}
+ .burger{display:grid!important;grid-column:1;grid-row:1;width:40px;height:40px}
+ .n-logo{grid-column:2;grid-row:1;justify-self:center;min-width:0}
+ .n-logo .eclipse-crown-mark{width:34px!important;height:28px!important}
+ .n-right{grid-column:3;grid-row:1;gap:7px!important;min-width:0}
+ .n-right nav,.n-left .hq,#auth{display:none!important}
+ .cartb{padding:7px 9px!important;min-height:38px}
+ .promo{margin:8px 0 0!important;padding:0 10px!important}
+ .herobg{width:100%!important;max-width:100%!important;margin:8px 0 16px!important;border-radius:0!important;min-height:0!important}
+ .herobg .hero.hero-eclipse{width:100%!important;min-height:0!important;padding:20px 14px 28px!important;gap:8px!important}
+ .herobg .hero .hero-left-art{min-height:190px!important;margin:0!important}
+ .herobg .hero-copy{width:100%!important;min-width:0!important}
+ .herobg .brand-lockup{margin:4px 0 12px!important;gap:8px!important}
+ .herobg .brand-lockup .biglogo .ec{font-size:clamp(2rem,10vw,3rem)!important}
+ .herobg .brand-lockup .biglogo .st{font-size:clamp(1.7rem,8vw,2.5rem)!important}
+ .herobg .hero p{font-size:.88rem!important;line-height:1.5!important;margin:10px auto 16px!important}
+ .herobg .hero .row.hero-actions{width:100%!important;flex-wrap:wrap!important;gap:9px!important}
+ .herobg .hero .row.hero-actions .btn{min-height:42px;padding:10px 15px!important}
+ #categorias,#catalogo{width:100%;max-width:100%;padding-left:12px;padding-right:12px;scroll-margin-top:72px}
+ #categorias .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #categorias .cgc{min-width:0;min-height:145px!important;padding:10px!important}
+ #catalogo .tools{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;width:100%;margin:12px 0!important}
+ #catalogo .tools input{grid-column:1/-1;width:100%!important;min-width:0!important}
+ #catalogo .tools select{width:100%!important;min-width:0!important}
+ #catalogo .grid,.catalog-shelf .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important}
+ #catalogo .card,.catalog-shelf .card{min-width:0!important;width:100%!important;border-radius:13px!important}
+ #catalogo .card .img,.catalog-shelf .card .img{height:clamp(112px,34vw,150px)!important;aspect-ratio:auto!important}
+ #catalogo .card .img>img,.catalog-shelf .card .img>img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;padding:7px!important;box-sizing:border-box}
+ #catalogo .cb,.catalog-shelf .card .cb{min-height:0!important;padding:10px!important;gap:7px}
+ #catalogo .cb h3,.catalog-shelf .card .cb h3{font-size:.82rem!important;line-height:1.25!important;min-height:2.5em!important;overflow-wrap:anywhere}
+ #catalogo .cb p,.catalog-shelf .card .cb p{font-size:.72rem!important;line-height:1.35!important}
+ #catalogo .pr,.catalog-shelf .card .pr{font-size:1.08rem!important}
+ .catalog-shelf{width:100%!important;margin:12px 0 20px!important;padding:13px 10px!important}
+ .catalog-shelf .card .card-actions{display:grid!important;grid-template-columns:1fr!important;gap:7px!important}
+ .catalog-shelf .card .card-actions .btn{width:100%!important;min-height:36px!important;padding:8px 5px!important;font-size:.74rem!important}
+ .card-actions .btn{min-width:0!important}
+ .winter-gift,.eclipse-global-winter{display:none!important}
+ .fsoc{right:10px!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:380px){
+ .nav2{padding-left:8px!important;padding-right:8px!important;gap:6px!important}
+ .n-logo .eclipse-crown-mark{width:29px!important}
+ #categorias .cgc{min-height:130px!important;padding:8px!important}
+ #catalogo .grid,.catalog-shelf .grid{gap:8px!important}
+ #catalogo .cb,.catalog-shelf .card .cb{padding:8px!important}
+ #catalogo .card .img,.catalog-shelf .card .img{height:112px!important}
+}
+
 </style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
