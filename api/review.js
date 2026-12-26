@@ -4,9 +4,39 @@ const { db, requireUser, send, handler, body, rateLimit } = require('./_lib/shar
 module.exports = handler(async (req, res) => {
   if (req.method === 'GET') {
     rateLimit(req, 'review-get', 120, 60 * 1000);
-    const { data, error } = await db().from('reviews').select('author,rating,body,created_at').eq('approved', true).order('created_at', { ascending: false }).limit(30);
+    const { data, error } = await db().from('reviews').select('author,rating,body,created_at,order_id').eq('approved', true).order('created_at', { ascending: false }).limit(30);
     if (error) throw error;
-    return send(res, 200, { reviews: data || [] });
+    const reviews = data || [];
+    const orderIds = [...new Set(reviews.map(r => r.order_id).filter(Boolean))];
+    let itemRows = [];
+    if (orderIds.length) {
+      const { data: items, error: itemsError } = await db().from('order_items')
+        .select('order_id,product_id,product_name').in('order_id', orderIds);
+      if (itemsError) throw itemsError;
+      itemRows = items || [];
+    }
+    const productIds = [...new Set(itemRows.map(i => i.product_id).filter(Boolean).map(String))];
+    let products = [];
+    if (productIds.length) {
+      const { data: rows, error: productsError } = await db().from('products')
+        .select('id,image,icon_image,name').in('id', productIds);
+      if (productsError) throw productsError;
+      products = rows || [];
+    }
+    const productById = new Map(products.map(p => [String(p.id), p]));
+    const itemByOrder = new Map();
+    for (const item of itemRows) {
+      if (itemByOrder.has(String(item.order_id))) continue;
+      const product = productById.get(String(item.product_id));
+      itemByOrder.set(String(item.order_id), {
+        product_name: item.product_name || (product && product.name) || null,
+        product_image: product && (product.image || product.icon_image) || null
+      });
+    }
+    const enriched = reviews.map(({ order_id, ...review }) => ({
+      ...review, ...(itemByOrder.get(String(order_id)) || {})
+    }));
+    return send(res, 200, { reviews: enriched });
   }
 
   rateLimit(req, 'review-post-ip', 30, 10 * 60 * 1000);
