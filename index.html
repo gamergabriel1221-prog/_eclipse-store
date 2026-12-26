@@ -4177,11 +4177,16 @@ const nz=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').repl
 async function loadRevs(){try{const d=await api('/api/review');revs=d.reviews||[]}catch(e){revs=[]}drawRevs()}
 function drawRevForm(){const f=$('#rform');if(!f)return;
 f.innerHTML=me?`<div class="box" style="margin:18px auto 0;max-width:520px;text-align:left"><h3>Avalie sua compra</h3><p class="sub" style="margin-bottom:8px">Só clientes com compra confirmada podem avaliar. Sua avaliação é publicada com seu primeiro nome.</p><div class="f2"><label for="rs" style="color:var(--m);font-size:.9rem">Nota</label><select id="rs"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><label for="rt" style="color:var(--m);font-size:.9rem">Comentário</label><textarea id="rt" rows="3" maxlength="600" placeholder="Conte como foi sua compra"></textarea><label class="ckl"><input type="checkbox" id="rc"><span> Autorizo a exibição pública do meu primeiro nome e do meu comentário.</span></label><button class="btn f" onclick="addRev()">Enviar avaliação</button></div></div>`:`<div class="box" style="margin:18px auto 0;max-width:520px"><p class="sub" style="margin-bottom:10px">Só clientes com compra confirmada podem avaliar. Entre na sua conta para enviar sua avaliação.</p><button class="btn" onclick="authM('login')">Entrar</button></div>`}
-function drawRevs(){const ini=n=>String(n||'').split(' ').filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase();
+function drawRevs(){
+const ini=n=>String(n||'').split(' ').filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase();
 const valid=revs.filter(r=>Number(r.rating)>=1&&Number(r.rating)<=5);
 const avg=valid.length?valid.reduce((s,r)=>s+Number(r.rating),0)/valid.length:0;
-const summary=valid.length?`<div class="review-summary"><div class="review-score"><strong>${avg.toFixed(1).replace('.',',')}</strong><span class="stars" aria-label="Média de ${avg.toFixed(1)} de 5">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5-Math.round(avg))}</span><small>Baseado em ${valid.length} ${valid.length===1?'avaliação':'avaliações'}</small></div><div class="review-summary-copy"><b>Experiências de compradores</b><span>As avaliações exibidas são enviadas por clientes com compra confirmada.</span></div></div>`:'';
-$('#revs').innerHTML=revs.length?`${summary}<div class="review-feed" id="trk">${revs.map(r=>`<article class="review-item"><div class="review-item-top"><span class="av" aria-hidden="true">${esc(ini(r.author))}</span><div class="review-person"><b>${esc(r.author)}</b><small>${esc(new Date(r.created_at).toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}))}</small></div><span class="review-verified">✓ Compra verificada</span></div><div class="stars" role="img" aria-label="Nota ${Number(r.rating)} de 5">${'★'.repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}${'☆'.repeat(5-Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p>${esc(r.body)}</p></article>`).join('')}</div>`:`<div class="review-empty"><div class="review-empty-icon">✦</div><b>A comunidade começa com você</b><p>Ainda não há avaliações publicadas. Após uma compra confirmada, você poderá compartilhar sua experiência.</p></div>`;drawRevForm()}
+const summary=valid.length?`<div class="community-proof"><div class="community-proof-number"><strong>${valid.length}</strong><span>avaliações publicadas</span></div><div class="community-proof-rating"><b>${avg.toFixed(1).replace('.',',')} de 5</b><span class="stars">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5-Math.round(avg))}</span><small>Média das avaliações exibidas</small></div></div>`:'';
+$('#revs').innerHTML=revs.length?`${summary}<div class="review-feed" id="trk">${revs.map(r=>{
+const safeImage=typeof r.product_image==='string'&&(/^(https?:\/\/|data:image\/(png|jpeg|jpg|webp);base64,)/i).test(r.product_image)?r.product_image:'';
+const product=r.product_name?`<div class="review-product">${safeImage?`<img src="${esc(safeImage)}" alt="" loading="lazy">`:'<span class="review-product-fallback">✦</span>'}<span><small>Produto comprado</small><b>${esc(r.product_name)}</b></span></div>`:'';
+return `<article class="review-item"><div class="review-item-top"><span class="av" aria-hidden="true">${esc(ini(r.author))}</span><div class="review-person"><b>${esc(r.author)}</b><small>${esc(new Date(r.created_at).toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}))}</small></div><span class="review-verified">✓ Compra verificada</span></div><div class="stars" role="img" aria-label="Nota ${Number(r.rating)} de 5">${'★'.repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}${'☆'.repeat(5-Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p>${esc(r.body)}</p>${product}</article>`
+}).join('')}</div>`:`<div class="review-empty"><div class="review-empty-icon">✦</div><b>A comunidade começa com você</b><p>Ainda não há avaliações publicadas. Após uma compra confirmada, você poderá compartilhar sua experiência.</p></div>`;drawRevForm()}
 function sl(d){const t=$('#trk');if(t)t.scrollBy({left:d*300,behavior:'smooth'})}
 async function addRev(){const t=$('#rt').value.trim();if(t.length<5){toast('Escreva um comentário com pelo menos 5 caracteres');return}if(!$('#rc').checked){toast('Marque a autorização para exibir sua avaliação');return}
 try{await api('/api/review',{rating:+$('#rs').value,text:t});toast('Avaliação enviada. Obrigado!');await loadRevs()}catch(e){toast(e.message)}}
@@ -4515,5 +4520,35 @@ footer .fbot p{font-size:.78rem;color:rgba(203,190,219,.58)!important}
 @media(max-width:900px){.about-eclipse{grid-template-columns:1fr  .75fr}footer .fg2{grid-template-columns:1.4fr 1fr 1fr}}
 @media(max-width:620px){#sobre-eclipse{padding:30px 14px 38px}.about-eclipse{grid-template-columns:1fr;padding:25px 20px;gap:10px}.about-mark{min-height:190px}footer .fg2{grid-template-columns:1fr 1fr;gap:28px 18px}footer .fbrand{grid-column:1/-1}footer .fbot{margin-top:28px}}
 @media(prefers-reduced-motion:reduce){.about-cta{transition:none}}
+
+/* Feed de avaliações inspirado na BloxRealm — identidade Eclipse */
+#aval .community-heading{max-width:1180px;margin:0 auto 24px;text-align:left}
+#aval .community-heading h2{font-size:clamp(2rem,4vw,2.7rem);letter-spacing:-.05em}
+#aval .community-heading .sub{margin:0;color:rgba(226,216,239,.7)}
+#revs{max-width:1180px;margin:0 auto 24px}
+.community-proof{display:flex;align-items:center;gap:30px;margin:0 0 22px;padding:0 0 20px;border-bottom:1px solid rgba(168,85,247,.2)}
+.community-proof-number,.community-proof-rating{display:flex;flex-direction:column;gap:2px}
+.community-proof-number strong{font-size:2rem;line-height:1;color:#f3e8ff}
+.community-proof-number span,.community-proof-rating small{font-size:.78rem;color:rgba(225,215,239,.62)}
+.community-proof-rating b{font-size:1rem;color:#f3e8ff}
+.community-proof-rating .stars{color:#c084fc;letter-spacing:2px}
+.review-feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.review-item{min-width:0;padding:19px 20px;border:1px solid rgba(168,85,247,.18);border-radius:16px;background:rgba(124,58,237,.035);transition:transform .2s,border-color .2s}
+.review-item:hover{transform:translateY(-3px);border-color:rgba(192,132,252,.48)}
+.review-item-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.review-person{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.review-person b{font-size:.91rem;color:#f3e8ff}
+.review-person small{font-size:.73rem;color:rgba(225,215,239,.58)}
+.review-verified{font-size:.68rem;color:#c4b5fd;white-space:nowrap}
+.review-item .stars{font-size:.95rem;letter-spacing:2px;color:#c084fc}
+.review-item p{margin:10px 0 15px;color:rgba(238,230,247,.86);font-size:.92rem;line-height:1.65;overflow-wrap:anywhere}
+.review-product{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid rgba(168,85,247,.15)}
+.review-product img,.review-product-fallback{width:42px;height:42px;flex:none;border-radius:10px;object-fit:cover;background:rgba(124,58,237,.12)}
+.review-product-fallback{display:grid;place-items:center;color:#d8b4fe}
+.review-product>span:last-child{display:flex;min-width:0;flex-direction:column;gap:2px}
+.review-product small{font-size:.68rem;color:rgba(225,215,239,.56)}
+.review-product b{font-size:.82rem;color:#e9d5ff;overflow-wrap:anywhere}
+@media(max-width:900px){.review-feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.review-feed{grid-template-columns:1fr}.community-proof{gap:20px}.review-item{padding:18px}}
 </style>
 </body></html>
