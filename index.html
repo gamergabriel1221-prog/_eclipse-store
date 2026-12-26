@@ -3447,6 +3447,23 @@ header .nav2::before{animation:eclipseHolidayStar 4s ease-in-out infinite}
 <details><summary>A Eclipse Store tem vínculo com a Roblox?</summary><p>Não. Somos uma loja independente. Cada jogo tem regras próprias, então leia os termos do jogo antes de comprar.</p></details>
 <details><summary>Como falo com o suporte?</summary><p>Pelo nosso servidor no Discord ou pelo e-mail de atendimento. Use o botão “Suporte” no menu.</p></details>
 </div></section></div>
+
+<section class="wrap" id="sobre-eclipse" aria-labelledby="sobre-titulo">
+  <div class="about-eclipse">
+    <div class="about-copy">
+      <span class="chip">Nossa história</span>
+      <h2 id="sobre-titulo">Sobre a <b>Eclipse Store</b></h2>
+      <p>A Eclipse Store reúne produtos digitais para jogos em um só lugar. Nosso objetivo é oferecer uma experiência simples, com informações claras sobre os produtos, pagamento pelo Mercado Pago e acompanhamento dos pedidos pela sua conta.</p>
+      <a class="btn about-cta" href="#catalogo">Explorar catálogo <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="about-mark" aria-hidden="true">
+      <span class="about-orbit orbit-one"></span><span class="about-orbit orbit-two"></span>
+      <span class="about-crown">♛</span>
+      <strong>ECLIPSE</strong><b>STORE</b>
+      <small>JOGOS • PRODUTOS DIGITAIS</small>
+    </div>
+  </div>
+</section>
 </main>
 
 <main id="prod" class="wrap" style="display:none;padding-top:30px"></main>
@@ -4462,5 +4479,37 @@ footer .pay-b{background:rgba(124,58,237,.055)!important}
  #revs .car>.btn{width:30px!important;height:30px!important;min-height:30px!important;flex-basis:30px!important}
 }
 @media(prefers-reduced-motion:reduce){#revs .rv{transition:none!important}}
+
+
+/* Final da loja: estrutura inspirada na organização da BloxRealm, com identidade Eclipse */
+#sobre-eclipse{padding:clamp(36px,6vw,76px) 20px 54px}
+.about-eclipse{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);align-items:center;gap:clamp(28px,5vw,64px);max-width:1180px;margin:0 auto;padding:clamp(26px,5vw,58px);border:1px solid rgba(168,85,247,.22);border-radius:24px;background:radial-gradient(ellipse at 78% 48%,rgba(126,34,206,.17),transparent 48%),linear-gradient(120deg,rgba(20,12,31,.56),rgba(8,6,14,.24));box-shadow:0 18px 55px rgba(0,0,0,.16)}
+.about-copy{position:relative;z-index:2;max-width:650px}
+.about-copy h2{margin:14px 0 15px;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.055em;color:#f5edff}
+.about-copy h2 b{color:#c084fc}
+.about-copy p{max-width:620px;margin:0;color:rgba(229,218,242,.78);font-size:1rem;line-height:1.8}
+.about-cta{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:13px 20px;border:1px solid rgba(216,180,254,.28);border-radius:999px;background:linear-gradient(110deg,#9333ea,#6d28d9);color:white;text-decoration:none;font-weight:750;box-shadow:0 9px 26px rgba(124,58,237,.2);transition:transform .2s,box-shadow .2s}
+.about-cta:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(124,58,237,.3)}
+.about-mark{position:relative;isolation:isolate;min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border-radius:20px;color:#f5eaff;text-align:center}
+.about-mark:before{content:"";position:absolute;z-index:-2;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.28),rgba(88,28,135,.08) 58%,transparent 72%);filter:blur(5px)}
+.about-mark strong{font-size:clamp(2rem,4vw,3.2rem);font-weight:950;letter-spacing:.08em;text-shadow:0 0 26px rgba(168,85,247,.42)}
+.about-mark>b{margin-top:-5px;color:#c084fc;font-size:clamp(1.2rem,2vw,1.7rem);letter-spacing:.35em}
+.about-mark small{margin-top:14px;color:rgba(225,210,244,.6);font-size:.62rem;letter-spacing:.22em}
+.about-crown{margin-bottom:8px;color:#d8b4fe;font-size:2.5rem;text-shadow:0 0 24px rgba(168,85,247,.65)}
+.about-orbit{position:absolute;z-index:-1;width:240px;height:90px;border:1px solid rgba(192,132,252,.24);border-radius:50%;transform:rotate(-28deg)}
+.orbit-two{width:280px;height:120px;transform:rotate(32deg);border-color:rgba(168,85,247,.14)}
+footer{margin-top:12px!important;padding:clamp(42px,6vw,68px) 0 26px!important;border-top:1px solid rgba(168,85,247,.22)!important;background:radial-gradient(ellipse at 50% 0%,rgba(91,33,182,.12),transparent 56%)!important}
+footer .fg2{display:grid;grid-template-columns:1.5fr 1fr 1.2fr .9fr .9fr;gap:clamp(18px,3vw,38px);align-items:start}
+footer .fbrand>p{max-width:310px;color:rgba(225,215,239,.7);line-height:1.75}
+footer .fg2 h4{margin:0 0 17px;color:#e9d5ff;font-size:.78rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+footer .fg2>div:not(.fbrand){display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+footer .fg2 a{color:rgba(225,215,239,.72);font-size:.9rem;text-decoration:none}
+footer .fg2 a:hover{color:#e9d5ff}
+footer .pay-b{border:1px solid rgba(168,85,247,.25)!important;border-radius:999px!important;background:rgba(124,58,237,.08)!important;color:#e9d5ff!important}
+footer .fbot{margin-top:38px;padding-top:20px;border-top:1px solid rgba(168,85,247,.16)!important}
+footer .fbot p{font-size:.78rem;color:rgba(203,190,219,.58)!important}
+@media(max-width:900px){.about-eclipse{grid-template-columns:1fr  .75fr}footer .fg2{grid-template-columns:1.4fr 1fr 1fr}}
+@media(max-width:620px){#sobre-eclipse{padding:30px 14px 38px}.about-eclipse{grid-template-columns:1fr;padding:25px 20px;gap:10px}.about-mark{min-height:190px}footer .fg2{grid-template-columns:1fr 1fr;gap:28px 18px}footer .fbrand{grid-column:1/-1}footer .fbot{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){.about-cta{transition:none}}
 </style>
 </body></html>
