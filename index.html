@@ -4313,5 +4313,42 @@ footer .fbot p{color:#898098;line-height:1.7}
 @media(prefers-reduced-motion:reduce){
  #como .steps li,#difs .trust>div,footer .fg2 a{transition:none!important}
 }
+
+/* Ajuste visual: vidro translúcido e cartões flutuantes */
+#aval>section,#como>section,#faq>section{
+ background:linear-gradient(145deg,rgba(20,12,31,.48),rgba(8,6,14,.34))!important;
+ border:1px solid rgba(192,132,252,.20)!important;
+ box-shadow:0 18px 55px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08)!important;
+ backdrop-filter:blur(18px) saturate(125%);
+ -webkit-backdrop-filter:blur(18px) saturate(125%);
+}
+#revs .box,#rform .box,#como .steps li,#difs .trust>div,#faq .faq details{
+ background:linear-gradient(145deg,rgba(35,22,51,.48),rgba(12,8,20,.34))!important;
+ border:1px solid rgba(192,132,252,.24)!important;
+ box-shadow:0 14px 34px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.07)!important;
+ backdrop-filter:blur(16px) saturate(120%);
+ -webkit-backdrop-filter:blur(16px) saturate(120%);
+ animation:eclipse-card-float 6s ease-in-out infinite;
+}
+#como .steps li:nth-child(2),#difs .trust>div:nth-child(2){animation-delay:-2s}
+#como .steps li:nth-child(3),#difs .trust>div:nth-child(3){animation-delay:-4s}
+#faq .faq details:nth-child(2n){animation-delay:-3s}
+#revs .box:hover,#rform .box:hover,#como .steps li:hover,#difs .trust>div:hover,#faq .faq details:hover{
+ transform:translateY(-7px);
+ border-color:rgba(192,132,252,.55)!important;
+ box-shadow:0 22px 42px rgba(88,28,135,.20),inset 0 1px rgba(255,255,255,.10)!important;
+}
+footer{
+ background:linear-gradient(180deg,rgba(11,7,18,.36),rgba(5,4,10,.58))!important;
+ backdrop-filter:blur(14px);
+ -webkit-backdrop-filter:blur(14px);
+}
+@keyframes eclipse-card-float{
+ 0%,100%{translate:0 0}
+ 50%{translate:0 -6px}
+}
+@media(prefers-reduced-motion:reduce){
+ #revs .box,#rform .box,#como .steps li,#difs .trust>div,#faq .faq details{animation:none!important}
+}
 </style>
 </body></html>
