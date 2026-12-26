@@ -4845,3 +4845,7 @@ header:before{background:linear-gradient(90deg,transparent,#7c3aed,#f5d78b,#c084
 .catalog-search-suggest{position:relative;top:auto;left:auto;grid-column:1/-1;width:100%;margin-top:-5px}
 .tools{position:relative}
 @media(max-width:760px){.eclipse-search-suggest{width:min(320px,calc(100vw - 24px));max-height:290px}.catalog-search-suggest{width:100%}}
+
+/* Posiciona a lista de sugestões sem empurrar os filtros do catálogo */
+.tools{position:relative}
+.catalog-search-suggest{position:absolute!important;top:48px!important;left:0!important;z-index:1201!important;width:min(360px,100%)!important;margin:0!important}
