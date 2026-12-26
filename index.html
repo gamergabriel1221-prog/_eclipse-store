@@ -4111,3 +4111,42 @@ hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx',0);hero.
 (()=>{const move=()=>{const nav=document.querySelector('header .n-left');const tools=document.querySelector('#catalogo .tools');const old=document.querySelector('#hq');if(!nav||!tools)return false;if(old)old.remove();if(tools.parentElement!==nav){nav.appendChild(tools)}return true};if(!move())document.addEventListener('DOMContentLoaded',move,{once:true});})();
 </script>
 </body></html>
+
+
+/* Eclipse Store — checkout mais compacto, legível e confortável */
+#md.drawer .mb{
+  width:min(490px,100%);
+  padding:22px 20px calc(26px + env(safe-area-inset-bottom,0px));
+  scrollbar-width:thin;
+  scrollbar-color:#7540a8 #100b18;
+}
+#md.drawer #mc{display:contents}
+#md.drawer .cart-heading{align-items:flex-start;padding:2px 0 15px;gap:10px}
+#md.drawer .cart-heading h2{font-size:1.72rem;line-height:1.12}
+#md.drawer .cart-orbit{width:46px;height:46px;flex:none;border-radius:14px}
+#md.drawer .cart-items{gap:8px;padding:12px 0}
+#md.drawer .cart-item{grid-template-columns:64px minmax(0,1fr) auto;gap:10px;padding:9px;border-radius:13px}
+#md.drawer .cart-thumb{width:64px;height:60px}
+#md.drawer .cart-panel{padding:12px 13px;margin:9px 0;border-radius:14px}
+#md.drawer .cart-total-main strong{font-size:1.32rem}
+#md.drawer .cart-section-title{margin-bottom:9px}
+#md.drawer .cart-mini-icon{width:30px;height:30px;border-radius:9px}
+#md.drawer .cart-coupon-row input,#md.drawer .cart-points-input{padding:10px 11px}
+#md.drawer .cart-terms{margin:12px 0;font-size:.78rem;line-height:1.5}
+#md.drawer .cart-checkout{
+  position:sticky;bottom:-1px;z-index:3;
+  min-height:54px;margin-top:8px;
+  border:1px solid #d8b4fe66;
+  background:linear-gradient(105deg,#9333ea,#6d28d9 60%,#581c87);
+  box-shadow:0 -12px 24px #09060f,0 8px 26px #7c3aed55;
+}
+#md.drawer .cart-secure{padding-bottom:4px}
+@media(max-width:650px){
+  #md.drawer .mb{width:100%;padding:18px 15px calc(22px + env(safe-area-inset-bottom,0px))}
+  #md.drawer .cart-heading h2{font-size:1.52rem}
+  #md.drawer .cart-orbit{width:40px;height:40px}
+  #md.drawer .cart-item{grid-template-columns:58px minmax(0,1fr) auto;gap:8px;padding:8px}
+  #md.drawer .cart-thumb{width:58px;height:56px}
+  #md.drawer .cart-price b{font-size:.82rem}
+  #md.drawer .cart-remove{font-size:.66rem}
+}
