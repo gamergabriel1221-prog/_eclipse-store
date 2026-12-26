@@ -99,7 +99,7 @@ module.exports = handler(async (req, res) => {
   }
   if (!o || o.user_id !== user.id) return send(res, 404, { error: 'Pedido não encontrado.' });
   const out = { id: o.id, status: o.status, total: o.total, created_at: o.created_at, paid_at: o.paid_at || null, roblox_username: o.roblox_username || null, items: o.order_items || [], cancellable: o.status === 'pending' && !o.mp_payment_id };
-  if (isTestOrder) { out.test_order = true; return send(res, 200, out); }
+  if (isTestOrder) { out.test_order = true; out.cancellable = o.status === 'pending'; return send(res, 200, out); }
   const itemIds = [...new Set((o.order_items || []).map(i => i.product_id).filter(Boolean))];
   if (itemIds.length) {
     const { data: products } = await db().from('products').select('id,section').in('id', itemIds);
