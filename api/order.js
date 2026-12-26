@@ -2,7 +2,7 @@
 const { db, requireUser, send, handler, rateLimit, body } = require('./_lib/shared');
 
 const isCheckoutPreview = () => process.env.VERCEL_ENV === 'preview'
-  && ['design/hero-desktop-reference-test', 'preview/copy-test-version-20261218'].includes(process.env.VERCEL_GIT_COMMIT_REF);
+  && ['design/hero-desktop-reference-test', 'preview/copy-test-version-20261218', 'preview/orders-screen-20261226', 'preview/orders-cancel-button-20261226'].includes(process.env.VERCEL_GIT_COMMIT_REF);
 
 module.exports = handler(async (req, res) => {
   rateLimit(req, 'order-ip', 120, 60 * 1000);
@@ -12,6 +12,18 @@ module.exports = handler(async (req, res) => {
   if (req.method === 'DELETE') {
     const payload = body(req);
     const id = String(payload.id || '');
+    if (payload.cancel_order === true) {
+      if (!/^[0-9a-f-]{36}$/i.test(id)) return send(res, 400, { error: 'Pedido inválido.' });
+      const { data, error } = await db().rpc('cancel_order_for_user', { p_user: user.id, p_order_id: id });
+      if (error) throw error;
+      if (!data || data.ok !== true) {
+        const reason = data && data.reason;
+        if (reason === 'not_found') return send(res, 404, { error: 'Pedido não encontrado.' });
+        if (reason === 'not_cancellable') return send(res, 409, { error: 'Este pedido não pode mais ser cancelado. Se o pagamento já foi iniciado, fale com o suporte.' });
+        return send(res, 400, { error: 'Não foi possível cancelar este pedido.' });
+      }
+      return send(res, 200, { cancelled: true });
+    }
     if (payload.cancel_test_order === true) {
       if (!isCheckoutPreview()) return send(res, 404, { error: 'Cancelamento de pedidos de teste indisponível.' });
       if (!/^[0-9a-f-]{36}$/i.test(id)) return send(res, 400, { error: 'Pedido inválido.' });
@@ -71,7 +83,7 @@ module.exports = handler(async (req, res) => {
   let o = null;
   let isTestOrder = false;
   const { data: realOrder, error: realError } = await db().from('orders')
-    .select('id,status,total,user_id,note,created_at,paid_at,roblox_username,order_items(product_name,unit_price,product_id,delivery_status)')
+    .select('id,status,total,user_id,note,created_at,paid_at,roblox_username,mp_payment_id,order_items(product_name,unit_price,product_id,delivery_status)')
     .eq('id', id).maybeSingle();
   if (realError) throw realError;
   o = realOrder;
@@ -86,7 +98,7 @@ module.exports = handler(async (req, res) => {
     }
   }
   if (!o || o.user_id !== user.id) return send(res, 404, { error: 'Pedido não encontrado.' });
-  const out = { id: o.id, status: o.status, total: o.total, created_at: o.created_at, paid_at: o.paid_at || null, roblox_username: o.roblox_username || null, items: o.order_items || [] };
+  const out = { id: o.id, status: o.status, total: o.total, created_at: o.created_at, paid_at: o.paid_at || null, roblox_username: o.roblox_username || null, items: o.order_items || [], cancellable: o.status === 'pending' && !o.mp_payment_id };
   if (isTestOrder) { out.test_order = true; return send(res, 200, out); }
   const itemIds = [...new Set((o.order_items || []).map(i => i.product_id).filter(Boolean))];
   if (itemIds.length) {
