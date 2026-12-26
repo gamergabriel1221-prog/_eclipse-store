@@ -4774,3 +4774,45 @@ header:before{background:linear-gradient(90deg,transparent,#7c3aed,#f5d78b,#c084
 @keyframes eclipsePortalSpin{to{transform:translate(-50%,-50%) rotate(336deg)}}
 @media(max-width:760px){.eclipse-original-hero{width:calc(100% - 22px)!important;min-height:unset!important;margin:18px auto 48px!important;padding:32px 22px!important;grid-template-columns:1fr!important;gap:6px!important;border-radius:22px!important}.eclipse-hero-copy{text-align:center}.eclipse-hero-eyebrow{justify-content:center;font-size:.58rem;letter-spacing:.2em}.eclipse-hero-copy h1{font-size:clamp(2.45rem,10vw,3.8rem)!important;margin:20px 0 14px!important}.eclipse-hero-copy>p{margin:0 auto 22px!important;font-size:.9rem!important}.eclipse-hero-proof{justify-content:center;margin-top:23px;font-size:.53rem;letter-spacing:.1em}.eclipse-hero-art{width:min(78vw,310px);margin:8px auto 0}.eclipse-hero-grid{width:100%;height:48%;top:auto;bottom:0}}
 @media(prefers-reduced-motion:reduce){.eclipse-portal-middle{animation:none!important}}
+
+
+/* Checkout compacto: menos largura, menos altura e melhor hierarquia */
+#md.drawer{padding:0!important}
+#md.drawer .mb{
+ width:min(410px,100%)!important;max-width:410px!important;
+ padding:17px 16px 22px!important;
+ border-radius:20px 0 0 20px!important;
+ overflow-y:auto!important;overscroll-behavior:contain;
+}
+#md.drawer .cart-heading{padding:0 0 13px!important;gap:8px!important}
+#md.drawer .cart-heading h2{font-size:1.55rem!important;margin:3px 0 0!important}
+#md.drawer .cart-heading h2 span{min-width:22px;height:22px;font-size:.7rem}
+#md.drawer .cart-heading p{font-size:.78rem!important;line-height:1.35}
+#md.drawer .cart-orbit{width:46px;height:46px;border-radius:14px;font-size:1.25rem}
+#md.drawer .checkout-progress{margin-top:9px!important;font-size:.61rem;gap:7px}
+#md.drawer .checkout-progress i{width:22px}
+#md.drawer .cart-items{gap:7px!important;padding:11px 0!important}
+#md.drawer .cart-item{grid-template-columns:52px minmax(0,1fr) auto!important;gap:8px!important;padding:8px!important;border-radius:12px!important}
+#md.drawer .cart-thumb{width:52px!important;height:50px!important;border-radius:9px!important}
+#md.drawer .cart-info b{font-size:.76rem!important;line-height:1.2}
+#md.drawer .cart-info small{font-size:.67rem!important}
+#md.drawer .cart-tag{font-size:.56rem!important}
+#md.drawer .cart-price b{font-size:.78rem!important}
+#md.drawer .cart-remove{font-size:.64rem!important}
+#md.drawer .cart-panel{padding:11px!important;margin:8px 0!important;border-radius:13px!important}
+#md.drawer .cart-total>div{font-size:.78rem!important}
+#md.drawer .cart-total-main{margin-top:7px!important;padding-top:7px!important}
+#md.drawer .cart-total-main strong{font-size:1.2rem!important}
+#md.drawer .cart-total>small{font-size:.65rem!important}
+#md.drawer .cart-section-title{gap:8px!important;margin-bottom:8px!important}
+#md.drawer .cart-section-title b{font-size:.83rem!important}
+#md.drawer .cart-section-title small{font-size:.68rem!important}
+#md.drawer .cart-mini-icon{width:29px;height:29px;border-radius:9px}
+#md.drawer .cart-coupon-row input,#md.drawer .cart-points-input{padding:9px 10px!important;font-size:.8rem!important}
+#md.drawer .cart-feedback,#md.drawer .cart-hint{font-size:.68rem!important;margin-top:6px!important}
+#md.drawer .cart-terms{margin:10px 0!important;font-size:.73rem!important}
+#md.drawer .cart-checkout{min-height:44px!important;font-size:.88rem!important;border-radius:11px!important}
+#md.drawer .cart-secure{font-size:.67rem!important;margin:8px 0 2px!important}
+@media(max-width:600px){
+ #md.drawer .mb{width:100%!important;max-width:100%!important;border-radius:0!important;padding:15px 13px calc(18px + env(safe-area-inset-bottom,0px))!important}
+}
