@@ -4241,4 +4241,77 @@ hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx',0);hero.
 <script id="eclipse-tools-in-navbar">
 (()=>{const move=()=>{const nav=document.querySelector('header .n-left');const tools=document.querySelector('#catalogo .tools');const old=document.querySelector('#hq');if(!nav||!tools)return false;if(old)old.remove();if(tools.parentElement!==nav){nav.appendChild(tools)}return true};if(!move())document.addEventListener('DOMContentLoaded',move,{once:true});})();
 </script>
+
+<style id="eclipse-lower-sections-design">
+/* Seções inferiores — mesma identidade escura e roxa do início */
+#aval,#como,#difs,#faq{position:relative;isolation:isolate}
+#aval::before,#como::before,#faq::before{content:"";position:absolute;z-index:-1;left:50%;top:18%;width:min(900px,90vw);height:75%;transform:translateX(-50%);background:radial-gradient(ellipse at center,#7c3aed12,transparent 68%);pointer-events:none}
+#aval>section,#como>section,#faq>section{position:relative;overflow:hidden;border:1px solid #a855f72b;border-radius:24px;background:linear-gradient(145deg,#100b19f2 0%,#0b0812f5 58%,#130b20f2 100%);box-shadow:0 18px 55px #0005,inset 0 1px #ffffff08;padding:clamp(26px,4vw,48px)}
+#aval>section::after,#como>section::after,#faq>section::after{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#a855f799,transparent);pointer-events:none}
+#aval .chip,#faq .chip{border-radius:999px;border-color:#a855f766;background:#7c3aed20;box-shadow:0 0 24px #9333ea20;letter-spacing:1.2px;padding:8px 17px}
+#aval h2,#como h2,#faq h2{font-size:clamp(1.75rem,3vw,2.35rem);letter-spacing:-.04em;margin:13px 0 8px}
+#aval .sub,#como .sub,#faq .sub{max-width:650px;margin:0 auto 26px;color:#aaa0bb;line-height:1.65}
+#revs{max-width:780px;margin:0 auto 16px}
+#revs .box,#rform .box{border:1px solid #a855f733!important;border-radius:18px!important;background:linear-gradient(145deg,#171022,#0d0916)!important;box-shadow:0 12px 34px #0005!important;padding:24px!important}
+#revs .box p{color:#c8bdd8;line-height:1.65}
+#rform{max-width:780px;margin:0 auto}
+#rform .box{margin:0 auto!important;text-align:left!important}
+#rform h3{font-size:1.15rem;margin:0 0 7px;color:#f3eaff}
+#rform .sub{margin:0 0 18px!important;text-align:left;color:#aaa0bb}
+#rform .f2{display:grid;grid-template-columns:1fr;gap:10px}
+#rform .f2 label:not(.ckl){font-size:.84rem!important;font-weight:700;color:#d9c8f4!important;margin-top:4px}
+#rform .f2 select,#rform .f2 textarea{width:100%;background:#0a0711!important;color:#f5efff!important;border:1px solid #68418b!important;border-radius:12px!important;padding:12px 14px!important}
+#rform .f2 select:focus,#rform .f2 textarea:focus{outline:none;border-color:#c084fc!important;box-shadow:0 0 0 3px #9333ea25!important}
+#rform .f2 textarea{min-height:112px;resize:vertical}
+#rform .ckl{display:flex;align-items:flex-start;gap:10px;color:#c8bdd8;font-size:.84rem;line-height:1.5;margin:6px 0}
+#rform .ckl input{accent-color:#a855f7;margin-top:3px;flex:none}
+#rform .btn.f{width:100%;min-height:48px;border-radius:12px;background:linear-gradient(105deg,#9333ea,#6d28d9 60%,#581c87);box-shadow:0 8px 24px #7c3aed35}
+#como .steps{gap:16px;margin:28px 0 0}
+#como .steps li{min-height:220px;padding:25px 23px;border:1px solid #a855f733;border-radius:18px;background:linear-gradient(155deg,#171022,#0c0913);box-shadow:0 12px 32px #0004;transition:transform .25s,border-color .25s,box-shadow .25s}
+#como .steps li:hover{transform:translateY(-5px);border-color:#a855f799;box-shadow:0 18px 38px #7c3aed20}
+#como .steps .n{width:42px;height:42px;border:1px solid #d8b4fe55;background:linear-gradient(135deg,#a855f7,#581c87);box-shadow:0 0 22px #9333ea45;font-size:1rem}
+#como .steps h3{font-size:1.08rem;color:#f3eaff;margin-bottom:9px}
+#como .steps p{color:#aaa0bb;line-height:1.65}
+#difs .trust{gap:14px;margin:0 0 12px}
+#difs .trust>div{min-height:100px;border:1px solid #a855f733;border-radius:17px;background:linear-gradient(145deg,#171022,#0d0916);box-shadow:0 12px 30px #0004;transition:transform .25s,border-color .25s}
+#difs .trust>div:hover{transform:translateY(-4px);border-color:#a855f788}
+#difs .trust .ic{width:48px;height:48px;border:1px solid #a855f733;border-radius:14px;background:#7c3aed20}
+#difs .trust b{color:#f1eaff;font-size:.94rem}
+#difs .trust small{display:block;color:#aaa0bb;line-height:1.5;margin-top:3px}
+#faq .faq{max-width:900px;margin:28px auto 0;text-align:left}
+#faq .faq details{border:1px solid #a855f733;border-radius:14px;background:linear-gradient(145deg,#171022,#0d0916);margin-bottom:11px;overflow:hidden;transition:border-color .2s,background .2s}
+#faq .faq details[open]{border-color:#b56bf0aa;background:linear-gradient(145deg,#1b112a,#100b19)}
+#faq .faq summary{padding:18px 20px;color:#f0e8fb;font-size:.96rem}
+#faq .faq summary::after{display:grid;place-items:center;width:27px;height:27px;border:1px solid #a855f755;border-radius:50%;background:#7c3aed20;font-size:1.15rem}
+#faq .faq p{padding:0 20px 19px;color:#b8adc9;line-height:1.7}
+footer{margin-top:48px;border-top:1px solid #a855f744;background:radial-gradient(ellipse at 50% 0%,#5b21b51c,transparent 55%),linear-gradient(180deg,#0b0712,#05040a);padding:58px 0 28px}
+footer .fg2{gap:34px}
+footer .fbrand .logo{gap:10px}
+footer .fg2 h4{color:#e8d9fb;letter-spacing:1.7px}
+footer .fg2 a{transition:color .2s,transform .2s}
+footer .fg2 a:hover{color:#d8b4fe;transform:translateX(3px)}
+footer .pay-b{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #a855f744;border-radius:10px;background:#7c3aed16;color:#d8c8ed;font-size:.88rem}
+footer .fbot{border-top:1px solid #a855f72b}
+footer .fbot p{color:#898098;line-height:1.7}
+@media(max-width:800px){
+ #como .steps{grid-template-columns:1fr;gap:12px}
+ #como .steps li{min-height:0}
+ #difs .trust{grid-template-columns:1fr 1fr}
+ footer .fg2{grid-template-columns:1fr 1fr;gap:26px}
+}
+@media(max-width:560px){
+ #aval>section,#como>section,#faq>section{padding:25px 17px;border-radius:18px}
+ #aval h2,#como h2,#faq h2{font-size:1.75rem}
+ #difs .trust{grid-template-columns:1fr;gap:10px}
+ #difs .trust>div{min-height:82px;padding:15px}
+ footer{margin-top:32px;padding:42px 0 24px}
+ footer .fg2{grid-template-columns:1fr 1fr;gap:23px 16px}
+ footer .fg2 h4{font-size:.68rem;letter-spacing:1px}
+ footer .fg2 a{font-size:.83rem}
+ footer .fbot{margin-top:26px}
+}
+@media(prefers-reduced-motion:reduce){
+ #como .steps li,#difs .trust>div,footer .fg2 a{transition:none!important}
+}
+</style>
 </body></html>
