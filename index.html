@@ -3428,7 +3428,7 @@ header .nav2::before{animation:eclipseHolidayStar 4s ease-in-out infinite}
 <div id="sec"></div></section></div>
 
 
-<div class="wrap" id="aval"><section style="text-align:center"><span class="chip">Avaliações</span><h2 style="margin-top:14px;font-size:2rem">O que nossos <b>clientes</b> dizem</h2><p class="sub">Veja o feedback de quem já comprou com a gente. Todas as avaliações são de compras confirmadas.</p>
+<div class="wrap" id="aval"><section class="community-reviews"><div class="community-heading"><span class="chip">Nossa comunidade</span><h2>Avaliações de <b>clientes</b></h2><p class="sub">Opiniões de compradores com pedidos confirmados na Eclipse Store.</p></div>
 <div id="revs"></div>
 <div id="rform"></div></section></div>
 
@@ -3452,9 +3452,9 @@ header .nav2::before{animation:eclipseHolidayStar 4s ease-in-out infinite}
   <div class="about-eclipse">
     <div class="about-copy">
       <span class="chip">Nossa história</span>
-      <h2 id="sobre-titulo">Sobre a <b>Eclipse Store</b></h2>
-      <p>A Eclipse Store reúne produtos digitais para jogos em um só lugar. Nosso objetivo é oferecer uma experiência simples, com informações claras sobre os produtos, pagamento pelo Mercado Pago e acompanhamento dos pedidos pela sua conta.</p>
-      <a class="btn about-cta" href="#catalogo">Explorar catálogo <span aria-hidden="true">→</span></a>
+      <h2 id="sobre-titulo">Sobre <b>nós</b></h2>
+      <p>A Eclipse Store é uma loja independente dedicada a produtos digitais para jogos. Reunimos o catálogo, as informações de cada produto e o acompanhamento dos pedidos em uma experiência simples e organizada.</p>
+      <a class="btn about-cta" href="#catalogo">Ir para a loja <span aria-hidden="true">→</span></a>
     </div>
     <div class="about-mark" aria-hidden="true">
       <span class="about-orbit orbit-one"></span><span class="about-orbit orbit-two"></span>
@@ -3462,6 +3462,7 @@ header .nav2::before{animation:eclipseHolidayStar 4s ease-in-out infinite}
       <strong>ECLIPSE</strong><b>STORE</b>
       <small>JOGOS • PRODUTOS DIGITAIS</small>
     </div>
+    <div class="about-mission"><span>✦</span><div><b>Nossa missão</b><p>Oferecer uma jornada clara, organizada e com suporte para quem visita a Eclipse Store.</p></div></div>
   </div>
 </section>
 </main>
@@ -3470,12 +3471,12 @@ header .nav2::before{animation:eclipseHolidayStar 4s ease-in-out infinite}
 <main id="perfil" class="wrap profile-wrap" style="display:none;padding-top:34px;padding-bottom:70px"></main>
 
 <footer id="suporte"><div class="wrap"><div class="fg2">
-<div class="fbrand"><a class="logo" href="#inicio"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a><p>Loja de produtos digitais para jogos, com entrega após a confirmação do pagamento.</p><p id="femail" style="margin-top:8px"></p><div class="soc-l" id="fsocl"></div></div>
-<div><h4>Navegação</h4><a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><a href="#gp">Gamepass</a><a href="#como">Como comprar</a><a href="#faq">FAQ</a></div>
+<div class="fbrand"><a class="logo" href="#inicio"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 3a17 17 0 1 0 11 25A14 14 0 0 1 26 3z" fill="#a855f7"/></svg><b class="lt"><i>ECLIPSE</i><i class="p">STORE</i></b></a><h4>Atendimento ao cliente</h4><p>Precisa de ajuda com a loja? Consulte as dúvidas frequentes ou fale com nosso suporte.</p><p id="femail" style="margin-top:8px"></p><div class="soc-l" id="fsocl"></div></div>
+<div><h4>Navegação</h4><a href="#inicio">Início</a><a href="#catalogo">Produtos</a><a href="#carrinho" onclick="openCart();return false">Carrinho</a><a href="#faq">FAQ</a><a href="#sobre-eclipse">Sobre nós</a></div>
 <div><h4>Institucional</h4><a href="#" onclick="legal('privacidade');return false">Política de privacidade</a><a href="#" onclick="legal('termos');return false">Termos de uso</a><a href="#" onclick="legal('cookies');return false">Política de cookies</a><a href="#" onclick="legal('reembolso');return false">Política de reembolso</a><a href="#" onclick="cookiePrefs();return false">Preferências de cookies</a></div>
 <div><h4>Formas de pagamento</h4><span class="pay-b">Mercado Pago</span></div>
-<div><h4>Segurança</h4><span class="pay-b">Site seguro (HTTPS)</span></div>
-</div><div class="fbot"><p id="empr"></p><p>© 2026 Eclipse Store. Loja independente de produtos digitais, sem vínculo com a Roblox Corporation nem com os jogos e criadores citados na loja; essas marcas, nomes e imagens pertencem aos seus titulares. Pagamentos processados pelo Mercado Pago. A venda de contas pode ser restringida pelos termos de cada jogo: leia as regras antes de comprar.</p></div></div>
+<div><h4>Segurança</h4><span class="pay-b">Site seguro</span></div>
+</div><div class="fbot"><p id="empr"></p><p>© 2026 Eclipse Store. Loja independente de produtos digitais, sem vínculo com a Roblox Corporation nem com os jogos e criadores citados na loja; essas marcas, nomes e imagens pertencem aos seus titulares. Consulte os termos e as políticas antes de comprar.</p></div></div>
 </footer>
 <div class="fsoc" id="fsoc"></div>
 
@@ -4176,8 +4177,11 @@ const nz=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').repl
 async function loadRevs(){try{const d=await api('/api/review');revs=d.reviews||[]}catch(e){revs=[]}drawRevs()}
 function drawRevForm(){const f=$('#rform');if(!f)return;
 f.innerHTML=me?`<div class="box" style="margin:18px auto 0;max-width:520px;text-align:left"><h3>Avalie sua compra</h3><p class="sub" style="margin-bottom:8px">Só clientes com compra confirmada podem avaliar. Sua avaliação é publicada com seu primeiro nome.</p><div class="f2"><label for="rs" style="color:var(--m);font-size:.9rem">Nota</label><select id="rs"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><label for="rt" style="color:var(--m);font-size:.9rem">Comentário</label><textarea id="rt" rows="3" maxlength="600" placeholder="Conte como foi sua compra"></textarea><label class="ckl"><input type="checkbox" id="rc"><span> Autorizo a exibição pública do meu primeiro nome e do meu comentário.</span></label><button class="btn f" onclick="addRev()">Enviar avaliação</button></div></div>`:`<div class="box" style="margin:18px auto 0;max-width:520px"><p class="sub" style="margin-bottom:10px">Só clientes com compra confirmada podem avaliar. Entre na sua conta para enviar sua avaliação.</p><button class="btn" onclick="authM('login')">Entrar</button></div>`}
-function drawRevs(){const ini=n=>n.split(' ').filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase();
-$('#revs').innerHTML=revs.length?`<div class="car"><button class="btn s" onclick="sl(-1)" aria-label="Anterior">‹</button><div class="trk" id="trk">${revs.map(r=>`<div class="rv"><div class="rh"><span class="av" aria-hidden="true">${esc(ini(r.author))}</span><div><b>${esc(r.author)}</b> <small>✔ Compra verificada</small><br><small>📅 ${esc(new Date(r.created_at).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}))}</small></div></div><p>“${esc(r.body)}”</p><div class="stars" role="img" aria-label="Nota ${r.rating} de 5">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div></div>`).join('')}</div><button class="btn s" onclick="sl(1)" aria-label="Próximo">›</button></div>`:`<div class="box"><p>Ainda não há avaliações. Seja o primeiro comprador a avaliar a Eclipse Store.</p></div>`;drawRevForm()}
+function drawRevs(){const ini=n=>String(n||'').split(' ').filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase();
+const valid=revs.filter(r=>Number(r.rating)>=1&&Number(r.rating)<=5);
+const avg=valid.length?valid.reduce((s,r)=>s+Number(r.rating),0)/valid.length:0;
+const summary=valid.length?`<div class="review-summary"><div class="review-score"><strong>${avg.toFixed(1).replace('.',',')}</strong><span class="stars" aria-label="Média de ${avg.toFixed(1)} de 5">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5-Math.round(avg))}</span><small>Baseado em ${valid.length} ${valid.length===1?'avaliação':'avaliações'}</small></div><div class="review-summary-copy"><b>Experiências de compradores</b><span>As avaliações exibidas são enviadas por clientes com compra confirmada.</span></div></div>`:'';
+$('#revs').innerHTML=revs.length?`${summary}<div class="review-feed" id="trk">${revs.map(r=>`<article class="review-item"><div class="review-item-top"><span class="av" aria-hidden="true">${esc(ini(r.author))}</span><div class="review-person"><b>${esc(r.author)}</b><small>${esc(new Date(r.created_at).toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}))}</small></div><span class="review-verified">✓ Compra verificada</span></div><div class="stars" role="img" aria-label="Nota ${Number(r.rating)} de 5">${'★'.repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}${'☆'.repeat(5-Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p>${esc(r.body)}</p></article>`).join('')}</div>`:`<div class="review-empty"><div class="review-empty-icon">✦</div><b>A comunidade começa com você</b><p>Ainda não há avaliações publicadas. Após uma compra confirmada, você poderá compartilhar sua experiência.</p></div>`;drawRevForm()}
 function sl(d){const t=$('#trk');if(t)t.scrollBy({left:d*300,behavior:'smooth'})}
 async function addRev(){const t=$('#rt').value.trim();if(t.length<5){toast('Escreva um comentário com pelo menos 5 caracteres');return}if(!$('#rc').checked){toast('Marque a autorização para exibir sua avaliação');return}
 try{await api('/api/review',{rating:+$('#rs').value,text:t});toast('Avaliação enviada. Obrigado!');await loadRevs()}catch(e){toast(e.message)}}
@@ -4513,3 +4517,52 @@ footer .fbot p{font-size:.78rem;color:rgba(203,190,219,.58)!important}
 @media(prefers-reduced-motion:reduce){.about-cta{transition:none}}
 </style>
 </body></html>
+
+
+/* BloxRealm-inspired community reviews and closing section — Eclipse identity */
+#aval{padding-top:clamp(38px,5vw,68px);padding-bottom:clamp(38px,5vw,68px)}
+#aval>section.community-reviews{max-width:1180px;margin:0 auto;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.community-heading{text-align:left;max-width:760px;margin:0 auto 26px}
+.community-heading h2{margin:12px 0 8px;font-size:clamp(2rem,4vw,2.8rem);letter-spacing:-.05em}
+.community-heading h2 b{color:#c084fc}
+.community-heading .sub{margin:0;color:rgba(226,216,239,.72)}
+#revs{max-width:1180px;margin:0 auto 24px}
+.review-summary{display:flex;align-items:center;gap:22px;margin:0 0 22px;padding:22px 24px;border:1px solid rgba(168,85,247,.22);border-radius:18px;background:linear-gradient(110deg,rgba(124,58,237,.12),rgba(124,58,237,.025))}
+.review-score{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:112px}
+.review-score strong{font-size:2.6rem;line-height:1;font-weight:900;color:#f5eaff}
+.review-score small{font-size:.76rem;color:rgba(225,215,239,.62)}
+.review-score .stars{font-size:1rem;letter-spacing:2px}
+.review-summary-copy{display:flex;flex-direction:column;gap:5px}
+.review-summary-copy b{font-size:1rem;color:#f3e8ff}
+.review-summary-copy span{font-size:.9rem;color:rgba(225,215,239,.68);line-height:1.55}
+.review-feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.review-item{min-width:0;padding:20px;border:1px solid rgba(168,85,247,.2);border-radius:17px;background:rgba(124,58,237,.045);transition:transform .2s,border-color .2s,background .2s}
+.review-item:hover{transform:translateY(-4px);border-color:rgba(192,132,252,.5);background:rgba(124,58,237,.075)}
+.review-item-top{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-bottom:13px}
+.review-person{display:flex;flex:1;min-width:110px;flex-direction:column;gap:3px}
+.review-person b{font-size:.92rem;color:#f3e8ff}
+.review-person small{font-size:.74rem;color:rgba(225,215,239,.58)}
+.review-verified{font-size:.7rem;color:#c4b5fd;white-space:nowrap}
+.review-item .stars{font-size:.95rem;letter-spacing:2px;color:#c084fc}
+.review-item p{margin:10px 0 0;color:rgba(238,230,247,.86);font-size:.93rem;line-height:1.7;overflow-wrap:anywhere}
+.review-empty{max-width:760px;margin:0 auto;padding:34px 22px;text-align:center;border:1px dashed rgba(192,132,252,.3);border-radius:18px;background:rgba(124,58,237,.035)}
+.review-empty-icon{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 12px;border-radius:14px;background:rgba(168,85,247,.12);color:#d8b4fe;font-size:1.35rem}
+.review-empty b{color:#f3e8ff}
+.review-empty p{margin:8px auto 0;max-width:480px;color:rgba(225,215,239,.68);line-height:1.65}
+#rform{max-width:760px;margin:24px auto 0}
+#rform .box{max-width:none!important;border:1px solid rgba(168,85,247,.2)!important;border-radius:18px!important;background:rgba(124,58,237,.04)!important;box-shadow:none!important}
+.about-eclipse{grid-template-columns:minmax(0,1fr) minmax(230px,.7fr);row-gap:8px}
+.about-mission{grid-column:1/-1;display:flex;align-items:flex-start;gap:12px;padding-top:20px;border-top:1px solid rgba(168,85,247,.18)}
+.about-mission>span{color:#c084fc;font-size:1.4rem}
+.about-mission b{color:#f3e8ff}
+.about-mission p{margin:4px 0 0;color:rgba(225,215,239,.68);line-height:1.6}
+footer{padding:48px 0 26px!important}
+footer .fg2{grid-template-columns:1.4fr 1fr 1.2fr .85fr .8fr;gap:clamp(18px,3vw,38px)}
+footer .fbrand h4{margin:24px 0 10px}
+footer .fbrand>p{max-width:300px}
+footer .fg2>div:not(.fbrand){gap:13px}
+footer .fg2 h4{font-size:.76rem;letter-spacing:.1em}
+footer .pay-b{display:inline-flex;align-items:center;min-height:36px}
+@media(max-width:900px){.review-feed{grid-template-columns:repeat(2,minmax(0,1fr))}footer .fg2{grid-template-columns:1.3fr 1fr 1fr}}
+@media(max-width:620px){.community-heading{padding:0 4px}.review-summary{gap:14px;padding:17px}.review-score{min-width:88px}.review-score strong{font-size:2.15rem}.review-feed{grid-template-columns:1fr}.review-item{padding:18px}.about-eclipse{grid-template-columns:1fr}.about-mission{grid-column:1}footer .fg2{grid-template-columns:1fr 1fr;gap:26px 18px}footer .fbrand{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.review-item{transition:none!important}}
