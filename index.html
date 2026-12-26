@@ -3805,14 +3805,14 @@ async function showOrderDetails(id){
   const d=await api('/api/order?id='+encodeURIComponent(id));
   const labels={pending:'Aguardando pagamento',paid:'Pago',paid_review:'Em conferência',expired:'Expirado',cancelled:'Cancelado',refunded:'Reembolsado'};
   const products=(d.items||[]).map(i=>'<div class="ci"><span>'+esc(i.product_name||'Produto')+'</span><b>'+R(i.unit_price||0)+'</b></div>').join('');
-  openM('<h2>📦 Pedido</h2><p class="profile-status">'+esc(labels[d.status]||d.status)+'</p><div class="ci"><span>Número do pedido</span><b>'+esc(d.id)+'</b></div><div class="ci"><span>Data da compra</span><b>'+esc(d.created_at?new Date(d.created_at).toLocaleString('pt-BR'):'-')+'</b></div><div class="ci"><span>Pagamento confirmado</span><b>'+esc(d.paid_at?new Date(d.paid_at).toLocaleString('pt-BR'):'Ainda não confirmado')+'</b></div><div class="ci"><span>Usuário Roblox</span><b>'+(d.roblox_username?'@'+esc(d.roblox_username):'Não se aplica')+'</b></div><h3 style="margin-top:16px">Produtos</h3>'+(products||'<p class="sub">Itens não disponíveis.</p>')+'<div class="ci"><b>Total</b><b>'+R(d.total||0)+'</b></div><button class="btn f" onclick="closeM();setProfileTab(\'support\')">Preciso de ajuda</button>'+(d.status==='paid'||d.status==='paid_review'?'<button class="btn" onclick="showDelivery(\''+esc(d.id)+'\')">Ver entrega</button>':''));
+  openM('<h2>📦 Pedido</h2><p class="profile-status">'+esc(labels[d.status]||d.status)+'</p><div class="ci"><span>Número do pedido</span><b>'+esc(d.id)+'</b></div><div class="ci"><span>Data da compra</span><b>'+esc(d.created_at?new Date(d.created_at).toLocaleString('pt-BR'):'-')+'</b></div><div class="ci"><span>Pagamento confirmado</span><b>'+esc(d.paid_at?new Date(d.paid_at).toLocaleString('pt-BR'):'Ainda não confirmado')+'</b></div><div class="ci"><span>Usuário Roblox</span><b>'+(d.roblox_username?'@'+esc(d.roblox_username):'Não se aplica')+'</b></div><h3 style="margin-top:16px">Produtos</h3>'+(products||'<p class="sub">Itens não disponíveis.</p>')+'<div class="ci"><b>Total</b><b>'+R(d.total||0)+'</b></div>'+(d.cancellable?'<button class="btn danger f" data-id="'+esc(d.id)+'" data-test="'+(d.test_order?'1':'0')+'" onclick="cancelPendingOrder(this.dataset.id,this.dataset.test===\'1\')">Cancelar pedido</button>':'')+'<button class="btn f" onclick="closeM();setProfileTab(\\'support\\')">Preciso de ajuda</button>'+(d.status==='paid'||d.status==='paid_review'?'<button class="btn" onclick="showDelivery(\''+esc(d.id)+'\')">Ver entrega</button>':''));
  }catch(e){openM('<h2>Detalhes do pedido</h2><p class="sub">'+esc(e.message||'Não foi possível carregar os detalhes.')+'</p>')}
 }
-async function cancelPendingOrder(id){
+async function cancelPendingOrder(id,isTest){
  if(!me||!id)return;
  if(!await askConfirm('Deseja cancelar este pedido? Só pedidos ainda não pagos podem ser cancelados. O estoque reservado será liberado.','Cancelar pedido?'))return;
  try{
-  await api('/api/order',{id,cancel_order:true},'DELETE');
+  await api('/api/order',isTest?{id,cancel_test_order:true}:{id,cancel_order:true},'DELETE');
   toast('Pedido cancelado com sucesso');
   await myOrders();
  }catch(e){toast(e.message||'Não foi possível cancelar o pedido')}
