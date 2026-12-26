@@ -3820,9 +3820,30 @@ async function cancelTestOrder(id){
  try{await api('/api/order',{id,cancel_test_order:true},'DELETE');toast('Pedido de teste cancelado');await myOrders()}
  catch(e){toast(e.message||'Não foi possível cancelar o pedido')}
 }
-async function myOrders(){if(!me)return;openM('<h2>📦 Meus pedidos</h2><p class="sub">Carregando…</p>');
-try{const d=await api('/api/order'),L={pending:'aguardando pagamento',paid:'pago',paid_review:'em conferência',expired:'expirado',cancelled:'cancelado',refunded:'reembolsado'};
-openM(`<h2>📦 Meus pedidos</h2>${d.orders.length?d.orders.map(o=>`<div class="ci"><span>${esc((o.order_items||[]).map(i=>i.product_name).join(', ')||'Pedido')}<br><small style="color:var(--m)">${new Date(o.created_at).toLocaleString('pt-BR')} · ${esc(L[o.status]||o.status)}${o.roblox_username?' · Roblox: @'+esc(o.roblox_username):''}</small></span><span>${R(o.total)} ${(o.status==='paid'||o.status==='paid_review')?`<button class="btn s" data-id="${esc(o.id)}" onclick="showDelivery(this.dataset.id)\">Ver entrega</button>`:o.test_order&&o.status==='pending'?`<button class="btn s" data-id="${esc(o.id)}" onclick="cancelTestOrder(this.dataset.id)">Cancelar</button>`:''}</span></div>`).join(''):'<p class="sub">Você ainda não fez pedidos.</p>'}`)}catch(e){toast(e.message)}}
+async function myOrders(){
+ if(!me)return;
+ openM('<div class="orders-head"><span class="orders-kicker">ECLIPSE STORE · ÁREA DO CLIENTE</span><h2>📦 Meus pedidos</h2><p class="sub">Carregando seu histórico…</p></div>');
+ try{
+  const d=await api('/api/order');
+  const orders=Array.isArray(d.orders)?d.orders:[];
+  const labels={pending:'Aguardando pagamento',paid:'Pagamento aprovado',paid_review:'Em conferência',expired:'Expirado',cancelled:'Cancelado',refunded:'Reembolsado'};
+  const icons={pending:'◷',paid:'✓',paid_review:'◉',expired:'⌛',cancelled:'×',refunded:'↶'};
+  const classes={pending:'pending',paid:'paid',paid_review:'review',expired:'muted',cancelled:'muted',refunded:'refunded'};
+  const cards=orders.map(o=>{
+   const products=(o.order_items||[]).map(i=>i.product_name).filter(Boolean);
+   const productText=products.length?products.join(' · '):'Pedido Eclipse Store';
+   const date=o.created_at?new Date(o.created_at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Data indisponível';
+   const status=labels[o.status]||o.status||'Status indisponível';
+   const cls=classes[o.status]||'muted';
+   const delivery=(o.status==='paid'||o.status==='paid_review')?'<button class="btn f s" data-id="'+esc(o.id)+'" onclick="showDelivery(this.dataset.id)">Ver entrega</button>':'';
+   const cancel=o.test_order&&o.status==='pending'?'<button class="btn s" data-id="'+esc(o.id)+'" onclick="cancelTestOrder(this.dataset.id)">Cancelar teste</button>':'';
+   return '<article class="es-order-card"><div class="es-order-top"><span class="es-order-icon '+cls+'">'+(icons[o.status]||'•')+'</span><span class="es-order-status '+cls+'">'+esc(status)+'</span></div><h3>'+esc(productText)+'</h3><div class="es-order-meta"><span>◷ '+esc(date)+'</span>'+(o.roblox_username?'<span>Roblox: @'+esc(o.roblox_username)+'</span>':'')+'</div><div class="es-order-bottom"><div><small>Total do pedido</small><strong>'+R(o.total||0)+'</strong></div><div class="es-order-actions"><button class="btn s" data-id="'+esc(o.id)+'" onclick="showOrderDetails(this.dataset.id)">Detalhes</button>'+delivery+cancel+'</div></div></article>';
+  }).join('');
+  openM('<div class="orders-head"><span class="orders-kicker">ECLIPSE STORE · ÁREA DO CLIENTE</span><div class="orders-title-row"><div><h2>📦 Meus pedidos</h2><p class="sub">Acompanhe seus pagamentos e entregas.</p></div><span class="orders-count">'+orders.length+'</span></div></div><div class="es-orders-list">'+(cards||'<div class="es-orders-empty"><span>✦</span><h3>Nenhum pedido por enquanto</h3><p>Quando você fizer uma compra, ela aparecerá aqui.</p></div>')+'</div><p class="orders-footnote">Precisa de ajuda? Abra os detalhes do pedido para falar com o suporte.</p>');
+ }catch(e){
+  openM('<div class="orders-head"><span class="orders-kicker">ECLIPSE STORE</span><h2>📦 Meus pedidos</h2><p class="sub">Não foi possível carregar seu histórico agora.</p></div><button class="btn f" onclick="myOrders()">Tentar novamente</button>');
+ }
+}
 async function loadProfileLoyalty(){
  const box=$('#pfLoyaltyHistory');if(!box)return;
  box.innerHTML='<p class="profile-muted">Carregando extrato…</p>';
@@ -4149,4 +4170,43 @@ hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx',0);hero.
   #md.drawer .cart-thumb{width:58px;height:56px}
   #md.drawer .cart-price b{font-size:.82rem}
   #md.drawer .cart-remove{font-size:.66rem}
+}
+
+
+/* Eclipse Store — histórico de pedidos personalizado */
+#md .orders-head{margin:2px 0 18px}
+#md .orders-kicker{display:block;color:#c084fc;font-size:.65rem;font-weight:900;letter-spacing:.17em;margin-bottom:9px}
+#md .orders-title-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#md .orders-title-row h2,#md .orders-head>h2{font-size:1.8rem;letter-spacing:-.035em;margin:0 0 5px}
+#md .orders-count{display:grid;place-items:center;min-width:38px;height:38px;padding:0 10px;border-radius:13px;background:linear-gradient(145deg,#8b5cf6,#581c87);color:#fff;font-weight:900;box-shadow:0 5px 20px #7c3aed55}
+#md .es-orders-list{display:grid;gap:12px}
+#md .es-order-card{padding:15px;border:1px solid #55347799;border-radius:16px;background:linear-gradient(145deg,#1b1227,#100b18 70%);box-shadow:0 10px 26px #0004;transition:border-color .2s,transform .2s}
+#md .es-order-card:hover{border-color:#a855f7;transform:translateY(-1px)}
+#md .es-order-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#md .es-order-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;font-weight:900;font-size:1rem;background:#ffffff0b}
+#md .es-order-status{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid currentColor;border-radius:99px;font-size:.7rem;font-weight:800}
+#md .es-order-status.pending,#md .es-order-icon.pending{color:#fbbf24;background:#f59e0b12}
+#md .es-order-status.paid,#md .es-order-icon.paid{color:#86efac;background:#22c55e12}
+#md .es-order-status.review,#md .es-order-icon.review{color:#c4b5fd;background:#8b5cf612}
+#md .es-order-status.refunded,#md .es-order-icon.refunded{color:#f0abfc;background:#d946ef12}
+#md .es-order-status.muted,#md .es-order-icon.muted{color:#aaa0b7;background:#ffffff08}
+#md .es-order-card h3{font-size:.96rem;line-height:1.45;margin:0 0 10px;color:#fff}
+#md .es-order-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:#a99bb8;font-size:.72rem;line-height:1.5}
+#md .es-order-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff13}
+#md .es-order-bottom>div:first-child{display:grid;gap:3px}
+#md .es-order-bottom small{color:#9b8da9;font-size:.68rem}
+#md .es-order-bottom strong{font-size:1.12rem;color:#fff;font-variant-numeric:tabular-nums}
+#md .es-order-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px}
+#md .es-order-actions .btn{min-height:34px}
+#md .es-orders-empty{text-align:center;padding:34px 18px;border:1px dashed #70469a88;border-radius:16px;background:#130d1d}
+#md .es-orders-empty>span{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:15px;background:#7c3aed24;color:#d8b4fe;font-size:1.5rem}
+#md .es-orders-empty h3{margin:0 0 7px;color:#fff}
+#md .es-orders-empty p,#md .orders-footnote{color:#a99bb8;font-size:.78rem;line-height:1.6}
+#md .orders-footnote{margin:15px 2px 0}
+@media(max-width:600px){
+ #md .orders-title-row h2,#md .orders-head>h2{font-size:1.55rem}
+ #md .es-order-card{padding:12px}
+ #md .es-order-bottom{align-items:flex-start;flex-direction:column}
+ #md .es-order-actions{justify-content:flex-start;width:100%}
+ #md .es-order-actions .btn{flex:1}
 }
