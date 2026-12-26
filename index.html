@@ -3330,20 +3330,13 @@ header .nav2::before{animation:eclipseHolidayStar 4s ease-in-out infinite}
 </header>
 
 <main id="home">
-<section class="eclipse-promo-callout ny-hero" id="inicio" aria-label="Especial de Ano-Novo Eclipse Store">
-  <div class="ny-fireworks ny-fireworks-left" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="ny-fireworks ny-fireworks-right" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="ny-orbit ny-orbit-one" aria-hidden="true"></div><div class="ny-orbit ny-orbit-two" aria-hidden="true"></div>
-  <div class="ny-hero-content">
-    <span class="ny-kicker"><b>✦</b> EDIÇÃO ESPECIAL DE ANO-NOVO <b>✦</b></span>
-    <div class="ny-year" aria-hidden="true">2027</div>
-    <h1>Um novo ano.<br><em>Novas conquistas.</em></h1>
-    <p>Comece 2027 com seus itens favoritos na Eclipse Store.</p>
-    <a href="#catalogo" class="eclipse-promo-button ny-cta">EXPLORAR OFERTAS <span aria-hidden="true">↗</span></a>
-    <div class="ny-bottom-note"><span></span> ECLIPSE STORE <b>•</b> NOVAS POSSIBILIDADES <span></span></div>
-  </div>
-  <span class="ny-star ny-star-a" aria-hidden="true">✦</span><span class="ny-star ny-star-b" aria-hidden="true">✧</span><span class="ny-star ny-star-c" aria-hidden="true">✦</span>
-</section>
+<section class="eclipse-promo-callout eclipse-original-hero" id="inicio" aria-label="Bem-vindo à Eclipse Store">
+<div class="eclipse-hero-copy"><span class="eclipse-hero-eyebrow"><i></i> UNIVERSO ECLIPSE <i></i></span>
+<h1>Seu próximo<br><em>universo começa aqui.</em></h1>
+<p>Gamepasses, frutas e itens especiais para levar sua experiência a outro nível.</p>
+<a href="#catalogo" class="eclipse-promo-button eclipse-hero-cta">EXPLORAR CATÁLOGO <span aria-hidden="true">↗</span></a>
+<div class="eclipse-hero-proof"><span>✦</span> EXPERIÊNCIA DIGITAL <b></b> ECLIPSE STORE</div></div>
+<div class="eclipse-hero-art" aria-hidden="true"><div class="eclipse-portal eclipse-portal-outer"></div><div class="eclipse-portal eclipse-portal-middle"></div><div class="eclipse-portal eclipse-portal-inner"></div><div class="eclipse-core"><span>E</span></div><i class="eclipse-orbit-dot dot-one"></i><i class="eclipse-orbit-dot dot-two"></i><i class="eclipse-orbit-dot dot-three"></i><span class="eclipse-art-label label-top">ECLIPSE / 001</span><span class="eclipse-art-label label-bottom">EXPLORE THE UNKNOWN</span></div><div class="eclipse-hero-grid" aria-hidden="true"></div></section>
 <div class="wrap" id="categorias"><section class="category-section">
 <div class="category-heading"><span class="chip">ECLIPSE STORE</span><h2 style="margin-top:14px">Escolha uma <b>categoria</b></h2><p class="sub">Cada jogo e tipo de produto em sua própria seção.</p></div>
 <div class="cgrid" id="cgrid" aria-label="Categorias da Eclipse Store"></div>
@@ -4766,3 +4759,18 @@ header:before{background:linear-gradient(90deg,transparent,#7c3aed,#f5d78b,#c084
  .ny-bottom-note span{width:20px}
 }
 @media(prefers-reduced-motion:reduce){.ny-fireworks i,.ny-star{animation:none!important}}
+
+/* ECLIPSE ORIGINAL — identidade permanente, sem tema de evento */
+.eclipse-original-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;width:min(1360px,calc(100% - 56px))!important;min-height:470px!important;margin:32px auto 74px!important;padding:clamp(34px,5vw,76px)!important;display:grid!important;grid-template-columns:1.05fr .95fr!important;align-items:center!important;gap:24px!important;border:1px solid #8b5cf655!important;border-radius:28px!important;background:radial-gradient(ellipse at 78% 48%,#6424a344 0%,transparent 42%),radial-gradient(ellipse at 12% 100%,#35105b66 0%,transparent 48%),linear-gradient(115deg,#09070f 0%,#100a1b 48%,#0a0711 100%)!important;box-shadow:0 28px 80px #0009,inset 0 0 70px #8b5cf711!important}
+.eclipse-original-hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:linear-gradient(#a78bfa16 1px,transparent 1px),linear-gradient(90deg,#a78bfa16 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,#000,transparent 78%)}
+.eclipse-hero-copy{position:relative;z-index:3;max-width:660px;text-align:left}.eclipse-hero-eyebrow{display:flex;align-items:center;gap:10px;color:#c4a7ff;font-size:.68rem;font-weight:900;letter-spacing:.3em}.eclipse-hero-eyebrow i{display:block;width:22px;height:1px;background:#a78bfa;box-shadow:0 0 12px #a78bfa}
+.eclipse-hero-copy h1{margin:26px 0 18px!important;font-size:clamp(2.55rem,5.1vw,5.25rem)!important;line-height:.99!important;letter-spacing:-.06em!important;font-weight:950!important;color:#fff!important}.eclipse-hero-copy h1 em{font-style:normal;color:#b77aff;text-shadow:0 0 35px #9333ea55}.eclipse-hero-copy>p{max-width:490px;margin:0 0 28px!important;color:#bdb1cc!important;font-size:clamp(.92rem,1.3vw,1.08rem)!important;line-height:1.75!important}
+.eclipse-hero-cta.eclipse-promo-button{display:inline-flex!important;align-items:center;gap:18px;min-height:52px!important;padding:0 24px!important;border:1px solid #c4a7ff88!important;border-radius:12px!important;background:linear-gradient(110deg,#8b3de0,#5420a0)!important;color:white!important;box-shadow:0 10px 32px #6d28d944!important;font-size:.76rem!important;font-weight:900!important;letter-spacing:.12em!important;transition:transform .25s,box-shadow .25s!important}.eclipse-hero-cta:hover{transform:translateY(-3px)!important;box-shadow:0 16px 38px #9333ea66!important}
+.eclipse-hero-proof{display:flex;align-items:center;gap:10px;margin-top:36px;color:#9385a5;font-size:.62rem;font-weight:800;letter-spacing:.16em}.eclipse-hero-proof span{color:#c4a7ff;font-size:1rem}.eclipse-hero-proof b{width:3px;height:3px;border-radius:50%;background:#8b5cf6}
+.eclipse-hero-art{position:relative;z-index:2;justify-self:center;width:min(100%,470px);aspect-ratio:1;display:grid;place-items:center;isolation:isolate}.eclipse-hero-grid{position:absolute;z-index:-1;right:0;top:0;width:48%;height:100%;background:radial-gradient(#a78bfa55 .8px,transparent .8px);background-size:16px 16px;opacity:.18;mask-image:radial-gradient(ellipse,#000,transparent 70%);pointer-events:none}
+.eclipse-portal{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg)}.eclipse-portal-outer{width:92%;height:92%;border:1px solid #a855f766;box-shadow:0 0 45px #7c3aed33,inset 0 0 40px #7c3aed22}.eclipse-portal-middle{width:74%;height:74%;border:2px solid transparent;border-top-color:#d8b4fe;border-right-color:#8b5cf6;box-shadow:0 0 28px #a855f777;animation:eclipsePortalSpin 18s linear infinite}.eclipse-portal-inner{width:56%;height:56%;border:1px solid #c4a7ff99;box-shadow:0 0 55px #9333ea66,inset 0 0 55px #7c3aed44;background:radial-gradient(circle,#6d28d944 0%,#160b27 68%,#090610 100%)}
+.eclipse-core{width:34%;height:34%;display:grid;place-items:center;border-radius:50%;border:1px solid #d8b4feaa;background:radial-gradient(circle at 35% 30%,#a855f766,#160b27 70%);box-shadow:0 0 65px #9333ea99,0 0 120px #6d28d955,inset 0 0 32px #c084fc44}.eclipse-core span{font-size:clamp(3.5rem,8vw,6.8rem);font-weight:1000;letter-spacing:-.12em;color:#fff;text-shadow:0 0 24px #d8b4fe}
+.eclipse-orbit-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#d8b4fe;box-shadow:0 0 18px 5px #a855f788}.dot-one{top:14%;left:28%}.dot-two{right:11%;top:49%;width:6px;height:6px;background:#fff}.dot-three{bottom:15%;left:34%;width:5px;height:5px;background:#8b5cf6}.eclipse-art-label{position:absolute;color:#a99ab9;font-size:.54rem;font-weight:900;letter-spacing:.24em}.label-top{top:8%;right:4%}.label-bottom{bottom:7%;left:4%}
+@keyframes eclipsePortalSpin{to{transform:translate(-50%,-50%) rotate(336deg)}}
+@media(max-width:760px){.eclipse-original-hero{width:calc(100% - 22px)!important;min-height:unset!important;margin:18px auto 48px!important;padding:32px 22px!important;grid-template-columns:1fr!important;gap:6px!important;border-radius:22px!important}.eclipse-hero-copy{text-align:center}.eclipse-hero-eyebrow{justify-content:center;font-size:.58rem;letter-spacing:.2em}.eclipse-hero-copy h1{font-size:clamp(2.45rem,10vw,3.8rem)!important;margin:20px 0 14px!important}.eclipse-hero-copy>p{margin:0 auto 22px!important;font-size:.9rem!important}.eclipse-hero-proof{justify-content:center;margin-top:23px;font-size:.53rem;letter-spacing:.1em}.eclipse-hero-art{width:min(78vw,310px);margin:8px auto 0}.eclipse-hero-grid{width:100%;height:48%;top:auto;bottom:0}}
+@media(prefers-reduced-motion:reduce){.eclipse-portal-middle{animation:none!important}}
