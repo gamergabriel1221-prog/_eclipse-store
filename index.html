@@ -3330,9 +3330,19 @@ header .nav2::before{animation:eclipseHolidayStar 4s ease-in-out infinite}
 </header>
 
 <main id="home">
-<section class="eclipse-promo-callout" id="inicio" aria-label="Oferta Eclipse Store">
-  <p><span class="ny-kicker">EDIÇÃO ESPECIAL • 2027</span><strong>Um novo ano, novas conquistas na Eclipse Store.</strong><small>Comece o ano com seus itens favoritos.</small></p>
-  <a href="#catalogo" class="eclipse-promo-button" aria-label="Ver ofertas e ir diretamente aos produtos">VER OFERTAS <span aria-hidden="true">✦</span></a>
+<section class="eclipse-promo-callout ny-hero" id="inicio" aria-label="Especial de Ano-Novo Eclipse Store">
+  <div class="ny-fireworks ny-fireworks-left" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="ny-fireworks ny-fireworks-right" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="ny-orbit ny-orbit-one" aria-hidden="true"></div><div class="ny-orbit ny-orbit-two" aria-hidden="true"></div>
+  <div class="ny-hero-content">
+    <span class="ny-kicker"><b>✦</b> EDIÇÃO ESPECIAL DE ANO-NOVO <b>✦</b></span>
+    <div class="ny-year" aria-hidden="true">2027</div>
+    <h1>Um novo ano.<br><em>Novas conquistas.</em></h1>
+    <p>Comece 2027 com seus itens favoritos na Eclipse Store.</p>
+    <a href="#catalogo" class="eclipse-promo-button ny-cta">EXPLORAR OFERTAS <span aria-hidden="true">↗</span></a>
+    <div class="ny-bottom-note"><span></span> ECLIPSE STORE <b>•</b> NOVAS POSSIBILIDADES <span></span></div>
+  </div>
+  <span class="ny-star ny-star-a" aria-hidden="true">✦</span><span class="ny-star ny-star-b" aria-hidden="true">✧</span><span class="ny-star ny-star-c" aria-hidden="true">✦</span>
 </section>
 <div class="wrap" id="categorias"><section class="category-section">
 <div class="category-heading"><span class="chip">ECLIPSE STORE</span><h2 style="margin-top:14px">Escolha uma <b>categoria</b></h2><p class="sub">Cada jogo e tipo de produto em sua própria seção.</p></div>
@@ -4678,3 +4688,81 @@ header::before{background:linear-gradient(90deg,transparent,#7c3aed,#f5d78b,#c08
  .eclipse-promo-callout .ny-kicker{letter-spacing:.18em}
 }
 @media(prefers-reduced-motion:reduce){.eclipse-promo-callout::after{animation:none}}
+
+
+/* Full New Year visual identity — preview branch only */
+body{
+ background:
+  radial-gradient(ellipse at 50% 0%,#54207855 0%,transparent 42%),
+  radial-gradient(ellipse at 5% 45%,#37105b44 0%,transparent 32%),
+  radial-gradient(ellipse at 95% 65%,#2a104b44 0%,transparent 30%),
+  #07050c!important;
+}
+.ny-hero.eclipse-promo-callout{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ width:min(1320px,calc(100% - 48px))!important;min-height:500px!important;
+ margin:34px auto 76px!important;padding:50px 28px!important;
+ display:grid!important;place-items:center!important;text-align:center!important;
+ border:1px solid #bd8cff88!important;border-radius:30px!important;
+ background:
+  radial-gradient(ellipse at 50% 48%,#6d28d966 0%,#32105299 30%,transparent 68%),
+  radial-gradient(circle at 50% 0%,#f4c96b22 0%,transparent 48%),
+  linear-gradient(125deg,#08050e 0%,#170b27 45%,#090611 100%)!important;
+ box-shadow:0 28px 90px #000c,0 0 65px #8b5cf633,inset 0 0 65px #a855f711!important;
+}
+.ny-hero:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.65;
+ background-image:radial-gradient(#f5d78b 1px,transparent 1.8px),radial-gradient(#c084fc 1px,transparent 1.8px),radial-gradient(#fff 1px,transparent 1.8px);
+ background-size:83px 83px,127px 127px,191px 191px;
+ background-position:0 0,38px 21px,70px 53px;
+ mask-image:linear-gradient(90deg,#000,transparent 40%,transparent 60%,#000);
+}
+.ny-hero-content{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;max-width:850px}
+.ny-kicker{color:#f3d58b!important;font-size:.72rem!important;font-weight:900!important;letter-spacing:.3em!important;text-shadow:0 0 22px #e7bd6388}
+.ny-kicker b{color:#d8b4fe;margin:0 9px}
+.ny-year{
+ position:absolute;z-index:-1;top:50%;left:50%;transform:translate(-50%,-55%);
+ font-size:clamp(9rem,24vw,19rem);font-weight:1000;line-height:1;letter-spacing:-.08em;
+ color:#fff;opacity:.045;pointer-events:none;text-shadow:0 0 55px #c084fc;
+}
+.ny-hero h1{margin:30px 0 12px!important;font-size:clamp(2.5rem,6vw,5.4rem)!important;line-height:.98!important;letter-spacing:-.055em!important;font-weight:950!important;color:#fff!important;text-shadow:0 8px 40px #000a}
+.ny-hero h1 em{font-style:normal;background:linear-gradient(95deg,#d8b4fe 0%,#a855f7 42%,#f5d78b 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ny-hero-content>p{margin:12px 0 28px!important;color:#d8cce8!important;font-size:clamp(.95rem,1.8vw,1.18rem)!important;font-weight:500!important}
+.ny-cta.eclipse-promo-button{
+ min-height:56px!important;padding:0 34px!important;border-radius:14px!important;
+ background:linear-gradient(110deg,#a855f7,#6d28d9 58%,#a8792d)!important;
+ border:1px solid #f5d78bcc!important;color:#fff!important;font-size:.82rem!important;
+ letter-spacing:.13em!important;box-shadow:0 12px 35px #7c3aed77,0 0 26px #f5d78b22!important;
+}
+.ny-cta:hover{transform:translateY(-4px) scale(1.03)!important;filter:brightness(1.12)}
+.ny-bottom-note{display:flex;align-items:center;gap:13px;margin-top:34px;color:#a99ab9;font-size:.62rem;font-weight:900;letter-spacing:.28em}
+.ny-bottom-note span{width:42px;height:1px;background:linear-gradient(90deg,transparent,#c4a7ff)}
+.ny-bottom-note span:last-child{transform:rotate(180deg)}
+.ny-bottom-note b{color:#f5d78b}
+.ny-orbit{position:absolute;z-index:1;left:50%;top:50%;border:1px solid #c084fc26;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) rotate(-17deg)}
+.ny-orbit-one{width:75%;height:135%;box-shadow:0 0 35px #a855f711}
+.ny-orbit-two{width:90%;height:160%;border-color:#f5d78b19;transform:translate(-50%,-50%) rotate(17deg)}
+.ny-star{position:absolute;color:#f5d78b;text-shadow:0 0 18px #f5d78b;animation:nyTwinkle 2.5s ease-in-out infinite alternate}
+.ny-star-a{left:14%;top:24%;font-size:24px}.ny-star-b{right:16%;top:29%;font-size:34px;color:#d8b4fe;animation-delay:.7s}.ny-star-c{right:25%;bottom:18%;font-size:17px;animation-delay:1.2s}
+.ny-fireworks{position:absolute;z-index:2;width:150px;height:150px;pointer-events:none;opacity:.82}
+.ny-fireworks-left{left:8%;top:17%}.ny-fireworks-right{right:8%;top:20%;transform:scale(.8)}
+.ny-fireworks i{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#f5d78b;box-shadow:0 0 12px 3px #f5d78b88;animation:nyBurst 3s ease-out infinite}
+.ny-fireworks i:nth-child(2){animation-delay:1s;background:#c084fc;box-shadow:0 0 12px 3px #c084fc99}
+.ny-fireworks i:nth-child(3){animation-delay:2s}
+@keyframes nyBurst{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}12%{opacity:1}75%{opacity:.9}100%{transform:translate(-50%,-50%) scale(17);opacity:0}}
+@keyframes nyTwinkle{from{opacity:.4;transform:scale(.8) rotate(-10deg)}to{opacity:1;transform:scale(1.2) rotate(15deg)}}
+.category-section .category-heading{position:relative}
+.category-section .category-heading .chip{border-color:#d7b46c88!important;color:#e9ce8d!important;box-shadow:0 0 20px #d7b46c22}
+#catalogo>section>h2 b{background:linear-gradient(90deg,#c084fc,#f5d78b);-webkit-background-clip:text;background-clip:text;color:transparent}
+#catalogo .tools{border-color:#a8792d44}
+header{border-bottom-color:#b58be688!important;box-shadow:0 8px 30px #0009,0 1px 0 #f5d78b44!important}
+header:before{background:linear-gradient(90deg,transparent,#7c3aed,#f5d78b,#c084fc,#7c3aed,transparent)!important}
+@media(max-width:700px){
+ .ny-hero.eclipse-promo-callout{width:calc(100% - 22px)!important;min-height:430px!important;margin:18px auto 48px!important;padding:38px 15px!important;border-radius:22px!important}
+ .ny-hero h1{font-size:clamp(2.3rem,10vw,3.6rem)!important}
+ .ny-fireworks-left{left:-22px;top:8%;transform:scale(.7)}.ny-fireworks-right{right:-22px;top:10%;transform:scale(.6)}
+ .ny-orbit-one{width:120%;height:110%}.ny-orbit-two{width:140%;height:125%}
+ .ny-bottom-note{font-size:.52rem;letter-spacing:.14em;gap:8px}
+ .ny-bottom-note span{width:20px}
+}
+@media(prefers-reduced-motion:reduce){.ny-fireworks i,.ny-star{animation:none!important}}
