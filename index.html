@@ -3805,9 +3805,19 @@ async function showOrderDetails(id){
   const d=await api('/api/order?id='+encodeURIComponent(id));
   const labels={pending:'Aguardando pagamento',paid:'Pago',paid_review:'Em conferência',expired:'Expirado',cancelled:'Cancelado',refunded:'Reembolsado'};
   const products=(d.items||[]).map(i=>'<div class="ci"><span>'+esc(i.product_name||'Produto')+'</span><b>'+R(i.unit_price||0)+'</b></div>').join('');
-  openM('<h2>📦 Pedido</h2><p class="profile-status">'+esc(labels[d.status]||d.status)+'</p><div class="ci"><span>Número do pedido</span><b>'+esc(d.id)+'</b></div><div class="ci"><span>Data da compra</span><b>'+esc(d.created_at?new Date(d.created_at).toLocaleString('pt-BR'):'-')+'</b></div><div class="ci"><span>Pagamento confirmado</span><b>'+esc(d.paid_at?new Date(d.paid_at).toLocaleString('pt-BR'):'Ainda não confirmado')+'</b></div><div class="ci"><span>Usuário Roblox</span><b>'+(d.roblox_username?'@'+esc(d.roblox_username):'Não se aplica')+'</b></div><h3 style="margin-top:16px">Produtos</h3>'+(products||'<p class="sub">Itens não disponíveis.</p>')+'<div class="ci"><b>Total</b><b>'+R(d.total||0)+'</b></div><button class="btn f" onclick="closeM();setProfileTab(\'support\')">Preciso de ajuda</button>'+(d.status==='paid'||d.status==='paid_review'?'<button class="btn" onclick="showDelivery(\''+esc(d.id)+'\')">Ver entrega</button>':''));
+  openM('<h2>📦 Pedido</h2><p class="profile-status">'+esc(labels[d.status]||d.status)+'</p><div class="ci"><span>Número do pedido</span><b>'+esc(d.id)+'</b></div><div class="ci"><span>Data da compra</span><b>'+esc(d.created_at?new Date(d.created_at).toLocaleString('pt-BR'):'-')+'</b></div><div class="ci"><span>Pagamento confirmado</span><b>'+esc(d.paid_at?new Date(d.paid_at).toLocaleString('pt-BR'):'Ainda não confirmado')+'</b></div><div class="ci"><span>Usuário Roblox</span><b>'+(d.roblox_username?'@'+esc(d.roblox_username):'Não se aplica')+'</b></div><h3 style="margin-top:16px">Produtos</h3>'+(products||'<p class="sub">Itens não disponíveis.</p>')+'<div class="ci"><b>Total</b><b>'+R(d.total||0)+'</b></div>'+(d.cancellable?'<button class="btn danger f" data-id="'+esc(d.id)+'" data-test="'+(d.test_order?'1':'0')+'" onclick="cancelPendingOrder(this.dataset.id,this.dataset.test===\'1\')">Cancelar pedido</button>':'')+'<button class="btn f" onclick="closeM();setProfileTab(\\'support\\')">Preciso de ajuda</button>'+(d.status==='paid'||d.status==='paid_review'?'<button class="btn" onclick="showDelivery(\''+esc(d.id)+'\')">Ver entrega</button>':''));
  }catch(e){openM('<h2>Detalhes do pedido</h2><p class="sub">'+esc(e.message||'Não foi possível carregar os detalhes.')+'</p>')}
 }
+async function cancelPendingOrder(id,isTest){
+ if(!me||!id)return;
+ if(!await askConfirm('Deseja cancelar este pedido? Só pedidos ainda não pagos podem ser cancelados. O estoque reservado será liberado.','Cancelar pedido?'))return;
+ try{
+  await api('/api/order',isTest?{id,cancel_test_order:true}:{id,cancel_order:true},'DELETE');
+  toast('Pedido cancelado com sucesso');
+  await myOrders();
+ }catch(e){toast(e.message||'Não foi possível cancelar o pedido')}
+}
+
 async function hideOrderHistory(id){
  if(!me)return;
  const msg=id?'Ocultar este pedido do seu histórico?':'Ocultar todos os pedidos concluídos do histórico?';
@@ -3820,9 +3830,30 @@ async function cancelTestOrder(id){
  try{await api('/api/order',{id,cancel_test_order:true},'DELETE');toast('Pedido de teste cancelado');await myOrders()}
  catch(e){toast(e.message||'Não foi possível cancelar o pedido')}
 }
-async function myOrders(){if(!me)return;openM('<h2>📦 Meus pedidos</h2><p class="sub">Carregando…</p>');
-try{const d=await api('/api/order'),L={pending:'aguardando pagamento',paid:'pago',paid_review:'em conferência',expired:'expirado',cancelled:'cancelado',refunded:'reembolsado'};
-openM(`<h2>📦 Meus pedidos</h2>${d.orders.length?d.orders.map(o=>`<div class="ci"><span>${esc((o.order_items||[]).map(i=>i.product_name).join(', ')||'Pedido')}<br><small style="color:var(--m)">${new Date(o.created_at).toLocaleString('pt-BR')} · ${esc(L[o.status]||o.status)}${o.roblox_username?' · Roblox: @'+esc(o.roblox_username):''}</small></span><span>${R(o.total)} ${(o.status==='paid'||o.status==='paid_review')?`<button class="btn s" data-id="${esc(o.id)}" onclick="showDelivery(this.dataset.id)\">Ver entrega</button>`:o.test_order&&o.status==='pending'?`<button class="btn s" data-id="${esc(o.id)}" onclick="cancelTestOrder(this.dataset.id)">Cancelar</button>`:''}</span></div>`).join(''):'<p class="sub">Você ainda não fez pedidos.</p>'}`)}catch(e){toast(e.message)}}
+async function myOrders(){
+ if(!me)return;
+ openM('<div class="orders-head"><span class="orders-kicker">ECLIPSE STORE · ÁREA DO CLIENTE</span><h2>📦 Meus pedidos</h2><p class="sub">Carregando seu histórico…</p></div>');
+ try{
+  const d=await api('/api/order');
+  const orders=Array.isArray(d.orders)?d.orders:[];
+  const labels={pending:'Aguardando pagamento',paid:'Pagamento aprovado',paid_review:'Em conferência',expired:'Expirado',cancelled:'Cancelado',refunded:'Reembolsado'};
+  const icons={pending:'◷',paid:'✓',paid_review:'◉',expired:'⌛',cancelled:'×',refunded:'↶'};
+  const classes={pending:'pending',paid:'paid',paid_review:'review',expired:'muted',cancelled:'muted',refunded:'refunded'};
+  const cards=orders.map(o=>{
+   const products=(o.order_items||[]).map(i=>i.product_name).filter(Boolean);
+   const productText=products.length?products.join(' · '):'Pedido Eclipse Store';
+   const date=o.created_at?new Date(o.created_at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Data indisponível';
+   const status=labels[o.status]||o.status||'Status indisponível';
+   const cls=classes[o.status]||'muted';
+   const delivery=(o.status==='paid'||o.status==='paid_review')?'<button class="btn f s" data-id="'+esc(o.id)+'" onclick="showDelivery(this.dataset.id)">Ver entrega</button>':'';
+   const cancel=o.test_order&&o.status==='pending'?'<button class="btn s" data-id="'+esc(o.id)+'" onclick="cancelTestOrder(this.dataset.id)">Cancelar teste</button>':'';
+   return '<article class="es-order-card"><div class="es-order-top"><span class="es-order-icon '+cls+'">'+(icons[o.status]||'•')+'</span><span class="es-order-status '+cls+'">'+esc(status)+'</span></div><h3>'+esc(productText)+'</h3><div class="es-order-meta"><span>◷ '+esc(date)+'</span>'+(o.roblox_username?'<span>Roblox: @'+esc(o.roblox_username)+'</span>':'')+'</div><div class="es-order-bottom"><div><small>Total do pedido</small><strong>'+R(o.total||0)+'</strong></div><div class="es-order-actions"><button class="btn s" data-id="'+esc(o.id)+'" onclick="showOrderDetails(this.dataset.id)">Detalhes</button>'+delivery+cancel+'</div></div></article>';
+  }).join('');
+  openM('<div class="orders-head"><span class="orders-kicker">ECLIPSE STORE · ÁREA DO CLIENTE</span><div class="orders-title-row"><div><h2>📦 Meus pedidos</h2><p class="sub">Acompanhe seus pagamentos e entregas.</p></div><span class="orders-count">'+orders.length+'</span></div></div><div class="es-orders-list">'+(cards||'<div class="es-orders-empty"><span>✦</span><h3>Nenhum pedido por enquanto</h3><p>Quando você fizer uma compra, ela aparecerá aqui.</p></div>')+'</div><p class="orders-footnote">Precisa de ajuda? Abra os detalhes do pedido para falar com o suporte.</p>');
+ }catch(e){
+  openM('<div class="orders-head"><span class="orders-kicker">ECLIPSE STORE</span><h2>📦 Meus pedidos</h2><p class="sub">Não foi possível carregar seu histórico agora.</p></div><button class="btn f" onclick="myOrders()">Tentar novamente</button>');
+ }
+}
 async function loadProfileLoyalty(){
  const box=$('#pfLoyaltyHistory');if(!box)return;
  box.innerHTML='<p class="profile-muted">Carregando extrato…</p>';
@@ -4111,3 +4142,488 @@ hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx',0);hero.
 (()=>{const move=()=>{const nav=document.querySelector('header .n-left');const tools=document.querySelector('#catalogo .tools');const old=document.querySelector('#hq');if(!nav||!tools)return false;if(old)old.remove();if(tools.parentElement!==nav){nav.appendChild(tools)}return true};if(!move())document.addEventListener('DOMContentLoaded',move,{once:true});})();
 </script>
 </body></html>
+
+
+/* Eclipse Store — checkout mais compacto, legível e confortável */
+#md.drawer .mb{
+  width:min(490px,100%);
+  padding:22px 20px calc(26px + env(safe-area-inset-bottom,0px));
+  scrollbar-width:thin;
+  scrollbar-color:#7540a8 #100b18;
+}
+#md.drawer #mc{display:contents}
+#md.drawer .cart-heading{align-items:flex-start;padding:2px 0 15px;gap:10px}
+#md.drawer .cart-heading h2{font-size:1.72rem;line-height:1.12}
+#md.drawer .cart-orbit{width:46px;height:46px;flex:none;border-radius:14px}
+#md.drawer .cart-items{gap:8px;padding:12px 0}
+#md.drawer .cart-item{grid-template-columns:64px minmax(0,1fr) auto;gap:10px;padding:9px;border-radius:13px}
+#md.drawer .cart-thumb{width:64px;height:60px}
+#md.drawer .cart-panel{padding:12px 13px;margin:9px 0;border-radius:14px}
+#md.drawer .cart-total-main strong{font-size:1.32rem}
+#md.drawer .cart-section-title{margin-bottom:9px}
+#md.drawer .cart-mini-icon{width:30px;height:30px;border-radius:9px}
+#md.drawer .cart-coupon-row input,#md.drawer .cart-points-input{padding:10px 11px}
+#md.drawer .cart-terms{margin:12px 0;font-size:.78rem;line-height:1.5}
+#md.drawer .cart-checkout{
+  position:sticky;bottom:-1px;z-index:3;
+  min-height:54px;margin-top:8px;
+  border:1px solid #d8b4fe66;
+  background:linear-gradient(105deg,#9333ea,#6d28d9 60%,#581c87);
+  box-shadow:0 -12px 24px #09060f,0 8px 26px #7c3aed55;
+}
+#md.drawer .cart-secure{padding-bottom:4px}
+@media(max-width:650px){
+  #md.drawer .mb{width:100%;padding:18px 15px calc(22px + env(safe-area-inset-bottom,0px))}
+  #md.drawer .cart-heading h2{font-size:1.52rem}
+  #md.drawer .cart-orbit{width:40px;height:40px}
+  #md.drawer .cart-item{grid-template-columns:58px minmax(0,1fr) auto;gap:8px;padding:8px}
+  #md.drawer .cart-thumb{width:58px;height:56px}
+  #md.drawer .cart-price b{font-size:.82rem}
+  #md.drawer .cart-remove{font-size:.66rem}
+}
+
+
+/* Eclipse Store — histórico de pedidos personalizado */
+#md .orders-head{margin:2px 0 18px}
+#md .orders-kicker{display:block;color:#c084fc;font-size:.65rem;font-weight:900;letter-spacing:.17em;margin-bottom:9px}
+#md .orders-title-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#md .orders-title-row h2,#md .orders-head>h2{font-size:1.8rem;letter-spacing:-.035em;margin:0 0 5px}
+#md .orders-count{display:grid;place-items:center;min-width:38px;height:38px;padding:0 10px;border-radius:13px;background:linear-gradient(145deg,#8b5cf6,#581c87);color:#fff;font-weight:900;box-shadow:0 5px 20px #7c3aed55}
+#md .es-orders-list{display:grid;gap:12px}
+#md .es-order-card{padding:15px;border:1px solid #55347799;border-radius:16px;background:linear-gradient(145deg,#1b1227,#100b18 70%);box-shadow:0 10px 26px #0004;transition:border-color .2s,transform .2s}
+#md .es-order-card:hover{border-color:#a855f7;transform:translateY(-1px)}
+#md .es-order-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#md .es-order-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;font-weight:900;font-size:1rem;background:#ffffff0b}
+#md .es-order-status{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid currentColor;border-radius:99px;font-size:.7rem;font-weight:800}
+#md .es-order-status.pending,#md .es-order-icon.pending{color:#fbbf24;background:#f59e0b12}
+#md .es-order-status.paid,#md .es-order-icon.paid{color:#86efac;background:#22c55e12}
+#md .es-order-status.review,#md .es-order-icon.review{color:#c4b5fd;background:#8b5cf612}
+#md .es-order-status.refunded,#md .es-order-icon.refunded{color:#f0abfc;background:#d946ef12}
+#md .es-order-status.muted,#md .es-order-icon.muted{color:#aaa0b7;background:#ffffff08}
+#md .es-order-card h3{font-size:.96rem;line-height:1.45;margin:0 0 10px;color:#fff}
+#md .es-order-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:#a99bb8;font-size:.72rem;line-height:1.5}
+#md .es-order-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff13}
+#md .es-order-bottom>div:first-child{display:grid;gap:3px}
+#md .es-order-bottom small{color:#9b8da9;font-size:.68rem}
+#md .es-order-bottom strong{font-size:1.12rem;color:#fff;font-variant-numeric:tabular-nums}
+#md .es-order-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px}
+#md .es-order-actions .btn{min-height:34px}
+#md .es-orders-empty{text-align:center;padding:34px 18px;border:1px dashed #70469a88;border-radius:16px;background:#130d1d}
+#md .es-orders-empty>span{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:15px;background:#7c3aed24;color:#d8b4fe;font-size:1.5rem}
+#md .es-orders-empty h3{margin:0 0 7px;color:#fff}
+#md .es-orders-empty p,#md .orders-footnote{color:#a99bb8;font-size:.78rem;line-height:1.6}
+#md .orders-footnote{margin:15px 2px 0}
+@media(max-width:600px){
+ #md .orders-title-row h2,#md .orders-head>h2{font-size:1.55rem}
+ #md .es-order-card{padding:12px}
+ #md .es-order-bottom{align-items:flex-start;flex-direction:column}
+ #md .es-order-actions{justify-content:flex-start;width:100%}
+ #md .es-order-actions .btn{flex:1}
+}+(d.cancellable?'<button class="btn danger f" data-id="'+esc(d.id)+'" onclick="cancelPendingOrder(this.dataset.id)">Cancelar pedido</button>':'')+'<button class="btn f" onclick="closeM();setProfileTab(\'support\')">Preciso de ajuda</button>'+(d.status==='paid'||d.status==='paid_review'?'<button class="btn" onclick="showDelivery(\''+esc(d.id)+'\')">Ver entrega</button>':''));
+ }catch(e){openM('<h2>Detalhes do pedido</h2><p class="sub">'+esc(e.message||'Não foi possível carregar os detalhes.')+'</p>')}
+}
+async function hideOrderHistory(id){
+ if(!me)return;
+ const msg=id?'Ocultar este pedido do seu histórico?':'Ocultar todos os pedidos concluídos do histórico?';
+ if(!await askConfirm(msg+' Os registros de pagamento e suporte serão preservados.'))return;
+ try{const d=await api('/api/order',id?{id}:{},'DELETE');toast((d.hidden||0)+' pedido(s) ocultado(s) do histórico');profileRender()}catch(e){toast(e.message||'Não foi possível atualizar o histórico')}
+}
+async function cancelTestOrder(id){
+ if(!me||!id)return;
+ if(!await askConfirm('Cancelar este pedido de teste? Nenhum pagamento real será feito.','Cancelar pedido de teste?'))return;
+ try{await api('/api/order',{id,cancel_test_order:true},'DELETE');toast('Pedido de teste cancelado');await myOrders()}
+ catch(e){toast(e.message||'Não foi possível cancelar o pedido')}
+}
+async function myOrders(){
+ if(!me)return;
+ openM('<div class="orders-head"><span class="orders-kicker">ECLIPSE STORE · ÁREA DO CLIENTE</span><h2>📦 Meus pedidos</h2><p class="sub">Carregando seu histórico…</p></div>');
+ try{
+  const d=await api('/api/order');
+  const orders=Array.isArray(d.orders)?d.orders:[];
+  const labels={pending:'Aguardando pagamento',paid:'Pagamento aprovado',paid_review:'Em conferência',expired:'Expirado',cancelled:'Cancelado',refunded:'Reembolsado'};
+  const icons={pending:'◷',paid:'✓',paid_review:'◉',expired:'⌛',cancelled:'×',refunded:'↶'};
+  const classes={pending:'pending',paid:'paid',paid_review:'review',expired:'muted',cancelled:'muted',refunded:'refunded'};
+  const cards=orders.map(o=>{
+   const products=(o.order_items||[]).map(i=>i.product_name).filter(Boolean);
+   const productText=products.length?products.join(' · '):'Pedido Eclipse Store';
+   const date=o.created_at?new Date(o.created_at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Data indisponível';
+   const status=labels[o.status]||o.status||'Status indisponível';
+   const cls=classes[o.status]||'muted';
+   const delivery=(o.status==='paid'||o.status==='paid_review')?'<button class="btn f s" data-id="'+esc(o.id)+'" onclick="showDelivery(this.dataset.id)">Ver entrega</button>':'';
+   const cancel=o.test_order&&o.status==='pending'?'<button class="btn s" data-id="'+esc(o.id)+'" onclick="cancelTestOrder(this.dataset.id)">Cancelar teste</button>':'';
+   return '<article class="es-order-card"><div class="es-order-top"><span class="es-order-icon '+cls+'">'+(icons[o.status]||'•')+'</span><span class="es-order-status '+cls+'">'+esc(status)+'</span></div><h3>'+esc(productText)+'</h3><div class="es-order-meta"><span>◷ '+esc(date)+'</span>'+(o.roblox_username?'<span>Roblox: @'+esc(o.roblox_username)+'</span>':'')+'</div><div class="es-order-bottom"><div><small>Total do pedido</small><strong>'+R(o.total||0)+'</strong></div><div class="es-order-actions"><button class="btn s" data-id="'+esc(o.id)+'" onclick="showOrderDetails(this.dataset.id)">Detalhes</button>'+delivery+cancel+'</div></div></article>';
+  }).join('');
+  openM('<div class="orders-head"><span class="orders-kicker">ECLIPSE STORE · ÁREA DO CLIENTE</span><div class="orders-title-row"><div><h2>📦 Meus pedidos</h2><p class="sub">Acompanhe seus pagamentos e entregas.</p></div><span class="orders-count">'+orders.length+'</span></div></div><div class="es-orders-list">'+(cards||'<div class="es-orders-empty"><span>✦</span><h3>Nenhum pedido por enquanto</h3><p>Quando você fizer uma compra, ela aparecerá aqui.</p></div>')+'</div><p class="orders-footnote">Precisa de ajuda? Abra os detalhes do pedido para falar com o suporte.</p>');
+ }catch(e){
+  openM('<div class="orders-head"><span class="orders-kicker">ECLIPSE STORE</span><h2>📦 Meus pedidos</h2><p class="sub">Não foi possível carregar seu histórico agora.</p></div><button class="btn f" onclick="myOrders()">Tentar novamente</button>');
+ }
+}
+async function loadProfileLoyalty(){
+ const box=$('#pfLoyaltyHistory');if(!box)return;
+ box.innerHTML='<p class="profile-muted">Carregando extrato…</p>';
+ try{
+  const d=await api('/api/loyalty');
+  const rows=(d.transactions||[]).map(x=>'<article class="profile-order"><div><b>'+esc(x.description||'Movimentação de pontos')+'</b><p class="profile-muted">'+esc(new Date(x.created_at).toLocaleString('pt-BR'))+'</p></div><b>'+(Number(x.points)>0?'+':'')+Number(x.points)+' pts</b></article>').join('');
+  box.innerHTML='<div class="profile-kpi"><span class="profile-muted">Saldo disponível</span><b>'+Number(d.points||0)+' pontos</b><p class="profile-muted">A cada R$ 1,00 efetivamente pago, você ganha 1 ponto. 100 pontos = R$ 5,00 de desconto.</p></div><h3 style="margin:14px 0 8px">Extrato</h3>'+(rows||'<p class="profile-muted">Ainda não há movimentações.</p>');
+ }catch(e){box.innerHTML='<p class="profile-muted">Não foi possível carregar o extrato agora.</p>'}
+}
+async function myLoyalty(){if(!me){authM('login');return}openM('<h2>🌙 Pontos Eclipse</h2><p class="sub">Carregando seu saldo…</p>');try{const d=await api('/api/loyalty');const rows=(d.transactions||[]).map(x=>'<div class="ci"><span>'+esc(x.description)+'<br><small class="sub">'+esc(new Date(x.created_at).toLocaleString('pt-BR'))+'</small></span><b>'+(Number(x.points)>0?'+':'')+Number(x.points)+' pts</b></div>').join('');openM('<h2>🌙 Pontos Eclipse</h2><div class="ci"><small class="sub">Saldo disponível</small><h2>'+Number(d.points||0)+' pontos</h2><p class="sub">A cada R$ 1,00 efetivamente pago, você ganha 1 ponto. 100 pontos podem ser trocados por R$ 5,00 de desconto.</p></div><h3 style="margin-top:16px">Extrato</h3>'+(rows||'<p class="sub">Ainda não há movimentações.</p>'))}catch(e){openM('<h2>Pontos Eclipse</h2><p class="sub">'+esc(e.message)+'</p>')}}
+/* ===== Painel administrativo (tela cheia) ===== */
+let AD={tab:'resumo',products:[],counts:{},orders:[],reviews:[],coupons:[],stats:null,mp:null,q:'',cat:'',ost:''};
+const OST={pending:['Aguardando','warn'],paid:['Pago','ok'],paid_review:['Conferir','bad'],expired:['Expirado','mute'],cancelled:['Cancelado','mute'],refunded:['Reembolsado','bad']};
+const ADT=[['resumo','Resumo'],['produtos','Produtos'],['estoque','Estoque'],['pedidos','Pedidos'],['avaliacoes','Avaliações'],['pagamentos','Pagamentos'],['cupons','Cupons']];
+const bdg=(t,k)=>`<span class="badge b-${k}">${esc(t)}</span>`;
+const admApi=(a,x)=>api('/api/admin',{action:a,...(x||{})});
+const fdt=d=>d?new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'-';
+const kpi=(l,v)=>`<div class="kpi"><small>${esc(l)}</small><b>${esc(String(v))}</b></div>`;
+const stBadge=n=>n<=0?bdg('Esgotado','bad'):n<=2?bdg(n+' (baixo)','warn'):bdg(String(n),'ok');
+async function openAdmin(){if(!me||!me.admin)return;window._img='';window._icn='';
+$('#adm').hidden=false;document.body.style.overflow='hidden';AD.tab='resumo';admNav();$('#admc').innerHTML='<p class="sub">Carregando painel…</p>';
+try{await admReload()}catch(e){closeAdmin();toast(e.message);return}
+admMp(false);setTimeout(()=>{const b=document.querySelector('#admnav .tab.on');b&&b.focus()},50)}
+function closeAdmin(){$('#adm').hidden=true;document.body.style.overflow=''}
+async function admReload(){const [p,o,rv,st]=await Promise.all([admApi('products'),admApi('orders'),admApi('reviews'),admApi('stats')]);
+AD.products=p.products.map(fromDb);AD.counts=p.counts;AD.orders=o.orders;AD.reviews=rv.reviews;AD.stats=st;try{const cp=await admApi('coupons');AD.coupons=cp.coupons||[]}catch(e){AD.coupons=[]}if(!$('#adm').hidden)admRender()}
+function admNav(){$('#admnav').innerHTML=ADT.map(([k,l])=>`<button class="tab${AD.tab===k?' on':''}" data-t="${k}" onclick="admTab(this.dataset.t)">${l}</button>`).join('')}
+function admTab(t){AD.tab=t;admNav();admRender();if(t==='pagamentos'&&!AD.mp)admMp(true);if(t==='cupons')admLoadCoupons()}
+function admRender(){const V={resumo:vResumo,produtos:vProdutos,estoque:vEstoque,pedidos:vPedidos,avaliacoes:vAvaliacoes,pagamentos:vPag,cupons:vCupons};$('#admc').innerHTML=(V[AD.tab]||vResumo)()}
+async function admLoadCoupons(){try{const d=await admApi('coupons');AD.coupons=d.coupons||[];if(AD.tab==='cupons')admRender()}catch(e){toast(e.message)}}
+const localDateInput=d=>{if(!d)return '';const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)};
+function vCupons(){const L=AD.coupons||[];return '<div class="adm-h"><div><h1>Cupons de desconto</h1><p class="sub">Crie códigos, defina limites e desative cupons quando quiser.</p></div><button class="btn f" onclick="couponForm()">Novo cupom</button></div>'+ (L.length?'<div class="tw"><table class="tbl"><thead><tr><th>Código</th><th>Desconto</th><th>Usos</th><th>Status</th><th></th></tr></thead><tbody>'+L.map(c=>'<tr><td><b>'+esc(c.code)+'</b><br><small class="sub">Mínimo: '+R(c.min_order||0)+'</small></td><td>'+(c.discount_type==='percent'?Number(c.discount_value)+'%':R(c.discount_value))+'</td><td>'+Number(c.uses_count||0)+(c.max_uses?' / '+Number(c.max_uses):' / ilimitado')+'</td><td>'+bdg(c.active?'Ativo':'Desativado',c.active?'ok':'mute')+'</td><td class="acts"><button class="btn s" data-id="'+esc(c.id)+'" onclick="couponForm(this.dataset.id)">Editar</button> '+(c.active?'<button class="btn s" data-id="'+esc(c.id)+'" onclick="couponDisable(this.dataset.id)">Desativar</button>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="sub">Nenhum cupom criado ainda.</p>')+'<p class="sub" style="margin-top:12px">Os descontos são recalculados no servidor no momento do checkout. Limites de uso incluem pedidos aguardando pagamento.</p>'}
+function couponForm(id){const c=id?AD.coupons.find(x=>String(x.id)===String(id)):null;openM('<h2>'+(c?'Editar cupom':'Criar cupom')+'</h2><div class="f2"><label class="fl" for="ccode">Código</label><input id="ccode" maxlength="40" value="'+esc(c?c.code:'')+'" placeholder="EX: ECLIPSE10"><label class="fl" for="ctype">Tipo de desconto</label><select id="ctype"><option value="percent"'+(!c||c.discount_type==='percent'?' selected':'')+'>Porcentagem (%)</option><option value="fixed"'+(c&&c.discount_type==='fixed'?' selected':'')+'>Valor fixo (R$)</option></select><label class="fl" for="cvalue">Desconto</label><input id="cvalue" type="number" min="0.01" step="0.01" value="'+(c?Number(c.discount_value):'10')+'"><label class="fl" for="cmin">Pedido mínimo (R$)</label><input id="cmin" type="number" min="0" step="0.01" value="'+(c?Number(c.min_order||0):'0')+'"><label class="fl" for="cmax">Limite de usos (opcional)</label><input id="cmax" type="number" min="1" step="1" value="'+(c&&c.max_uses?Number(c.max_uses):'')+'" placeholder="Ilimitado"><label class="fl" for="cstart">Começa em (opcional)</label><input id="cstart" type="datetime-local" value="'+localDateInput(c&&c.starts_at)+'"><label class="fl" for="cexp">Expira em (opcional)</label><input id="cexp" type="datetime-local" value="'+localDateInput(c&&c.expires_at)+'"><label class="ckl"><input id="cactive" type="checkbox"'+(!c||c.active?' checked':'')+'> Cupom ativo</label><button class="btn f" onclick="couponSave('+(c?Number(c.id):'null')+')">Salvar cupom</button></div>')}
+async function couponSave(id){const code=$('#ccode').value.trim().toUpperCase(),type=$('#ctype').value,value=Number($('#cvalue').value),min=Number($('#cmin').value||0),max=$('#cmax').value.trim(),start=$('#cstart').value,exp=$('#cexp').value;if(!code||!Number.isFinite(value)||value<=0){toast('Informe o código e o desconto.');return}const coupon={id,code,discount_type:type,discount_value:value,min_order:min,max_uses:max?Number(max):null,starts_at:start?new Date(start).toISOString():null,expires_at:exp?new Date(exp).toISOString():null,active:$('#cactive').checked};try{await admApi('coupon_save',{coupon});toast('Cupom salvo');closeM();await admLoadCoupons()}catch(e){toast(e.message)}}
+async function couponDisable(id){if(!await askConfirm('Desativar este cupom? Ele não poderá ser usado em novas compras.','Desativar cupom?'))return;try{await admApi('coupon_disable',{id});toast('Cupom desativado');await admLoadCoupons()}catch(e){toast(e.message)}}
+
+const rbxCell=o=>/^[0-9]{1,20}$/.test(o.roblox_user_id||'')?`<span class="mono">@${esc(o.roblox_username||'')}</span><br><small class="sub">ID ${esc(o.roblox_user_id)} · <a href="https://www.roblox.com/users/${o.roblox_user_id}/profile" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">ver perfil</a></small><br><button class="btn s" data-c="${esc(o.roblox_username||'')}" onclick="navigator.clipboard.writeText(this.dataset.c).then(()=>toast('Usuário copiado'))">Copiar usuário</button>`:'<span class="sub">-</span>';
+function ordTable(L){return `<div class="tw"><table class="tbl"><thead><tr><th>Cliente</th><th>Itens</th><th>Conta Roblox</th><th>Total</th><th>Status</th><th>Data</th><th>Ações</th></tr></thead><tbody>${L.map(o=>{const s=OST[o.status]||[o.status,'mute'];const canCancel=o.status==='pending'&&!o.mp_payment_id;const canDeliver=o.status==='paid'&&(o.order_items||[]).some(i=>i.delivery_status==='pending');return `<tr><td>${esc(o.email||'-')}</td><td>${esc((o.order_items||[]).map(i=>i.product_name).join(', ')||'-')}</td><td>${rbxCell(o)}</td><td>${R(o.total||0)}</td><td>${bdg(s[0],s[1])}${canDeliver?' <small class="sub">Aguardando entrega manual</small>':''}${o.note?` <small class="sub">${esc(o.note)}</small>`:''}</td><td>${esc(fdt(o.created_at))}</td><td>${canDeliver?`<button class="btn f s" data-id="${esc(o.id)}" onclick="admDeliverOrder(this.dataset.id)">Marcar entregue</button>`:canCancel?`<button class="btn s" data-id="${esc(o.id)}" onclick="admCancelOrder(this.dataset.id)">Cancelar</button>`: '<small class="sub">—</small>'}</td></tr>`}).join('')||'<tr><td colspan="7" class="sub">Nenhum pedido ainda.</td></tr>'}</tbody></table></div>`}
+function vResumo(){const s=AD.stats||{orders:{},recent:[]},o=s.orders||{},al=[];
+if(AD.mp&&!AD.mp.valid)al.push('O Mercado Pago ainda não está conectado. Veja a aba Pagamentos.');
+if(s.outOfStock>0)al.push(s.outOfStock+' produto(s) ativo(s) sem estoque: o cliente não consegue comprar.');
+if(o.review>0)al.push(o.review+' pedido(s) pago(s) precisam de conferência.');
+return `<h1>Resumo</h1><p class="sub">Visão geral da loja.</p><div class="kpis">${kpi('Receita (pedidos pagos)',R(s.revenue||0))}${kpi('Pedidos pagos',o.paid||0)}${kpi('Aguardando pagamento',o.pending||0)}${kpi('Produtos ativos',s.productsActive||0)}${kpi('Itens em estoque',s.stockTotal||0)}${kpi('Produtos esgotados',s.outOfStock||0)}</div>${al.length?`<div class="alert">${al.map(a=>`<p>${esc(a)}</p>`).join('')}</div>`:''}<div class="adm-h"><h2>Pedidos recentes</h2><button class="btn s" onclick="admClearRecent()">Limpar do resumo</button></div>${ordTable(s.recent||[])}`}
+const prodRows=L=>L.map(p=>`<tr><td><div class="pn">${productImg(p.img||p.icn||bnr(p),p,"th",p.name)}<div><b>${esc(p.name)}</b><small>${esc(CATS[p.cat]||p.cat)}${p.sec?' · '+esc(SECN[p.sec]||p.sec):''}</small></div></div></td><td><input class="pin" type="number" min="0" step="0.01" value="${Number(p.price)}" data-id="${esc(p.id)}" aria-label="Preço de ${esc(p.name)}" onchange="admPrice(this)"></td><td>${stBadge(AD.counts[p.id]||0)}</td><td><label class="sw"><input type="checkbox"${p.active?' checked':''} data-id="${esc(p.id)}" aria-label="Produto ativo" onchange="admActive(this)"><span></span></label></td><td class="acts"><button class="btn s" data-id="${esc(p.id)}" onclick="prodForm(this.dataset.id)">Editar</button> <button class="btn s" data-id="${esc(p.id)}" onclick="admDel(this.dataset.id)">Excluir</button></td></tr>`).join('')||'<tr><td colspan="5" class="sub">Nenhum produto encontrado.</td></tr>';
+const admFilter=()=>{const q=nz(AD.q||'');return AD.products.filter(p=>(!AD.cat||p.cat===AD.cat)&&(!q||nz(p.name+' '+(p.sec||'')).includes(q)))};
+function admRows(){const e=$('#prows');if(e)e.innerHTML=prodRows(admFilter())}
+function vProdutos(){const L=admFilter();return `<div class="adm-h"><div><h1>Produtos</h1><p class="sub">${L.length} de ${AD.products.length} produtos. Altere o preço direto na tabela.</p></div><div class="row"><button class="btn f" onclick="prodForm()">Novo produto</button><button class="btn" onclick="importLocal()">Importar catálogo</button><button class="btn" onclick="$('#bulk').click()">Ícones em lote</button><input id="bulk" type="file" accept="image/*" multiple hidden onchange="bulkIcn(this)"></div></div><div class="tools2"><input id="aq" placeholder="Buscar produto" value="${esc(AD.q||'')}" oninput="AD.q=this.value;admRows()"><select aria-label="Categoria" onchange="AD.cat=this.value;admRender()"><option value="">Todas as categorias</option>${Object.keys(CATS).map(k=>`<option value="${k}"${AD.cat===k?' selected':''}>${esc(CATS[k])}</option>`).join('')}</select></div><div class="tw"><table class="tbl"><thead><tr><th>Produto</th><th>Preço (R$)</th><th>Estoque</th><th>Ativo</th><th></th></tr></thead><tbody id="prows">${prodRows(L)}</tbody></table></div>`}
+async function admPrice(el){const p=AD.products.find(x=>x.id===el.dataset.id);if(!p)return;const v=parseFloat(el.value);if(isNaN(v)||v<0){el.value=p.price;toast('Preço inválido');return}
+try{await admApi('set_price',{id:p.dbid,price:v});p.price=v;toast('Preço atualizado');loadProducts()}catch(e){el.value=p.price;toast(e.message)}}
+async function admActive(el){const p=AD.products.find(x=>x.id===el.dataset.id);if(!p)return;try{await admApi('set_active',{id:p.dbid,active:el.checked});p.active=el.checked;toast(el.checked?'Produto ativado':'Produto desativado');loadProducts()}catch(e){el.checked=!el.checked;toast(e.message)}}
+async function admDel(id){const p=AD.products.find(x=>x.id===id);if(!p||!await askConfirm('Excluir “'+p.name+'”? Se já tiver vendas ou estoque, ele será apenas desativado.','Excluir produto?'))return;
+try{const d=await admApi('remove',{id:p.dbid});toast(d.archived?'Produto desativado (tem histórico)':'Produto excluído');await loadProducts();await admReload()}catch(e){toast(e.message)}}
+function prodForm(id){const p=id?AD.products.find(x=>x.id===id):null;window._img=p?p.img||'':'';window._icn=p?p.icn||'':'';const cats=Object.keys(CATS);if(p&&!cats.includes(p.cat))cats.push(p.cat);
+openM(`<h2>${p?'Editar produto':'Novo produto'}</h2><div class="f2"><input type="hidden" id="pi" value="${p?esc(p.id):''}"><label class="fl" for="pn">Nome</label><input id="pn" value="${p?esc(p.name):''}" maxlength="200"><label class="fl" for="pc">Categoria</label><select id="pc">${cats.map(k=>`<option value="${esc(k)}"${p&&p.cat===k?' selected':''}>${esc(CATS[k]||k)}</option>`).join('')}</select><label class="fl" for="ps">Seção (jogo ou grupo)</label><input id="ps" value="${p?esc(p.sec||''):''}" placeholder="Ex.: Brookhaven RP" maxlength="80"><div class="two"><div><label class="fl" for="pp">Preço (R$)</label><input id="pp" type="number" step="0.01" min="0" value="${p?Number(p.price):''}"></div><div><label class="fl" for="po">Preço antigo (opcional)</label><input id="po" type="number" step="0.01" min="0" value="${p&&p.old?Number(p.old):''}"></div></div><label class="fl" for="pe">Ícone (emoji)</label><input id="pe" value="${p?esc(p.icon||''):''}" maxlength="8"><label class="fl" for="pd">Descrição curta</label><input id="pd" value="${p?esc(p.desc||''):''}" maxlength="300"><label class="fl" for="pf">Detalhes</label><textarea id="pf" rows="4" maxlength="2000">${p?esc(p.info||''):''}</textarea><label class="fl" for="pic">Ícone do item (imagem, opcional)</label><input id="pic" type="file" accept="image/png,image/jpeg,image/webp" onchange="pickIcn(this)"><label class="fl" for="pimg">Foto do produto (opcional)</label><input id="pimg" type="file" accept="image/png,image/jpeg,image/webp" onchange="pickImg(this)"><img id="pprev" alt="" style="max-width:150px;border-radius:10px;display:none"><label class="ckl"><input id="pa" type="checkbox"${!p||p.active?' checked':''}><span> Produto ativo (visível na loja)</span></label><button class="btn f" onclick="admSave()">Salvar produto</button></div>`);showPrev()}
+async function admSave(){const n=$('#pn').value.trim(),pr=parseFloat($('#pp').value);if(!n||isNaN(pr)||pr<0){toast('Nome e preço válidos são obrigatórios');return}
+const id=$('#pi').value,old=AD.products.find(p=>p.id===id)||{};
+const o={...old,dbid:id?old.dbid:undefined,cat:$('#pc').value,name:n,price:pr,icon:$('#pe').value||'🎮',desc:$('#pd').value,info:$('#pf').value,img:window._img||'',icn:window._icn||'',sec:$('#ps').value.trim(),old:parseFloat($('#po').value)||0,active:$('#pa').checked};
+try{await admApi('save',{product:toDb(o)});toast('Produto salvo');closeM();await loadProducts();await admReload()}catch(e){toast(e.message)}}
+function stockIsGamepass(){const p=AD.products.find(x=>String(x.dbid)===$('#sp')?.value);return !!p&&(p.cat==='gp'||p.cat==='gamepass_blox'||p.cat==='gamepass_vox')}
+function stockIsPhysical(){const p=AD.products.find(x=>String(x.dbid)===$('#sp')?.value);return !!p&&p.sec==='Frutas Físicas'}
+function stockProductChanged(){const p=AD.products.find(x=>String(x.dbid)===$('#sp')?.value),physical=!!p&&p.sec==='Frutas Físicas',gp=stockIsGamepass(),digital=$('#digital-stock-controls'),manual=$('#physical-stock-controls'),qty=$('#physical-stock-qty');if(digital)digital.hidden=physical;if(manual)manual.hidden=!physical;if(qty&&p)qty.value=String(Number(p.stock||0));const label=$('label[for="sl"]'),field=$('#sl');if(field){if(label)label.textContent=gp?'Código, link ou instrução de entrega (um por linha)':'Dados do item digital (um por linha)';field.placeholder=gp?'Ex.: código ou instrução necessária para entrega':'Conteúdo de entrega digital, sem compartilhar credenciais de terceiros';}const hint=$('#stock-hint');if(hint)hint.textContent=physical?'Frutas físicas: informe somente a quantidade disponível. A entrega será feita manualmente no jogo.':'Estoque digital: cadastre os itens de entrega automática. Não cadastre senhas de contas.'}
+function vEstoque(){const rows=AD.products.filter(p=>p.active).sort((a,b)=>(AD.counts[a.id]||0)-(AD.counts[b.id]||0)),first=AD.products[0],firstPhysical=!!first&&first.sec==='Frutas Físicas';
+return `<h1>Estoque</h1><p class="sub" id="stock-hint">Selecione um produto para ver o formato correto de cadastro.</p><div class="card2"><label class="fl" for="sp">Produto</label><select id="sp" onchange="stockProductChanged()">${AD.products.map(p=>`<option value="${esc(p.dbid)}">${esc(p.name)}</option>`).join('')}</select><div id="physical-stock-controls" ${firstPhysical?'':'hidden'}><label class="fl" for="physical-stock-qty">Quantidade disponível</label><input id="physical-stock-qty" type="number" min="0" max="100000" step="1" value="${Number(first?.stock||0)}"><p class="sub">A quantidade é reservada no checkout e consumida após a confirmação do pagamento.</p><button class="btn f" onclick="stkAct('physical_set')">Salvar quantidade</button></div><div id="digital-stock-controls" ${firstPhysical?'hidden':''}><label class="fl" for="sl">Itens digitais (um por linha)</label><textarea id="sl" rows="5"></textarea><div class="row"><button class="btn f" onclick="stkAct('add')">Adicionar ao estoque</button><button class="btn" onclick="stkAct('list')">Ver itens do produto</button></div></div><div id="so2" style="margin-top:12px"></div></div><h2>Situação do estoque</h2><div class="tw"><table class="tbl"><thead><tr><th>Produto</th><th>Disponível</th><th></th></tr></thead><tbody>${rows.map(p=>`<tr><td>${esc(p.name)}</td><td>${stBadge(AD.counts[p.id]||0)}</td><td class="acts"><button class="btn s" data-id="${esc(p.dbid)}" onclick="$('#sp').value=this.dataset.id;stockProductChanged();${p.sec==='Frutas Físicas'?'$(\'#physical-stock-qty\').focus()':'$(\'#sl\').focus()'}">Selecionar</button></td></tr>`).join('')}</tbody></table></div>`}
+async function stkAct(a,extra){const pid=$('#sp')&&$('#sp').value;if(!pid){toast('Escolha um produto');return}
+try{if(a==='physical_set'){const qty=Number($('#physical-stock-qty').value);if(!Number.isInteger(qty)||qty<0){toast('Informe uma quantidade inteira válida');return}const d=await admApi('physical_stock_set',{product_id:pid,quantity:qty});toast('Estoque físico atualizado: '+d.available+' disponível(is)');await admReload();$('#sp').value=pid;stockProductChanged();return}
+if(stockIsPhysical()){toast('Para fruta física, use o campo de quantidade.');return}
+if(a==='add'){const d=await admApi('stock_add',{product_id:pid,lines:$('#sl').value});toast(d.added+' item(ns) adicionado(s)');await admReload();$('#sp').value=pid;initServer();return stkAct('list')}
+if(a==='remove'){await admApi('stock_remove',{id:extra});await admReload();$('#sp').value=pid;initServer();return stkAct('list')}
+const d=await admApi('stock_list',{product_id:pid});$('#so2').innerHTML=d.items.length?d.items.map(i=>`<div class="srow"><span class="mono">${esc(i.secret)}${i.status==='reserved'?' <small>(reservado)</small>':''}</span>${i.status==='available'?`<button class="btn s" data-id="${esc(i.id)}" onclick="stkAct('remove',this.dataset.id)" aria-label="Remover item do estoque">Remover</button>`:''}</div>`).join(''):'<p class="sub">Nenhum item em estoque para este produto.</p>'}catch(e){toast(e.message)}}
+function vPedidos(){const L=AD.orders.filter(o=>!AD.ost||o.status===AD.ost);return `<div class="adm-h"><div><h1>Pedidos</h1><p class="sub">${L.length} pedido(s). Pagamentos aprovados permanecem registrados.</p></div><div class="row"><button class="btn s" onclick="admClearUnpaid()">Limpar pendentes não pagos</button><select aria-label="Status" onchange="AD.ost=this.value;admRender()"><option value="">Todos os status</option>${Object.keys(OST).map(k=>`<option value="${k}"${AD.ost===k?' selected':''}>${OST[k][0]}</option>`).join('')}</select></div></div>${ordTable(L)}`}
+function vAvaliacoes(){return `<h1>Avaliações</h1><p class="sub">Só clientes com compra paga conseguem avaliar. Apague o que for impróprio.</p>${AD.reviews.map(r=>`<div class="card2 rvw"><div><b>${esc(r.author)}</b> <span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span><p>${esc(r.body)}</p><small class="sub">${esc(fdt(r.created_at))}</small></div><button class="btn s" data-id="${esc(r.id)}" onclick="admDelRev(this.dataset.id)">Apagar</button></div>`).join('')||'<p class="sub">Nenhuma avaliação ainda.</p>'}`}
+async function admDelRev(id){if(!await askConfirm('Apagar esta avaliação?','Apagar avaliação?'))return;try{await admApi('review_delete',{id});toast('Avaliação apagada');await admReload();loadRevs()}catch(e){toast(e.message)}}
+function vPag(){const m=AD.mp;if(!m)return '<h1>Pagamentos</h1><p class="sub">Verificando a conexão com o Mercado Pago…</p>';const e=m.env||{};
+const row=(l,ok,t)=>`<div class="chk"><span>${l}</span>${ok?bdg(t,'ok'):bdg(t,'bad')}</div>`;
+return `<h1>Pagamentos</h1><p class="sub">Conexão da loja com o Mercado Pago.</p><div class="card2">${row('Access Token na Vercel',e.token,e.token?'Configurado':'Faltando')}${row('Credencial aceita pelo Mercado Pago',!!m.valid,m.valid?('Conta '+((m.account&&m.account.nickname)||'conectada')):(e.token?'Recusada':'Sem token'))}${row('Assinatura secreta do webhook',e.secret,e.secret?'Configurada':'Faltando')}${row('Endereço do site (SITE_URL)',e.site,e.site?'Configurado':'Faltando')}<button class="btn" onclick="admMp(true)">Verificar de novo</button></div><h2>Webhook</h2><p class="sub">Cadastre este endereço no Mercado Pago (Suas integrações → Webhooks), com o evento <b>Pagamentos</b>:</p><div class="copy"><code>${esc(m.webhookUrl||'')}</code><button class="btn s" data-c="${esc(m.webhookUrl||'')}" onclick="navigator.clipboard.writeText(this.dataset.c).then(()=>toast('Copiado'))">Copiar</button></div>${m.valid&&e.secret&&e.site?'<div class="okbox">Tudo certo: a loja já pode receber pagamentos. Faça uma compra de teste para confirmar a entrega.</div>':'<div class="alert"><p>Faltam itens acima. As variáveis ficam na Vercel, em Settings → Environment Variables (MP_ACCESS_TOKEN, MP_WEBHOOK_SECRET e SITE_URL). Depois, faça um Redeploy.</p></div>'}`}
+async function admDeliverOrder(id){if(!await askConfirm('Confirma que a fruta física deste pedido já foi entregue ao cliente dentro do Blox Fruits?','Confirmar entrega?'))return;try{await admApi('mark_physical_delivery',{id});toast('Entrega marcada como concluída');await admReload()}catch(e){toast(e.message)}}
+async function admCancelOrder(id){if(!await askConfirm('Cancelar este pedido pendente? O registro será ocultado da lista, mas ficará preservado no banco.','Cancelar pedido?'))return;try{await admApi('cancel_order',{id});toast('Pedido cancelado e removido da lista');await admReload()}catch(e){toast(e.message)}}
+async function admClearUnpaid(){if(!await askConfirm('Ocultar todos os pedidos pendentes, expirados ou cancelados sem pagamento vinculado? Os registros serão preservados e pagamentos aprovados não serão afetados.','Limpar pedidos não pagos?'))return;try{const r=await admApi('clear_unpaid_orders');toast((r.hidden||0)+' pedido(s) removido(s) da lista');await admReload()}catch(e){toast(e.message)}}
+async function admClearRecent(){if(!await askConfirm('Ocultar os 8 pedidos mais recentes somente do resumo? Eles continuarão no histórico de pedidos e no banco.','Ocultar pedidos recentes?'))return;try{const r=await admApi('clear_recent');toast(r.hidden+' pedido(s) ocultado(s) do resumo');await admReload()}catch(e){toast(e.message)}}
+async function admMp(show){try{AD.mp=await admApi('mp_status')}catch(e){AD.mp={env:{},valid:false,webhookUrl:''};if(show)toast(e.message)}if(!$('#adm').hidden&&(AD.tab==='pagamentos'||AD.tab==='resumo'))admRender()}
+async function importLocal(){if(!await askConfirm('Importar o catálogo padrão para o banco? Produtos que já existem (mesma categoria e nome) são ignorados e nada é apagado.','Importar catálogo?'))return;
+let src=null;try{const r=await fetch('produtos.json',{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length)src=d}}catch(e){}
+if(!src)src=SEED;const rows=src.map(p=>toDb({...p,dbid:undefined,active:true}));let n=0,s=0;
+try{for(let i=0;i<rows.length;i+=15){const d=await admApi('import',{products:rows.slice(i,i+15)});n+=d.imported;s+=d.skipped}toast(n+' importado(s), '+s+' já existia(m)');await loadProducts();await admReload()}catch(e){toast(e.message)}}
+async function bulkIcn(inp){let n=0;const miss=[];for(const f of inp.files){const t=nz(f.name.replace(/\.[^.]+$/,''));if(!t)continue;const hit=AD.products.filter(p=>{const b=p.name.split('[')[0];return b.split(/\s+/).some(w=>nz(w)===t)||nz(b).replace(/perm$/,'')===t});if(!hit.length){miss.push(f.name);continue}const d=await icnFrom(f);if(!d){miss.push(f.name);continue}
+for(const p of hit){try{await admApi('save',{product:toDb({...p,icn:d})});n++}catch(e){miss.push(f.name)}}}
+await loadProducts();await admReload();toast(n+' produto(s) atualizado(s)'+(miss.length?'. Sem correspondência: '+miss.join(', '):''))}
+
+let STOCK=null,SERVER=false;
+const sold=p=>!!p.out||(SERVER&&!(STOCK[p.id]>0));
+const stTag=p=>SERVER?(sold(p)?'<span class="so">Esgotado</span>':'<span class="ok">Em estoque: '+STOCK[p.id]+'</span>'):'';
+const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k)||'';sessionStorage.setItem(k,v)}catch(e){return ''}};
+async function initServer(){try{const r=await fetch('/api/stock',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(!d||!d.counts)return;STOCK=d.counts;SERVER=true;render();}catch(e){}}
+function delHtml(d){if(d.manual_delivery_status==='pending')return `<h2>✅ Pagamento confirmado</h2><p class="sub">Sua fruta física está reservada. A equipe da Eclipse Store fará a entrega manual no Blox Fruits e atualizará o pedido quando concluir.</p><div class="warn">Status: aguardando entrega no jogo.</div>`;if(d.manual_delivery_status==='delivered')return `<h2>✅ Entrega concluída</h2><p class="sub">A equipe marcou a entrega da fruta física como concluída no Blox Fruits.</p>`;return `<h2>✅ Pedido pago</h2><p class="sub">Sua entrega digital está disponível abaixo. Não compartilhe dados de acesso com ninguém.</p>${(d.delivered||[]).map(a=>`<div class="box" style="margin-bottom:10px"><h3>${esc(a.produto)}</h3><p style="word-break:break-all"><b>${esc(a.conteudo)}</b></p>${a.extra?`<p>${esc(a.extra)}</p>`:''}<button class="btn s" style="margin-top:8px" data-c="${esc(a.conteudo)}" onclick="navigator.clipboard.writeText(this.dataset.c).then(()=>toast('Copiado'))">Copiar</button></div>`).join('')}${d.review?'<div class="warn">Alguma parte do pedido precisa de conferência. Fale com o suporte.</div>':''}`}
+async function showDelivery(id){if(!me){authM('login');toast('Entre na sua conta para ver o pedido');return}
+try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+let shown=false;for(let i=0;i<40;i++){let d=null;try{d=await api('/api/order?id='+encodeURIComponent(id))}catch(e){toast(e.message);return}
+if(d.manual_delivery_status){openM(delHtml(d));return}if(d.delivered){openM(delHtml(d));return}
+if(d.status==='pending'){if(!shown){openM(`<h2>⏳ Aguardando pagamento</h2><p class="sub">Assim que o pagamento for confirmado, sua conta aparece aqui. Pode levar alguns segundos.</p>`);shown=true}await new Promise(r=>setTimeout(r,4000));continue}
+if(d.status==='expired'||d.status==='cancelled'){openM('<h2>Pedido expirado</h2><p class="sub">Este pedido não foi pago a tempo. Faça um novo pedido.</p>');return}
+break}
+if(shown)openM('<h2>Pedido</h2><p class="sub">Ainda aguardando a confirmação. Veja depois em 📦 Pedidos.</p>')}
+function themeOf(p){const n=(p.name||'').toUpperCase(),s=p.sec||'';
+const F={DRAGON:['#f97316','#431407'],MAGNET:['#ef4444','#450a0a'],CONTROL:['#38bdf8','#082f49'],KITSUNE:['#f59e0b','#451a03'],YETI:['#7dd3fc','#0c4a6e'],TIGER:['#fb923c','#431407'],SPIRIT:['#a78bfa','#2e1065'],GAS:['#a3e635','#1a2e05'],DOUGH:['#f472b6','#500724'],'T-REX':['#4ade80','#052e16'],GRAVITY:['#8b5cf6','#2e1065'],LIGHTNING:['#facc15','#422006'],PORTAL:['#38bdf8','#172554'],CREATION:['#2dd4bf','#042f2e'],BUDDHA:['#fbbf24','#451a03'],MAGMA:['#ef4444','#450a0a'],LIGHT:['#fde047','#422006'],EAGLE:['#cbd5e1','#1e293b'],ICE:['#67e8f9','#083344'],FLAME:['#fb923c','#431407'],SOULFIRE:['#fb7185','#4c0519']};
+const m=n.match(/^([A-Z0-9-]+) PERM/);if(m&&F[m[1]])return F[m[1]];
+if(/SOULFIRE/.test(n))return F.SOULFIRE;
+if(s==='Jujutsu Shenanigans')return['#818cf8','#1e1b4b'];
+if(s==='Brookhaven RP')return['#22c55e','#052e16'];
+if(s==='Steal a Brainrot')return['#fb923c','#431a07'];
+if(/^CAIXA/.test(n))return['#eab308','#422006'];
+if(s==='Raça V4 FULL')return['#a78bfa','#1e1b4b'];
+if(s==='Fruta no Inventário')return['#f43f5e','#4c0519'];
+if(s==='Contas do Blox Fruits')return['#38bdf8','#082f49'];
+if(p.cat==='gp')return['#ec4899','#4a044e'];
+return['#a855f7','#2e1065']}
+function tagOf(p){const n=(p.name||'').toUpperCase(),s=p.sec||'';if(/ PERM /.test(n)||s==='Frutas Permanentes')return'PERMANENTE';if(p.cat==='gp'||p.cat==='gamepass_blox'||p.cat==='gamepass_vox')return'GAMEPASS';if(/^CONTA/.test(n))return'CONTA';if(/^CAIXA/.test(n))return'CAIXA';return'DIGITAL'}
+function bnr(p){const n=p.name||'',[a,d]=themeOf(p),L=(p.bn||[n,'','']),l1=L[0]||'',l2=L[1]||'',sb=L[2]||'',tg=tagOf(p);
+const fs=(t,mx)=>Math.max(14,Math.min(mx,Math.floor(200/Math.max(1,t.length*.74))));
+const tx=(t,y,f,c)=>t?`<text x="252" y="${y}" font-size="${f}" fill="${c}" font-family="Impact,'Arial Black','Archivo Black',sans-serif" font-weight="900" font-style="italic" stroke="#000" stroke-opacity=".4" stroke-width="1.2" paint-order="stroke">${esc(t)}</text>`:'';
+const two=!!l2,bw=18+tg.length*8.2;
+const art=safeImg(p.icn)?`<image href="${safeImg(p.icn)}" x="70" y="88" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>`:`<text x="130" y="190" font-size="92" text-anchor="middle" font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">${esc(p.ic||p.icon||'🎮')}</text>`;
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${d}"/><stop offset="1" stop-color="#07060b"/></linearGradient><radialGradient id="r" cx=".27" cy=".5" r=".6"><stop offset="0" stop-color="${a}" stop-opacity=".55"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient><linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${a}" stop-opacity="0"/><stop offset=".5" stop-color="${a}" stop-opacity=".35"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></linearGradient></defs><rect width="480" height="300" fill="url(#g)"/><rect width="480" height="300" fill="url(#r)"/><path d="M0 60H480M0 120H480M0 180H480M0 240H480M80 0V300M200 0V300M320 0V300M440 0V300" stroke="${a}" stroke-opacity=".07"/><path d="M300 -10L500 190V240L260 0Z" fill="url(#s)"/><circle cx="130" cy="150" r="96" fill="${a}" fill-opacity=".1"/><circle cx="130" cy="150" r="84" fill="#0b0714" fill-opacity=".85" stroke="${a}" stroke-width="3"/><circle cx="130" cy="150" r="96" fill="none" stroke="${a}" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 7"/>${art}<rect x="18" y="16" width="${bw}" height="24" rx="12" fill="${a}"/><text x="${18+bw/2}" y="33" font-size="12" font-weight="800" fill="#0b0714" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="1">${esc(tg)}</text>${tx(l1,two?128:150,fs(l1,40),'#fff')}${tx(l2,two?172:0,fs(l2,34),a)}<text x="252" y="${two?200:176}" font-size="12" fill="#fff" fill-opacity=".85" font-family="Arial,sans-serif" font-weight="700" letter-spacing=".5">${esc(sb)}</text><rect y="268" width="480" height="32" fill="#000" fill-opacity=".5"/><text x="18" y="289" font-size="11" fill="#fff" fill-opacity=".8" font-family="Arial,sans-serif" font-weight="700" letter-spacing="2">ECLIPSE STORE</text><text x="462" y="289" font-size="11" fill="${a}" text-anchor="end" font-family="Arial,sans-serif" font-weight="700" letter-spacing="1.5">ENTREGA DIGITAL</text><rect x="1.5" y="1.5" width="477" height="297" rx="6" fill="none" stroke="${a}" stroke-opacity=".5" stroke-width="2"/></svg>`;
+return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+
+const pct=p=>p.old?Math.round((1-p.price/p.old)*100):0;
+const priceH=p=>p.from&&!(Number(p.price)>0)?'<div class="pold"></div><div class="pr">Preço a definir</div><div class="pix">Valor será atualizado antes da abertura das vendas</div>':`<div class="pold">${p.old?`<s>${R(p.old)}</s><span class="off">↘ ${pct(p)}% OFF</span>`:''}</div><div class="pr">${R(p.price)}${p.from?'+':''}</div><div class="pix">À vista no Pix</div>`;
+const SECN={'Gamepass':'Gamepass do Blox Fruits','Frutas Permanentes':'Frutas Permanentes do Blox Fruits','Gamepass Vox Seas':'Gamepass Vox Seas'};
+const slug=k=>'sec-'+k.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-');
+function jumpSec(id){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
+function secNav(l){const k=[...new Set(l.map(p=>p.sec||''))].filter(Boolean);return k.length>1?`<nav class="secnav" aria-label="Jogos e seções">${k.map(x=>`<a href="#" onclick="jumpSec('${slug(x)}');return false">${esc(SECN[x]||x)}</a>`).join('')}</nav>`:''}
+function grp(l){const g=[];l.forEach(p=>{const k=p.sec||'';let x=g.find(y=>y[0]===k);if(!x)g.push(x=[k,[]]);x[1].push(p)});const order=key=>l[0]?.cat==='contas_blox'?({'Fruta no Inventário':0,'Caixas do Blox Fruits':1,'Contas do Blox Fruits':2,'Raça V4 FULL':3}[key]??9):l[0]?.cat==='gamepass_vox'?({'Gamepass Vox Seas':0}[key]??9):9;g.sort((a,b)=>order(a[0])-order(b[0]));return g.map(([k,a])=>(k==='Frutas Físicas'?'<div class="fruit-section-panel" id="'+slug(k)+'"><span>COLEÇÃO ESPECIAL</span><strong>FRUTAS FÍSICAS</strong><small>As frutas do Blox Fruits para entrega no inventário</small></div>':k?`<span class="chip" id="${slug(k)}">${esc(SECN[k]||k)}</span>`:'')+`<div class="grid">${a.map(cardH).join('')}</div>`).join('')}
+const safeImg=u=>{u=String(u||'').trim();if(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u))return u;if(/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/[^\s"'<>]*)?$/i.test(u))return u;if(/^\/(?!\/)[^\s"'<>]*$/.test(u))return u;return ''};
+const physicalFruitImages={
+portal:'https://wiki-media.bloxodes.com/994732206/fruits/portal-38f3800033d247f2.webp',
+lightning:'https://wiki-media.bloxodes.com/994732206/fruits/lightning-58440a192cc0254d.webp',
+pain:'https://wiki-media.bloxodes.com/994732206/fruits/pain-de81d21cc8060837.webp',
+blizzard:'https://wiki-media.bloxodes.com/994732206/fruits/blizzard-0d3b138ad75583a4.webp',
+gravity:'https://wiki-media.bloxodes.com/994732206/fruits/gravity-fdf048d6fc36ff5c.webp',
+mammoth:'https://wiki-media.bloxodes.com/994732206/fruits/mammoth-b47fb34f193e0534.webp',
+'t-rex':'https://wiki-media.bloxodes.com/994732206/fruits/t-rex-8fbb54e949e73710.webp',
+dough:'https://wiki-media.bloxodes.com/994732206/fruits/dough-0726ab9a5fd640ed.webp',
+shadow:'https://wiki-media.bloxodes.com/994732206/fruits/shadow-a67dc6e6eb8f3827.webp',
+venom:'https://wiki-media.bloxodes.com/994732206/fruits/venom-576f96e15e64eac0.webp',
+gas:'https://wiki-media.bloxodes.com/994732206/fruits/gas-005b4b155417c76e.webp',
+spirit:'https://wiki-media.bloxodes.com/994732206/fruits/spirit-ac5edcd55fbe6411.webp',
+tiger:'https://wiki-media.bloxodes.com/994732206/fruits/tiger-78947303bcd6952d.webp',
+yeti:'https://wiki-media.bloxodes.com/994732206/fruits/yeti-594f4911b4f3c25f.webp',
+magnet:'https://wiki-media.bloxodes.com/994732206/fruits/magnet-896b3a0f6578535a.webp',
+kitsune:'https://wiki-media.bloxodes.com/994732206/fruits/kitsune-bd72fada54eaca03.webp',
+control:'https://cdn.shopify.com/s/files/1/0700/1836/7797/files/Permanent_Control_Fruit.webp?v=1768480766',
+dragon:'https://static.wikia.nocookie.net/roblox-blox-piece/images/4/4b/Dragon_%28East%29_Fruit.png/revision/latest/scale-to-width-down/1200?cb=20241222155214',
+buddha:'https://blox-fruits.com/wp-content/uploads/2023/10/Buddha-Fruit-Blox-Fruits.webp',
+magma:'https://blox-fruits.com/wp-content/uploads/2023/10/Magma-Fruit-Blox-Fruits.webp',
+light:'https://blox-fruits.com/wp-content/uploads/2023/10/Light-Fruit-Blox-Fruits.webp',
+eagle:'https://blox-fruits.com/wp-content/uploads/2023/10/Falcon-Fruit-Blox-Fruits.webp',
+ice:'https://blox-fruits.com/wp-content/uploads/2023/10/Ice-Fruit-Blox-Fruits.webp',
+flame:'https://blox-fruits.com/wp-content/uploads/2023/10/Flame-Fruit-Blox-Fruits.webp',
+creation:'https://blox-fruits.com/wp-content/uploads/2023/10/Barrier-Fruit-Blox-Fruits.webp'
+};
+const fruitImageKey=name=>{const n=String(name||'').toLowerCase();if(n.includes('bundle'))return '';const aliases=[['lightning',['lightning','rumble']],['t-rex',['t-rex','trex']],['creation',['creation','barrier']],['buddha',['buddha']],['magma',['magma']],['eagle',['eagle','falcon']],['flame',['flame']],['dragon',['dragon']],['light',['light perm','light fruit']],['ice',['ice']],['magnet',['magnet']],['kitsune',['kitsune']],['control',['control']],['portal',['portal']],['pain',['pain']],['blizzard',['blizzard']],['gravity',['gravity']],['mammoth',['mammoth']],['dough',['dough']],['shadow',['shadow']],['venom',['venom']],['gas',['gas','gás']],['spirit',['spirit']],['tiger',['tiger']],['yeti',['yeti']]];for(const [key,words] of aliases)if(words.some(w=>n.includes(w)))return key;return ''};
+const catalogProductImages=[
+{match:p=>p.sec==='Raça V4 FULL',src:'https://cdn.sharpify.com.br/sharpify-public/54b4569b-7e14-4b4a-977b-8ab0d9c63305.webp'},
+{match:p=>/3x mythical scroll/i.test(p.name),src:'https://www.game.guide/_next/image?q=75&url=%2Fimages%2Fblox-fruits%2F3x-mythical-scroll.webp&w=640'},
+{match:p=>/5x legendary scroll/i.test(p.name),src:'https://bloxify.net/cdn/shop/files/5x-Legendary-Scrolls.png?v=1767778161'},
+{match:p=>/dark blade/i.test(p.name),src:'https://bloxfruitswiki.org/branding/live/logo.png'},
+{match:p=>/soulfire bundle/i.test(p.name),src:'https://sevenblox.com.br/img/303'},
+{match:p=>p.sec==='Caixas do Blox Fruits'&&/frutas físicas/i.test(p.name),src:'https://bloxfruitswiki.org/wiki/_assets/img/cce24279f4239419d28b999a5f096557.webp'},
+{match:p=>/fruit notifier/i.test(p.name),src:'https://cdn-offer-photos.zeusx.com/b25f49e4-1f83-4670-89a7-073182c6c074.jpg'},
+{match:p=>/2x money/i.test(p.name)&&p.sec==='Steal a Brainrot',src:'https://img.ssegold.com/images/items/all-server-2x-money.png'},
+{match:p=>/2x money/i.test(p.name),src:'https://cdn-offer-photos.zeusx.com/fd640a64-2e3c-4c1f-a8eb-ef9b9adbfb43.jpg'},
+{match:p=>/2x mastery/i.test(p.name),src:'https://cdn.shopify.com/s/files/1/0700/1836/7797/files/2x_Mastery.webp?v=1768482257'},
+{match:p=>/2x boss drops/i.test(p.name),src:'https://storage.beee.pro/game_items/2818/GBGlhqJOP6aO8XOKs5LkDtUHAjpaUYRlRieBNozV.png'},
+{match:p=>/\+1 storage/i.test(p.name),src:'https://production-gameflipusercontent.fingershock.com/us-east-1%3Afb734757-12d5-41e6-bcf8-7cea2582901c/f30d50cd-bd8d-4ee7-b1d2-bdf0fc4f9ad2/8817eb60-82bb-42fb-b46f-cbf29651ec7d/640x640.webp'},
+{match:p=>/fast boats/i.test(p.name),src:'https://cdn-offer-photos.zeusx.com/52cdefdb-a17e-4f3f-862b-f27db0aa9e06.jpg'},
+{match:p=>/mythical scroll/i.test(p.name),src:'https://bloxfruits.puffermeme.com.tw/assets/img/scrolls/mythical_scroll.webp'},
+{match:p=>/legendary scroll/i.test(p.name),src:'https://bloxfruitswiki.org/wiki/_assets/img/0a6a7427cf8116f62903110fd46e9eb7.webp'},
+{match:p=>p.sec==='Brookhaven RP'&&/premium/i.test(p.name),src:'https://static.wikia.nocookie.net/official-brookhaven/images/1/1d/Premium_Pass.png/revision/latest?cb=20250513175334'},
+{match:p=>p.sec==='Brookhaven RP'&&/estates/i.test(p.name),src:'https://static.wikia.nocookie.net/official-brookhaven/images/e/e4/Estates_Unlocked.png/revision/latest?cb=20250513174556'},
+{match:p=>p.sec==='Brookhaven RP'&&/vip/i.test(p.name),src:'https://static.wikia.nocookie.net/official-brookhaven-rp/images/8/8b/GamepassesMain.png/revision/latest/scale-to-width-down/1200?cb=20250710122040'},
+{match:p=>p.sec==='Steal a Brainrot'&&/vip/i.test(p.name),src:'https://staticg.sportskeeda.com/editor/2025/08/5972d-17546889583634-1920.jpg?w=1200'},
+{match:p=>p.sec==='Jujutsu Shenanigans'&&/awakening outfits/i.test(p.name),src:'https://d1x91p7vw3vuq8.cloudfront.net/itemku-upload/2025216/uy6pxk5ss5pbsowguukmkt.jpg'},
+{match:p=>p.sec==='Jujutsu Shenanigans'&&/custom kill sound/i.test(p.name),src:'https://d1x91p7vw3vuq8.cloudfront.net/itemku-upload/2026213/naydre29otk6jj7o6gllai.jpg'},
+{match:p=>p.sec==='Jujutsu Shenanigans'&&/more build saves/i.test(p.name),src:'https://production-gameflipusercontent.fingershock.com/us-east-1%3A52cd16f8-81c7-42de-954f-a7629f6dbcd7/77b1f3ca-c010-454e-a047-2e778218a253/fb24b25c-bb69-4778-92ef-0d2351cbd3fd/640x640.webp'},
+{match:p=>p.sec==='Jujutsu Shenanigans'&&/more emote slots/i.test(p.name),src:'https://jujutsushenaniganswiki.com/wiki/_assets/img/b85c481953a89abbb12f4bab51ad4277.webp'},
+{match:p=>p.sec==='Jujutsu Shenanigans'&&/early access/i.test(p.name),src:'https://cdn-offer-photos.zeusx.com/f8125018-732d-4a35-897a-26f8d0b94431.jpg'},
+{match:p=>p.sec==='Jujutsu Shenanigans'&&/second emotes page/i.test(p.name),src:'https://jujutsushenaniganswiki.com/wiki/_assets/img/b85c481953a89abbb12f4bab51ad4277.webp'},
+{match:p=>p.sec==='Caixas do Blox Fruits'&&/magnet/i.test(p.name),src:physicalFruitImages.magnet},
+{match:p=>p.sec==='Caixas do Blox Fruits'&&/dragon/i.test(p.name),src:physicalFruitImages.dragon},
+{match:p=>p.sec==='Fruta no Inventário',src:'https://img.gamemarket.com.br/general/general-1778171536038-674005384.webp'},
+{match:p=>p.sec==='Contas do Blox Fruits',src:'https://s3-images.playhub.com/offer/a11ee7c5-66f3-457b-8ab3-48881a52430a/OxzkPy9CFRtRh3ZKsZBLiM6rd7XkbvKssQc5rmUL.jpg'},
+{match:p=>p.sec==='Caixas do Blox Fruits'&&/frutas físicas/i.test(p.name),src:'https://img.gamemarket.com.br/general/general-1778171536038-674005384.webp'},
+{match:p=>p.sec==='Caixas do Blox Fruits'&&/gamepass/i.test(p.name),src:'https://bloxfruitswiki.org/branding/live/logo.png'}
+];
+const productImg=(src,p,cls,alt)=>{const fallback=bnr(p);return '<img class="'+(cls||'product-art')+'" loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(alt||p.name)+'" onerror="if(this.dataset.fallbackTried){this.onerror=null;this.style.display=\'none\';this.parentElement.classList.add(\'image-unavailable\')}else{this.dataset.fallbackTried=\'1\';this.src=\''+fallback+'\'}">'};
+const fruitMosaic=(keys,label)=>'<div class="es-fruit-mosaic" role="img" aria-label="'+label+'">'+keys.map(k=>'<img loading="lazy" decoding="async" src="'+physicalFruitImages[k]+'" alt="" onerror="this.onerror=null;this.style.display=\'none\'">').join('')+'</div>';
+const imT=p=>{const nm=String(p.name||'').toLowerCase(),physical=String(p.sec||'').toLowerCase()==='frutas físicas',permanent=String(p.sec||'').toLowerCase()==='frutas permanentes',key=fruitImageKey(nm);
+const savedImage=safeImg(p.img);if(savedImage)return productImg(savedImage,p,'product-art',p.name);
+if(p.cat==='gamepass_vox'){const seedVox=SEED.find(x=>String(x.id)===String(p.id));const voxSrc=safeImg(p.img)||safeImg(seedVox&&seedVox.img);if(voxSrc)return productImg(voxSrc,p,'product-art vox-seas-art',p.name+' — arte oficial do Vox Seas');}
+if(/conta com raça draco v4 full/i.test(p.name||''))return productImg('https://cdn-offer-photos.zeusx.com/f83820b1-0ec4-455b-ae16-be7c482ac1bf.jpg',p,'product-art draco-character-art','Personagem usando a raça Draco V4 no Blox Fruits');
+if(/conta com fruta m[ií]tica aleat[oó]ria/i.test(nm))return fruitMosaic(['kitsune','tiger','yeti','control'],'Frutas míticas disponíveis em conta de Blox Fruits');
+if(/conta com fruta no invent[aá]rio/i.test(nm))return fruitMosaic(['kitsune','dough','t-rex','portal'],'Frutas disponíveis no inventário de Blox Fruits');
+if(/contas com godhuman/i.test(p.name||''))return productImg('https://prod.assets.earlygamecdn.com/images/Blox-Fruits-Dragon-Update.jpg?transform=Article+Webp',p,'product-art account-gameplay-art','Arte geral de gameplay do Blox Fruits');
+if(/contas com shark anchor/i.test(p.name||''))return productImg('https://prod.assets.earlygamecdn.com/images/Blox-Fruits-Dragon-Update.jpg?transform=Article+Webp',p,'product-art account-gameplay-art','Arte geral de gameplay do Blox Fruits');
+if(/conta com raça v4 full/i.test(p.name||''))return productImg('https://cdn-offer-photos.zeusx.com/36f276df-06da-4221-ad43-fd11c51c72c9.jpg',p,'product-art account-gameplay-art','Exemplo ilustrativo de personagem e inventário no Blox Fruits');
+if(/caixa de gamepass e frutas permanentes/.test(nm))return fruitMosaic(['kitsune','tiger','yeti','control'],'Frutas permanentes incluídas em combos de Blox Fruits');
+if(/caixa de frutas f[ií]sicas/.test(nm))return productImg('https://ultimatebloxx.com/cdn/stores/9973/packages/icons/19f64ee8-f503-477e-abfe-d8691cf39670.png',p,'product-art es-box-art','Caixa aberta com frutas físicas do Blox Fruits');
+if(/pacote com os 6 gamepasses/.test(nm))return productImg('https://cdn-offer-photos.zeusx.com/f06ae158-eb1b-46bb-8f63-af3dc0c0b6c1.jpg',p,'product-art','Pacote com seis gamepasses de Jujutsu Shenanigans');
+if(/conta com fruta m[ií]tica aleat[oó]ria/.test(nm))return fruitMosaic(['kitsune','tiger','yeti','control'],'Exemplos de frutas míticas no inventário');
+if(/conta com fruta no invent[aá]rio/.test(nm))return fruitMosaic(['kitsune','dough','t-rex','portal'],'Exemplos de frutas no inventário');
+if(/combo fruta/.test(nm))return fruitMosaic(['portal','dough','lightning','kitsune'],'Ilustração de combo com frutas do Blox Fruits');
+if(/godhuman/i.test(nm))return productImg('https://api.ultimatenotifier.app/cdn/a969170d-e667-4774-88d4-b0286315ca13.png',p,'product-art',p.name);
+if((physical||permanent)&&key&&physicalFruitImages[key])return productImg(physicalFruitImages[key],p,'fruit-art','Fruta '+p.name);
+const art=catalogProductImages.find(x=>x.match(p));if(art)return productImg(art.src,p,'product-art',p.name);
+const direct=safeImg(p.img);if(direct)return productImg(direct,p,'product-art',p.name);
+return p.bn?productImg(bnr(p),p,'product-art',p.name):esc(p.icon||'🎮')};
+function showPrev(){const e=$('#pprev');if(!e)return;e.src=window._img||'';e.style.display=window._img?'block':'none'}
+async function pickImg(inp){const f=inp.files&&inp.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){toast('Use uma imagem PNG, JPG ou WebP.');inp.value='';return}if(f.size>8*1024*1024){toast('A imagem deve ter até 8 MB.');inp.value='';return}const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{let scale=Math.min(1,1200/Math.max(im.width,im.height)),data='';for(let attempt=0;attempt<7;attempt++){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);data=c.toDataURL('image/jpeg',Math.max(.48,.82-attempt*.06));if(data.length<=360000)break;scale*=.82}if(data.length>390000){toast('Não foi possível compactar a imagem. Escolha outra.');return}window._img=data;showPrev();const id=$('#pi')&&$('#pi').value;if(id){toast('Salvando imagem do produto…');admSave()}else toast('Imagem carregada. Preencha os dados e salve o novo produto para gravá-la.')} ;im.onerror=()=>toast('Imagem inválida');im.src=fr.result};fr.onerror=()=>toast('Não foi possível ler a imagem.');fr.readAsDataURL(f)}
+const icnFrom=f=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const k=Math.min(128/im.width,128/im.height),w=im.width*k,h=im.height*k;c.getContext('2d').drawImage(im,(128-w)/2,(128-h)/2,w,h);res(c.toDataURL('image/png'))};im.onerror=()=>res('');im.src=fr.result};fr.onerror=()=>res('');fr.readAsDataURL(f)});
+async function pickIcn(inp){if(inp.files[0]){window._icn=await icnFrom(inp.files[0]);toast(window._icn?'Ícone carregado':'Imagem inválida')}}
+const nz=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+async function loadRevs(){try{const d=await api('/api/review');revs=d.reviews||[]}catch(e){revs=[]}drawRevs()}
+function drawRevForm(){const f=$('#rform');if(!f)return;
+f.innerHTML=me?`<div class="box" style="margin:18px auto 0;max-width:520px;text-align:left"><h3>Avalie sua compra</h3><p class="sub" style="margin-bottom:8px">Só clientes com compra confirmada podem avaliar. Sua avaliação é publicada com seu primeiro nome.</p><div class="f2"><label for="rs" style="color:var(--m);font-size:.9rem">Nota</label><select id="rs"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><label for="rt" style="color:var(--m);font-size:.9rem">Comentário</label><textarea id="rt" rows="3" maxlength="600" placeholder="Conte como foi sua compra"></textarea><label class="ckl"><input type="checkbox" id="rc"><span> Autorizo a exibição pública do meu primeiro nome e do meu comentário.</span></label><button class="btn f" onclick="addRev()">Enviar avaliação</button></div></div>`:`<div class="box" style="margin:18px auto 0;max-width:520px"><p class="sub" style="margin-bottom:10px">Só clientes com compra confirmada podem avaliar. Entre na sua conta para enviar sua avaliação.</p><button class="btn" onclick="authM('login')">Entrar</button></div>`}
+function drawRevs(){const ini=n=>n.split(' ').filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase();
+$('#revs').innerHTML=revs.length?`<div class="car"><button class="btn s" onclick="sl(-1)" aria-label="Anterior">‹</button><div class="trk" id="trk">${revs.map(r=>`<div class="rv"><div class="rh"><span class="av" aria-hidden="true">${esc(ini(r.author))}</span><div><b>${esc(r.author)}</b> <small>✔ Compra verificada</small><br><small>📅 ${esc(new Date(r.created_at).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}))}</small></div></div><p>“${esc(r.body)}”</p><div class="stars" role="img" aria-label="Nota ${r.rating} de 5">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div></div>`).join('')}</div><button class="btn s" onclick="sl(1)" aria-label="Próximo">›</button></div>`:`<div class="box"><p>Ainda não há avaliações. Seja o primeiro comprador a avaliar a Eclipse Store.</p></div>`;drawRevForm()}
+function sl(d){const t=$('#trk');if(t)t.scrollBy({left:d*300,behavior:'smooth'})}
+async function addRev(){const t=$('#rt').value.trim();if(t.length<5){toast('Escreva um comentário com pelo menos 5 caracteres');return}if(!$('#rc').checked){toast('Marque a autorização para exibir sua avaliação');return}
+try{await api('/api/review',{rating:+$('#rs').value,text:t});toast('Avaliação enviada. Obrigado!');await loadRevs()}catch(e){toast(e.message)}}
+(function(){const c=$('#pt'),x=c.getContext('2d');let w,h,a=[];function rs(){w=c.width=innerWidth;h=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<85;i++)a.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+.6,v:Math.random()*.45+.12,o:Math.random()*.6+.25});
+(function f(){x.clearRect(0,0,w,h);for(const p of a){p.y-=p.v;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba(192,132,252,'+p.o+')';x.shadowBlur=10;x.shadowColor='#a855f7';x.fill()}requestAnimationFrame(f)})()})();
+/* ----- Partículas do herói (brasas roxas e azuis subindo) ----- */
+(function(){const c=document.getElementById('hp');if(!c)return;const x=c.getContext('2d');let w=0,h=0,a=[];
+const col=['192,132,252','168,85,247','124,58,237'];
+function mk(init){const r=Math.random()*3+.8;return{x:Math.random()*w,y:init?Math.random()*h:h+10,r,v:Math.random()*.7+.25,dx:(Math.random()-.5)*.35,o:Math.random()*.7+.3,c:col[Math.floor(Math.random()*col.length)],t:Math.random()*6.28,s:Math.random()*.04+.01}}
+function rs(){const b=c.parentElement.getBoundingClientRect();w=c.width=Math.max(1,Math.floor(b.width));h=c.height=Math.max(1,Math.floor(b.height));const n=w<760?55:120;a=[];for(let i=0;i<n;i++)a.push(mk(true))}
+rs();addEventListener('resize',rs);
+(function f(){x.clearRect(0,0,w,h);x.globalCompositeOperation='lighter';for(const p of a){p.y-=p.v;p.x+=p.dx+Math.sin(p.t)*.25;p.t+=p.s;if(p.y<-12){Object.assign(p,mk(false))}const tw=.65+.35*Math.sin(p.t*3);const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,'rgba('+p.c+','+(p.o*tw)+')');g.addColorStop(1,'rgba('+p.c+',0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,7);x.fill()}requestAnimationFrame(f)})()})();
+/* ===== Supabase + API (frontend só usa a anon key; a segurança real está no RLS e no servidor) ===== */
+let sb=null,LIVE=false,busy=false;
+const fromDb=r=>{const p={id:String(r.id),dbid:r.id,cat:r.category,name:r.name,price:Number(r.price),icon:r.icon||'🎮',ic:r.icon||'🎮',icn:r.icon_image||'',img:r.image||'',bn:r.banner||undefined,sec:String(r.section||''),old:r.old_price?Number(r.old_price):0,from:!!r.price_from,desc:r.description||'',info:r.details||'',active:r.active!==false,stock:Number(r.stock||0),stockReserved:Number(r.stock_reserved||0)};const seed=SEED.find(x=>String(x.id)===p.id);p.sec=p.sec||seed?.sec||'';p.cat=categoryFor(r.category,p.sec);if(seed){p.img=p.img||seed.img||'';p.icon=seed.icon||p.icon;p.ic=seed.ic||p.icon;if(!p.desc||p.desc.length<130||/edite aqui|informe aqui|fruta permanente do blox fruits entregue|gamepass do blox fruits entregue|gamepass vip do/i.test(p.desc)){p.desc=seed.desc;p.info=seed.info}}return p};
+const toDb=p=>({id:p.dbid||undefined,category:p.cat,name:p.name,price:p.price,old_price:p.old||null,icon:p.icon,icon_image:p.icn||null,image:p.img||null,banner:p.bn||null,section:p.sec||null,price_from:!!p.from,description:p.desc||'',details:p.info||'',active:p.active!==false});
+async function api(path,body,method){const s=sb?(await sb.auth.getSession()).data.session:null,h={'Content-Type':'application/json'};if(s)h.Authorization='Bearer '+s.access_token;
+const r=await fetch(path,{method:method||(body?'POST':'GET'),headers:h,body:body?JSON.stringify(body):undefined,cache:'no-store'});let d={};try{d=await r.json()}catch(e){}
+if(!r.ok)throw new Error(d.error||'Erro no servidor');return d}
+async function setMe(s){if(!s||!s.user){me=null;authUI();drawRevForm();return}
+let name=(s.user.user_metadata&&s.user.user_metadata.name)||s.user.email,role='customer';
+try{const {data}=await sb.from('profiles').select('name,role').eq('id',s.user.id).maybeSingle();if(data){name=data.name||name;role=data.role}}catch(e){}
+me={id:s.user.id,email:s.user.email,name,avatarUrl:(s.user.user_metadata&&s.user.user_metadata.avatar_url)||'',admin:role==='admin'};authUI();drawRevForm()}
+function cleanCart(){const valid=new Set(P.filter(p=>p.active!==false).map(p=>String(p.id)));const next=cart.filter(id=>valid.has(String(id)));if(next.length!==cart.length){cart=next;LS.set('es_cart',cart);upd()}}
+function dedupeProducts(list){const seen=new Set();return list.filter(p=>{const name=String(p.name||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/\\[[^\\]]*\\]/g,'').replace(/\\b(permanente|perm|fisica)\\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();const key=String(p.cat||'')+'|'+String(p.sec||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim()+'|'+name;if(!name||seen.has(key))return false;seen.add(key);return true})}
+async function loadProducts(){
+try{if(sb){const {data,error}=await sb.from('products').select('*').eq('active',true).order('created_at').order('id');if(!error&&data&&data.length){const live=data.map(fromDb);const liveIds=new Set(live.map(p=>String(p.id)));P=live;LIVE=true;console.info('[Eclipse] produtos ativos recebidos do Supabase:',P.length);cleanCart();render();route();return}}}catch(e){}
+try{const r=await fetch('produtos.json',{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length){const fileProducts=d.map(x=>{const id=String(x.id??x.dbid??'');const seed=SEED.find(p=>String(p.id)===id);const rawCat=String(x.cat||x.category||'').toLowerCase();return {...x,id,cat:seed?seed.cat:categoryFor(rawCat,x.sec||x.section),sec:seed?(seed.sec||x.sec):x.sec,desc:x.desc||x.description||seed?.desc||'',info:x.info||x.details||seed?.info||'',img:x.img||x.image||seed?.img||'',price:Number(x.price??seed?.price??0),name:x.name||seed?.name||'Produto'};});const fileIds=new Set(fileProducts.map(p=>p.id));P=fileProducts;console.info('[Eclipse] produtos recebidos de produtos.json:',P.length);cleanCart();render();route()}}}catch(e){}}
+async function boot(){initConsent();a11yInit();drawPromo();drawSocial();
+try{const c=await (await fetch('/api/config')).json();if(c.supabaseUrl&&window.supabase){sb=window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey);sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(recoverM,0);setTimeout(()=>setMe(s),0)});const {data}=await sb.auth.getSession();await setMe(data.session)}}catch(e){}
+await loadProducts();initServer();loadRevs();
+const m=location.search.match(/pedido=([\w-]+)/);if(m)showDelivery(m[1])}
+addEventListener('hashchange',route);
+/* Inicialização isolada: o catálogo não depende dos componentes do cabeçalho/perfil. */
+try{render()}catch(e){console.error('[Eclipse] falha ao renderizar catálogo:',e);const sec=$('#sec');if(sec)sec.innerHTML='<p class="sub" role="status">Não foi possível carregar o catálogo agora. Atualize a página em instantes.</p>'}
+try{upd()}catch(e){console.error('[Eclipse] carrinho:',e)}
+try{authUI()}catch(e){console.error('[Eclipse] conta:',e)}
+try{drawCatGrid()}catch(e){console.error('[Eclipse] categorias:',e)}
+try{drawRevs()}catch(e){console.error('[Eclipse] avaliações:',e)}
+try{route()}catch(e){console.error('[Eclipse] navegação:',e)}
+boot().catch(e=>{console.error('[Eclipse] inicialização:',e);const sec=$('#sec');if(sec&&!sec.innerHTML.trim())sec.innerHTML='<p class="sub" role="status">Catálogo temporariamente indisponível. Tente atualizar a página.</p>'});
+
+/* Scroll reveal leve: anima uma vez, sem blur e sem reanimar elementos fora da tela. */
+(function(){try{if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observed=new WeakSet();const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;entry.target.classList.add('es-visible');io.unobserve(entry.target)}),{threshold:.04,rootMargin:'0px 0px -3% 0px'});function watch(root){if(!root||!root.querySelectorAll)return;root.querySelectorAll('main section,main .shelf-heading,main .category-heading,main .cgc,main .trust>div').forEach(el=>{if(observed.has(el))return;observed.add(el);el.classList.add('es-reveal');io.observe(el)})}watch(document);const main=document.querySelector('main');if(main)new MutationObserver(()=>watch(main)).observe(main,{childList:true,subtree:true})}catch(e){console.debug('Eclipse scroll reveal:',e)}})();
+</script><script>
+(async()=>{try{const r=await fetch('https://thumbnails.roblox.com/v1/users/avatar?userIds=6009740869&size=720x720&format=Png&isCircular=false');if(!r.ok)throw new Error('Roblox thumbnail unavailable');const j=await r.json();const u=j.data&&j.data[0]&&j.data[0].imageUrl;const img=document.getElementById('eclipseHolidayMascot');if(u&&img)img.src=u;}catch(e){console.warn('Mascote de Natal:',e)}})();
+</script>
+<script>
+/* Interação sutil do banner: luz e núcleo acompanham o cursor, sem bloquear navegação. */
+(()=>{const hero=document.querySelector('.es-minimal-hero');if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let raf=0;hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{hero.style.setProperty('--mx',x.toFixed(1));hero.style.setProperty('--my',y.toFixed(1))})});
+hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx',0);hero.style.setProperty('--my',0)});
+})();
+</script>
+<script>
+(()=>{const hero=document.querySelector('.es-christmas-hero');if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;let raf=0;hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{hero.style.setProperty('--mx',x.toFixed(1)+'px');hero.style.setProperty('--my',y.toFixed(1)+'px')})});hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx','0px');hero.style.setProperty('--my','0px')})})();
+</script>
+
+<script id="eclipse-tools-in-navbar">
+(()=>{const move=()=>{const nav=document.querySelector('header .n-left');const tools=document.querySelector('#catalogo .tools');const old=document.querySelector('#hq');if(!nav||!tools)return false;if(old)old.remove();if(tools.parentElement!==nav){nav.appendChild(tools)}return true};if(!move())document.addEventListener('DOMContentLoaded',move,{once:true});})();
+</script>
+</body></html>
+
+
+/* Eclipse Store — checkout mais compacto, legível e confortável */
+#md.drawer .mb{
+  width:min(490px,100%);
+  padding:22px 20px calc(26px + env(safe-area-inset-bottom,0px));
+  scrollbar-width:thin;
+  scrollbar-color:#7540a8 #100b18;
+}
+#md.drawer #mc{display:contents}
+#md.drawer .cart-heading{align-items:flex-start;padding:2px 0 15px;gap:10px}
+#md.drawer .cart-heading h2{font-size:1.72rem;line-height:1.12}
+#md.drawer .cart-orbit{width:46px;height:46px;flex:none;border-radius:14px}
+#md.drawer .cart-items{gap:8px;padding:12px 0}
+#md.drawer .cart-item{grid-template-columns:64px minmax(0,1fr) auto;gap:10px;padding:9px;border-radius:13px}
+#md.drawer .cart-thumb{width:64px;height:60px}
+#md.drawer .cart-panel{padding:12px 13px;margin:9px 0;border-radius:14px}
+#md.drawer .cart-total-main strong{font-size:1.32rem}
+#md.drawer .cart-section-title{margin-bottom:9px}
+#md.drawer .cart-mini-icon{width:30px;height:30px;border-radius:9px}
+#md.drawer .cart-coupon-row input,#md.drawer .cart-points-input{padding:10px 11px}
+#md.drawer .cart-terms{margin:12px 0;font-size:.78rem;line-height:1.5}
+#md.drawer .cart-checkout{
+  position:sticky;bottom:-1px;z-index:3;
+  min-height:54px;margin-top:8px;
+  border:1px solid #d8b4fe66;
+  background:linear-gradient(105deg,#9333ea,#6d28d9 60%,#581c87);
+  box-shadow:0 -12px 24px #09060f,0 8px 26px #7c3aed55;
+}
+#md.drawer .cart-secure{padding-bottom:4px}
+@media(max-width:650px){
+  #md.drawer .mb{width:100%;padding:18px 15px calc(22px + env(safe-area-inset-bottom,0px))}
+  #md.drawer .cart-heading h2{font-size:1.52rem}
+  #md.drawer .cart-orbit{width:40px;height:40px}
+  #md.drawer .cart-item{grid-template-columns:58px minmax(0,1fr) auto;gap:8px;padding:8px}
+  #md.drawer .cart-thumb{width:58px;height:56px}
+  #md.drawer .cart-price b{font-size:.82rem}
+  #md.drawer .cart-remove{font-size:.66rem}
+}
+
+
+/* Eclipse Store — histórico de pedidos personalizado */
+#md .orders-head{margin:2px 0 18px}
+#md .orders-kicker{display:block;color:#c084fc;font-size:.65rem;font-weight:900;letter-spacing:.17em;margin-bottom:9px}
+#md .orders-title-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#md .orders-title-row h2,#md .orders-head>h2{font-size:1.8rem;letter-spacing:-.035em;margin:0 0 5px}
+#md .orders-count{display:grid;place-items:center;min-width:38px;height:38px;padding:0 10px;border-radius:13px;background:linear-gradient(145deg,#8b5cf6,#581c87);color:#fff;font-weight:900;box-shadow:0 5px 20px #7c3aed55}
+#md .es-orders-list{display:grid;gap:12px}
+#md .es-order-card{padding:15px;border:1px solid #55347799;border-radius:16px;background:linear-gradient(145deg,#1b1227,#100b18 70%);box-shadow:0 10px 26px #0004;transition:border-color .2s,transform .2s}
+#md .es-order-card:hover{border-color:#a855f7;transform:translateY(-1px)}
+#md .es-order-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#md .es-order-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;font-weight:900;font-size:1rem;background:#ffffff0b}
+#md .es-order-status{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid currentColor;border-radius:99px;font-size:.7rem;font-weight:800}
+#md .es-order-status.pending,#md .es-order-icon.pending{color:#fbbf24;background:#f59e0b12}
+#md .es-order-status.paid,#md .es-order-icon.paid{color:#86efac;background:#22c55e12}
+#md .es-order-status.review,#md .es-order-icon.review{color:#c4b5fd;background:#8b5cf612}
+#md .es-order-status.refunded,#md .es-order-icon.refunded{color:#f0abfc;background:#d946ef12}
+#md .es-order-status.muted,#md .es-order-icon.muted{color:#aaa0b7;background:#ffffff08}
+#md .es-order-card h3{font-size:.96rem;line-height:1.45;margin:0 0 10px;color:#fff}
+#md .es-order-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:#a99bb8;font-size:.72rem;line-height:1.5}
+#md .es-order-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff13}
+#md .es-order-bottom>div:first-child{display:grid;gap:3px}
+#md .es-order-bottom small{color:#9b8da9;font-size:.68rem}
+#md .es-order-bottom strong{font-size:1.12rem;color:#fff;font-variant-numeric:tabular-nums}
+#md .es-order-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px}
+#md .es-order-actions .btn{min-height:34px}
+#md .es-orders-empty{text-align:center;padding:34px 18px;border:1px dashed #70469a88;border-radius:16px;background:#130d1d}
+#md .es-orders-empty>span{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:15px;background:#7c3aed24;color:#d8b4fe;font-size:1.5rem}
+#md .es-orders-empty h3{margin:0 0 7px;color:#fff}
+#md .es-orders-empty p,#md .orders-footnote{color:#a99bb8;font-size:.78rem;line-height:1.6}
+#md .orders-footnote{margin:15px 2px 0}
+@media(max-width:600px){
+ #md .orders-title-row h2,#md .orders-head>h2{font-size:1.55rem}
+ #md .es-order-card{padding:12px}
+ #md .es-order-bottom{align-items:flex-start;flex-direction:column}
+ #md .es-order-actions{justify-content:flex-start;width:100%}
+ #md .es-order-actions .btn{flex:1}
+}
+
+#md .btn.danger{border:1px solid #ef444477!important;color:#fca5a5!important;background:#7f1d1d22!important}
+#md .btn.danger:hover{background:#991b1b44!important;border-color:#f87171!important}
