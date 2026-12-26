@@ -3428,7 +3428,7 @@ header .nav2::before{animation:eclipseHolidayStar 4s ease-in-out infinite}
 <div id="sec"></div></section></div>
 
 
-<div class="wrap" id="aval"><section style="text-align:center"><span class="chip">Avaliações</span><h2 style="margin-top:14px;font-size:2rem">O que nossos <b>clientes</b> dizem</h2><p class="sub">Avaliações de clientes com compra confirmada. Nada é inventado nem comprado.</p>
+<div class="wrap" id="aval"><section style="text-align:center"><span class="chip">Avaliações</span><h2 style="margin-top:14px;font-size:2rem">O que nossos <b>clientes</b> dizem</h2><p class="sub">Veja o feedback de quem já comprou com a gente. Todas as avaliações são de compras confirmadas.</p>
 <div id="revs"></div>
 <div id="rform"></div></section></div>
 
@@ -4432,5 +4432,35 @@ footer .pay-b{background:rgba(124,58,237,.055)!important}
  #rform .box{padding:18px!important}
 }
 @media(prefers-reduced-motion:reduce){#revs .rv{animation:none!important}}
+
+/* Avaliações inspiradas no layout da Ultimate Blox */
+#aval>section{max-width:1180px!important}
+#aval .chip{margin-bottom:8px!important}
+#aval h2{margin-top:12px!important;font-size:clamp(2rem,3.8vw,2.65rem)!important}
+#aval .sub{margin:0 auto 30px!important;max-width:620px!important}
+#revs{max-width:1080px!important;margin:24px auto 26px!important}
+#revs .car{display:flex;align-items:center;gap:12px}
+#revs .trk{display:flex;flex:1;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#7540a8 transparent;padding:8px 4px 18px}
+#revs .rv{flex:0 0 calc((100% - 32px)/3)!important;min-width:230px!important;min-height:220px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:22px!important;border:1px solid rgba(168,85,247,.22)!important;border-radius:17px!important;background:rgba(18,12,27,.52)!important;box-shadow:0 10px 28px rgba(0,0,0,.13)!important;scroll-snap-align:start;animation:none!important;transition:transform .22s,border-color .22s,box-shadow .22s}
+#revs .rv:hover{transform:translateY(-4px)!important;border-color:rgba(192,132,252,.58)!important;box-shadow:0 16px 32px rgba(88,28,135,.16)!important}
+#revs .rh{display:flex;align-items:center;text-align:left;width:100%;gap:11px;margin-bottom:14px}
+#revs .av{width:42px!important;height:42px!important;border-radius:50%!important;display:grid;place-items:center;font-weight:850;font-size:.85rem}
+#revs .rh>div{min-width:0}
+#revs .rh b{display:block;font-size:.94rem;line-height:1.35}
+#revs .rh small{font-size:.72rem;line-height:1.5}
+#revs .rv p{font-size:.94rem!important;line-height:1.65!important;margin:8px 0 16px!important;flex:1}
+#revs .stars{font-size:1rem;letter-spacing:2px;margin-top:auto}
+#revs .car>.btn{width:36px!important;height:36px!important;min-height:36px!important;flex:0 0 36px!important;border-radius:50%!important}
+#revs>.box{max-width:720px!important;padding:30px 24px!important}
+#rform{max-width:720px!important;margin:24px auto 0!important}
+#rform .box{max-width:720px!important}
+@media(max-width:850px){#revs .rv{flex-basis:calc((100% - 16px)/2)!important}}
+@media(max-width:560px){
+ #aval>section{padding:20px 12px!important}
+ #revs .car{gap:5px}
+ #revs .rv{flex-basis:88%!important;min-height:205px}
+ #revs .car>.btn{width:30px!important;height:30px!important;min-height:30px!important;flex-basis:30px!important}
+}
+@media(prefers-reduced-motion:reduce){#revs .rv{transition:none!important}}
 </style>
 </body></html>
