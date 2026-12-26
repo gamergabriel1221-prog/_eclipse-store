@@ -3476,7 +3476,7 @@ if(term.length<2){box.hidden=true;box.innerHTML='';return}
 const list=(Array.isArray(P)?P:SEED).filter(p=>p&&p.name&&((String(p.name)+' '+String(p.desc||'')).toLowerCase().includes(term)))
 .sort((a,b)=>{const an=String(a.name).toLowerCase(),bn=String(b.name).toLowerCase();return (an.startsWith(term)?0:1)-(bn.startsWith(term)?0:1)})
 .slice(0,6);
-box.innerHTML=list.length?list.map(p=>'<a class="eclipse-search-option eclipse-search-option-with-image" role="option" href="#produto-'+esc(p.id)+'" onclick="closeSearchSuggestions()"><span class="eclipse-search-thumb">'+imT(p)+'</span><span class="eclipse-search-name"><b>'+esc(p.name)+'</b><small>'+esc(p.sec||CATS[p.cat]||'Produto')+'</small></span><strong>'+R(p.price||0)+'</strong></a>').join(''):'<div class="eclipse-search-empty">Nenhum produto encontrado.</div>';
+box.innerHTML=list.length?list.map(p=>'<a class="eclipse-search-option" role="option" href="#produto-'+esc(p.id)+'" onclick="closeSearchSuggestions()"><span class="eclipse-search-symbol">✦</span><span class="eclipse-search-name"><b>'+esc(p.name)+'</b><small>'+esc(p.sec||CATS[p.cat]||'Produto')+'</small></span><strong>'+R(p.price||0)+'</strong></a>').join(''):'<div class="eclipse-search-empty">Nenhum produto encontrado.</div>';
 box.hidden=false;
 }
 function closeSearchSuggestions(){['hqSuggest','qSuggest'].forEach(id=>{const e=$('#'+id);if(e)e.hidden=true})}
@@ -4849,10 +4849,3 @@ header:before{background:linear-gradient(90deg,transparent,#7c3aed,#f5d78b,#c084
 /* Posiciona a lista de sugestões sem empurrar os filtros do catálogo */
 .tools{position:relative}
 .catalog-search-suggest{position:absolute!important;top:48px!important;left:0!important;z-index:1201!important;width:min(360px,100%)!important;margin:0!important}
-
-/* Miniaturas reais do catálogo nas sugestões da busca */
-.eclipse-search-option-with-image{min-height:70px}
-.eclipse-search-thumb{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;overflow:hidden;border:1px solid #8b5cf655;border-radius:10px;background:radial-gradient(circle at 50% 40%,#54217c66,#100a1b 75%)}
-.eclipse-search-thumb .product-art,.eclipse-search-thumb img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;padding:4px!important;box-sizing:border-box!important}
-.eclipse-search-thumb .img{width:100%;height:100%;margin:0!important}
-.eclipse-search-thumb .fav-btn,.eclipse-search-thumb .bdg,.eclipse-search-thumb .fruit-label,.eclipse-search-thumb .permanent-fruit-label,.eclipse-search-thumb .esg{display:none!important}
