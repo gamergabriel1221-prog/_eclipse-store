@@ -4350,5 +4350,44 @@ footer{
 @media(prefers-reduced-motion:reduce){
  #revs .box,#rform .box,#como .steps li,#difs .trust>div,#faq .faq details{animation:none!important}
 }
+
+/* Visual minimalista: sem placas pretas, integrando ao fundo original */
+#aval,#como,#difs,#faq{background:transparent!important}
+#aval>section,#como>section,#faq>section{
+ background:transparent!important;
+ border:1px solid rgba(168,85,247,.16)!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+#aval>section::after,#como>section::after,#faq>section::after{
+ opacity:.45;
+}
+#revs .box,#rform .box,#como .steps li,#difs .trust>div,#faq .faq details{
+ background:rgba(124,58,237,.045)!important;
+ border:1px solid rgba(168,85,247,.20)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.08)!important;
+ backdrop-filter:blur(8px);
+ -webkit-backdrop-filter:blur(8px);
+}
+#revs .box p,#como .steps p,#difs .trust small,#faq .faq p,
+#rform .sub,#aval .sub,#como .sub,#faq .sub{color:rgba(225,215,239,.78)!important}
+#rform .box{background:rgba(124,58,237,.035)!important}
+#rform .f2 select,#rform .f2 textarea{
+ background:rgba(124,58,237,.055)!important;
+ border:1px solid rgba(192,132,252,.24)!important;
+}
+#faq .faq details[open]{background:rgba(124,58,237,.075)!important}
+footer{
+ background:transparent!important;
+ border-top:1px solid rgba(168,85,247,.18)!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+footer .pay-b{background:rgba(124,58,237,.055)!important}
+@media(prefers-reduced-motion:reduce){
+ #revs .box,#rform .box,#como .steps li,#difs .trust>div,#faq .faq details{animation:none!important}
+}
 </style>
 </body></html>
