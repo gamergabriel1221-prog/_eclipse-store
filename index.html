@@ -3608,6 +3608,75 @@ header .nav2::before{animation:eclipseHolidayStar 4s ease-in-out infinite}
   #catalogo .tools #favFilter { display:none !important; }
 }
 </style>
+<style id="eclipse-mobile-header-account-fix">
+@media (max-width:700px) {
+  header { width:100% !important; }
+  header .nav2 {
+    display:grid !important;
+    grid-template-columns:44px minmax(0,1fr) auto 48px !important;
+    grid-template-areas:"menu logo account cart" !important;
+    align-items:center !important;
+    gap:7px !important;
+    width:100% !important;
+    max-width:none !important;
+    min-height:82px !important;
+    padding:10px 12px !important;
+    box-sizing:border-box !important;
+  }
+  header .n-left { grid-area:menu !important; display:flex !important; width:44px !important; min-width:44px !important; }
+  header .n-left .burger { display:grid !important; width:42px !important; height:42px !important; flex:0 0 42px !important; }
+  header .n-left .hq { display:none !important; }
+  header .n-logo {
+    grid-area:logo !important; justify-self:center !important;
+    display:flex !important; flex-direction:column !important;
+    align-items:center !important; justify-content:center !important;
+    min-width:0 !important; margin:0 auto !important; gap:0 !important;
+  }
+  header .n-logo .eclipse-crown-mark { width:34px !important; height:28px !important; }
+  header .n-logo .lt { font-size:clamp(12px,3.5vw,16px) !important; line-height:.95 !important; }
+  header .n-right { display:contents !important; }
+  header .n-right nav, header .n-right #bAdm { display:none !important; }
+  header .n-right .cartb {
+    grid-area:cart !important; display:flex !important;
+    align-items:center !important; justify-content:center !important;
+    min-width:46px !important; min-height:42px !important;
+    padding:6px 7px !important; gap:5px !important;
+  }
+  header .n-right #auth {
+    grid-area:account !important; display:flex !important;
+    align-items:center !important; justify-content:flex-end !important;
+    gap:4px !important; min-width:0 !important; max-width:116px !important;
+    overflow:visible !important; white-space:nowrap !important;
+  }
+  header .n-right #auth .btn {
+    display:inline-flex !important; align-items:center !important;
+    justify-content:center !important; min-width:0 !important;
+    padding:7px 8px !important; font-size:11px !important;
+    line-height:1.15 !important; border-radius:10px !important;
+  }
+  header .n-right #auth .btn:nth-child(n+2) { display:none !important; }
+  /* Uma única busca no catálogo; filtros e favoritos não aparecem no celular. */
+  .tools #fc, .tools #fp, .tools #favFilter { display:none !important; }
+  #catalogo .tools {
+    display:block !important; width:100% !important;
+    margin:0 0 20px !important; padding:0 !important;
+    border:0 !important; border-radius:0 !important;
+    background:transparent !important; box-shadow:none !important;
+  }
+  #catalogo .tools #q {
+    display:block !important; width:100% !important;
+    min-width:0 !important; max-width:none !important;
+    min-height:52px !important; box-sizing:border-box !important;
+    margin:0 !important; padding:13px 16px !important;
+    font-size:16px !important; border-radius:15px !important;
+  }
+}
+@media (max-width:380px) {
+  header .nav2 { grid-template-columns:40px minmax(0,1fr) auto 44px !important; gap:5px !important; padding-left:8px !important; padding-right:8px !important; }
+  header .n-right #auth .btn { padding:6px !important; font-size:10px !important; }
+  header .n-logo .lt { font-size:12px !important; }
+}
+</style>
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
