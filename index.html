@@ -2670,6 +2670,58 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
 .adm input:focus,.adm select:focus,.adm textarea:focus{border-color:#c084fc;box-shadow:0 0 0 3px #a855f71c}
 @media(max-width:860px){.adm{flex-direction:column}.adm-side{width:auto;gap:8px;padding:10px 12px}.adm-side:after,.adm-side-label,.adm-brand small,.adm-side-bottom{display:none}.adm-brand{padding:0 5px;margin:0;border:0}.adm-brand-mark{width:34px;height:34px;border-radius:10px}.adm-brand strong{font-size:.72rem}#admnav{overflow-x:auto;scrollbar-width:none}#admnav::-webkit-scrollbar{display:none}#admnav .tab{padding:9px 11px;font-size:.8rem}.adm-foot{margin:0;padding:0}.adm-foot .btn{white-space:nowrap;width:auto}.adm-main{padding:0 14px 44px}.adm-topbar{min-height:64px;margin-bottom:22px}.adm-live{font-size:.65rem;padding:6px 9px}}
 @media(prefers-reduced-motion:reduce){#admnav .tab,.kpi{transition:none}}
+
+/* Eclipse Store — refinamento mobile 2027 */
+@media (max-width:700px){
+  html{scroll-padding-top:76px}
+  body{overflow-x:clip}
+  .nav2{grid-template-columns:40px minmax(0,1fr) auto!important;gap:7px!important;padding:8px 10px!important}
+  .n-logo{gap:5px!important}
+  .n-logo .lt{font-size:.91rem!important}
+  .n-right{gap:6px!important}
+  .cartb{font-size:.78rem!important;padding:7px 8px!important}
+  .herobg .hero.hero-eclipse{padding:18px 14px 24px!important}
+  .herobg .hero .hero-left-art{min-height:clamp(145px,42vw,190px)!important}
+  .herobg .hero-copy{padding:0 2px!important}
+  .herobg .hero .row.hero-actions{justify-content:center!important}
+  #categorias .cgrid{gap:10px!important}
+  #categorias .cgc{min-height:clamp(132px,36vw,158px)!important;border-radius:15px!important}
+  #categorias .cgc h3{font-size:.86rem!important;line-height:1.2!important}
+  #categorias .cgc p{font-size:.7rem!important;line-height:1.3!important}
+  #catalogo .tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  #catalogo .tools input,#catalogo .tools select{min-height:43px!important;font-size:.84rem!important}
+  #catalogo .grid,.catalog-shelf .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;align-items:stretch!important}
+  #catalogo .card,.catalog-shelf .card{display:flex!important;flex-direction:column!important;min-width:0!important;border-radius:14px!important;overflow:hidden!important}
+  #catalogo .card .img,.catalog-shelf .card .img{height:auto!important;aspect-ratio:1.12/1!important;min-height:0!important}
+  #catalogo .card .img>img,.catalog-shelf .card .img>img{padding:5px!important;object-fit:contain!important}
+  #catalogo .cb,.catalog-shelf .card .cb{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:6px!important;padding:10px!important}
+  #catalogo .cb h3,.catalog-shelf .card .cb h3{font-size:clamp(.82rem,3.2vw,.94rem)!important;line-height:1.28!important;min-height:2.45em!important;margin:0!important}
+  #catalogo .cb p,.catalog-shelf .card .cb p{font-size:.75rem!important;line-height:1.4!important;min-height:0!important}
+  #catalogo .pr,.catalog-shelf .card .pr{font-size:1.05rem!important;line-height:1.2!important;margin:3px 0!important}
+  #catalogo .card-actions,.catalog-shelf .card-actions{display:grid!important;grid-template-columns:1fr!important;gap:7px!important;margin-top:auto!important}
+  #catalogo .card-actions .btn,.catalog-shelf .card-actions .btn{width:100%!important;min-height:39px!important;padding:8px 6px!important;font-size:.78rem!important;white-space:normal!important}
+  .catalog-shelf{padding:13px 10px!important;border-radius:15px!important}
+  #aval,#como,#difs,#faq,#sobre-eclipse{padding-left:12px!important;padding-right:12px!important}
+  #aval>section,#como>section,#faq>section{padding:20px 14px!important}
+  .about-eclipse{padding:22px 16px!important}
+  footer .fg2{gap:22px 14px!important}
+  .modal{padding:10px!important;align-items:end!important}
+  .modal.on{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}
+  .mb{width:100%!important;max-width:100%!important;max-height:88dvh!important;border-radius:20px 20px 14px 14px!important;padding:18px 14px!important}
+  input,select,textarea{font-size:16px!important}
+}
+@media(max-width:390px){
+  #categorias .cgrid{gap:8px!important}
+  #categorias .cgc{min-height:126px!important;padding:8px!important}
+  #catalogo .grid,.catalog-shelf .grid{gap:8px!important}
+  #catalogo .cb,.catalog-shelf .card .cb{padding:8px!important}
+  #catalogo .cb h3,.catalog-shelf .card .cb h3{font-size:.8rem!important}
+  #catalogo .pr,.catalog-shelf .card .pr{font-size:.98rem!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #catalogo .card,.catalog-shelf .card,.cat,.about-cta{animation:none!important;transition:none!important}
+}
+
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 
