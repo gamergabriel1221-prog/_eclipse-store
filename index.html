@@ -3450,7 +3450,66 @@ header .nav2::before{animation:eclipseHolidayStar 4s ease-in-out infinite}
 
 #md .btn.danger{border:1px solid #ef444477!important;color:#fca5a5!important;background:#7f1d1d22!important}
 #md .btn.danger:hover{background:#991b1b44!important;border-color:#f87171!important}
-</style></head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
+</style><style id="eclipse-mobile-layout-correction">
+/* Correção real do layout mobile: cabeçalho e filtros */
+@media (max-width: 700px) {
+  header { width:100%; }
+  .nav2 {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) auto auto !important;
+    align-items:center !important;
+    gap:7px !important;
+    width:100% !important;
+    padding:9px 10px !important;
+  }
+  .n-left { grid-column:1 !important; min-width:0 !important; width:100% !important; gap:6px !important; }
+  .n-left .burger { display:grid !important; flex:0 0 38px !important; width:38px !important; height:38px !important; }
+  .n-left .hq {
+    display:block !important;
+    flex:1 1 0 !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:none !important;
+    height:38px !important;
+    padding:8px !important;
+    font-size:13px !important;
+  }
+  .n-logo { grid-column:2 !important; justify-self:center !important; min-width:0 !important; gap:3px !important; }
+  .n-logo .eclipse-crown-mark { width:30px !important; height:26px !important; }
+  .n-logo .lt { font-size:.72rem !important; line-height:1 !important; }
+  .n-right { grid-column:3 !important; min-width:0 !important; gap:5px !important; }
+  .n-right nav, .n-right #bAdm { display:none !important; }
+  .n-right .cartb { min-height:38px !important; padding:6px 8px !important; }
+  .n-right #auth { max-width:42px !important; overflow:hidden !important; }
+  #catalogo .tools {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+    gap:8px !important;
+    width:100% !important;
+    min-width:0 !important;
+  }
+  #catalogo .tools #q { grid-column:1 / -1 !important; width:100% !important; min-width:0 !important; }
+  #catalogo .tools #fc, #catalogo .tools #fp { width:100% !important; min-width:0 !important; max-width:100% !important; }
+  #catalogo .tools .fav-filter { grid-column:1 / -1 !important; width:100% !important; }
+  #catalogo #sec { min-width:0 !important; width:100% !important; }
+  #catalogo #sec .grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:9px !important; }
+  #catalogo #sec .card { min-width:0 !important; }
+  #catalogo #sec .card .img { aspect-ratio:1 / 1 !important; height:auto !important; min-height:0 !important; }
+  #catalogo #sec .card .cb { padding:9px !important; }
+  #catalogo #sec .card .cb h3 { font-size:.82rem !important; line-height:1.25 !important; overflow-wrap:anywhere !important; }
+  #catalogo #sec .card .pr { font-size:1rem !important; }
+  #catalogo #sec .card .row { flex-direction:column !important; gap:6px !important; }
+  #catalogo #sec .card .row .btn { width:100% !important; min-height:38px !important; }
+}
+@media (max-width:390px) {
+  .nav2 { gap:5px !important; padding-left:7px !important; padding-right:7px !important; }
+  .n-left .hq { font-size:12px !important; }
+  .n-logo .eclipse-crown-mark { width:25px !important; }
+  .n-logo .lt { font-size:.65rem !important; }
+  #catalogo .tools { gap:7px !important; }
+}
+</style>
+</head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
 <div class="n-left"><button class="burger" onclick="drawer(true)" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="hq" class="hq" aria-label="Buscar produto" placeholder="Buscar produto" oninput="hsearch(this.value)"></div>
