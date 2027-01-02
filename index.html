@@ -2722,6 +2722,183 @@ header{background:rgba(7,6,11,.88)!important;border-bottom:1px solid #6d28d955!i
   #catalogo .card,.catalog-shelf .card,.cat,.about-cta{animation:none!important;transition:none!important}
 }
 
+
+/* ===== Ajustes reais de responsividade mobile — Eclipse Store ===== */
+@media (max-width: 640px) {
+  .nav2 {
+    grid-template-columns: 42px minmax(0,1fr) 42px !important;
+    gap: 8px !important;
+    padding: 8px 12px !important;
+  }
+  .nav2 .n-left { min-width: 0 !important; }
+  .nav2 .n-logo { justify-self: center !important; min-width: 0 !important; }
+  .nav2 .n-logo .lt { font-size: .94rem !important; }
+  .nav2 .burger { width: 40px !important; height: 40px !important; }
+  .nav2 .n-right { justify-content: flex-end !important; min-width: 0 !important; }
+  .nav2 #auth { display: none !important; }
+
+  .herobg {
+    min-height: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+  .herobg .hero.blox-hero {
+    min-height: 0 !important;
+    padding: 28px 12px 32px !important;
+  }
+  .herobg .hero.blox-hero .hero-copy {
+    width: 100% !important;
+    padding: 22px 15px 20px !important;
+    border-radius: 19px !important;
+  }
+  .herobg .hero.blox-hero .biglogo { margin: 5px 0 12px !important; }
+  .herobg .hero.blox-hero .ec {
+    font-size: clamp(2.8rem, 14vw, 4rem) !important;
+    letter-spacing: 1px !important;
+  }
+  .herobg .hero.blox-hero .st {
+    font-size: clamp(2.15rem, 10.5vw, 3rem) !important;
+    letter-spacing: 3px !important;
+  }
+  .herobg .hero.blox-hero h1 {
+    font-size: clamp(1.08rem, 5vw, 1.3rem) !important;
+    line-height: 1.2 !important;
+    margin: 12px 0 6px !important;
+  }
+  .herobg .hero.blox-hero p {
+    font-size: .88rem !important;
+    line-height: 1.55 !important;
+    margin: 8px auto 14px !important;
+  }
+  .herobg .hero.blox-hero .hero-actions { gap: 8px !important; }
+  .herobg .hero.blox-hero .hero-actions .btn {
+    min-height: 42px !important;
+    padding: 10px 13px !important;
+  }
+  .hchips { gap: 7px !important; margin-top: 13px !important; }
+  .hchips span { font-size: .7rem !important; padding: 5px 9px !important; }
+
+  .promo { margin: 8px auto 0 !important; padding: 0 12px !important; }
+  .promo-in { gap: 8px !important; padding: 11px 12px !important; text-align: center !important; }
+  .promo-in span { font-size: .82rem !important; }
+
+  .cgrid {
+    grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    gap: 10px !important;
+    margin-top: 16px !important;
+  }
+  .cgc {
+    min-height: 158px !important;
+    padding: 11px !important;
+    border-radius: 13px !important;
+  }
+  .cgc b { font-size: .84rem !important; line-height: 1.2 !important; }
+  .cgc small { font-size: .7rem !important; }
+  .vp { font-size: .68rem !important; padding: 6px 8px !important; }
+
+  .catalog-shelf {
+    margin: 16px 0 24px !important;
+    padding: 15px 11px 18px !important;
+    border-radius: 15px !important;
+  }
+  .catalog-shelf .shelf-heading { gap: 7px !important; margin-bottom: 12px !important; }
+  .shelf-kicker { font-size: .58rem !important; padding: 4px 8px !important; }
+  .secnav {
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    scrollbar-width: none !important;
+    padding: 3px 1px 8px !important;
+  }
+  .secnav::-webkit-scrollbar { display: none !important; }
+  .secnav a { flex: 0 0 auto !important; font-size: .72rem !important; padding: 7px 10px !important; }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    gap: 10px !important;
+  }
+  .card { min-width: 0 !important; border-radius: 13px !important; }
+  .card .img {
+    height: auto !important;
+    aspect-ratio: 1.12 / 1 !important;
+  }
+  .card .cb { padding: 10px 9px 11px !important; }
+  .card h3 {
+    min-height: 2.45em !important;
+    font-size: .82rem !important;
+    line-height: 1.22 !important;
+    margin: 2px 0 5px !important;
+    overflow-wrap: anywhere !important;
+  }
+  .card .cb p {
+    min-height: 2.5em !important;
+    font-size: .7rem !important;
+    line-height: 1.3 !important;
+  }
+  .card .pr { font-size: 1.08rem !important; margin: 5px 0 !important; }
+  .card .pix, .card .ok, .card .so { font-size: .68rem !important; }
+  .card-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 6px !important;
+    margin-top: 8px !important;
+  }
+  .card-actions .btn {
+    min-width: 0 !important;
+    padding: 8px 3px !important;
+    font-size: .68rem !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+  }
+  .card .row { flex-direction: row !important; gap: 6px !important; }
+  .card .row .btn { min-width: 0 !important; padding: 8px 3px !important; font-size: .68rem !important; }
+
+  .physical-fruit-card .img { height: 125px !important; }
+  .physical-fruit-card .img img.fruit-art {
+    max-width: 112px !important;
+    max-height: 112px !important;
+  }
+  .physical-fruit-card .cb { padding: 10px 9px !important; }
+
+  .tools {
+    position: relative !important;
+    top: auto !important;
+    padding: 9px !important;
+    margin-bottom: 15px !important;
+    gap: 7px !important;
+  }
+  .tools input, .tools select { min-width: 0 !important; width: 100% !important; font-size: .86rem !important; }
+  .hq { width: 100% !important; }
+
+  .modal { padding: 10px !important; }
+  .modal .mb {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 88dvh !important;
+    padding: 17px 14px !important;
+    border-radius: 16px !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+  }
+  .f2 input, .f2 select, .f2 textarea { min-height: 44px !important; font-size: 16px !important; }
+  .pp, .pp-bottom { grid-template-columns: minmax(0,1fr) !important; gap: 15px !important; }
+  .pp-cards { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 8px !important; }
+  .pp-info h1 { font-size: 1.45rem !important; }
+  .steps { grid-template-columns: 1fr !important; }
+  .trust { grid-template-columns: 1fr !important; }
+  .fg2 { grid-template-columns: 1fr 1fr !important; gap: 22px 14px !important; }
+  .fg2 .fbrand { grid-column: 1 / -1 !important; }
+}
+@media (max-width: 380px) {
+  .grid { gap: 8px !important; }
+  .card .cb { padding: 9px 7px !important; }
+  .card h3 { font-size: .77rem !important; }
+  .card .pr { font-size: 1rem !important; }
+  .card-actions { grid-template-columns: 1fr !important; }
+  .herobg .hero.blox-hero .hero-copy { padding: 19px 12px !important; }
+}
+
 </style><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&display=swap">
 
 
