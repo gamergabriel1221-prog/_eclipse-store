@@ -3509,6 +3509,105 @@ header .nav2::before{animation:eclipseHolidayStar 4s ease-in-out infinite}
   #catalogo .tools { gap:7px !important; }
 }
 </style>
+<style id="eclipse-mobile-header-search-only">
+@media (max-width:700px) {
+  /* Cabeçalho: menu à esquerda, marca centralizada e carrinho à direita */
+  header { width:100% !important; min-height:0 !important; }
+  header .nav2 {
+    display:grid !important;
+    grid-template-columns:48px minmax(0,1fr) 48px !important;
+    grid-template-areas:"menu logo cart" !important;
+    align-items:center !important;
+    justify-content:stretch !important;
+    gap:8px !important;
+    width:100% !important;
+    max-width:none !important;
+    min-height:88px !important;
+    padding:10px 16px !important;
+    box-sizing:border-box !important;
+  }
+  header .n-left {
+    grid-area:menu !important;
+    display:flex !important;
+    width:48px !important;
+    min-width:48px !important;
+    justify-content:flex-start !important;
+    gap:0 !important;
+  }
+  header .n-left .burger {
+    display:grid !important;
+    width:44px !important;
+    height:44px !important;
+    flex:0 0 44px !important;
+    place-items:center !important;
+    margin:0 !important;
+  }
+  header .n-left .hq { display:none !important; }
+  header .n-logo {
+    grid-area:logo !important;
+    justify-self:center !important;
+    align-self:center !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:0 !important;
+    margin:0 auto !important;
+    line-height:1 !important;
+    transform:none !important;
+  }
+  header .n-logo .eclipse-crown-mark { width:38px !important; height:30px !important; }
+  header .n-logo .lt { font-size:clamp(13px,3.6vw,17px) !important; line-height:.95 !important; }
+  header .n-right {
+    grid-area:cart !important;
+    display:flex !important;
+    justify-content:flex-end !important;
+    align-items:center !important;
+    width:48px !important;
+    min-width:48px !important;
+    gap:0 !important;
+  }
+  header .n-right nav, header .n-right #bAdm, header .n-right #auth { display:none !important; }
+  header .n-right .cartb {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:5px !important;
+    min-width:48px !important;
+    min-height:44px !important;
+    padding:6px 8px !important;
+    margin:0 !important;
+  }
+
+  /* Barra do catálogo: manter somente a busca */
+  #catalogo .tools {
+    display:block !important;
+    width:100% !important;
+    max-width:none !important;
+    margin:0 0 20px !important;
+    padding:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  #catalogo .tools #q {
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:none !important;
+    min-height:54px !important;
+    box-sizing:border-box !important;
+    margin:0 !important;
+    padding:13px 16px !important;
+    font-size:16px !important;
+    border-radius:16px !important;
+  }
+  #catalogo .tools #fc,
+  #catalogo .tools #fp,
+  #catalogo .tools #favFilter { display:none !important; }
+}
+</style>
 </head><body><a class="skip" href="#" onclick="skipMain();return false">Pular para o conteúdo</a><canvas id="pt"></canvas>
 <div class="eclipse-global-winter" aria-hidden="true"><span class="winter-gift gift-a">🎁</span><span class="winter-gift gift-b">🎁</span><span class="winter-gift gift-c">🎁</span><span class="winter-gift gift-d">🎁</span></div>
 <header><div class="nav2">
